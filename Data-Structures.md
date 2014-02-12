@@ -40,4 +40,7 @@ A transmission thread observes the send buffer and repeatedly performs the follo
 
 ### Message Index
 
-Each archive contains an index of messages
+Each archive contains an index of messages that can be used for the fast lookup of messages from sequence numbers.
+
+### State Trailer
+
