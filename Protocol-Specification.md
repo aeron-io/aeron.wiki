@@ -17,20 +17,25 @@ The Aeron protocol is designed to be run directly over many different types of t
 Aeron is composed of sub-protocols that perform specific processing. These sub-protocols are, hopefully,
 designed to be useful as standalone components in other systems.
 
-The composition of Aeron header chains allows these sub-protocol components to be composed in, somewhat, arbitrary order within a single network frame. These sub-protocols do not constitute a layered architecture, however. Layering is not assumed in this model. However, composition is assumed. The difference is subtle, yet powerful. Layering implies a dependent relationship. Composition does not. The sub-protocols are designed, where possible, with minimal dependencies in order to function correctly.
+The composition of Aeron header chains allows these sub-protocol components to be composed in, somewhat, arbitrary order within a single network frame. These sub-protocols do not constitute a layered architecture, however. Layering is not assumed in this model. However, composition is assumed. The difference is subtle, yet powerful. Layering implies a dependent relationship. Composition does not. The sub-protocols are designed, where possible, with minimal dependencies in order to function independently and correctly in isolation.
 
 # Terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, IPC, etc.
-* __Tuple__: A transmission media needs to have a means of identifying a flow of data. For TCP and UDP, this is the tuple of "source IP, source port, destination IP, and destination port". This is a _tuple_. Note, a tuple has a relationship to the Aeron Addressing model.
-* __Term__: (aka Session ID)
-* __Physical Source__: (aka Session)
-* __Logical Source__: (aka Stream or Channel)
-* __Sequence Number__: 
-* __Frame__: (aka Packet)
-* __Message__: (aka APDU)
-* __Fragment__:
-* __Fragment Number/ID__:
+* __Session__: A unique invocation of Aeron that identifies a source and all receivers.
+* __Tuple__: A transmission media needs to have a means of identifying a flow of data. For TCP and UDP, this is the tuple of "source IP, source port, destination IP, and destination port". A tuple is expected to be unique in time, but not across invocations and startup/shutdown. Note, a tuple has a relationship to the Aeron Addressing model.
+* __Term__ (aka __Session ID__): An identifier that combined with a tuple provides a unique invocation of a transport session and uniquely identifies a Session across space and within a certain time epoch. This epoch is at least a day and no more than a few months.
+* __Physical Source__: Source within a session.
+* __Physical Receiver__: Receiver within a session.
+* __Sequence Number__: Identifier of a single byte within the session data relative to Term.
+* __Channel__ (aka __Stream__): A Session can carry many sub-sessions within it. These are called Channels or Streams and have an ID associated with them.
+* __Channel ID__ (aka __Stream ID__): A unique identifier for a channel within a session.
+* __Logical Source__: The source state of a channel.
+* __Logical Receiver__: The receiver state of a channel.
+* __Frame__ (aka __Packet__): The unit of data for the transmission media. Measured in bytes.
+* __Message__ (aka __APDU__): The unit of data for the application. APDU means APplication Data Unit. Multiple messages may fit into a single Frame. Or a single message may be fragmented over multiple Frames.
+* __Fragment__: The unit of data for a Channel. A single Message may coincide with a single Frame. A single large Message may be fragmented into multiple Fragments.
+* __Fragment Number__ (aka __Fragment ID__): Each Fragment is given a unique contiguous ID or number in a stream for the same Channel.
 
 * Session Level (Physical Source Level)
 - incorporates session management
@@ -86,6 +91,14 @@ General header layout
 * __Flag__: (1? Reserve other 3?) (I)gnore bit
 * __Next Header__: (min 8 - prefer 12 or 16)
 * __Header Length__: (16?)
+
+## Session Header
+
+Term ID is already in static header.
+
+32-bit Sequence Number space is 4 GB in size. At 1 GBps, this is means Term IDs tick ever 4 seconds. With a 32-bit Term ID, this means they would be exhausted in roughly 544 years.
+
+* __Sequence Number__: (32) : 
 
 ## Framing & Channeling
 
