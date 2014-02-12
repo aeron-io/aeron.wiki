@@ -47,6 +47,9 @@ Each archive contains an index of messages that can be used for the fast lookup 
 The state trailer contains the variables describing the current state of the archive for the communications term. Variables are stored with consideration for false sharing issues when concurrent access is required.
 
 - **tail**: buffer offset at which the next message can be added. An atomic get-and-increment operation is used to advance the tail for claiming capacity in the buffer.
+- **head**: the offset in the buffer up to which messages have be transported.
+- **term**: current term of the archive
+- **source**: identifier for the source of messages
 
 ## Receiver Archive
 
