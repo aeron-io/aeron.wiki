@@ -13,12 +13,12 @@ The source needs to be able to support the efficient retransmission of messages.
 
 <pre>
  Source Archive - Memory Mapped File
-+-------------------------------------------+---------------------+---------------+
-|   Message buffer (64-byte aligned size)   | Index (msg offsets) | State Trailer |
-+-------------------------------------------+---------------------+---------------+
++--------------------------------------------+---------------------+---------------+
+|   Message buffer (64-byte aligned units)   | Index (msg offsets) | State Trailer |
++--------------------------------------------+---------------------+---------------+
 </pre>
 
-Messages are stored to the buffer in preparation for transmission as a sequential stream on a FIFO basis. The next n bytes of the buffer are claimed by performing an atomic increment of the tail counter stored in the state trailer.
+Messages are stored to the buffer in preparation for transmission as a sequential stream with FIFO semantics. The next n bytes of the buffer are claimed by performing an atomic increment of the tail counter stored in the state trailer. The algorithm is designed to take advantage of LOCK XADD on x86 to avoid spinning CAS (LOCK CMPXCHG) loops.
 
 The producers of message call `send(bytes)` on a source object passing the bytes to be sent. The send call then follows the following algorithm:
 
