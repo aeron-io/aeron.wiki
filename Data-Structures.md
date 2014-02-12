@@ -7,12 +7,12 @@ To support the transport of messages from senders to receivers a number of data 
 1. **Persistent/Immutable**: Message buffers for send and receive record immutable history to allow replay and resend semantics.
 1. **O(1) Cost**: All operations are constant time regardless of buffer size, senders, receivers, contention, etc.
 
-## Source Archive
+## Sender Archive
 
-The source needs to be able to support the efficient retransmission of messages. Messages may need to be retransmitted to cope with loss or late joiners to a communications stream. Each archive represents a term in the communication history from the source.
+The sender needs to be able to support the efficient retransmission of messages. Messages may need to be retransmitted to cope with loss or late joiners to a communications stream. Each archive represents a term in the communication history from the source.
 
 <pre>
- Source Archive - Memory Mapped File
+ Sender Archive - Memory Mapped File
 +--------------------------------------------+---------------------+---------------+
 |   Message buffer (64-byte aligned units)   | Index (msg offsets) | State Trailer |
 +--------------------------------------------+---------------------+---------------+
@@ -46,4 +46,6 @@ Each archive contains an index of messages that can be used for the fast lookup 
 
 The state trailer contains the variables describing the current state of the archive for the communications term. Variables are stored with consideration for false sharing issues when concurrent access is required.
 
+## Receiver Archive
 
+The receiver archive is a mirror of the sender archive with reciprocal semantics for assembling a sequence of messages from a sender over an unreliable network layer.
