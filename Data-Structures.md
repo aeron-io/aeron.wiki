@@ -7,32 +7,37 @@ To support the transport of messages from senders to receivers a number of data 
 1. **Persistent/Immutable**: Message buffers for send and receive record immutable history to allow replay and resend semantics.
 1. **O(1) Cost**: All operations are constant time regardless of buffer size, senders, receivers, contention, etc.
 
-## Source Buffer
+## Source Archive
 
-The source buffer needs to be able to support the efficient retransmission of messages. Messages may need to be retransmitted to cope with loss or late joiners to a communications stream.
+The source needs to be able to support the efficient retransmission of messages. Messages may need to be retransmitted to cope with loss or late joiners to a communications stream. Each archive represents a term in the communication history from the source.
 
 <pre>
- Source Buffer - Memory Mapped File
+ Source Archive - Memory Mapped File
 +-------------------------------------------+---------------------+---------------+
-|   Message archive (64-byte aligned size)  | Index (msg offsets) | State Trailer |
+|   Message buffer (64-byte aligned size)   | Index (msg offsets) | State Trailer |
 +-------------------------------------------+---------------------+---------------+
 </pre>
 
-Messages are archived to the source buffer in preparation for transmission as a sequential stream on a FIFO basis. The next n bytes of the archive are claimed by performing an atomic increment of the tail counter stored in the state trailer.
+Messages are stored to the buffer in preparation for transmission as a sequential stream on a FIFO basis. The next n bytes of the buffer are claimed by performing an atomic increment of the tail counter stored in the state trailer.
 
 The producers of message call `send(bytes)` on a source object passing the bytes to be sent. The send call then follows the following algorithm:
 
 1. IF message is bigger than transmission frame size THEN
-    1. send in chunks
+    1. Send in chunks
 1. END IF
 1. WHILE next capacity claim < message size
-    1. mark claimed capacity with tombstone
-    1. move on to next term
+    1. Mark claimed capacity with tombstone
+    1. Move on to next term
 1. END WHILE
-1. copy in message
-1. mark record in archive as complete
+1. Copy in message
+1. Mark record in archive as complete
 
 A transmission thread observes the send buffer and repeatedly performs the following algorithm:
 
-1. update index for message sequence offset
-1. send message on underlying network layer
+1. Assign message sequence
+1. Update index for message sequence offset
+1. Send message on underlying network layer
+
+### Message Index
+
+Each archive contains an index of messages
