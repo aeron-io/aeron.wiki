@@ -32,7 +32,7 @@ The producers of message call `send(bytes)` on a source object passing the bytes
 1. Copy in message
 1. Mark record in archive as complete
 
-A transmission thread observes the send buffer and repeatedly performs the following algorithm:
+A sender thread observes the sender archive and repeatedly performs the following algorithm:
 
 1. Assign message sequence
 1. Update index for message sequence offset
@@ -54,3 +54,5 @@ The state trailer contains the variables describing the current state of the arc
 ## Receiver Archive
 
 The receiver archive is a mirror of the sender archive with reciprocal semantics for assembling a sequence of messages from a sender over an unreliable network layer.
+
+A receiver thread receives messages from the network layer into the receiver archive.
