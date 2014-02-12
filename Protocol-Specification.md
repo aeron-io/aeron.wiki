@@ -6,19 +6,6 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 * Protocol expansion is handled by header chains and less versioning
 * Options are added by header chain presence or absence
 
-## Design Concepts
-
-The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP, TCP, Raw IP, HTTP, WebSocket, etc. This means that the following assumptions are made:
-
-* Transmission Media may be a stream media, such as TCP or RDMA without frame boundaries
-
-### Layering vs. Composition
-
-Aeron is composed of sub-protocols that perform specific processing. These sub-protocols are, hopefully,
-designed to be useful as standalone components in other systems.
-
-The composition of Aeron header chains allows these sub-protocol components to be composed in, somewhat, arbitrary order within a single network frame. These sub-protocols do not constitute a layered architecture, however. Layering is not assumed in this model. However, composition is assumed. The difference is subtle, yet powerful. Layering implies a dependent relationship. Composition does not. The sub-protocols are designed, where possible, with minimal dependencies in order to function independently and correctly in isolation.
-
 # Terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, IPC, etc.
@@ -37,21 +24,36 @@ The composition of Aeron header chains allows these sub-protocol components to b
 * __Fragment__: The unit of data for a Channel. A single Message may coincide with a single Frame. A single large Message may be fragmented into multiple Fragments.
 * __Fragment Number__ (aka __Fragment ID__): Each Fragment is given a unique contiguous ID or number in a stream for the same Channel.
 
-* Session Level (Physical Source Level)
-- incorporates session management
-- incorporates connection/disconnection
-- sequence number
-- request for retransmission
+# Design Concepts
 
-* Framing Level (Logical Source Level)
-- incorporates framing (borrow some of that from WS)
-- incorporates frag/reassembly
+The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP, TCP, Raw IP, HTTP, WebSocket, etc. This means that the following assumptions are made:
 
-* Flow/Congestion Level
-- incorporates flow/congestion control
-    - buffering (flow control)
-        - source sends total space (connect only)
-        - receiver sends used space + high water mark (periodic)
+* Transmission Media may be a stream media, such as TCP or RDMA without frame boundaries
+
+## Layering vs. Composition
+
+Aeron is composed of sub-protocols that perform specific processing. These sub-protocols are, hopefully,
+designed to be useful as standalone components in other systems.
+
+The composition of Aeron header chains allows these sub-protocol components to be composed in, somewhat, arbitrary order within a single network frame. These sub-protocols do not constitute a layered architecture, however. Layering is not assumed in this model. However, composition is assumed. The difference is subtle, yet powerful. Layering implies a dependent relationship. Composition does not. The sub-protocols are designed, where possible, with minimal dependencies in order to function independently and correctly in isolation.
+
+## Sub-Protocols
+
+* Session Protocol
+    - session management
+    - connection/disconnection
+    - sequence number
+    - request for retransmission
+
+* Channel Protocol
+    - framing (borrow some of that from WS?)
+    - fragmentation/reassembly
+
+* Flow/Congestion Protocol
+    - incorporates flow/congestion control
+        - buffering (flow control)
+            - source sends total space (connect only)
+            - receiver sends used space + high water mark (periodic)
     - congestion control
         - RTT
         - perceived rate
