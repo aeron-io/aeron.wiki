@@ -44,3 +44,6 @@ Each archive contains an index of messages that can be used for the fast lookup 
 
 ### State Trailer
 
+The state trailer contains the variables describing the current state of the archive for the communications term. Variables are stored with consideration for false sharing issues when concurrent access is required.
+
+
