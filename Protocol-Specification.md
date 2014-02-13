@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 The Aeron protocol is aimed at efficient transport operation. This includes, but not limited to, the following:
 
@@ -6,7 +6,7 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 * Protocol expansion is handled by header chains and less versioning
 * Options are added by header chain presence or absence
 
-# Terminology
+## Terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, IPC, etc.
 * __Session__: A unique invocation of Aeron that identifies a source and all receivers.
@@ -19,31 +19,32 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 * __Channel ID__ (aka __Stream ID__): A unique identifier for a channel within a session.
 * __Logical Source__: The source state of a channel.
 * __Logical Receiver__: The receiver state of a channel.
-* __Frame__ (aka __Packet__): The unit of data for the transmission media. Measured in bytes.
+* __Frame__ (aka __Packet__): The unit of data for the transmission media. Measured in bytes. Also defines MTU (Maximum Transmission Unit) or the largest that a single Frame may be in bytes.
 * __Message__ (aka __APDU__): The unit of data for the application. APDU means APplication Data Unit. Multiple messages may fit into a single Frame. Or a single message may be fragmented over multiple Frames.
-* __Fragment__: The unit of data for a Channel. A single Message may coincide with a single Frame. A single large Message may be fragmented into multiple Fragments.
-* __Fragment Number__ (aka __Fragment ID__): Each Fragment is given a unique contiguous ID or number in a stream for the same Channel.
+* __Fragment__: The unit of data for a Channel. A single Message may coincide with a single Fragment. A single large Message may be fragmented into multiple Fragments.
+* __Fragment Number__ (aka __Fragment ID__): Each Fragment is given a unique contiguous number or ID in a stream for the same Channel.
 
-# Design Concepts
+## Design Concepts
 
 The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP, TCP, Raw IP, HTTP, WebSocket, etc. This means that the following assumptions are made:
 
 * Transmission Media may be a stream media, such as TCP or RDMA without frame boundaries
 
-## Layering vs. Composition
+### Layering vs. Composition
 
 Aeron is composed of sub-protocols that perform specific processing. These sub-protocols are, hopefully,
 designed to be useful as standalone components in other systems.
 
 The composition of Aeron header chains allows these sub-protocol components to be composed in, somewhat, arbitrary order within a single network frame. These sub-protocols do not constitute a layered architecture, however. Layering is not assumed in this model. However, composition is assumed. The difference is subtle, yet powerful. Layering implies a dependent relationship. Composition does not. The sub-protocols are designed, where possible, with minimal dependencies in order to function independently and correctly in isolation.
 
-## Sub-Protocols
+### Sub-Protocols
 
 * Session Protocol
     - session management
-    - connection/disconnection
+    - connection managment
     - sequence number
-    - request for retransmission
+    - request for retransmission (NAK)
+    - duplicate detection/elimination
 
 * Channel Protocol
     - framing (borrow some of that from WS?)
@@ -61,9 +62,9 @@ The composition of Aeron header chains allows these sub-protocol components to b
     - ticketing
         - receiver can control rate of reception based on application control
 
-# Headers
+## Headers
 
-## Static Header
+### Static Header
 
 Want total header length no greater than 8 bytes.
 
@@ -72,6 +73,7 @@ Want total header length no greater than 8 bytes.
 * __Flags__: ?
 * __Frame Length__: (16? - max 64K?) - needed due to TCP (and IPC) not preserving frame boundaries.
 * __Term ID__: (32) - needed to know what session packet/frame is for
+* __Sequence Number__: (32) - ?
 
 ```
      0                   1                   2                   3
@@ -86,7 +88,7 @@ Want total header length no greater than 8 bytes.
 
                                Frame Header
 ```
-## Header Chains
+### Header Chains
 
 General header layout
 
@@ -94,7 +96,7 @@ General header layout
 * __Next Header__: (min 8 - prefer 12 or 16)
 * __Header Length__: (16?)
 
-## Session Header
+### Session Header
 
 Term ID is already in static header.
 
@@ -102,9 +104,7 @@ Term ID is already in static header.
 
 * __Sequence Number__: (32) : 
 
-## Framing & Channeling
-
-### Header layout
+### Channel Header layout
 
 * __Flag__: (can be ignored)
 * __Next Header__: set to __NEXT_HDR_FRAME__
@@ -123,7 +123,7 @@ Assuming max message size of 2^32 bytes (4GB).
 * __Fragment Offset__: (32) - from start of message
 * __Message Total Length__: (32)
 
-# Stylistic way of representation for doc
+## Stylistic way of representation for doc
 
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
