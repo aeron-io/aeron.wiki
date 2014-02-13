@@ -26,9 +26,9 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 
 ## Design Concepts
 
-The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP, TCP, Raw IP, HTTP, WebSocket, etc. This means that the following assumptions are made:
+The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP, TCP, Raw IP, HTTP, WebSocket, BLE, etc. This means that the following assumptions are made:
 
-* Transmission Media may be a stream media, such as TCP or RDMA without frame boundaries
+* Transmission Media may be a stream media, such as TCP or RDMA without frame boundaries.
 
 ### Layering vs. Composition
 
@@ -47,7 +47,7 @@ The composition of Aeron header chains allows these sub-protocol components to b
     - duplicate detection/elimination
 
 * Channel Protocol
-    - framing (borrow some of that from WS?)
+    - framing
     - fragmentation/reassembly
 
 * Flow/Congestion Protocol
@@ -76,8 +76,8 @@ NOTE: Want total header length to fall on nice 64-bit boundaries. 8 or 16 bytes
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |C|R|Res|  Next Header  |        Frame Length           |
-    +-------+-+-+---+---------------+-------------------------------+
+    |  Vers |I|N|A|?|  Next Header  |        Frame Length           |
+    +-------+-+-+-+-+---------------+-------------------------------+
     |                           Term ID                             |
     +-+-------------------------------------------------------------+
     |                        Sequence Number                        |
@@ -86,8 +86,9 @@ NOTE: Want total header length to fall on nice 64-bit boundaries. 8 or 16 bytes
 
 * __Version__: (4) - needed for versioning
 * __Flags__: (4)
-    * __(C)ontrol__: Indicates control message vs. data message. Control messages invalidate _Sequence Number_ field.
-    * __(R)etransmit__: Indicates Frame is a retransmission.
+    * __(I)nvalidate__: Indicates control frame vs. data frame. Control frames invalidate _Sequence Number_ field. A control frame is a frame that does _NOT_ contain any data.
+    * __(N)ak__: Indicates Frame is a NAK (request for retransmission).
+    * __(A)bort__: Indicates Frame is an Abort.
     * __Reserved__:
 * __Next Header__: (8) - if run out, then use ext header on next header or bump version
 * __Frame Length__: (16 = max 64KB) - needed due to TCP (and IPC) not preserving frame boundaries.
@@ -102,11 +103,12 @@ Chains of headers are used to add more information as well as add data to a mess
 
 |  Next Header Value  | Description of Next Header |  
 |:------------------------|:---------------------------|
-| __NEXT_HDR_DATA__ (0x00) | __Data__: Data of Frame. Data is appended directly after header, effectively stopping the header chain. |
+| __NEXT_HDR_DATA__ (0x00) | __Data__: Data Fragment. |
 | __NEXT_HDR_CHANNEL__ (0x01) | __Channel Info__: Used to indicate channel info for message |
-| __NEXT_HDR_FRAG__(0x02) | __Fragmentation__: Used to indicate fragmentation information for message |
+| __NEXT_HDR_FRAG__ (0x02) | __Fragmentation__: Used to indicate fragmentation information for message |
+| __NEXT_HDR_NPROTO__ (0x03) | __Next Protocol__: Used to pass information to the app about which protocol to use to decode the data |
 | __NEXT_HDR_EXT__ (0xFE) | __Extension Header__: Used to extend more next header options |
-| __NEXT_HDR_NONE__ (0xFF) | __None__: No next header. End of header chain. No Data. |
+| __NEXT_HDR_NONE__ (0xFF) | __None__: No next header. End of header chain after this header. |
 
 The general header layout is as follows. Specific headers will specify their own formats.
 
@@ -125,10 +127,32 @@ The general header layout is as follows. Specific headers will specify their own
 * __Next Header__: (8) Type of header after this one.
 * __Header Length__: (16) Length of this header.
 
+### Data Header
+
+This header holds information for the fragment of data. A single Frame may have multiple Data Headers
+and thus multiple fragments (or messages) of data.
+
+```
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |I|   Reserved  |  Next Header  |      Header Length            |
+    +-+-------------+---------------+-------------------------------+
+    |                             Data                             ...
+   ...                                                              |
+    +---------------------------------------------------------------+
+```
+
+* __Flags__: Flags start out the header.
+     * __(I)gnore__: If header not known, can ignore and skip over.
+* __Next Header__: (8) Type of header after this one.
+* __Header Length__: (16) Length of this header + data.
+* __Data__: (varies) Data Fragment.
+
 ### Channel Header
 
 This header holds channel information for the message.
-
+```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -138,6 +162,7 @@ This header holds channel information for the message.
     +---------------------------------------------------------------+
     |                        Fragment Number                        |
     +---------------------------------------------------------------+
+```
 
 * __Flags__: Flags start out the header.
      * __(I)gnore__: If header not known, can ignore and skip over.
@@ -170,13 +195,50 @@ This header provides fragmentation information for reassembly. A message that is
 * __Fragment Offset__: (32) Offset rom start of message of this fragment
 * __Message Total Length__: (32) Total length of message
 
+### Next Protocol Header
+
+This header holds information for the next protocol above Aeron and should be passed to the application.
+
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |I|   Reserved  |  Next Header  |      Header Length            |
+    +-+-------------+---------------+-------------------------------+
+    |                     Next Protocol Information                 |
+    +---------------------------------------------------------------+
+
+* __Flags__: Flags start out the header.
+     * __(I)gnore__: If header not known, can ignore and skip over.
+* __Next Header__: (8) Type of header after this one.
+* __Header Length__: (16) Length of this header.
+* __Next Protocol Information__: (32) Information for the next protocol to be passed to the app. This is opaque to Aeron.
+
 ### Composition
 
 Implications that may not be obvious of composition:
 
-* If a session header uses NEXT_HDR_DATA, then this message is _NOT_ destined for any Channel, but can be delivered without a channel. And can be ordered based on sequence number.
+* If a session header uses NEXT_HDR_DATA directly after, then this message is _NOT_ destined for any Channel (there is no NEXT_HDR_CHANNEL in the Frame), but can be delivered without a channel. And can be ordered based on sequence number.
 * Sequence Number being in the Session Header means that a total order across Channels can be obtained if needed.
+* Headers that contain control information can be piggybacked onto Data frames.
 
-### Session Operation - Connect
+## Session Operation
 
-### Session Operation - NAK
+### Connect
+
+Connections in Aeron are uni-directional. Bi-directional communication is accomplished by establishing connections in both directions separately.
+
+### Recovery - NAK
+
+Data recovery in Aeron is negative acknowledgement (NAK) based. It is the receivers responsibility to request retransmission of missing data.
+
+## Aeron Over UDP
+
+Details of how Aeron over UDP functions.
+
+## Aeron Over InfiniBand
+
+TBD
+
+## Aeron Over IPC
+
+TBD
