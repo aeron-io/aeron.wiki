@@ -64,86 +64,119 @@ The composition of Aeron header chains allows these sub-protocol components to b
 
 ## Headers
 
-### Static Header
-
-Want total header length no greater than 8 bytes.
-
-* __Version__: (min 4) - needed for versioning
-* __Next Header__: (min 8 - probably 12 or 16) - 2^12 = 4096
-* __Flags__: ?
-* __Frame Length__: (16? - max 64K?) - needed due to TCP (and IPC) not preserving frame boundaries.
-* __Term ID__: (32) - needed to know what session packet/frame is for
-* __Sequence Number__: (32) - ?
-
-```
-     0                   1                   2                   3
-     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
-    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |         Length (16)           |   Type (8)    |   Flags (8)   |
-    +-+-------------+---------------+-------------------------------+
-    |R|                 Stream Identifier (31)                      |
-    +-+-------------------------------------------------------------+
-    |                   Frame Payload (0...)                      ...
-    +---------------------------------------------------------------+
-
-                               Frame Header
-```
-### Header Chains
-
-General header layout
-
-* __Flag__: (1? Reserve other 3?) (I)gnore bit
-* __Next Header__: (min 8 - prefer 12 or 16)
-* __Header Length__: (16?)
-
 ### Session Header
 
-Term ID is already in static header.
+The session header starts out the frame. It includes the version information, Term ID, Sequence Number for data frames, etc.
 
-32-bit Sequence Number space is 4 GB in size. At 1 GBps, this is means Term IDs tick ever 4 seconds. With a 32-bit Term ID, this means they would be exhausted in roughly 544 years.
+NOTE: Want total header length to fall on nice 64-bit boundaries. 8 or 16 bytes
 
-* __Sequence Number__: (32) : 
+32-bit Sequence Number space is 4 GB in size. At 1 GBps, this is means Term IDs tick ever 4 seconds. With a 32-bit Term ID, this means the Term ID space would be exhausted in roughly 544 years.
 
-### Channel Header layout
+```
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |  Vers |C|R|Res|  Next Header  |        Frame Length           |
+    +-------+-+-+---+---------------+-------------------------------+
+    |                           Term ID                             |
+    +-+-------------------------------------------------------------+
+    |                        Sequence Number                        |
+    +---------------------------------------------------------------+
+```
 
-* __Flag__: (can be ignored)
-* __Next Header__: set to __NEXT_HDR_FRAME__
-* __Header Length__:
-* __Channel ID__: (32)
-* __Channel Fragment/Message Number/ID__: (64? or 32?) - fragment number
+* __Version__: (4) - needed for versioning
+* __Flags__: (4)
+    * __(C)ontrol__: Indicates control message vs. data message. Control messages invalidate _Sequence Number_ field.
+    * __(R)etransmit__: Indicates Frame is a retransmission.
+    * __Reserved__:
+* __Next Header__: (8) - if run out, then use ext header on next header or bump version
+* __Frame Length__: (16 = max 64KB) - needed due to TCP (and IPC) not preserving frame boundaries.
+* __Term ID__: (32) - needed to know what session packet/frame is for
+* __Sequence Number__: (32) - only valid when C bit _NOT_ set
+* __TBD__: (32) - we have space to bring up to 16 bytes
 
-### Fragmentation/Reassembly Header (following Framing Header, but before Data)
+### Header Chains
 
-Assuming max message size of 2^32 bytes (4GB).
+Chains of headers are used to add more information as well as add data to a message. The way that headers are composed is via the Next Header field, starting with the Session Header. The valid Next Header values are given in the table below.
 
-* __Flag__:
-* __Next Header__:
-* __Header Length__:
-* __Start Channel Fragment Number/ID__: (64? or 32?) - serves as an ID used for all fragments
-* __Fragment Offset__: (32) - from start of message
-* __Message Total Length__: (32)
 
-## Stylistic way of representation for doc
+|  Next Header Value  | Description of Next Header |  
+|:------------------------|:---------------------------|
+| __NEXT_HDR_DATA__ (0x00) | __Data__: Data of Frame. Data is appended directly after header, effectively stopping the header chain. |
+| __NEXT_HDR_CHANNEL_ (0x01) | __Channel Info__: Used to indicate channel info for message |
+| __NEXT_HDR_FRAG__(0x02) | __Fragmentation__: Used to indicate fragmentation information for message |
+| __NEXT_HDR_EXT__ (0xFE) | __Extension Header__: Used to extend more next header options |
+| __NEXT_HDR_NONE__ (0xFF) | __None__: No next header. End of header chain. No Data. |
+
+The general header layout is as follows. Specific headers will specify their own formats.
+
+```
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |I|   Reserved  |  Next Header  |      Header Length            |
+    +-+-------------+---------------+-------------------------------+
+    |                    Depends on Previous Next Header           ...
+    +---------------------------------------------------------------+
+```
+
+* __Flags__: Flags start out the header. Most flags are reserved for use by the option.
+     * __(I)gnore__: If header not known, can ignore and skip over.
+* __Next Header__: (8) Type of header after this one.
+* __Header Length__: (16) Length of this header.
+
+### Channel Header
+
+This header holds channel information for the message.
 
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |         Length (16)           |   Type (8)    |   Flags (8)   |
+    |I|   Reserved  |  Next Header  |      Header Length            |
     +-+-------------+---------------+-------------------------------+
-    |R|                 Stream Identifier (31)                      |
-    +-+-------------------------------------------------------------+
-    |                   Frame Payload (0...)                      ...
+    |                           Channel ID                          |
+    +---------------------------------------------------------------+
+    |                        Fragment Number                        |
     +---------------------------------------------------------------+
 
-                               Frame Header
+* __Flags__: Flags start out the header.
+     * __(I)gnore__: If header not known, can ignore and skip over.
+* __Next Header__: (8) Type of header after this one.
+* __Header Length__: (16) Length of this header.
+* __Channel ID__: (32) ID of channel for message
+* __Fragment Number/ID__: (32) Fragment number of message.
 
-The fields of the frame header are defined as:
+### Fragmentation/Reassembly Header
 
-__Length:__  The length of the frame payload expressed as an unsigned 16-
-bit integer.  The 8 octets of the frame header are not included in
-this value.
+This header provides fragmentation information for reassembly. A message that is not fragmented does not include this header. This header must follow the Channel Header, but before Data. This header assumes a max message size of 2^32 bytes (4GB).
 
-__Type:__ The 8-bit type of the frame.  The frame type determines how
-the remainder of the frame header and payload are interpreted.
-Implementations MUST ignore unsupported and unrecognized frame
-types.
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |I|   Reserved  |  Next Header  |      Header Length            |
+    +-+-------------+---------------+-------------------------------+
+    |                      Start Fragment Number                    |
+    +---------------------------------------------------------------+
+    |                        Fragment Offset                        |
+    +---------------------------------------------------------------+
+    |                    Message Total Length                       |
+    +---------------------------------------------------------------+
+
+* __Flags__: Flags start out the header.
+     * __(I)gnore__: If header not known, can ignore and skip over.
+* __Next Header__: (8) Type of header after this one.
+* __Header Length__: (16) Length of this header.
+* __Start Fragment Number/ID__: (32) Serves as an ID used for all fragments of message
+* __Fragment Offset__: (32) Offset rom start of message of this fragment
+* __Message Total Length__: (32) Total length of message
+
+### Composition
+
+Implications that may not be obvious of composition:
+
+* If a session header uses NEXT_HDR_DATA, then this message is _NOT_ destined for any Channel, but can be delivered without a channel. And can be ordered based on sequence number.
+* Sequence Number being in the Session Header means that a total order across Channels can be obtained if needed.
+
+### Session Operation - Connect
+
+### Session Operation - NAK
