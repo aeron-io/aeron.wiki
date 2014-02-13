@@ -103,7 +103,7 @@ Chains of headers are used to add more information as well as add data to a mess
 |  Next Header Value  | Description of Next Header |  
 |:------------------------|:---------------------------|
 | __NEXT_HDR_DATA__ (0x00) | __Data__: Data of Frame. Data is appended directly after header, effectively stopping the header chain. |
-| __NEXT_HDR_CHANNEL_ (0x01) | __Channel Info__: Used to indicate channel info for message |
+| __NEXT_HDR_CHANNEL__ (0x01) | __Channel Info__: Used to indicate channel info for message |
 | __NEXT_HDR_FRAG__(0x02) | __Fragmentation__: Used to indicate fragmentation information for message |
 | __NEXT_HDR_EXT__ (0xFE) | __Extension Header__: Used to extend more next header options |
 | __NEXT_HDR_NONE__ (0xFF) | __None__: No next header. End of header chain. No Data. |
