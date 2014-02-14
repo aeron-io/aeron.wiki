@@ -296,8 +296,21 @@ TBD
 
 ## Aeron Over UDP
 
-Details of how Aeron over UDP functions.
-TBD
+Aeron functions over UDP in one of two modes. The first is Unicast (or point-to-point) mode. The second is Multicast mode. These modes pertain to the uni-directional flow of data. It is quite possible that a combined bi-directional connection could be setup that is mixed mode. Unicast in one direction and Multicast in another.
+
+### Unicast Mode of Operation
+
+Aeron receivers listen on specific interface (IP address) and UDP port. Using INADDR_ANY for the interface is acceptable.
+
+Aeron sources send Aeron connect Frames to specific receiver IP address and UDP port.
+
+Aeron receivers must use `recvfrom()` information to know where to send connect responses.
+
+It is recommended that Aeron receivers use a specific UDP port for each source. And to also use SOCK_DGRAM `connect()` to associate that port with a source. In addition, Aeron sources should also use SOCK_DGRAM `connect()` to associate with a specific receiver IP address and port.
+
+### Multicast Mode of Operation
+
+Aeron receivers listen on 
 
 ## Aeron Over InfiniBand
 
