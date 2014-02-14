@@ -227,15 +227,22 @@ Implications of composition that may not be obvious:
 
 Connections in Aeron are uni-directional. Bi-directional communication is accomplished by establishing connections in both directions separately.
 
-* Need Connect Header or way to use Session Header
-* Need Connect Response Header or way to use Session Header. Sent by receivers.
+The connection sequence varies by unicast vs. multicast transmission media. 
+
+* For unicast, the source sends a connect. The receiver sends back a connect response or an abort.
+* For multicast, the source sends a connect. The receiver sends back a connect response or an abort. A source who sees at least one connect response may send data. However, a receiver may join an existing session. In that case, it can send back to the source a connect response at any time. And sources must anticipate that a new receiver will join at any time. An abort will be ignored.
+
+Need Connect Header or way to use Session Header.
+
+Need Connect Response Header or way to use Session Header. Sent by receivers.
 
 ### Recovery - NAK
 
 Data recovery in Aeron is negative acknowledgement (NAK) based. It is the receivers responsibility to request retransmission of missing data.
 
-* Need NAK Header or way to use Session Header
-* Need Retransmission indication (or just use old sequence number)
+Need NAK Header or way to use Session Header
+
+Need Retransmission indication (or just use old sequence number)
 
 ### Lifetime & Heartbeats
 
