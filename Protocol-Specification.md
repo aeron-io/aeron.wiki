@@ -303,6 +303,6 @@ TBD
 
 TBD
 
-## Aeron Over IPC
+## Aeron Over SHM (Shared Memory)
 
 TBD
