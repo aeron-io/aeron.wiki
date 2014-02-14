@@ -71,7 +71,7 @@ The session header starts out the frame. It includes the version information, Te
 
 NOTE: Want total header length to fall on nice 64-bit boundaries. 8 or 16 bytes
 
-32-bit Sequence Number space is 4 GB in size. At 1 GBps, this is means Term IDs tick ever 4 seconds. With a 32-bit Term ID, this means the Term ID space would be exhausted in roughly 544 years.
+32-bit Sequence Number space is 4 GB in size. At 1 GBps, this is means Term IDs tick every 4 seconds. With a 32-bit Term ID, this means the Term ID space would be exhausted in roughly 544 years.
 
 ```
      0                   1                   2                   3
