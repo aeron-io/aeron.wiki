@@ -6,7 +6,11 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 * Protocol expansion is handled by header chains and less versioning
 * Options are added by header chain presence or absence
 
+[TODO]: ramble on about uniqueness of per buffer flow control and visibility on per channel basis.
+
 ## Terminology
+
+[TODO]: add iodriver to terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, SHM, etc.
 * __Session__: A unique invocation of Aeron that identifies a source and all receivers.
@@ -72,6 +76,8 @@ The session header starts out the frame. It includes the version information, Te
 NOTE: Want total header length to fall on nice 64-bit boundaries. 8 or 16 bytes
 
 32-bit Sequence Number space is 4 GB in size. At 1 GBps, this is means Term IDs tick every 4 seconds. With a 32-bit Term ID, this means the Term ID space would be exhausted in roughly 544 years.
+
+[TODO]: add more discussion. and make signed 32-bit assumptions. make it easier to have discussion on if 32-bit sequence number is enough. Term ID should be OK.
 
 ```
      0                   1                   2                   3
@@ -192,6 +198,8 @@ This header provides fragmentation information for reassembly. A message that is
 * __Start Fragment Number/ID__: (32) Serves as an ID used for all fragments of message
 * __Fragment Offset__: (32) Offset rom start of message of this fragment
 * __Message Total Length__: (32) Total length of message
+
+[TODO]: consider using sequence number and term ID for start fragment number.
 
 ### Next Protocol Header
 
