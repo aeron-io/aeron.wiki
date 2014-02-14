@@ -84,9 +84,9 @@ NOTE: Want total header length to fall on nice 64-bit boundaries. 8 or 16 bytes
     +---------------------------------------------------------------+
 ```
 
-* __Version__: (4) - needed for versioning
+* __Version__: (4) - needed for versioning. Current version is 0.
 * __Flags__: (4)
-    * __(I)nvalidate__: Indicates control frame vs. data frame. Control frames invalidate _Sequence Number_ field. A control frame is a frame that does _NOT_ contain any data.
+    * __(I)nvalidate Sequence Number__: Indicates control frame vs. data frame. Control frames invalidate _Sequence Number_ field. A control frame is a frame that does _NOT_ contain any data.
     * __(N)ak__: Indicates Frame is a NAK (request for retransmission).
     * __(A)bort__: Indicates Frame is an Abort.
     * __Reserved__:
@@ -100,13 +100,12 @@ NOTE: Want total header length to fall on nice 64-bit boundaries. 8 or 16 bytes
 
 Chains of headers are used to add more information as well as add data to a message. The way that headers are composed is via the Next Header field, starting with the Session Header. The valid Next Header values are given in the table below.
 
-
 |  Next Header Value  | Description of Next Header |  
 |:------------------------|:---------------------------|
 | __NEXT_HDR_DATA__ (0x00) | __Data__: Data Fragment. |
 | __NEXT_HDR_CHANNEL__ (0x01) | __Channel Info__: Used to indicate channel info for message |
 | __NEXT_HDR_FRAG__ (0x02) | __Fragmentation__: Used to indicate fragmentation information for message |
-| __NEXT_HDR_NPROTO__ (0x03) | __Next Protocol__: Used to pass information to the app about which protocol to use to decode the data |
+| __NEXT_HDR_NPROTO__ (0x03) | __Next Protocol__: Used to pass information to the app about which protocol to use to decode the next data |
 | __NEXT_HDR_EXT__ (0xFE) | __Extension Header__: Used to extend more next header options |
 | __NEXT_HDR_NONE__ (0xFF) | __None__: No next header. End of header chain after this header. |
 
@@ -218,8 +217,9 @@ This header holds information for the next protocol above Aeron and should be pa
 Implications that may not be obvious of composition:
 
 * If a session header uses NEXT_HDR_DATA directly after, then this message is _NOT_ destined for any Channel (there is no NEXT_HDR_CHANNEL in the Frame), but can be delivered without a channel. And can be ordered based on sequence number.
-* Sequence Number being in the Session Header means that a total order across Channels can be obtained if needed.
+* Sequence Number being in the Session Header means that a total order across Channels can be obtained/enforced if needed.
 * Headers that contain control information can be piggybacked onto Data frames.
+* Multiple Data Headers can be in the same Frame. Thus batching is natural.
 
 ## Session Operation
 
@@ -227,13 +227,28 @@ Implications that may not be obvious of composition:
 
 Connections in Aeron are uni-directional. Bi-directional communication is accomplished by establishing connections in both directions separately.
 
+* Need Connect Header or way to use Session Header
+* Need Connect Response Header or way to use Session Header. Sent by receivers.
+
 ### Recovery - NAK
 
 Data recovery in Aeron is negative acknowledgement (NAK) based. It is the receivers responsibility to request retransmission of missing data.
 
+* Need NAK Header or way to use Session Header
+* Need Retransmission indication (or just use old sequence number)
+
+### Lifetime & Heartbeats
+
+Sessions must be reclaimed after a period of inactivity. Heartbeats are Frames sent with no data, but a previous sequence number. They keep the session alive, but do not contain new data and can leverage the existing duplicate detection logic as they use old sequence numbers.
+
+## Flow/Congestion Control Operation
+
+TBD
+
 ## Aeron Over UDP
 
 Details of how Aeron over UDP functions.
+TBD
 
 ## Aeron Over InfiniBand
 
