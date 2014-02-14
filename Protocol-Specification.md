@@ -61,6 +61,7 @@ The composition of Aeron header chains allows these sub-protocol components to b
         - perceived loss rate
     - ticketing
         - receiver can control rate of reception based on application control
+    - monitoring of reception buffer as consequence of feedback
 
 ## Headers
 
@@ -76,7 +77,7 @@ NOTE: Want total header length to fall on nice 64-bit boundaries. 8 or 16 bytes
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |I|N|A|?|  Next Header  |        Frame Length           |
+    |  Vers |I| Res |  Next Header  |        Frame Length           |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                           Term ID                             |
     +-+-------------------------------------------------------------+
@@ -87,8 +88,6 @@ NOTE: Want total header length to fall on nice 64-bit boundaries. 8 or 16 bytes
 * __Version__: (4) - needed for versioning. Current version is 0.
 * __Flags__: (4)
     * __(I)nvalidate Sequence Number__: Indicates control frame vs. data frame. Control frames invalidate _Sequence Number_ field. A control frame is a frame that does _NOT_ contain any data.
-    * __(N)ak__: Indicates Frame is a NAK (request for retransmission).
-    * __(A)bort__: Indicates Frame is an Abort.
     * __Reserved__:
 * __Next Header__: (8) - if run out, then use ext header on next header or bump version
 * __Frame Length__: (16 = max 64KB) - needed due to TCP (and IPC) not preserving frame boundaries.
@@ -212,6 +211,53 @@ This header holds information for the next protocol above Aeron and should be pa
 * __Header Length__: (16) Length of this header.
 * __Next Protocol Information__: (32) Information for the next protocol to be passed to the app. This is opaque to Aeron.
 
+### Connection Management Header
+
+This header holds information pertaining to establishing and aborting sessions.
+
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |I|  Op Code    |  Next Header  |      Header Length            |
+    +-+-------------+---------------+-------------------------------+
+
+* __Flags__: Flags start out the header.
+     * __(I)gnore__: If header not known, can ignore and skip over.
+* __Next Header__: (8) Type of header after this one.
+* __Header Length__: (16) Length of this header.
+* __Op Code__: (7) Operational Code for the connection.
+
+The following Op Codes are defined.
+
+|  Op Code | Description |
+|:---------|:------------|
+| 0x01 | __Connect__: Sent by source to indicate desire to connect. |
+| 0x02 | __Connect Response__: Sent by receiver to indicate desire to accept connect and have source start sending data. |
+| 0xFF | __Abort__: Sent by receivers to indicate no interest in connecting. |
+
+### NAK/Retransmission Header
+
+This header holds information pertaining to NAK and retransmissions
+
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |I|  Op Code    |  Next Header  |      Header Length            |
+    +-+-------------+---------------+-------------------------------+
+
+* __Flags__: Flags start out the header.
+     * __(I)gnore__: If header not known, can ignore and skip over.
+* __Next Header__: (8) Type of header after this one.
+* __Header Length__: (16) Length of this header.
+* __Op Code__: (7) Operational Code for the operation.
+
+The following Op Codes are defined.
+
+|  Op Code | Description |
+|:---------|:------------|
+| 0x01 | __Nak__: Marks Frame as being a retransmit request (NAK) for a specific sequence number. |
+| 0x02 | __Retransmit__: Marks Frame as being a retransmission of a Frame. |
+
 ### Composition
 
 Implications of composition that may not be obvious:
@@ -227,22 +273,18 @@ Implications of composition that may not be obvious:
 
 Connections in Aeron are uni-directional. Bi-directional communication is accomplished by establishing connections in both directions separately.
 
+[NOTE]: It would be possible to use connectionless request/response with Aeron by using composition of headers.
+
 The connection sequence varies by unicast vs. multicast transmission media. 
 
-* For unicast, the source sends a connect. The receiver sends back a connect response or an abort.
-* For multicast, the source sends a connect. The receiver sends back a connect response or an abort. A source who sees at least one connect response may send data. However, a receiver may join an existing session. In that case, it can send back to the source a connect response at any time. And sources must anticipate that a new receiver will join at any time. An abort will be ignored.
-
-Need Connect Header or way to use Session Header.
-
-Need Connect Response Header or way to use Session Header. Sent by receivers.
+* For unicast, the source sends a connect. The receiver sends back a connect response or an abort. The source must retransmit his connect on an exponential back-off until he gets a response.
+* For multicast, the source sends a connect on an exponential back-off for a specific interval. The receiver sends back a connect response or an abort. A source who sees at least one connect response may send data. However, a receiver may try to join an existing session. In that case, it can send back to the source a connect response at any time. And sources must anticipate that a new receiver will join at any time. An abort will be ignored by the source as long as at least one receiver remains.
 
 ### Recovery - NAK
 
 Data recovery in Aeron is negative acknowledgement (NAK) based. It is the receivers responsibility to request retransmission of missing data.
 
-Need NAK Header or way to use Session Header
-
-Need Retransmission indication (or just use old sequence number)
+When an Aeron receiver sees missing sequence numbers, it can send a retransmit request (NAK) to the source. The source will send the Frame again. This will be rate controlled, however.
 
 ### Lifetime & Heartbeats
 
