@@ -8,7 +8,7 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 
 ## Terminology
 
-* __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, IPC, etc.
+* __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, SHM, etc.
 * __Session__: A unique invocation of Aeron that identifies a source and all receivers.
 * __Tuple__: A transmission media needs to have a means of identifying a flow of data. For TCP and UDP, this is the tuple of "source IP, source port, destination IP, and destination port". A tuple is expected to be unique in time, but not across invocations and startup/shutdown. Note, a tuple has a relationship to the Aeron Addressing model.
 * __Term__ (aka __Session ID__): An identifier that combined with a tuple provides a unique invocation of a transport session and uniquely identifies a Session across space and within a certain time epoch. This epoch is at least a day and no more than a few months.
