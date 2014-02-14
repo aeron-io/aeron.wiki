@@ -150,7 +150,7 @@ and thus multiple fragments (or messages) of data.
 
 ### Channel Header
 
-This header holds channel information for the message.
+This header holds channel information for the message. Must appear before data.
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -196,7 +196,7 @@ This header provides fragmentation information for reassembly. A message that is
 
 ### Next Protocol Header
 
-This header holds information for the next protocol above Aeron and should be passed to the application.
+This header holds information for the next protocol above Aeron and should be passed to the application. Must appear before Data.
 
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -214,9 +214,9 @@ This header holds information for the next protocol above Aeron and should be pa
 
 ### Composition
 
-Implications that may not be obvious of composition:
+Implications of composition that may not be obvious:
 
-* If a session header uses NEXT_HDR_DATA directly after, then this message is _NOT_ destined for any Channel (there is no NEXT_HDR_CHANNEL in the Frame), but can be delivered without a channel. And can be ordered based on sequence number.
+* If a session header uses NEXT_HDR_DATA directly after, then this message is _NOT_ destined for any Channel (there is no NEXT_HDR_CHANNEL in the Frame), but can be delivered without a channel. But can be ordered based on sequence number.
 * Sequence Number being in the Session Header means that a total order across Channels can be obtained/enforced if needed.
 * Headers that contain control information can be piggybacked onto Data frames.
 * Multiple Data Headers can be in the same Frame. Thus batching is natural.
