@@ -221,7 +221,7 @@ This header holds flow control response information sent from receivers back to 
      * __(I)gnore__: If header not known, can ignore and skip over.
 * __Next Header__: (8) Type of header after this one.
 * __Header Length__: (16) Length of this header.
-* __Message Window__: (32) Size of the message window that the receiver will allow.
+* __Message Window__: (32) Size of the message window that the receiver will allow. See [Receiver Message Window](Protocol-Specification#receiver-message-window).
 
 ### Composition
 
