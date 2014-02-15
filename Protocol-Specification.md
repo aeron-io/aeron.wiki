@@ -214,6 +214,8 @@ This header holds flow control response information sent from receivers back to 
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
     |I|  Op Code    |  Next Header  |      Header Length            |
     +-+-------------+---------------+-------------------------------+
+    |                            Term ID                            |
+    +---------------------------------------------------------------+
     |                         Message Window                        |
     +---------------------------------------------------------------+
 
@@ -221,6 +223,7 @@ This header holds flow control response information sent from receivers back to 
      * __(I)gnore__: If header not known, can ignore and skip over.
 * __Next Header__: (8) Type of header after this one.
 * __Header Length__: (16) Length of this header.
+* __Term ID__: (32) Term that pertains to the flow control feedback.
 * __Message Window__: (32) Size of the message window that the receiver will allow. See [Receiver Message Window](Protocol-Specification#receiver-message-window).
 
 ### Composition
@@ -255,7 +258,7 @@ Aeron sources may ignore NAKs for a particular sequence number for a time after 
 
 Sessions must be reclaimed after a period of inactivity. Heartbeats are Frames sent with no data, but a previous sequence number. They keep the session alive, but do not contain new data and can leverage the existing duplicate detection logic as they use old sequence numbers.
 
-## Flow/Congestion Control Operation
+## Flow and Congestion Control Operation
 
 Term ID specific. Allows for mixed QoS in same session.
 Backflow needs to include: perceived reception rate, loss rate, and RTT info.
@@ -263,7 +266,7 @@ If receiver sees too aggressive source, it can slow it down
 
 ### Receiver Message Window
 
-Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of messages that a receiver is willing to immediately receive. A value of 0 means no messages. A value of 10 means 10 messages. Messages are APDUs, not fragments or frames. And pertain to a specific Term only.
+Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of messages that a receiver is willing to immediately receive. A value of 0 means no messages. A value of 10 means 10 messages. Messages are APDUs, not fragments or frames. And pertain to a specific Term only. This number does _NOT_ count pending retransmissions.
 
 ### Operation
 
