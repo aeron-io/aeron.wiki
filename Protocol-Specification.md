@@ -18,6 +18,10 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 * receiver application paced flow control
 * easy monitoring of buffering
 
+[TODO]: design with TCP multipath in mind?
+- http://tools.ietf.org/html/rfc6824.html
+- http://tools.ietf.org/html/rfc6356  (congestion control for coupled multipath) 
+
 ## Terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, SHM, etc.
@@ -263,6 +267,9 @@ Sessions must be reclaimed after a period of inactivity. Heartbeats are Frames s
 Term ID specific. Allows for mixed QoS in same session.
 Backflow needs to include: perceived reception rate, loss rate, and RTT info.
 If receiver sees too aggressive source, it can slow it down
+
+HTTP/2 - Flow Control handling
+http://www.ietf.org/id/draft-ietf-httpbis-http2-09.txt
 
 ### Receiver Message Window
 
