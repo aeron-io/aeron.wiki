@@ -29,6 +29,9 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 - use Term ID 0 for main control.
 - layout more like HTTP/2 framing where main header has type field? Then have a single lower level batch up multiple frames per transport. Use a single frame per message.
 
+[TODO]:
+- reformat layout to have operation in front of layout.
+
 ## Terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, SHM, etc.
