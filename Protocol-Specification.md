@@ -25,7 +25,9 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 [TODO]: check WebSocket framing closer
 - https://tools.ietf.org/html/rfc6455
 
-[TODO]: use Term ID 0 for main control.
+[TODO]:
+- use Term ID 0 for main control.
+- layout more like HTTP/2 framing where main header has type field? Then have a single lower level batch up multiple frames per transport. Use a single frame per message.
 
 ## Terminology
 
@@ -280,6 +282,10 @@ https://github.com/http2/http2-spec
 ### Receiver Message Window
 
 Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of messages that a receiver is willing to immediately receive. A value of 0 means no messages. A value of 10 means 10 messages. Messages are APDUs, not fragments or frames. And pertain to a specific Term only. This number does _NOT_ count pending retransmissions.
+
+[TODO]:
+* need seqnum of highest data to be sent to avoid duplicates when sending.
+* Should the size be in bytes?
 
 ### Operation
 
