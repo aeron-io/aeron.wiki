@@ -25,6 +25,10 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 [TODO]: check WebSocket framing closer
 - https://tools.ietf.org/html/rfc6455
 
+HTTP/2 - Flow Control handling
+- http://www.ietf.org/id/draft-ietf-httpbis-http2-09.txt
+- https://github.com/http2/http2-spec
+
 [TODO]:
 - use Term ID 0 for main control.
 - layout more like HTTP/2 framing where main header has type field? Then have a single lower level batch up multiple frames per transport. Use a single frame per message.
@@ -277,10 +281,6 @@ Sessions must be reclaimed after a period of inactivity. Heartbeats are Frames s
 Term ID specific. Allows for mixed QoS in same session.
 Backflow needs to include: perceived reception rate, loss rate, and RTT info.
 If receiver sees too aggressive source, it can slow it down
-
-HTTP/2 - Flow Control handling  
-http://www.ietf.org/id/draft-ietf-httpbis-http2-09.txt  
-https://github.com/http2/http2-spec  
 
 ### Receiver Message Window
 
