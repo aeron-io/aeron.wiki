@@ -268,9 +268,9 @@ Term ID specific. Allows for mixed QoS in same session.
 Backflow needs to include: perceived reception rate, loss rate, and RTT info.
 If receiver sees too aggressive source, it can slow it down
 
-HTTP/2 - Flow Control handling
-http://www.ietf.org/id/draft-ietf-httpbis-http2-09.txt
-https://github.com/http2/http2-spec
+HTTP/2 - Flow Control handling  
+http://www.ietf.org/id/draft-ietf-httpbis-http2-09.txt  
+https://github.com/http2/http2-spec  
 
 ### Receiver Message Window
 
