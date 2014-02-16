@@ -25,6 +25,8 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 [TODO]: check WebSocket framing closer
 - https://tools.ietf.org/html/rfc6455
 
+[TODO]: use Term ID 0 for main control.
+
 ## Terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, SHM, etc.
