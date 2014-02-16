@@ -22,6 +22,9 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 - http://tools.ietf.org/html/rfc6824.html
 - http://tools.ietf.org/html/rfc6356  (congestion control for coupled multipath) 
 
+[TODO]: check WebSocket framing closer
+- https://tools.ietf.org/html/rfc6455
+
 ## Terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, SHM, etc.
