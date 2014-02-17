@@ -1,48 +1,27 @@
 ## Introduction
 
-The Aeron protocol is aimed at efficient transport operation. This includes, but not limited to, the following:
-
-* Header layout favors sequential processing with minimal backtracking
-* Protocol expansion is handled by header chains and less versioning
-
-[TODO]: ramble on about uniqueness of per buffer flow control and visibility on per channel basis.
-
-[TODO]: ramble on about awesomeness of iodriver architecture.
-
 Aeron tries to address the following:
 * high performance, low latency communication for unicast and multicast
 * reliable multicast operation for modest receiver set size (< 100 receivers)
 * multiple transmission media
-* effective channels that can separate QoS
+* multiple channels that can use separate QoS
 * effective flow control for reliable multicast
-* receiver application paced flow control
+* receiver application paced flow control on a per channel basis
 * easy monitoring of buffering
+
+Aeron is influenced by several other protocols. Such as:
+- __WebSocket__: https://tools.ietf.org/html/rfc6455
+- __HTTP/2.0__: https://github.com/http2/http2-spec
+
+Aeron allows per channel flow control and QoS via receiver control. Receivers provide feedback to the source about sending rate via flow control. Receivers can treat specific channels differently.
 
 [TODO]: design with TCP multipath in mind?
 - http://tools.ietf.org/html/rfc6824.html
 - http://tools.ietf.org/html/rfc6356  (congestion control for coupled multipath) 
 
-[TODO]: check WebSocket framing closer
-- https://tools.ietf.org/html/rfc6455
+## ChangeLog
 
-HTTP/2 - Flow Control handling
-- http://www.ietf.org/id/draft-ietf-httpbis-http2-09.txt
-- https://github.com/http2/http2-spec
-
-    - congestion control
-        - RTT
-        - perceived rate
-        - perceived loss rate
-    - ticketing
-        - receiver can control rate of reception based on application control
-    - monitoring of reception buffer as consequence of feedback
-
-[TODO]:
-- use Term ID 0 for main control.
-- layout more like HTTP/2 framing where main header has type field? Then have a single lower level batch up multiple frames per transport. Use a single frame per message.
-
-[TODO]:
-- reformat layout to have operation in front of layout.
+- 2014-02-17: Reworked layout and structure. Reworked Frames and Headers.
 
 ## Terminology
 
