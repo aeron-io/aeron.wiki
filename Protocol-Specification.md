@@ -4,7 +4,6 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 
 * Header layout favors sequential processing with minimal backtracking
 * Protocol expansion is handled by header chains and less versioning
-* Options are added by header chain presence or absence
 
 [TODO]: ramble on about uniqueness of per buffer flow control and visibility on per channel basis.
 
@@ -29,6 +28,14 @@ HTTP/2 - Flow Control handling
 - http://www.ietf.org/id/draft-ietf-httpbis-http2-09.txt
 - https://github.com/http2/http2-spec
 
+    - congestion control
+        - RTT
+        - perceived rate
+        - perceived loss rate
+    - ticketing
+        - receiver can control rate of reception based on application control
+    - monitoring of reception buffer as consequence of feedback
+
 [TODO]:
 - use Term ID 0 for main control.
 - layout more like HTTP/2 framing where main header has type field? Then have a single lower level batch up multiple frames per transport. Use a single frame per message.
@@ -38,7 +45,7 @@ HTTP/2 - Flow Control handling
 
 ## Terminology
 
-* __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, SHM, etc.
+* __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, shared memory, etc.
 * __iodriver__: Driver for read/writing to/from transmission media for Aeron.
 * __Session__: A unique invocation of Aeron that identifies a source and all receivers.
 * __Session ID__: A unique identifier for a Session.
@@ -50,103 +57,86 @@ HTTP/2 - Flow Control handling
 * __Sequence Number__: Identifier of a single byte within the Term.
 * __Logical Source__: The source state of a Term.
 * __Logical Receiver__: The receiver state of a Term.
-* __Frame__ (aka __Packet__): The unit of data for the transmission media. Measured in bytes. Also defines MTU (Maximum Transmission Unit) or the largest that a single Frame may be in bytes.
-* __Message__ (aka __APDU__): The unit of data for the application. APDU means APplication Data Unit. Multiple messages may fit into a single Frame. Or a single message may be fragmented over multiple Frames.
-* __Fragment__: The unit of data for a Term. A single Message may coincide with a single Fragment. A single large Message may be fragmented into multiple Fragments.
+* __Frame__: The unit of data for Aeron. Measured in bytes. The transmission media may include multiple Frames into a single packet of data.
+* __Message__ (aka __APDU__): The unit of data for the application. APDU means APplication Data Unit. A single Message may be fragmented over multiple Frames. Alternatively, a single Message may fit into a single Frame.
+* __Fragment__: The unit of data for a fragmented Message that fits into a single Frame.
 
 ## Design Concepts
 
 The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP, TCP, Raw IP, HTTP, WebSocket, BLE, etc. This means that the following assumptions are made:
 
-* Transmission Media may be a stream media, such as TCP or RDMA without frame boundaries.
+* Transmission Media may be a stream media, such as TCP or RDMA without inherent frame boundaries.
 
-### Layering vs. Composition
+## Operation
 
-Aeron uses chains of headers to sub-divide functionality and provide options, etc.
+### General Header Format
 
-The composition of Aeron header chains allows components to be composed in, somewhat, arbitrary order within a single network frame. These components do not constitute a layered architecture, however. Layering is not assumed in this model. However, composition is assumed. The difference is subtle, yet powerful. Layering implies a dependent relationship. Composition does not. The components are designed, where possible, with minimal dependencies in order to function independently and correctly in isolation.
-
-### Sub-Protocols
-
-* Session Protocol
-    - session management
-    - connection management
-
-* Channel Protocol
-    - framing
-    - fragmentation/reassembly
-    - sequence number
-    - request for retransmission (NAK)
-    - duplicate detection/elimination
-
-* Flow/Congestion Protocol (out of date)
-    - incorporates flow/congestion control
-        - buffering (flow control)
-            - source sends total space (connect only)
-            - receiver sends used space + high water mark (periodic)
-    - congestion control
-        - RTT
-        - perceived rate
-        - perceived loss rate
-    - ticketing
-        - receiver can control rate of reception based on application control
-    - monitoring of reception buffer as consequence of feedback
-
-## Headers
-
-### Session Header
-
-The session header starts out the frame. It includes the version information, Session ID, etc.
-
-NOTE: Want total header length to fall on nice 64-bit boundaries. 8 or 16 bytes
+Aeron Frames begin with a header. The specifics of the header change, but the general layout is given below.
 
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |  Res  |  Next Header  |        Frame Length           |
+    |  Vers | Flags |    Type       |        Frame Length           |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
-    +-+-------------------------------------------------------------+
+    +---------------------------------------------------------------+
+    |                       Depends on Type                        ...
 ```
 
-* __Version__: (4) - needed for versioning. Current version is 0.
-* __Flags__: (4)
-    * __Reserved__: TBD
-* __Next Header__: (8) - if run out, then use ext header on next header or bump version
-* __Frame Length__: (16 = max 64KB) - needed due to TCP (and IPC) not preserving frame boundaries.
-* __Session ID__: (32) - needed to know what session packet/frame is for
+* __Version__: (4) Current version is 0.
+* __Flags__: (4) Depend on Type.
+* __Type__: (8) Indicates the type of header and any format after Session ID.
+* __Frame Length__: (16 = max 64KB) Length of Frame. Including header.
+* __Session ID__: (32) Session ID.
 
-### Header Chains
+### Header Types
 
-Chains of headers are used to add more information as well as add data to a message. The way that headers are composed is via the Next Header field, starting with the Session Header. The valid Next Header values are given in the table below.
+|  Type | Value  | Description |
+|:------|:-------|:------------|
+| __HDR_TYPE_DATA__ | 0x00 | __Data__: Data Fragment. |
+| __HDR_TYPE_CONN__ | 0x01 | __Connection Management__: Connection management op codes. |
+| __HDR_TYPE_NAK__  | 0x02 | __NAK__: Request retransmission. |
+| __HDR_TYPE_EXT__  | 0xFF | __Extension Header__: Used to extend more options as well as extensions (TBD) |
 
-|  Next Header | Value  | Description |  
-|:-------------|:-------|:------------|
-| __NEXT_HDR_DATA__ | 0x00 | __Data__: Data Fragment. |
-| __NEXT_HDR_CONN__ | 0x01 | __Connection Management__: Connection management op codes. |
-| __NEXT_HDR_NAK__  | 0x02 | __NAK__: Request retransmission. |
-| __NEXT_HDR_EXT__  | 0xFE | __Extension Header__: Used to extend more next header options |
-| __NEXT_HDR_NONE__ | 0xFF | __None__: No next header. End of header chain after this header. |
+### Connection Management
 
-The general header layout is as follows. Specific headers will specify their own formats.
+Connections in Aeron are uni-directional. Bi-directional communication is accomplished by establishing connections in both directions separately.
+
+The connection sequence varies by unicast vs. multicast transmission media. 
+
+* For unicast, the source sends a Connect. The receiver sends back a connect response or an abort. The source must retransmit his connect on an exponential back-off until he gets a response or an abort.
+* For multicast, the source sends a connect on an exponential back-off for a specific interval. The receiver sends back a connect response or an abort. A source who sees at least one connect response may send data. However, a receiver may try to join an existing session. In that case, it can send back to the source a connect response at any time. And sources must anticipate that a new receiver will join at any time. An abort will be ignored by the source as long as at least one receiver remains.
+
+#### Connection Management Header
+
+This header holds information pertaining to establishing and aborting sessions.
 
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |I|   Reserved  |  Next Header  |      Header Length            |
-    +-+-------------+---------------+-------------------------------+
-    |                    Depends on Previous Next Header           ...
+    |  Vers |OpCode |   Type (0x01) |        Frame Length (8)       |
+    +-------+-+-+-+-+---------------+-------------------------------+
+    |                          Session ID                           |
     +---------------------------------------------------------------+
 ```
 
-* __Flags__: Flags start out the header. Most flags are reserved for use by the header.
-     * __(I)gnore__: If header not known, can ignore and skip over.
-* __Next Header__: (8) Type of header after this one.
-* __Header Length__: (16) Length of this header.
+* __Version__: (4) Current version is 0.
+* __Op Code__: (4) Connection operation.
+* __Type__: (8) __HDR_TYPE_CONN__
+* __Frame Length__: (16 = max 64KB) Length of Frame. Including header.
+* __Session ID__: (32) Session ID.
 
-### Data Header
+The following Op Codes are defined.
+
+|  Op Code | Value | Description |
+|:---------|:------|:------------|
+| 0x1 | OP_CONN | __Connect__: Sent by source to indicate desire to connect. |
+| 0x2 | OP_RESP | __Connect Response__: Sent by receiver to indicate desire to accept connect and have source start sending data. |
+| 0xF | OP_ABORT | __Abort__: Sent by receivers to indicate no interest in connecting. |
+
+### Data Frame
 
 This header holds information for a fragment of data as well as the data itself. A single Frame may have multiple Data Headers and thus multiple fragments (or messages) of data in the frame.
 
@@ -199,30 +189,6 @@ This header holds information pertaining to NAKs (request for retransmission).
 * __Term ID__: (32) Term ID for the Term to request retransmission for.
 * __Sequence Number__: (32) First sequence number to be requested for retransmission.
 
-### Connection Management Header
-
-This header holds information pertaining to establishing and aborting sessions.
-
-     0                   1                   2                   3
-     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
-    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |I|  Op Code    |  Next Header  |      Header Length            |
-    +-+-------------+---------------+-------------------------------+
-
-* __Flags__: Flags start out the header.
-     * __(I)gnore__: If header not known, can ignore and skip over.
-* __Next Header__: (8) Type of header after this one.
-* __Header Length__: (16) Length of this header.
-* __Op Code__: (7) Operational Code for the connection.
-
-The following Op Codes are defined.
-
-|  Op Code | Value | Description |
-|:---------|:------|:------------|
-| 0x01 | OP_CONN | __Connect__: Sent by source to indicate desire to connect. |
-| 0x02 | OP_RESP | __Connect Response__: Sent by receiver to indicate desire to accept connect and have source start sending data. |
-| 0xFF | OP_ABORT | __Abort__: Sent by receivers to indicate no interest in connecting. |
-
 ### Flow Control Response Header
 
 This header holds flow control response information sent from receivers back to sources.
@@ -252,17 +218,6 @@ Implications of composition that may not be obvious:
 * Multiple Data Headers can be in the same Frame. Thus batching is natural.
 
 ## Session Operation
-
-### Connect
-
-Connections in Aeron are uni-directional. Bi-directional communication is accomplished by establishing connections in both directions separately.
-
-[NOTE]: It would be possible to use connectionless request/response with Aeron by using composition of headers.
-
-The connection sequence varies by unicast vs. multicast transmission media. 
-
-* For unicast, the source sends a connect. The receiver sends back a connect response or an abort. The source must retransmit his connect on an exponential back-off until he gets a response or an abort.
-* For multicast, the source sends a connect on an exponential back-off for a specific interval. The receiver sends back a connect response or an abort. A source who sees at least one connect response may send data. However, a receiver may try to join an existing session. In that case, it can send back to the source a connect response at any time. And sources must anticipate that a new receiver will join at any time. An abort will be ignored by the source as long as at least one receiver remains.
 
 ### Recovery - NAK
 
