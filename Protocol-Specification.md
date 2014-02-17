@@ -104,6 +104,7 @@ Aeron Frames begin with a header. The specifics of the header change, but the ge
 | __HDR_TYPE_DATA__ | 0x00 | __Data__: Data Fragment. |
 | __HDR_TYPE_CONN__ | 0x01 | __Connection Management__: Connection management op codes. |
 | __HDR_TYPE_NAK__  | 0x02 | __NAK__: Request retransmission. |
+| __HDR_TYPE_FCR__  | 0x03 | __Flow Control Response__: Feedback from receiver on window. |
 | __HDR_TYPE_EXT__  | 0xFF | __Extension Header__: Used to extend more options as well as extensions (TBD) |
 
 ### Connection Management
@@ -153,7 +154,7 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |S|E|Res| Type (=0x00)  |   Frame Length (=data + 16)   |
+    |  Vers |S|E|H|R| Type (=0x00)  |   Frame Length (=data + 16)   |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
@@ -170,6 +171,8 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
 * __Flags__: (4) Depend on Type.
      * __(S)tart Message__: Fragment starts an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
+     * __(H)eartbeat Frame__: Frame is a heartbeat and has no Data.
+     * __(R)eserved__: Reserved.
 * __Type__: (8) __HDR_TYPE_DATA__
 * __Frame Length__: (16) Value is length of data + 16.
 * __Session ID__: (32) Session ID.
@@ -185,11 +188,15 @@ When an Aeron receiver sees missing sequence numbers, it can send a retransmit r
 
 Aeron sources may ignore NAKs for a particular sequence number for a time after sending retransmissions.
 
+The NAK Frame can carry multiple ranges of lost sequence numbers. These are expressed as a start and end sequence number. An Aeron source will know how many Frames to retransmit based on these ranges and MUST preserve the Frame boundaries when sending retransmits.
+
+Aeron receivers may not request more than 16 sequence number ranges at any one time. This effectively does limit the amount of requested data frames by an individual receiver. Aeron sources may, and most likely will rate control retransmissions. Either on a per Term or Session basis.
+
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers | Num   | Type (=0x02)  |       Frame Length (=16)      |
+    |  Vers | Num   | Type (=0x02)  |       Frame Length (varies)   |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
@@ -199,69 +206,67 @@ Aeron sources may ignore NAKs for a particular sequence number for a time after 
     +---------------------------------------------------------------+
     |                     End Sequence Number [0]                   |
     +---------------------------------------------------------------+
+                                   ...
+    +---------------------------------------------------------------+
+    |                  Start Sequence Number [Num-1]                |
+    +---------------------------------------------------------------+
+    |                   End Sequence Number [Num-1]                 |
+    +---------------------------------------------------------------+
 ```
 
 * __Version__: (4) Current version is 0.
-* __Num NAKs__: (4) Number of NAK ranges in Frame.
+* __Num NAKs__: (4) Number of NAK ranges in Frame. Max 16.
 * __Type__: (8) __HDR_TYPE_NAK__
-* __Frame Length__: (16) Value is 16.
+* __Frame Length__: (16) Varies by Num NAKs.
 * __Session ID__: (32) Session ID.
 * __Term ID__: (32) Term ID for the Term to request retransmission for.
-* __Sequence Number__: (32) First sequence number to be requested for retransmission.
+* __Sequence Number__: (32) Ranges of lost sequence numbers.
 
-### Flow Control Response Header
+### Flow Control
 
-This header holds flow control response information sent from receivers back to sources.
+Aeron's Flow Control is used for both flow and congestion control. Flow Control Responses (FCRs) are used to control feedback from receivers to sources. Applications can utilize different strategies to how receivers send FCRs and how the Receiver Window is managed.
 
+Flow control in Aeron is Term specific. When used over UDP or non-rate controlled media, each Term or Session has, in effect, a different QoS.
+
+Aeron sources are dumb in that they only send as much as the receiver will allow on each Term at any one time.
+
+#### Receiver Window
+
+Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of bytes that a receiver is willing to immediately receive. A value of 0 means no data. A value of 1000 means 1000 bytes. This number does _NOT_ count any retransmissions.
+
+On Aeron source connect, Aeron receivers send initial FCR to set initial window size. A suggested initial window size is 2^16-16 bytes. Enough that fits into a single Data Frame. An application _MAY_ set the initial window to 0 to control when a source may send.
+
+#### Response Header
+
+```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |I|  Op Code    |  Next Header  |      Header Length            |
-    +-+-------------+---------------+-------------------------------+
+    |  Vers |  Res  | Type (=0x03)  |     Frame Length (=16)        |
+    +-------+-+-+-+-+---------------+-------------------------------+
+    |                          Session ID                           |
+    +---------------------------------------------------------------+
     |                            Term ID                            |
     +---------------------------------------------------------------+
-    |                         Message Window                        |
+    |                     High Sequence Number                      |
     +---------------------------------------------------------------+
+```
 
-* __Flags__: Flags start out the header.
-     * __(I)gnore__: If header not known, can ignore and skip over.
-* __Next Header__: (8) Type of header after this one.
-* __Header Length__: (16) Length of this header.
-* __Term ID__: (32) Term that pertains to the flow control feedback.
-* __Message Window__: (32) Size of the message window that the receiver will allow. See [Receiver Message Window](Protocol-Specification#receiver-message-window).
+* __Version__: (4) Current version is 0.
+* __Flags__: (4) Reserved.
+* __Type__: (8) __HDR_TYPE_FCR__
+* __Frame Length__: (16) Value is length of data + 16.
+* __Session ID__: (32) Session ID.
+* __Term ID__: (32) Term that FCR pertains to.
+* __Sequence Number__: (32) Sequence number of last byte of data received.
 
-### Composition
+__NOTE__: Congestion control needs to be prototyped and tried. The receiver may elect to implement congestion control and act like a TCP source would. This entails adjusting the window like a TCP source would to be TCP-friendly. Specifically, linear increase and multiplicative decrease.
 
-Implications of composition that may not be obvious:
-
-* Headers that contain control information can be piggybacked onto Data frames.
-* Multiple Data Headers can be in the same Frame. Thus batching is natural.
-
-## Session Operation
+__TCP-friend Rate Control__: http://tools.ietf.org/html/rfc5348
 
 ### Lifetime & Heartbeats
 
 Sessions must be reclaimed after a period of inactivity. Heartbeats are Frames sent with no data, but a previous sequence number. They keep the session alive, but do not contain new data and can leverage the existing duplicate detection logic as they use old sequence numbers.
-
-## Flow and Congestion Control Operation
-
-Term ID specific. Allows for mixed QoS in same session.
-Backflow needs to include: perceived reception rate, loss rate, and RTT info.
-If receiver sees too aggressive source, it can slow it down
-
-### Receiver Message Window
-
-Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of messages that a receiver is willing to immediately receive. A value of 0 means no messages. A value of 10 means 10 messages. Messages are APDUs, not fragments or frames. And pertain to a specific Term only. This number does _NOT_ count pending retransmissions.
-
-[TODO]:
-* need seqnum of highest data to be sent to avoid duplicates when sending.
-* Should the size be in bytes?
-
-### Operation
-
-On Aeron source connect, Aeron receivers can send initial FC response to set initial number of messages.
-
-http://tools.ietf.org/html/rfc5348
 
 ## Aeron Over UDP
 
