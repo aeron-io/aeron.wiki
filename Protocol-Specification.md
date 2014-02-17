@@ -3,19 +3,19 @@
 Aeron tries to address the following:
 * high performance, low latency communication for unicast and multicast
 * reliable multicast operation for modest receiver set size (< 100 receivers)
-* multiple transmission media
-* multiple channels that can use separate QoS
+* multiple transmission media support (UDP, InfiniBand, Shared Memory, TCP, etc.)
+* multiple channels that can provide different QoS
 * effective flow control for reliable multicast
 * receiver application paced flow control on a per channel basis
-* easy monitoring of buffering
+* easy monitoring of buffering on a per channel basis
 
-Aeron is influenced by several other protocols. Such as:
+Aeron is influenced by several other modern protocols. Such as:
 - __WebSocket__: https://tools.ietf.org/html/rfc6455
 - __HTTP/2.0__: https://github.com/http2/http2-spec
 
 Aeron allows per channel flow control and QoS via receiver control. Receivers provide feedback to the source about sending rate via flow control. Receivers can treat specific channels differently.
 
-[TODO]: design with TCP multipath in mind?
+__TODO__: design with TCP multipath in mind?
 - http://tools.ietf.org/html/rfc6824.html
 - http://tools.ietf.org/html/rfc6356  (congestion control for coupled multipath) 
 
@@ -41,7 +41,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 * __Message__ (aka __APDU__): The unit of data for the application. APDU means APplication Data Unit. A single Message may be fragmented over multiple Frames. Alternatively, a single Message may fit into a single Frame.
 * __Fragment__: The unit of data for a fragmented Message that fits into a single Frame.
 
-## Design Concepts
+## Design Assumptions
 
 The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP, TCP, Raw IP, HTTP, WebSocket, BLE, etc. This means that the following assumptions are made:
 
@@ -53,11 +53,15 @@ Aeron is a transport protocol and may operate over unreliable media. For this re
 * Packets may be lost
 * Packets may arrive out of order
 
+Aeron assumes some operational conditions, such as:
+
+* Low number of Terms/Channels. As each Term is a buffer for the iodriver, this is assumed to be < 100.
+
 ## Operation
 
 ### General Header Format
 
-Aeron Frames begin with a header. The specifics of the header change, but the general layout is given below.
+Aeron Frames begin with a header. The specifics of the header change based on operational type, but the general layout is given below.
 
 ```
      0                   1                   2                   3
@@ -68,6 +72,7 @@ Aeron Frames begin with a header. The specifics of the header change, but the ge
     |                          Session ID                           |
     +---------------------------------------------------------------+
     |                       Depends on Type                        ...
+
 ```
 
 * __Version__: (4) Current version is 0.
@@ -103,10 +108,11 @@ This header holds information pertaining to establishing and aborting sessions.
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |OpCode |  Type (=0x01) |       Frame Length (=8)       |
+    |  Vers |Op Code|  Type (=0x01) |       Frame Length (=8)       |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
+
 ```
 
 * __Version__: (4) Current version is 0.
@@ -119,9 +125,9 @@ The following Op Codes are defined.
 
 |  Op Code | Value | Description |
 |:---------|:------|:------------|
-| 0x1 | OP_CONN | __Connect__: Sent by source to indicate desire to connect. |
-| 0x2 | OP_RESP | __Connect Response__: Sent by receiver to indicate desire to accept connect and have source start sending data. |
-| 0xF | OP_ABORT | __Abort__: Sent by receivers to indicate no interest in connecting. |
+| __OP_CONN__ | 0x1 | __Connect__: Sent by source to indicate desire to connect. |
+| __OP_RESP__ | 0x2 | __Connect Response__: Sent by receiver to indicate desire to accept connect and have source start sending data. |
+| __OP_ABORT__ | 0xF | __Abort__: Sent by receivers to indicate no interest in connecting. |
 
 ### Data Frame
 
@@ -144,6 +150,7 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
     |                             Data                             ...
    ...                                                              |
     +---------------------------------------------------------------+
+
 ```
 
 * __Version__: (4) Current version is 0.
@@ -151,7 +158,7 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
      * __(S)tart Message__: Fragment starts an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
      * __(H)eartbeat Frame__: Frame is a heartbeat and has no Data.
-     * __(R)eserved__: Reserved.
+     * __(R)esponse Request__: Flow Control Response requested.
 * __Type__: (8) __HDR_TYPE_DATA__
 * __Frame Length__: (16) Value is length of data + 16.
 * __Session ID__: (32) Session ID.
@@ -191,6 +198,7 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
     +---------------------------------------------------------------+
     |                   End Sequence Number [Num-1]                 |
     +---------------------------------------------------------------+
+
 ```
 
 * __Version__: (4) Current version is 0.
@@ -211,17 +219,19 @@ Aeron sources are dumb in that they only send as much as the receiver will allow
 
 #### Receiver Window
 
-Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of bytes that a receiver is willing to immediately receive. A value of 0 means no data. A value of 1000 means 1000 bytes. This number does _NOT_ count any retransmissions.
+Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of bytes that a receiver is willing to immediately receive. A value of 0 means no data. A value of 1000 means 1000 bytes. This number does _NOT_ count any retransmissions. This window is essentially the same flow control window used in TCP and can be managed in the same manner.
 
 On Aeron source connect, Aeron receivers send initial FCR to set initial window size. A suggested initial window size is 2^16-16 bytes. Enough that fits into a single Data Frame. An application _MAY_ set the initial window to 0 to control when a source may send.
 
-#### Response Header
+A sender may mark a Data Frame as requesting an FCR by setting the R flag in the header. A receiver should send back an FCR when it sees this.
+
+#### Flow Control Response Header
 
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |  Res  | Type (=0x03)  |     Frame Length (=16)        |
+    |  Vers |  Res  | Type (=0x03)  |     Frame Length (=20)        |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
@@ -229,15 +239,19 @@ On Aeron source connect, Aeron receivers send initial FCR to set initial window 
     +---------------------------------------------------------------+
     |                     High Sequence Number                      |
     +---------------------------------------------------------------+
+    |                        Receiver Window                        |
+    +---------------------------------------------------------------+
+
 ```
 
 * __Version__: (4) Current version is 0.
 * __Flags__: (4) Reserved.
 * __Type__: (8) __HDR_TYPE_FCR__
-* __Frame Length__: (16) Value is length of data + 16.
+* __Frame Length__: (16) Value is 20.
 * __Session ID__: (32) Session ID.
 * __Term ID__: (32) Term that FCR pertains to.
 * __Sequence Number__: (32) Sequence number of last byte of data received.
+* __Receiver Window__: (32) Reciever advertised window.
 
 __NOTE__: Congestion control needs to be prototyped and tried. The receiver may elect to implement congestion control and act like a TCP source would. This entails adjusting the window like a TCP source would to be TCP-friendly. Specifically, linear increase and multiplicative decrease.
 
