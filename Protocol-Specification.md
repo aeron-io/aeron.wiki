@@ -21,7 +21,7 @@ __TODO__: design with TCP multipath in mind?
 
 ## ChangeLog
 
-- 2014-02-17: Reworked layout and structure. Reworked Frames and Headers.
+- 2014-02-17: Reworked layout and structure. Reworked Frames and Headers. Broke out Channel from Term.
 
 ## Terminology
 
@@ -32,8 +32,10 @@ __TODO__: design with TCP multipath in mind?
 * __Tuple__: A transmission media needs to have a means of identifying a flow of data. For TCP and UDP, this is the tuple of "source IP, source port, destination IP, and destination port". A tuple is expected to be unique in time, but not across invocations and startup/shutdown. Note, a tuple has a relationship to the Aeron Addressing model.
 * __Physical Source__: Source of a Session.
 * __Physical Receiver__: Receiver of a Session.
-* __Term__ (aka __Channel__): A Session carries sub-sessions within it. These are called Terms or Channels and have an ID associated with them. Each Term is associated with an iodriver send and receive buffer.
-* __Term ID__ (aka __Channel ID__): A unique identifier for a Term within a session. Term ID of 0 is reserved for session oriented operations.
+* __Channel__: A Session carries sub-sessions within it. Channels are these sub-sessions.
+* __Channel ID__: A unique identifier for a Channel. A value of 0 is reserved for session oriented operations.
+* __Term__: A period of time within a Channel. Each Term is associated with an iodriver send and receive buffer.
+* __Term ID__: A unique identifier for a Term within a Channel.
 * __Sequence Number__: Identifier of a single byte within the Term.
 * __Logical Source__: The source state of a Term.
 * __Logical Receiver__: The receiver state of a Term.
@@ -55,7 +57,7 @@ Aeron is a transport protocol and may operate over unreliable media. For this re
 
 Aeron assumes some operational conditions, such as:
 
-* Low number of Terms/Channels. As each Term is a buffer for the iodriver, this is assumed to be < 100.
+* Low number of Channels/Terms. As each Term is a buffer for the iodriver, this is assumed to be < 1000.
 
 ## Operation
 
@@ -133,15 +135,17 @@ The following Op Codes are defined.
 
 Aeron uses the Data Header to hold all data. The data may represent a single APDU or a fragment.
 
-Fragmentation & reassembly information is carried in each fragment via the S & E flags and the sequence number. The sequence number is the offset of the fragment in the Term (or Channel). The S bit indicates this fragment starts an application APDU (or Message). The E bit indicates this fragment ends an APDU. For a self-contained APDU, the S and E bits will always be set together.
+Fragmentation & reassembly information is carried in each fragment via the S & E flags and the sequence number. The sequence number is the offset of the fragment in the Term (and Channel). The S bit indicates this fragment starts an application APDU (or Message). The E bit indicates this fragment ends an APDU. For a self-contained APDU, the S and E bits will always be set together.
 
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |S|E|H|R| Type (=0x00)  |   Frame Length (=data + 16)   |
+    |  Vers |S|E|H|R| Type (=0x00)  |   Frame Length (=data + 20)   |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
+    +---------------------------------------------------------------+
+    |                          Channel ID                           |
     +---------------------------------------------------------------+
     |                            Term ID                            |
     +---------------------------------------------------------------+
@@ -160,9 +164,10 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
      * __(H)eartbeat Frame__: Frame is a heartbeat and has no Data.
      * __(R)esponse Request__: Flow Control Response requested.
 * __Type__: (8) __HDR_TYPE_DATA__
-* __Frame Length__: (16) Value is length of data + 16.
+* __Frame Length__: (16) Value is length of data + 20.
 * __Session ID__: (32) Session ID.
-* __Term ID__: (32) Term that message is for.
+* __Channel ID__: (32) Channel that message is for.
+* __Term ID__: (32) Term that message is for within the Channel.
 * __Sequence Number__: (32) Sequence number of first byte of Data within the Term.
 * __Data__: (varies) Data Fragment or entire APDU.
 
@@ -174,7 +179,7 @@ When an Aeron receiver sees missing sequence numbers, it can send a retransmit r
 
 Aeron sources may ignore NAKs for a particular sequence number for a time after sending retransmissions.
 
-The NAK Frame can carry multiple ranges of lost sequence numbers. These are expressed as a start and end sequence number. An Aeron source will know how many Frames to retransmit based on these ranges and MUST preserve the Frame boundaries when sending retransmits.
+The NAK Frame can carry multiple ranges of lost sequence numbers. These are expressed as a start and end term and sequence number. An Aeron source will know how many Frames to retransmit based on these ranges and MUST preserve the Frame boundaries when sending retransmits. But batching may occur by the transmission media.
 
 Aeron receivers may not request more than 16 sequence number ranges at any one time. This effectively does limit the amount of requested data frames by an individual receiver. Aeron sources may, and most likely will rate control retransmissions. Either on a per Term or Session basis.
 
@@ -186,15 +191,23 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
-    |                            Term ID                            |
+    |                          Channel ID                           |
+    +---------------------------------------------------------------+
+    |                        Start Term ID [0]                      |
     +---------------------------------------------------------------+
     |                    Start Sequence Number [0]                  |
+    +---------------------------------------------------------------+
+    |                         End Term ID [0]                       |
     +---------------------------------------------------------------+
     |                     End Sequence Number [0]                   |
     +---------------------------------------------------------------+
                                    ...
     +---------------------------------------------------------------+
+    |                      Start Term ID [Num-1]                    |
+    +---------------------------------------------------------------+
     |                  Start Sequence Number [Num-1]                |
+    +---------------------------------------------------------------+
+    |                       End Term ID [Num-1]                     |
     +---------------------------------------------------------------+
     |                   End Sequence Number [Num-1]                 |
     +---------------------------------------------------------------+
@@ -205,9 +218,10 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
 * __Num NAKs__: (4) Number of NAK ranges in Frame. Max 16.
 * __Type__: (8) __HDR_TYPE_NAK__
 * __Frame Length__: (16) Varies by Num NAKs.
-* __Session ID__: (32) Session ID.
-* __Term ID__: (32) Term ID for the Term to request retransmission for.
-* __Sequence Number__: (32) Ranges of lost sequence numbers.
+* __Session ID__: (32) Session for retransmissions.
+* __Channel ID__: (32) Channel for retransmissions.
+* __Start/End Term ID__: (32) Term ID for the Term to request retransmission for.
+* __Start/End Sequence Number__: (32) Ranges of lost sequence numbers.
 
 ### Flow Control
 
@@ -231,9 +245,11 @@ A sender may mark a Data Frame as requesting an FCR by setting the R flag in the
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |  Res  | Type (=0x03)  |     Frame Length (=20)        |
+    |  Vers |  Res  | Type (=0x03)  |     Frame Length (=24)        |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
+    +---------------------------------------------------------------+
+    |                          Channel ID                           |
     +---------------------------------------------------------------+
     |                            Term ID                            |
     +---------------------------------------------------------------+
@@ -247,8 +263,9 @@ A sender may mark a Data Frame as requesting an FCR by setting the R flag in the
 * __Version__: (4) Current version is 0.
 * __Flags__: (4) Reserved.
 * __Type__: (8) __HDR_TYPE_FCR__
-* __Frame Length__: (16) Value is 20.
-* __Session ID__: (32) Session ID.
+* __Frame Length__: (16) Value is 24.
+* __Session ID__: (32) Session for response.
+* __Channel ID__: (32) Channel for response.
 * __Term ID__: (32) Term that FCR pertains to.
 * __Sequence Number__: (32) Sequence number of last byte of data received.
 * __Receiver Window__: (32) Reciever advertised window.
