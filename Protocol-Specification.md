@@ -9,8 +9,9 @@ The Aeron protocol is aimed at efficient transport operation. This includes, but
 
 [TODO]: ramble on about awesomeness of iodriver architecture.
 
-[TODO]: page for problems Aeron tries to address
-* high performance, low latency communication
+Aeron tries to address the following:
+* high performance, low latency communication for unicast and multicast
+* reliable multicast operation for modest receiver set size (< 100 receivers)
 * multiple transmission media
 * effective channels that can separate QoS
 * effective flow control for reliable multicast
@@ -53,11 +54,11 @@ HTTP/2 - Flow Control handling
 * __Physical Source__: Source of a Session.
 * __Physical Receiver__: Receiver of a Session.
 * __Term__ (aka __Channel__): A Session carries sub-sessions within it. These are called Terms or Channels and have an ID associated with them. Each Term is associated with an iodriver send and receive buffer.
-* __Term ID__ (aka __Channel ID__): A unique identifier for a Term within a session.
+* __Term ID__ (aka __Channel ID__): A unique identifier for a Term within a session. Term ID of 0 is reserved for session oriented operations.
 * __Sequence Number__: Identifier of a single byte within the Term.
 * __Logical Source__: The source state of a Term.
 * __Logical Receiver__: The receiver state of a Term.
-* __Frame__: The unit of data for Aeron. Measured in bytes. The transmission media may include multiple Frames into a single packet of data.
+* __Frame__: The unit of data for Aeron. Measured in bytes. The transmission media may include multiple Frames into a single packet of data for batching.
 * __Message__ (aka __APDU__): The unit of data for the application. APDU means APplication Data Unit. A single Message may be fragmented over multiple Frames. Alternatively, a single Message may fit into a single Frame.
 * __Fragment__: The unit of data for a fragmented Message that fits into a single Frame.
 
@@ -66,6 +67,12 @@ HTTP/2 - Flow Control handling
 The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP, TCP, Raw IP, HTTP, WebSocket, BLE, etc. This means that the following assumptions are made:
 
 * Transmission Media may be a stream media, such as TCP or RDMA without inherent frame boundaries.
+
+Aeron is a transport protocol and may operate over unreliable media. For this reason, some additional assumptions must be embraced, such as:
+
+* Duplication of packets may occur
+* Packets may be lost
+* Packets may arrive out of order
 
 ## Operation
 
@@ -116,7 +123,7 @@ This header holds information pertaining to establishing and aborting sessions.
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |OpCode |   Type (0x01) |        Frame Length (8)       |
+    |  Vers |OpCode |  Type (=0x01) |       Frame Length (=8)       |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
@@ -125,7 +132,7 @@ This header holds information pertaining to establishing and aborting sessions.
 * __Version__: (4) Current version is 0.
 * __Op Code__: (4) Connection operation.
 * __Type__: (8) __HDR_TYPE_CONN__
-* __Frame Length__: (16 = max 64KB) Length of Frame. Including header.
+* __Frame Length__: (16) Length of Frame is 8 bytes.
 * __Session ID__: (32) Session ID.
 
 The following Op Codes are defined.
@@ -138,14 +145,18 @@ The following Op Codes are defined.
 
 ### Data Frame
 
-This header holds information for a fragment of data as well as the data itself. A single Frame may have multiple Data Headers and thus multiple fragments (or messages) of data in the frame.
+Aeron uses the Data Header to hold all data. The data may represent a single APDU or a fragment.
+
+Fragmentation & reassembly information is carried in each fragment via the S & E flags and the sequence number. The sequence number is the offset of the fragment in the Term (or Channel). The S bit indicates this fragment starts an application APDU (or Message). The E bit indicates this fragment ends an APDU. For a self-contained APDU, the S and E bits will always be set together.
 
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |I|S|E| Res     |  Next Header  |      Fragment Length          |
-    +-+-------------+---------------+-------------------------------+
+    |  Vers |S|E|Res| Type (=0x00)  |   Frame Length (=data + 16)   |
+    +-------+-+-+-+-+---------------+-------------------------------+
+    |                          Session ID                           |
+    +---------------------------------------------------------------+
     |                            Term ID                            |
     +---------------------------------------------------------------+
     |                        Sequence Number                        |
@@ -155,37 +166,46 @@ This header holds information for a fragment of data as well as the data itself.
     +---------------------------------------------------------------+
 ```
 
-* __Flags__: Flags start out the header.
-     * __(I)gnore__: If header not known, can ignore and skip over.
+* __Version__: (4) Current version is 0.
+* __Flags__: (4) Depend on Type.
      * __(S)tart Message__: Fragment starts an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
-* __Next Header__: (8) Type of header after this one.
-* __Fragment Length__: (16) Length of this header + length of data.
+* __Type__: (8) __HDR_TYPE_DATA__
+* __Frame Length__: (16) Value is length of data + 16.
+* __Session ID__: (32) Session ID.
 * __Term ID__: (32) Term that message is for.
 * __Sequence Number__: (32) Sequence number of first byte of Data within the Term.
-* __Data__: (varies) Data Fragment.
+* __Data__: (varies) Data Fragment or entire APDU.
 
-Fragmentation & reassembly information is carried in each fragment via the S & E flags and the sequence number. The sequence number is the offset of the fragment in the Term (or Channel). The S bit indicates this fragment starts an application APDU (or Message). The E bit indicates this fragment ends an APDU. For a self-contained message, the S and E bits will always be set together.
+### Data Recovery via Retransmit Request
 
-### NAK Header
+Data recovery in Aeron is negative acknowledgement (NAK) based. It is the receivers responsibility to request retransmission of missed data.
 
-This header holds information pertaining to NAKs (request for retransmission).
+When an Aeron receiver sees missing sequence numbers, it can send a retransmit request (NAK) to the source. The source will send the Frame again. Retransmissions will be rate controlled, however.
+
+Aeron sources may ignore NAKs for a particular sequence number for a time after sending retransmissions.
 
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |I|  Reserved   |  Next Header  |      Header Length            |
-    +-+-------------+---------------+-------------------------------+
+    |  Vers | Num   | Type (=0x02)  |       Frame Length (=16)      |
+    +-------+-+-+-+-+---------------+-------------------------------+
+    |                          Session ID                           |
+    +---------------------------------------------------------------+
     |                            Term ID                            |
     +---------------------------------------------------------------+
-    |                        Sequence Number                        |
+    |                    Start Sequence Number [0]                  |
+    +---------------------------------------------------------------+
+    |                     End Sequence Number [0]                   |
     +---------------------------------------------------------------+
 ```
-* __Flags__: Flags start out the header.
-     * __(I)gnore__: If header not known, can ignore and skip over.
-* __Next Header__: (8) Type of header after this one.
-* __Header Length__: (16) Length of this header.
+
+* __Version__: (4) Current version is 0.
+* __Num NAKs__: (4) Number of NAK ranges in Frame.
+* __Type__: (8) __HDR_TYPE_NAK__
+* __Frame Length__: (16) Value is 16.
+* __Session ID__: (32) Session ID.
 * __Term ID__: (32) Term ID for the Term to request retransmission for.
 * __Sequence Number__: (32) First sequence number to be requested for retransmission.
 
@@ -219,14 +239,6 @@ Implications of composition that may not be obvious:
 
 ## Session Operation
 
-### Recovery - NAK
-
-Data recovery in Aeron is negative acknowledgement (NAK) based. It is the receivers responsibility to request retransmission of missing data.
-
-When an Aeron receiver sees missing sequence numbers, it can send a retransmit request (NAK) to the source. The source will send the Frame again. Retransmissions will be rate controlled, however.
-
-Aeron sources may ignore NAKs for a particular sequence number for a time after sending retransmissions.
-
 ### Lifetime & Heartbeats
 
 Sessions must be reclaimed after a period of inactivity. Heartbeats are Frames sent with no data, but a previous sequence number. They keep the session alive, but do not contain new data and can leverage the existing duplicate detection logic as they use old sequence numbers.
@@ -254,6 +266,8 @@ http://tools.ietf.org/html/rfc5348
 ## Aeron Over UDP
 
 Aeron functions over UDP in one of two modes. The first is Unicast (or point-to-point) mode. The second is Multicast mode. These modes pertain to the uni-directional flow of data. It is quite possible that a combined bi-directional connection could be setup that is mixed mode. Unicast in one direction and Multicast in another.
+
+Aeron over UDP may pack more than 1 Frame into a single datagram as it sees fit and the Frame will fit.
 
 ### Unicast Mode of Operation
 
