@@ -15,10 +15,7 @@ Aeron is influenced by several other modern protocols. Such as:
 
 Aeron allows per channel flow control and QoS via receiver control. Receivers provide feedback to the source about sending rate via flow control. Receivers can treat specific channels differently.
 
-__TODO__: design with TCP multipath in mind?
-- http://tools.ietf.org/html/rfc6824.html
-- http://tools.ietf.org/html/rfc6356  (congestion control for coupled multipath) 
-- implications for multiple sources (hot/hot operation) as well
+__TODO__: Multiple sources sending redundant data is supported. Can be as simple as having each use the same Session ID, Channel ID, Term ID, and sequence number. Then normal duplicate elimination. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used. This means that applications need to be able to set Session ID, Channel ID, Term ID, and sequence number on each send call.
 
 ## ChangeLog
 
@@ -273,7 +270,8 @@ A sender may mark a Data Frame as requesting an FCR by setting the R flag in the
 
 __NOTE__: Congestion control needs to be prototyped and tried. The receiver may elect to implement congestion control and act like a TCP source would. This entails adjusting the window like a TCP source would to be TCP-friendly. Specifically, linear increase and multiplicative decrease.
 
-__TCP-friend Rate Control__: http://tools.ietf.org/html/rfc5348
+__TCP-friend Rate Control__: http://tools.ietf.org/html/rfc5348  
+__Multipath TCP Congestion Control__: http://tools.ietf.org/html/rfc6356  
 
 ### Lifetime & Heartbeats
 
