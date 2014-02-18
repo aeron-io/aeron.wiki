@@ -289,7 +289,15 @@ Assume ignoring Ethernet. IP = 20 bytes, UDP = 8 bytes, Aeron = 20 bytes (Data F
 
 ### Epochs
 
-32-bit Sequence Number space is 4 GB in size. At 1 GBps, this is means unsigned Term IDs tick every 4 seconds. With a 32-bit unsigned Term ID, this means the Term ID space would be exhausted in roughly 544 years under constant rate.
+32-bit unsigned Sequence Number space is 4 GB in size. At 1 GBps, this is means unsigned Term IDs tick every 4 seconds. With a 32-bit unsigned Term ID, this means the Term ID space would be exhausted in roughly 544 years under constant rate.
+
+Java may desire signed epochs for efficiency. Thus math moves slightly.
+
+32-bit signed Sequence Number space exhausts every 2 seconds at 1 GBps (8 Gbps) when at a constant rate. Thus Term IDs tick every 2 seconds. With that rate, the various sizes of Term IDs exhaust like the following.
+
+* 16-bit signed Term ID = epoch of 36.4 hours.
+* 24-bit signed Term ID = epoch of 9320.7 hours (388 24-hour days).
+* 32-bit signed Term ID = epoch of 2386092.9 hours (272 years).
 
 ## Aeron Over UDP
 
