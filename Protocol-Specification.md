@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 __TODO__: design with TCP multipath in mind?
 - http://tools.ietf.org/html/rfc6824.html
 - http://tools.ietf.org/html/rfc6356  (congestion control for coupled multipath) 
+- implications for multiple sources (hot/hot operation) as well
 
 ## ChangeLog
 
