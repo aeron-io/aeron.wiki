@@ -17,6 +17,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-02-18: Added Analysis section.
 - 2014-02-17: Reworked layout and structure. Reworked Frames and Headers. Broke out Channel from Term.
 
 ## Terminology
@@ -276,6 +277,19 @@ __Multipath TCP Congestion Control__: http://tools.ietf.org/html/rfc6356
 ### Lifetime & Heartbeats
 
 Sessions must be reclaimed after a period of inactivity. Heartbeats are Frames sent with no data, but a previous sequence number. They keep the session alive, but do not contain new data and can leverage the existing duplicate detection logic as they use old sequence numbers.
+
+## Analysis
+
+### Network Utilization
+
+Assume ignoring Ethernet. IP = 20 bytes, UDP = 8 bytes, Aeron = 20 bytes (Data Frame)
+
+* Payload of 256 bytes + 48 bytes overhead = 84.2% efficiency
+* Payload of 1024 bytes + 48 bytes overhead = 95.5% efficiency
+
+### Epochs
+
+32-bit Sequence Number space is 4 GB in size. At 1 GBps, this is means unsigned Term IDs tick every 4 seconds. With a 32-bit unsigned Term ID, this means the Term ID space would be exhausted in roughly 544 years under constant rate.
 
 ## Aeron Over UDP
 
