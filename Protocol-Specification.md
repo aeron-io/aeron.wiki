@@ -15,7 +15,7 @@ Aeron is influenced by several other modern protocols. Such as:
 
 Aeron allows per channel flow control and QoS via receiver control. Receivers provide feedback to the source about sending rate via flow control. Receivers can treat specific channels differently.
 
-__TODO__: Multiple sources sending redundant data is supported. Can be as simple as having each use the same Session ID, Channel ID, Term ID, and sequence number. Then normal duplicate elimination. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used. This means that applications need to be able to set Session ID, Channel ID, Term ID, and sequence number on each send call.
+__NOTE__: Multiple sources sending redundant data is supported. Can be as simple as having each use the same Session ID, Channel ID, Term ID, and sequence number. Then normal duplicate elimination. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used. This means that applications need to be able to set Session ID, Channel ID, Term ID, and sequence number on each send call.
 
 ## ChangeLog
 
