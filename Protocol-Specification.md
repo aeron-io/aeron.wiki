@@ -8,7 +8,7 @@ Aeron tries to address the following:
 * effective flow control for reliable multicast
 * receiver application paced flow control on a per channel basis
 * easy monitoring of buffering on a per channel basis
-* flow control tied to message processing (as opposed to just delivery)
+* flow control tied to message processing (as opposed to just delivery for processing later)
 
 Aeron is influenced by several other modern protocols. Such as:
 - __WebSocket__: https://tools.ietf.org/html/rfc6455
@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-02-24: Made Term ID and Sequence Number 31-bit unsigned (32-bit signed) fields by reserving the most significant bit. Added language for default endian being little. Added app feedback to FCR.
 - 2014-02-18: Added Analysis section.
 - 2014-02-17: Reworked layout and structure. Reworked Frames and Headers. Broke out Channel from Term.
 
@@ -46,6 +47,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP, TCP, Raw IP, HTTP, WebSocket, BLE, etc. This means that the following assumptions are made:
 
 * Transmission Media may be a stream media, such as TCP or RDMA without inherent frame boundaries.
+* Byte ordering of fields of size 16-bits and larger use Little [Endian](http://en.wikipedia.org/wiki/Endianness). This is for pure efficiency on performance sensitive platforms. Sub-byte ordering is not a concern as the byte is treated as the atomic unit.
 
 Aeron is a transport protocol and may operate over unreliable media. For this reason, some additional assumptions must be embraced, such as:
 
@@ -145,9 +147,9 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
     +---------------------------------------------------------------+
     |                          Channel ID                           |
     +---------------------------------------------------------------+
-    |                            Term ID                            |
+    |R|                          Term ID                            |
     +---------------------------------------------------------------+
-    |                        Sequence Number                        |
+    |R|                      Sequence Number                        |
     +---------------------------------------------------------------+
     |                             Data                             ...
    ...                                                              |
@@ -165,11 +167,14 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
 * __Frame Length__: (16) Value is length of data + 20.
 * __Session ID__: (32) Session ID.
 * __Channel ID__: (32) Channel that message is for.
-* __Term ID__: (32) Term that message is for within the Channel.
-* __Sequence Number__: (32) Sequence number of first byte of Data within the Term.
+* __Term ID__: (31) Term that message is for within the Channel.
+* __Sequence Number__: (31) Sequence number of first byte of Data within the Term.
 * __Data__: (varies) Data Fragment or entire APDU.
+* __(R)eserved__: (1) Sequence Number and Term ID both have 1 reserved bit. These are currently unused.
 
 __NOTE__: Multiple sources sending redundant data is supported. Can be as simple as having each use the same Session ID, Channel ID, Term ID, and sequence number. Then normal duplicate elimination works. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used for providing multipath support. This means that applications need to be able to set Session ID, Channel ID, Term ID, and sequence number on each send call.
+
+__NOTE__: The R-bits for Term ID and Sequence Number fields are for expansion (currently) and also to adjust the field sizes to 31-bits for efficiency with Java. These bits are to be sent as 0 and will be ignored by current receivers.
 
 ### Data Recovery via Retransmit Request
 
@@ -193,23 +198,23 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
     +---------------------------------------------------------------+
     |                          Channel ID                           |
     +---------------------------------------------------------------+
-    |                        Start Term ID [0]                      |
+    |R|                      Start Term ID [0]                      |
     +---------------------------------------------------------------+
-    |                    Start Sequence Number [0]                  |
+    |R|                  Start Sequence Number [0]                  |
     +---------------------------------------------------------------+
-    |                         End Term ID [0]                       |
+    |R|                       End Term ID [0]                       |
     +---------------------------------------------------------------+
-    |                     End Sequence Number [0]                   |
+    |R|                   End Sequence Number [0]                   |
     +---------------------------------------------------------------+
                                    ...
     +---------------------------------------------------------------+
-    |                      Start Term ID [Num-1]                    |
+    |R|                    Start Term ID [Num-1]                    |
     +---------------------------------------------------------------+
-    |                  Start Sequence Number [Num-1]                |
+    |R|                Start Sequence Number [Num-1]                |
     +---------------------------------------------------------------+
-    |                       End Term ID [Num-1]                     |
+    |R|                     End Term ID [Num-1]                     |
     +---------------------------------------------------------------+
-    |                   End Sequence Number [Num-1]                 |
+    |R|                 End Sequence Number [Num-1]                 |
     +---------------------------------------------------------------+
 
 ```
@@ -220,8 +225,8 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
 * __Frame Length__: (16) Varies by Num NAKs.
 * __Session ID__: (32) Session for retransmissions.
 * __Channel ID__: (32) Channel for retransmissions.
-* __Start/End Term ID__: (32) Term ID for the Term to request retransmission for.
-* __Start/End Sequence Number__: (32) Ranges of lost sequence numbers.
+* __Start/End Term ID__: (31) Term ID for the Term to request retransmission for.
+* __Start/End Sequence Number__: (31) Ranges of lost sequence numbers.
 
 ### Flow Control
 
@@ -245,17 +250,20 @@ A sender may mark a Data Frame as requesting an FCR by setting the R flag in the
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |  Res  | Type (=0x03)  |     Frame Length (=24)        |
+    |  Vers |  Res  | Type (=0x03)  |   Frame Length (=24 + data)   |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
     |                          Channel ID                           |
     +---------------------------------------------------------------+
-    |                            Term ID                            |
+    |R|                          Term ID                            |
     +---------------------------------------------------------------+
-    |                     High Sequence Number                      |
+    |R|                    High Sequence Number                     |
     +---------------------------------------------------------------+
     |                        Receiver Window                        |
+    +---------------------------------------------------------------+
+    |                  Application Specific Feedback               ...
+   ...                                                              |
     +---------------------------------------------------------------+
 
 ```
@@ -263,17 +271,20 @@ A sender may mark a Data Frame as requesting an FCR by setting the R flag in the
 * __Version__: (4) Current version is 0.
 * __Flags__: (4) Reserved.
 * __Type__: (8) __HDR_TYPE_FCR__
-* __Frame Length__: (16) Value is 24.
+* __Frame Length__: (16) Value is 24 + length of application specific data
 * __Session ID__: (32) Session for response.
 * __Channel ID__: (32) Channel for response.
-* __Term ID__: (32) Term that FCR pertains to.
-* __Sequence Number__: (32) Sequence number of last byte of data received.
+* __Term ID__: (31) Term that FCR pertains to.
+* __Sequence Number__: (31) Sequence number of last byte of data received.
 * __Receiver Window__: (32) Reciever advertised window.
+* __Application Specific Feedback__: (Varies) Application feedback piggybacked with response. Not interpreted by Aeron.
 
 __NOTE__: Congestion control needs to be prototyped and tried. The receiver may elect to implement congestion control and act like a TCP source would. This entails adjusting the window like a TCP source would to be TCP-friendly. Specifically, linear increase and multiplicative decrease.
 
 __TCP-friend Rate Control__: http://tools.ietf.org/html/rfc5348  
 __Multipath TCP Congestion Control__: http://tools.ietf.org/html/rfc6356  
+
+__WARNING__: Applications may piggyback feedback to sources on FCRs for application rate controls or other means. This data is unreliable. It will not be retransmitted if lost.
 
 ### Lifetime & Heartbeats
 
@@ -290,15 +301,7 @@ Assume ignoring Ethernet. IP = 20 bytes, UDP = 8 bytes, Aeron = 20 bytes (Data F
 
 ### Epochs
 
-32-bit unsigned Sequence Number space is 4 GB in size. At 1 GBps, this is means unsigned Term IDs tick every 4 seconds. With a 32-bit unsigned Term ID, this means the Term ID space would be exhausted in roughly 544 years under constant rate.
-
-Java may desire signed epochs for efficiency. Thus math moves slightly.
-
-32-bit signed Sequence Number space exhausts every 2 seconds at 1 GBps (8 Gbps) when at a constant rate. Thus Term IDs tick every 2 seconds. With that rate, the various sizes of Term IDs exhaust like the following.
-
-* 16-bit signed Term ID = epoch of 36.4 hours.
-* 24-bit signed Term ID = epoch of 9320.7 hours (388 24-hour days).
-* 32-bit signed Term ID = epoch of 2386092.9 hours (272 years).
+31-bit unsigned (32-bit signed) Sequence Number space exhausts every 2 seconds at 1 GBps (8 Gbps) when at a constant rate. Thus Term IDs tick every 2 seconds. With that rate, 31-bit unsigned (32-bit signed) Term ID space is exhausted at the rate of 2386092.9 hours or 272 years.
 
 ## Aeron Over UDP
 
