@@ -8,6 +8,7 @@ Aeron tries to address the following:
 * effective flow control for reliable multicast
 * receiver application paced flow control on a per channel basis
 * easy monitoring of buffering on a per channel basis
+* flow control tied to message processing (as opposed to just delivery)
 
 Aeron is influenced by several other modern protocols. Such as:
 - __WebSocket__: https://tools.ietf.org/html/rfc6455
