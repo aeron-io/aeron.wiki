@@ -32,12 +32,12 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 * __Channel__: A Session carries sub-sessions within it. Channels are these sub-sessions.
 * __Channel ID__: A unique identifier for a Channel. A value of 0 is reserved for session oriented operations.
 * __Term__: A period of time within a Channel. Each Term is associated with an iodriver send and receive buffer.
-* __Term ID__: A unique identifier for a Term within a Channel.
-* __Sequence Number__: Identifier of a single byte within the Term.
+* __Term ID__: A unique identifier for a Term within a Channel. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value.
+* __Sequence Number__: Identifier of a single byte within the Term. Always start at 0. This is the number of the byte within a given term.
 * __Logical Source__: The source state of a Term.
 * __Logical Receiver__: The receiver state of a Term.
 * __Frame__: The unit of data for Aeron. Measured in bytes. The transmission media may include multiple Frames into a single packet of data for batching.
-* __Message__ (aka __APDU__): The unit of data for the application. APDU means APplication Data Unit. A single Message may be fragmented over multiple Frames. Alternatively, a single Message may fit into a single Frame.
+* __Message__ (aka __APDU__): The unit of data for the application. APDU means APplication Data Unit. A single Message may be fragmented over multiple Frames. Alternatively, a single Message may fit into a single Frame. A message, all of its fragments, must fit into a single Term.
 * __Fragment__: The unit of data for a fragmented Message that fits into a single Frame.
 
 ## Design Assumptions
