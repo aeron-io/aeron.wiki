@@ -1,4 +1,4 @@
-This section assumes familiarity with [Terminology](https://github.com/real-logic/Aeron/wiki/Protocol-Specification#wiki-terminology)
+This section assumes familiarity with [Aeron Terminology](https://github.com/real-logic/Aeron/wiki/Protocol-Specification#wiki-terminology).
 
 The __iodriver__ is a separate process that provides a means to demux and provide buffers of data for Aeron to process from various transmission media. It decouples the means of data transmission from protocol processing. There can be many different iodrivers for various media, to take advantage of different optimizations (such as Linux `epoll` and `sendmmsg`/`recvmmsg`). As a separate process, it does very little protocol processing.
 
