@@ -16,7 +16,7 @@ This means that at any one time, the number of shared memory buffers is:
 - 1 per iodriver for control (incoming to API/stack)
 - 1 per iodriver for control (outgoing from API/stack)
 
-- How do send buffers get created?  
+__How do send buffers get created?__  
 The API creates a new buffer for a new Term ID. This is irregardless of old Session and Channel or new Session and Channel. Then the API
 
 - How do recv buffers get created?  
