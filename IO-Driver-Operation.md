@@ -17,11 +17,11 @@ This means that at any one time, the number of shared memory buffers is:
 - 1 per iodriver for control (outgoing from API/stack)
 
 __How do send buffers get created?__  
-The API creates a new buffer for a new Term ID. This is irregardless of old Session and Channel or new Session and Channel. Then the API
+The API creates a new buffer for a new Term ID. This is irregardless of old Session and Channel or new Session and Channel.
 
-- How do recv buffers get created?  
-The application explicitly desires data on a given Channel ID. At this point, it does not know about what sources (Session IDs) and Terms will appear. But it does know 
+__How do recv buffers get created?__  
+The API explicitly desires data on a given Channel ID. At this point, it does not know about what sources (Session IDs) and Term IDs will appear. But it does know that the API is interested in a specific Channel ID. The API creates a new buffer for the initial Term ID it will begin with. When data arrives on that Channel ID, the Session ID and Term ID are filled in for that buffer. The iodriver will create new buffers for Terms as needed on this Channel ID. If a new Session ID is seen, it is handled as a new Term would be and the iodriver creates it.
 
-The iodriver needs to know of a new Term ID. This is part of the lookup on frame reception. A new Term (whether on an old Session and Channel or new Session and Channel) creates a new recv buffer for that Term.
+__[TLM]__: Martin, does the above work for you?
 
-When a new send or recv buffer is created, a control message for iodriver <—> API/stack must be sent to let the other side know of the new channel and act appropriately. This implies Aeron needs a send control buffer and a recv control buffer (2 buffers).
+When a new send or recv buffer is created, a control message for iodriver <—> API/stack must be sent to let the other side know of the new channel and act appropriately.
