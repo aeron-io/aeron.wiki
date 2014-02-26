@@ -59,6 +59,10 @@ Aeron assumes some operational conditions, such as:
 
 * Low number of Channels/Terms. As each Term is a buffer for the iodriver, this is assumed to be < 1000.
 
+### Session ID and Term ID Generation
+
+Session IDs and initial Term IDs need to be generated in a pseudo-random manner. Term IDs will progress monotonically after generation, but need to start out randomly.
+
 ## Operation
 
 ### General Header Format
