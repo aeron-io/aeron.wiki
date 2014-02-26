@@ -1,3 +1,5 @@
+This section assumes familiarity with [Terminology](https://github.com/real-logic/Aeron/wiki/Protocol-Specification#wiki-terminology)
+
 The __iodriver__ is a separate process that provides a means to demux and provide buffers of data for Aeron to process from various transmission media. It decouples the means of data transmission from protocol processing. There can be many different iodrivers for various media, to take advantage of different optimizations (such as Linux `epoll` and `sendmmsg`/`recvmmsg`). As a separate process, it does very little protocol processing.
 
 The __API/stack__ (or just API) is the Aeron library that interacts with the application and provides the API as well as the bulk of the protocol processing. The iodriver and the API/stack communicate via a set of shared memory buffers. A typical iodriver has 2 threads. 1 for sending data and 1 for receiving data.
