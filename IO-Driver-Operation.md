@@ -10,7 +10,7 @@ For receiving data, the iodriver recvs off a socket and must look up Session ID,
 
 For sending data, the buffer contains data to be sent to a given socket or communication endpoint. Thus the iodriver picks up the data and just sends it as there is an easy/direct association between buffer and socket or communication endpoint.
 
-There are two control buffers between the API/stack and the iodriver. One is for the API/stack to send control Frames and instructions to the iodriver. The other is for received control Frames and notifications to the iodriver.
+There are two control buffers between the API/stack and the iodriver. One is for the API/stack to send control Frames and instructions to the iodriver. The other is for received control Frames and notifications to the iodriver. These buffers imply no ordering. Events are events and order is not assumed.
 
 This means that at any one time, the number of shared memory buffers is:
 - 1 per Term ID for recv (incoming data)
