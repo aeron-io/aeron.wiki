@@ -100,11 +100,11 @@ Connections in Aeron are uni-directional. Bi-directional communication is accomp
 The connection sequence varies by unicast vs. multicast transmission media. 
 
 * For unicast, the source sends a Connect. The receiver sends back a connect response or an abort. The source must retransmit his connect on an exponential back-off until he gets a response or an abort.
-* For multicast, the source sends a connect on an exponential back-off for a specific interval. The receiver sends back a connect response or an abort. A source who sees at least one connect response may send data. However, a receiver may try to join an existing session. In that case, it can send back to the source a connect response at any time. And sources must anticipate that a new receiver will join at any time. An abort will be ignored by the source as long as at least one receiver remains.
+* For multicast, the source sends a connect on an exponential back-off for a specific interval. The receiver sends back a connect response or a reject. A source who sees at least one non-reject connect response may send data. However, a receiver may try to join an existing session. In that case, it can send back to the source a connect response at any time. And sources must anticipate that a new receiver will join at any time. A reject will be ignored by the source as long as at least one receiver remains active.
 
 #### Connection Management Header
 
-This header holds information pertaining to establishing and aborting sessions.
+This header holds information pertaining to establishing and rejecting sessions.
 
 ```
      0                   1                   2                   3
@@ -129,7 +129,7 @@ The following Op Codes are defined.
 |:---------|:------|:------------|
 | __OP_CONN__ | 0x1 | __Connect__: Sent by source to indicate desire to connect. |
 | __OP_RESP__ | 0x2 | __Connect Response__: Sent by receiver to indicate desire to accept connect and have source start sending data. |
-| __OP_ABORT__ | 0xF | __Abort__: Sent by receivers to indicate no interest in connecting. |
+| __OP_REJECT__ | 0xF | __Reject__: Sent by receivers to indicate no interest in connecting. |
 
 ### Data Frame
 
