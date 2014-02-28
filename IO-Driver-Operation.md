@@ -27,3 +27,23 @@ The API explicitly desires data on a given Channel ID. At this point, it does no
 __[TLM]__: Martin, does the above work for you?
 
 When a new send or recv buffer is created, a control message for iodriver <—> API/stack must be sent to let the other side know of the new channel and act appropriately.
+
+## Scratch Workspace
+
+#### Existing Channels and Term Rollover
+
+Suggestion of having the end of a Term have a flag point to the next Term. This can work in both API -> iodriver and iodriver -> API directions for Term rollover.
+
+#### New Channels and/or Sessions (Sources)
+
+The iodriver and API will need to know about new Term buffers. New Session IDs, Channel IDs, etc. are, in essence, just new Term buffers.
+
+Data reception is probably the more complex case. New Terms need to be created when new Sources (i.e. new Session IDs) are seen with interesting Channel IDs. I think we have to have the ability for the iodriver to create new Term buffers and the API to notice them.
+
+_Operation_: iodriver controls buffer creation for data reception  
+- iodriver is instructed by the API what it is interested in. This includes Channel IDs and Transmission Media specifics (such as IP addresses and ports to listen on for UDP). 
+- iodriver discards any data that does not match. e.g. an uninteresting Channel ID. 
+- iodriver creates new Term buffers as needed.
+- iodriver signals new Terms to the API via Term rollover flags, Term index buffer, etc.
+
+Data sending is easier. The API creates static Terms for each Channel it will send on. When they have to roll to new Terms, the iodriver will know via the rollover flag.
