@@ -1,6 +1,6 @@
 This section assumes familiarity with [Aeron Terminology](https://github.com/real-logic/Aeron/wiki/Protocol-Specification#wiki-terminology).
 
-The __iodriver__ is a separate process that provides a means to demux and provide buffers of data for Aeron to process from various transmission media. It decouples the means of data transmission from protocol processing. There can be many different iodrivers for various media, to take advantage of different optimizations (such as Linux `epoll` and `sendmmsg`/`recvmmsg`). As a separate process, it does very little protocol processing.
+The __iodriver__ is a separate process that provides a means to demux and provide buffers of data for Aeron to process from various transmission media. It decouples the means of data transmission from protocol processing. There can be many different iodrivers for various media, to take advantage of different optimizations (such as Linux `epoll` and `sendmmsg`/`recvmmsg`).
 
 The __API/stack__ (or just API) is the Aeron library that interacts with the application and provides the API as well as the bulk of the protocol processing. The iodriver and the API/stack communicate via a set of shared memory buffers. A typical iodriver has 2 threads. 1 for sending data and 1 for receiving data.
 
@@ -47,3 +47,28 @@ _Operation_: iodriver controls buffer creation for data reception
 - iodriver signals new Terms to the API via Term rollover flags, Term index buffer, etc.
 
 Data sending is easier. The API creates static Terms for each Channel it will send on. When they have to roll to new Terms, the iodriver will know via the rollover flag.
+
+## Control Messages
+
+The API and the iodriver communicate with one another via the control buffer. Here is a list of commands that need to be exchangeable between the API and iodriver.
+
+### API to iodriver
+
+| Message | Parameters | Description |
+|---------|------------|-------------|
+| Add Receiver  | Destination String, List of Channel IDs | Have iodriver set up state and listen to a destination |
+| Add Source | Destination String, Session ID | Have iodriver set up state to be able to send on a Session |
+| Add Channel | Session ID, Channel ID | Have iodriver set up state to be able to send on a Channel within a Session |
+| Remove Receiver | Destination String | Have iodriver stop listening to a given destination string for the API |
+| Remove Source | Destination String, Session ID | Have iodriver tear down state and forget about sending on a given Session, its Channels, and its Terms totally |
+| Remove Channel | Session ID, Channel ID | Have iodriver tear down state and forget about sending on a given Channel and its Terms totally. But keep Session viable. |
+| Remove Term | Session ID, Channel ID, Term ID | Have iodriver stop allowing a given Term ID to be recoverable. Once created by the API, Terms stay around until they are removed by the API. |
+
+### iodriver to API
+
+| Message | Parameters | Description |
+|---------|------------|-------------|
+| Error Response | Code (int), String | Error Response to previous command from API. Indicates command can't be fulfilled. |
+| Error Notification | Code (int), String | Notification of an error condition in the iodriver to the API |
+
+As long as the iodriver has no error, it does not respond to the API commands.
