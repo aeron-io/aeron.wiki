@@ -56,10 +56,10 @@ The API and the iodriver communicate with one another via the control buffer. He
 
 | Message | Parameters | Description |
 |---------|------------|-------------|
-| Add Receiver  | Destination String, List of Channel IDs | Have iodriver set up state and listen to a destination |
+| Add Receiver  | Destination String, List of Channel IDs | Have iodriver set up state and listen to a destination and a given set of Channel IDs. |
 | Add Source | Destination String, Session ID | Have iodriver set up state to be able to send on a Session |
 | Add Channel | Session ID, Channel ID | Have iodriver set up state to be able to send on a Channel within a Session |
-| Remove Receiver | Destination String | Have iodriver stop listening to a given destination string for the API |
+| Remove Receiver | Destination String | Have iodriver stop listening to a given destination string for the API. Removes all Channels and Terms as well. |
 | Remove Source | Destination String, Session ID | Have iodriver tear down state and forget about sending on a given Session, its Channels, and its Terms totally |
 | Remove Channel | Session ID, Channel ID | Have iodriver tear down state and forget about sending on a given Channel and its Terms totally. But keep Session viable. |
 | Remove Term | Session ID, Channel ID, Term ID | Have iodriver stop allowing a given Term ID to be recoverable. Once created by the API, Terms stay around until they are removed by the API. |
