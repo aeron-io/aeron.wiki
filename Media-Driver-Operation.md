@@ -56,7 +56,7 @@ The API and the mediadriver communicate with one another via the control buffer.
 
 | Message | Parameters | Description |
 |---------|------------|-------------|
-| Add Receiver  | Destination String, List of Channel IDs | Have mediadriver set up state and listen to a destination and a given set of Channel IDs. |
+| Add Receiver  | Destination String, List of Channel IDs | Have mediadriver set up state and listen to a destination and a given set of Channel IDs. Generates a Location Response by the mediadriver. |
 | Add Source | Destination String, Session ID | Have mediadriver set up state to be able to send on a Session |
 | Add Channel | Session ID, Channel ID | Have mediadriver set up state to be able to send on a Channel within a Session. Generates a Location Response by the mediadriver. |
 | Remove Receiver | Destination String | Have mediadriver stop listening to a given destination string for the API. Removes all Channels and Terms as well. |
@@ -71,3 +71,4 @@ The API and the mediadriver communicate with one another via the control buffer.
 | Error Response | Code (int), String | Error Response to previous command from API. Indicates command can't be fulfilled. |
 | Error Notification | Code (int), String | Notification of an error condition in the mediadriver to the API |
 | Location Response | List of Filenames | Response to commands that create new buffers |
+| New Buffer Notification | Session ID, List of Filenames | Notifications of new buffer(s) due to new Sessions/Sources |
