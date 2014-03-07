@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-03-07: Renamed iodriver to mediadriver.
 - 2014-02-24: Made Term ID and Sequence Number 31-bit unsigned (32-bit signed) fields by reserving the most significant bit. Added language for default endian being little. Added app feedback to FCR.
 - 2014-02-18: Added Analysis section.
 - 2014-02-17: Reworked layout and structure. Reworked Frames and Headers. Broke out Channel from Term.
@@ -25,7 +26,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 ## Terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, shared memory, etc.
-* __iodriver__: Driver for read/writing to/from transmission media for Aeron.
+* __mediadriver__: Driver for read/writing to/from transmission media for Aeron.
 * __Session__: A unique invocation of Aeron that identifies a source and all receivers.
 * __Session ID__: A unique identifier for a Session.
 * __Tuple__: A transmission media needs to have a means of identifying a flow of data. For TCP and UDP, this is the tuple of "source IP, source port, destination IP, and destination port". A tuple is expected to be unique in time, but not across invocations and startup/shutdown. Note, a tuple has a relationship to the Aeron Addressing model.
@@ -33,7 +34,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 * __Physical Receiver__: Receiver of a Session.
 * __Channel__: A Session carries sub-sessions within it. Channels are these sub-sessions.
 * __Channel ID__: A unique identifier for a Channel. A value of 0 is reserved for session oriented operations.
-* __Term__: A period of time within a Channel. Each Term is associated with an iodriver send and receive buffer.
+* __Term__: A period of time within a Channel. Each Term is associated with a mediadriver send and receive buffer.
 * __Term ID__: A unique identifier for a Term within a Channel. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value.
 * __Sequence Number__: Identifier of a single byte within the Term. Always start at 0. This is the number of the byte within a given term.
 * __Logical Source__: The source state of a Term.
@@ -57,7 +58,7 @@ Aeron is a transport protocol and may operate over unreliable media. For this re
 
 Aeron assumes some operational conditions, such as:
 
-* Low number of Channels/Terms. As each Term is a buffer for the iodriver, this is assumed to be < 1000.
+* Low number of Channels/Terms. As each Term is a buffer for the mediadriver, this is assumed to be < 1000.
 
 ### Session ID and Term ID Generation
 
