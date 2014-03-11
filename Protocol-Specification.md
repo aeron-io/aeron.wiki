@@ -185,6 +185,8 @@ __NOTE__: The R-bits for Term ID and Sequence Number fields are for expansion (c
 
 Data recovery in Aeron is negative acknowledgement (NAK) based. It is the receivers responsibility to request retransmission of missed data.
 
+__NOTE__: For background on NAK processing dynamics, please see [IETF RFC 5401 - Multicast Negative-Acknowledgment (NACK) Building Blocks](http://tools.ietf.org/html/rfc5401). Aeron will adopt and adapt many of these aspects going forward.
+
 When an Aeron receiver sees missing sequence numbers, it can send a retransmit request (NAK) to the source. The source will send the Frame again. Retransmissions will be rate controlled, however.
 
 Aeron sources may ignore NAKs for a particular sequence number for a time after sending retransmissions.
