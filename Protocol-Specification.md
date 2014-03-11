@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-03-11: Added link to RFC 5401 for NAK processing.
 - 2014-03-07: Renamed iodriver to mediadriver.
 - 2014-02-24: Made Term ID and Sequence Number 31-bit unsigned (32-bit signed) fields by reserving the most significant bit. Added language for default endian being little. Added app feedback to FCR.
 - 2014-02-18: Added Analysis section.
