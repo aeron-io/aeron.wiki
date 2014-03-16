@@ -27,7 +27,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 ## Terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, shared memory, etc.
-* __mediadriver__: Driver for read/writing to/from transmission media for Aeron.
+* __Media Driver__: Driver for read/writing to/from transmission media for Aeron.
 * __Session__: A unique invocation of Aeron that identifies a source and all receivers.
 * __Session ID__: A unique identifier for a Session.
 * __Tuple__: A transmission media needs to have a means of identifying a flow of data. For TCP and UDP, this is the tuple of "source IP, source port, destination IP, and destination port". A tuple is expected to be unique in time, but not across invocations and startup/shutdown. Note, a tuple has a relationship to the Aeron Addressing model.
