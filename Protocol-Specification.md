@@ -271,7 +271,7 @@ A sender may mark a Data Frame as requesting an FCR by setting the R flag in the
     +---------------------------------------------------------------+
     |R|                          Term ID                            |
     +---------------------------------------------------------------+
-    |R|                    High Sequence Number                     |
+    |R|              High Contiguous Sequence Number                |
     +---------------------------------------------------------------+
     |                        Receiver Window                        |
     +---------------------------------------------------------------+
@@ -288,7 +288,7 @@ A sender may mark a Data Frame as requesting an FCR by setting the R flag in the
 * __Session ID__: (32) Session for response.
 * __Channel ID__: (32) Channel for response.
 * __Term ID__: (31) Term that FCR pertains to.
-* __Sequence Number__: (31) Sequence number of last byte of data received.
+* __Sequence Number__: (31) Sequence number of last byte of contiguous data received.
 * __Receiver Window__: (32) Reciever advertised window.
 * __Application Specific Feedback__: (Varies) Application feedback piggybacked with response. Not interpreted by Aeron.
 
