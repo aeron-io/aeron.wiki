@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-03-18: Reworked Connection Management
 - 2014-03-17: Rename mediadriver to Media Driver, so formatting is consistent.
 - 2014-03-11: Added link to RFC 5401 for NAK processing.
 - 2014-03-07: Renamed iodriver to mediadriver.
@@ -84,6 +85,8 @@ Aeron Frames begin with a header. The specifics of the header change based on op
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
+    |                          Channel ID                           |
+    +---------------------------------------------------------------+
     |                       Depends on Type                        ...
 
 ```
@@ -93,54 +96,48 @@ Aeron Frames begin with a header. The specifics of the header change based on op
 * __Type__: (8) Indicates the type of header and any format after Session ID.
 * __Frame Length__: (16 = max 64KB) Length of Frame. Including header.
 * __Session ID__: (32) Session ID.
+* __Channel ID__: (32) Channel ID.
 
 ### Header Types
 
 |  Type | Value  | Description |
 |:------|:-------|:------------|
 | __HDR_TYPE_DATA__ | 0x00 | __Data__: Data Fragment. |
-| __HDR_TYPE_CONN__ | 0x01 | __Connection Management__: Connection management op codes. |
+| __HDR_TYPE_AD__ | 0x01 | __Channel Ad__: Channel advertisement. |
 | __HDR_TYPE_NAK__  | 0x02 | __NAK__: Request retransmission. |
 | __HDR_TYPE_FCR__  | 0x03 | __Flow Control Response__: Feedback from receiver on window. |
 | __HDR_TYPE_EXT__  | 0xFF | __Extension Header__: Used to extend more options as well as extensions (TBD) |
 
-### Connection Management
+### Channel Announcement
 
-Connections in Aeron are uni-directional. Bi-directional communication is accomplished by establishing connections in both directions separately.
+Data flow in Aeron is uni-directional. Bi-directional communication is accomplished by establishing sessions in both directions separately.
 
-The connection sequence varies by unicast vs. multicast transmission media. 
+The channel initiation sequence varies by unicast vs. multicast transmission media. 
 
-* For unicast, the source sends a Connect. The receiver sends back a connect response or an abort. The source must retransmit his connect on an exponential back-off until he gets a response or an abort.
-* For multicast, the source sends a connect on an exponential back-off for a specific interval. The receiver sends back a connect response or a reject. A source who sees at least one non-reject connect response may send data. However, a receiver may try to join an existing session. In that case, it can send back to the source a connect response at any time. And sources must anticipate that a new receiver will join at any time. A reject will be ignored by the source as long as at least one receiver remains active.
+* For unicast, the source sends a Channel Ad. The receiver sends back a Flow Control Response or nothing at all. The source must retransmit his Ad on an exponential back-off until he gets a response or gives up.
+* For multicast, the source sends a Channel Ad on an exponential back-off for a specific interval. The receiver sends back a Flow Control Response or nothing at all. A source who sees at least one Flow Control Response may send data. However, a receiver may try to join an existing session. In that case, it can send back to the source a response at any time. And sources must anticipate that a new receiver will join at any time.
 
-#### Connection Management Header
-
-This header holds information pertaining to establishing and rejecting sessions.
+#### Channel Ad Header
 
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |Op Code|  Type (=0x01) |       Frame Length (=8)       |
+    |  Vers | Flags |  Type (=0x01) |       Frame Length (=12)      |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
+    +---------------------------------------------------------------+
+    |                          Channel ID                           |
     +---------------------------------------------------------------+
 
 ```
 
 * __Version__: (4) Current version is 0.
-* __Op Code__: (4) Connection operation.
-* __Type__: (8) __HDR_TYPE_CONN__
-* __Frame Length__: (16) Length of Frame is 8 bytes.
+* __Flags__: (4) Reserved.
+* __Type__: (8) __HDR_TYPE_AD__
+* __Frame Length__: (16) Length of Frame is 12 bytes.
 * __Session ID__: (32) Session ID.
-
-The following Op Codes are defined.
-
-|  Op Code | Value | Description |
-|:---------|:------|:------------|
-| __OP_CONN__ | 0x1 | __Connect__: Sent by source to indicate desire to connect. |
-| __OP_RESP__ | 0x2 | __Connect Response__: Sent by receiver to indicate desire to accept connect and have source start sending data. |
-| __OP_REJECT__ | 0xF | __Reject__: Sent by receivers to indicate no interest in connecting. |
+* __Channel ID__: (32) Channel ID.
 
 ### Data Frame
 
