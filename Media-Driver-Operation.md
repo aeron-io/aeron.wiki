@@ -98,8 +98,7 @@ The API and the mediadriver communicate with one another via the control buffer.
 |---------|------------|-------------|
 | Error Response | Code (int), String | Error Response to previous command from API. Indicates command can't be fulfilled. |
 | Error Notification | Code (int), String | Notification of an error condition in the mediadriver to the API |
-| Location Response | List of Filenames | Response to commands that create new buffers |
-| New Buffer Notification | Session ID, List of Filenames | Notifications of new buffer(s) due to new Sessions/Sources |
+| New Buffer Notification | Session ID, Channel ID, Term ID, IsSender | Notifications of new buffer(s) due to new Sessions/Sources, IsSender is a boolean, stating whether this refers to the send or the receive buffer. |
 
 ## API/Stack Threading Model
 
