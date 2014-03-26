@@ -109,7 +109,4 @@ __Admin Thread__:
  * Receives information about how fast data is being written into channels via the command buffer. It then calculates the rate and remaining time before a term buffer is exhausted. When the term buffer is expected to be exhausted soon the admin thread sends out a message to request a new term buffer across its outgoing control buffer.
  * Receives responses when new term buffers are mapped by the mediadriver. These are then communicated to the receiver and sender.
 
-__[RW]__: Still need to figure out how to rendezvous the new term ids to the receiver and sender. We could also provide them with command queues and send messages to them.  They check the queue if they are out of space in their current term buffer to see if a new one has been mapped and either block or fail.
-
-__Receiver__:
-__Sender__:
+We can rendezvous the new term ids to the receiver and sender by hashing into an array of term buffers which are updated.
