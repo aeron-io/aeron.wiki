@@ -90,7 +90,7 @@ The API and the mediadriver communicate with one another via the control buffer.
 | Remove Source | Destination String, Session ID | Have mediadriver tear down state and forget about sending on a given Session, its Channels, and its Terms totally |
 | Remove Channel | Session ID, Channel ID | Have mediadriver tear down state and forget about sending on a given Channel and its Terms totally. But keep Session viable. |
 | Remove Term | Session ID, Channel ID, Term ID | Have mediadriver stop allowing a given Term ID to be recoverable. Once created by the API, Terms stay around until they are removed by the API. |
-| Request Term | Session ID, Channel ID, Term ID | Media driver should setup state for the next Term Buffer |
+| Request Term | Session ID, Channel ID, Term ID, Destination String | Media driver should setup state for the next Term Buffer |
 
 ### mediadriver to API
 
@@ -98,8 +98,8 @@ The API and the mediadriver communicate with one another via the control buffer.
 |---------|------------|-------------|
 | Error Response | Code (int), String | Error Response to previous command from API. Indicates command can't be fulfilled. |
 | Error Notification | Code (int), String | Notification of an error condition in the mediadriver to the API |
-| New Receive Buffer Notification | Session ID, Channel ID, Term ID | Notifications of new buffer(s) due to new Sessions/Sources for receiving data |
-| New Sender Buffer Notification | Session ID, Channel ID, Term ID | Notifications of new buffer(s) due to new Sessions/Sources for receiving data |
+| New Receive Buffer Notification | Session ID, Channel ID, Term ID, Destination String | Notifications of new buffer(s) due to new Sessions/Sources for receiving data |
+| New Sender Buffer Notification | Session ID, Channel ID, Term ID, Destination String | Notifications of new buffer(s) due to new Sessions/Sources for receiving data |
 
 ## API/Stack Threading Model
 
