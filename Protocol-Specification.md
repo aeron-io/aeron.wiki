@@ -121,8 +121,8 @@ The channel setup sequence varies by unicast vs. multicast transmission media an
     1. Receiver sees a 0 length Data Frame and sends unicast directly back to Sender with initial buffer status and receiver window.
     1. Sender sees a Status Message and can commence streaming data to receiver honoring receiver window.
     1. __NOTES__: NAKs are always sent unicast back to Senders.
-* For multicast, there is a channel for data and a channel for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Protocol-Specification#multicast-mode-of-operation)
-    1. Receiver listens on a given multicast endpoint
+* For multicast, there is a channel for data and a channel for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Protocol-Specification#multicast-mode-of-operation) for how these channels map onto UDP multicast addresses.
+    1. Receiver listens on a given multicast endpoint for data and another for control.
     1. Receiver periodically sends out Status Messages that include receiver windows per channel, and channel ID interest to control channel.
     1. Sender listens on control channel. If it sees a Status Message, then checks there is a channel ID of interest that matches. If so, then Sender may send based on receiver window initial value.
     1. To shorten the time to initial send, a Sender MAY send a single 0 length Data Frame to the data channel to elicit Status Messages from Receivers akin to the unicast case. If so, a Receiver can response by sending a single Status Message to the control channel immediately (if the Sender is not known already).
@@ -139,7 +139,7 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |S|E|R|0| Type (=0x00)  |   Frame Length (=data + 20)   |
+    |  Vers |S|E|Rsv| Type (=0x00)  |   Frame Length (=data + 20)   |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
@@ -159,8 +159,7 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
 * __Flags__: (4) Depend on Type.
      * __(S)tart Message__: Fragment starts an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
-     * __(R)esponse Request__: Status Message requested.
-     * __(0)__: Reserved bit (zero).
+     * __(Rsv)Reserved__: Reserved flags.
 * __Type__: (8) __HDR_TYPE_DATA__
 * __Frame Length__: (16) Value is length of data + 20.
 * __Session ID__: (32) Session ID.
@@ -274,12 +273,14 @@ On Aeron source connect, Aeron receivers send initial SMs to set initial window 
 * __Frame Length__: (16) Value is 24 + length of application specific data
 * __Session ID__: (32) Session for response.
 * __Channel ID__: (32) Channel for response.
-* __Term ID__: (31) Term that FCR pertains to.
+* __Term ID__: (31) Term that SM pertains to.
 * __Sequence Number__: (31) Sequence number of last byte of contiguous data received.
 * __Receiver Window__: (32) Reciever advertised window.
 * __Application Specific Feedback__: (Varies) Application feedback piggybacked with response. Not interpreted by Aeron.
 
-__NOTE__: Congestion control needs to be prototyped and tried. The receiver may elect to implement congestion control and act like a TCP source would. This entails adjusting the window like a TCP source would to be TCP-friendly. Specifically, linear increase and multiplicative decrease. However, when an SM is sent is going to be adjustable and will require some tuning. It could be time based and periodic, and/or it could be event based (like sending one right after a loss), and/or could be flow rate based. Or it could be totally different. But the mechanism is to send out FCRs as a means to tell a source what it can send. An advantage of this scheme is that the SMs could be sent out as monitoring info to other parties as well.
+__NOTE__: For multicast operation, receivers periodically send Status Messages with Term ID set to 0 and High Contiguous Sequence Number to 0 to indicate a channel ID that it is interested in, but has no known senders.
+
+__NOTE__: Congestion control needs to be prototyped and tried. The receiver may elect to implement congestion control and act like a TCP source would. This entails adjusting the window like a TCP source would to be TCP-friendly. Specifically, linear increase and multiplicative decrease. However, when an SM is sent is going to be adjustable and will require some tuning. It could be time based and periodic, and/or it could be event based (like sending one right after a loss), and/or could be flow rate based. Or it could be totally different. But the mechanism is to send out SMs as a means to tell a source what it can send. An advantage of this scheme is that the SMs could be sent out as monitoring info to other parties as well.
 
 __TCP-friend Rate Control__: http://tools.ietf.org/html/rfc5348  
 __Multipath TCP Congestion Control__: http://tools.ietf.org/html/rfc6356  
