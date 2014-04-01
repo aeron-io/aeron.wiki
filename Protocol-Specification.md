@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-03-31: Reworked Channel Setup (replacing Channel Announcement). Renamed FCRs to Status Messages.
 - 2014-03-18: Reworked Connection Management
 - 2014-03-17: Rename mediadriver to Media Driver, so formatting is consistent.
 - 2014-03-11: Added link to RFC 5401 for NAK processing.
@@ -55,6 +56,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP, TCP, Raw IP, HTTP, WebSocket, BLE, etc. This means that the following assumptions are made:
 
 * Transmission Media may be a stream media, such as TCP or RDMA without inherent frame boundaries.
+* Transmission Media may have only unicast modes of operation.
 * Byte ordering of fields of size 16-bits and larger use Little [Endian](http://en.wikipedia.org/wiki/Endianness). This is for pure efficiency on performance sensitive platforms. Sub-byte ordering is not a concern as the byte is treated as the atomic unit.
 
 Aeron is a transport protocol and may operate over unreliable media. For this reason, some additional assumptions must be embraced, such as:
@@ -103,41 +105,29 @@ Aeron Frames begin with a header. The specifics of the header change based on op
 |  Type | Value  | Description |
 |:------|:-------|:------------|
 | __HDR_TYPE_DATA__ | 0x00 | __Data__: Data Fragment. |
-| __HDR_TYPE_AD__ | 0x01 | __Channel Ad__: Channel advertisement. |
-| __HDR_TYPE_NAK__  | 0x02 | __NAK__: Request retransmission. |
-| __HDR_TYPE_FCR__  | 0x03 | __Flow Control Response__: Feedback from receiver on window. |
+| __HDR_TYPE_NAK__  | 0x01 | __NAK__: Request retransmission. |
+| __HDR_TYPE_SM__   | 0x02 | __Status Messages__: Feedback from receiver on window and buffer status. |
 | __HDR_TYPE_EXT__  | 0xFF | __Extension Header__: Used to extend more options as well as extensions (TBD) |
 
-### Channel Announcement
+### Channel Setup
 
 Data flow in Aeron is uni-directional. Bi-directional communication is accomplished by establishing sessions in both directions separately.
 
-The channel initiation sequence varies by unicast vs. multicast transmission media. 
+The channel setup sequence varies by unicast vs. multicast transmission media and is intimately tied to [Status Messages](Protocol-Specification#status-messages).
 
-* For unicast, the source sends a Channel Ad. The receiver sends back a Flow Control Response or nothing at all. The source must retransmit his Ad on an exponential back-off until he gets a response or gives up.
-* For multicast, the source sends a Channel Ad on an exponential back-off for a specific interval. The receiver sends back a Flow Control Response or nothing at all. A source who sees at least one Flow Control Response may send data. However, a receiver may try to join an existing session. In that case, it can send back to the source a response at any time. And sources must anticipate that a new receiver will join at any time.
-
-#### Channel Ad Header
-
-```
-     0                   1                   2                   3
-     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
-    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers | Flags |  Type (=0x01) |       Frame Length (=12)      |
-    +-------+-+-+-+-+---------------+-------------------------------+
-    |                          Session ID                           |
-    +---------------------------------------------------------------+
-    |                          Channel ID                           |
-    +---------------------------------------------------------------+
-
-```
-
-* __Version__: (4) Current version is 0.
-* __Flags__: (4) Reserved.
-* __Type__: (8) __HDR_TYPE_AD__
-* __Frame Length__: (16) Length of Frame is 12 bytes.
-* __Session ID__: (32) Session ID.
-* __Channel ID__: (32) Channel ID.
+* For unicast
+    1. Receiver listens on a given unicast endpoint.
+    1. Sender sends a 0 length Data Frame (data length is 0) to the Receiver. And waits for Status Message to be sent back. If no response, the Sender then can retransmit the Data Frame until it gets a Status Message back.
+    1. Receiver sees a 0 length Data Frame and sends unicast directly back to Sender with initial buffer status and receiver window.
+    1. Sender sees a Status Message and can commence streaming data to receiver honoring receiver window.
+    1. __NOTES__: NAKs are always sent unicast back to Senders.
+* For multicast, there is a channel for data and a channel for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Protocol-Specification#multicast-mode-of-operation)
+    1. Receiver listens on a given multicast endpoint
+    1. Receiver periodically sends out Status Messages that include receiver windows per channel, and channel ID interest to control channel.
+    1. Sender listens on control channel. If it sees a Status Message, then checks there is a channel ID of interest that matches. If so, then Sender may send based on receiver window initial value.
+    1. To shorten the time to initial send, a Sender MAY send a single 0 length Data Frame to the data channel to elicit Status Messages from Receivers akin to the unicast case. If so, a Receiver can response by sending a single Status Message to the control channel immediately (if the Sender is not known already).
+    1. Receiver who sees Data Frames (0 length or not) will start to include Status Messages that include given session IDs for active sources to the control channel.
+    1. __NOTES__: NAKs and SMs are always sent to the control channel. Receivers may listen to the control channel and suppress NAK generation. But this is a receiver-by-receiver choice.
 
 ### Data Frame
 
@@ -149,7 +139,7 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |S|E|H|R| Type (=0x00)  |   Frame Length (=data + 20)   |
+    |  Vers |S|E|R|0| Type (=0x00)  |   Frame Length (=data + 20)   |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
@@ -169,8 +159,8 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
 * __Flags__: (4) Depend on Type.
      * __(S)tart Message__: Fragment starts an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
-     * __(H)eartbeat Frame__: Frame is a heartbeat and has no Data.
-     * __(R)esponse Request__: Flow Control Response requested.
+     * __(R)esponse Request__: Status Message requested.
+     * __(0)__: Reserved bit (zero).
 * __Type__: (8) __HDR_TYPE_DATA__
 * __Frame Length__: (16) Value is length of data + 20.
 * __Session ID__: (32) Session ID.
@@ -183,6 +173,8 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
 __NOTE__: Multiple sources sending redundant data is supported. Can be as simple as having each use the same Session ID, Channel ID, Term ID, and sequence number. Then normal duplicate elimination works. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used for providing multipath support. This means that applications need to be able to set Session ID, Channel ID, Term ID, and sequence number on each send call.
 
 __NOTE__: The R-bits for Term ID and Sequence Number fields are for expansion (currently) and also to adjust the field sizes to 31-bits for efficiency with Java. These bits are to be sent as 0 and will be ignored by current receivers.
+
+__NOTE__: 0 Length Data Frame headers are Data Frames with 0 data bytes. These are to be used for heartbeating as well as for initial channel setup.
 
 ### Data Recovery via Retransmit Request
 
@@ -238,9 +230,9 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
 * __Start/End Term ID__: (31) Term ID for the Term to request retransmission for.
 * __Start/End Sequence Number__: (31) Ranges of lost sequence numbers.
 
-### Flow Control
+### Status Messages
 
-Aeron's Flow Control is used for both flow and congestion control. Flow Control Responses (FCRs) are used to control feedback from receivers to sources. Applications can utilize different strategies to how receivers send FCRs and how the Receiver Window is managed.
+Aeron's Status Messages are used for both flow and congestion control. These are used to control feedback from receivers to sources as well as monitoring and status indicators. Applications can utilize different strategies to how receivers send SMs and how the Receiver Window is managed.
 
 Flow control in Aeron is Term specific. When used over UDP or non-rate controlled media, each Term or Session has, in effect, a different QoS.
 
@@ -250,17 +242,15 @@ Aeron sources are dumb in that they only send as much as the receiver will allow
 
 Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of bytes that a receiver is willing to immediately receive. A value of 0 means no data. A value of 1000 means 1000 bytes. This number does _NOT_ count any retransmissions. This window is essentially the same flow control window used in TCP and can be managed in the same manner.
 
-On Aeron source connect, Aeron receivers send initial FCR to set initial window size. A suggested initial window size is 2^16-16 bytes. Enough that fits into a single Data Frame. An application _MAY_ set the initial window to 0 to control when a source may send.
+On Aeron source connect, Aeron receivers send initial SMs to set initial window size. A suggested initial window size is 2^16-16 bytes. Enough that fits into a single Data Frame. An application _MAY_ set the initial window to 0 to control when a source may send.
 
-A sender may mark a Data Frame as requesting an FCR by setting the R flag in the header. A receiver should send back an FCR when it sees this.
-
-#### Flow Control Response Header
+#### Status Message Header
 
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |  Res  | Type (=0x03)  |   Frame Length (=24 + data)   |
+    |  Vers |  Res  | Type (=0x02)  |   Frame Length (=24 + data)   |
     +-------+-+-+-+-+---------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
@@ -280,7 +270,7 @@ A sender may mark a Data Frame as requesting an FCR by setting the R flag in the
 
 * __Version__: (4) Current version is 0.
 * __Flags__: (4) Reserved.
-* __Type__: (8) __HDR_TYPE_FCR__
+* __Type__: (8) __HDR_TYPE_SM__
 * __Frame Length__: (16) Value is 24 + length of application specific data
 * __Session ID__: (32) Session for response.
 * __Channel ID__: (32) Channel for response.
@@ -289,12 +279,12 @@ A sender may mark a Data Frame as requesting an FCR by setting the R flag in the
 * __Receiver Window__: (32) Reciever advertised window.
 * __Application Specific Feedback__: (Varies) Application feedback piggybacked with response. Not interpreted by Aeron.
 
-__NOTE__: Congestion control needs to be prototyped and tried. The receiver may elect to implement congestion control and act like a TCP source would. This entails adjusting the window like a TCP source would to be TCP-friendly. Specifically, linear increase and multiplicative decrease. However, when an FCR is sent is going to be adjustable and will require some tuning. It could be time based and periodic, and/or it could be event based (like sending one right after a loss), and/or could be flow rate based. Or it could be totally different. But the mechanism is to send out FCRs as a means to tell a source what it can send. An advantage of this scheme is that the FCRs could be sent out as monitoring info to other parties as well.
+__NOTE__: Congestion control needs to be prototyped and tried. The receiver may elect to implement congestion control and act like a TCP source would. This entails adjusting the window like a TCP source would to be TCP-friendly. Specifically, linear increase and multiplicative decrease. However, when an SM is sent is going to be adjustable and will require some tuning. It could be time based and periodic, and/or it could be event based (like sending one right after a loss), and/or could be flow rate based. Or it could be totally different. But the mechanism is to send out FCRs as a means to tell a source what it can send. An advantage of this scheme is that the SMs could be sent out as monitoring info to other parties as well.
 
 __TCP-friend Rate Control__: http://tools.ietf.org/html/rfc5348  
 __Multipath TCP Congestion Control__: http://tools.ietf.org/html/rfc6356  
 
-__WARNING__: Applications may piggyback feedback to sources on FCRs for application rate controls or other means. This data is unreliable. It will not be retransmitted if lost.
+__WARNING__: Applications may piggyback feedback to sources on SMs for application rate controls or other means. This data is unreliable. It will not be retransmitted if lost.
 
 ### Lifetime & Heartbeats
 
@@ -331,11 +321,7 @@ It is recommended that Aeron receivers use a specific UDP port for each source. 
 
 ### Multicast Mode of Operation
 
-Aeron receivers listen on specific interface (IP address), specific IP multicast address/group, and destination UDP port.
-
-Aeron sources send Aeron connect Frames to specific IP multicast address and UDP destination port.
-
-Aeron receivers must use `recvfrom()` information to know where to send connect responses.
+Aeron senders and receivers listen on specific interface (IP address), specific IP multicast address/group, and destination UDP port for the data channel. In addition, Aeron senders and receivers must utilize a control channel for sending and receiving Status Messages and NAKs. By convention, data channels use odd IP multicast addresses and control channels use the next even multicast address. For example, data on 224.10.9.7 and control on 224.10.9.8.
 
 ## Aeron Over InfiniBand
 
