@@ -117,17 +117,17 @@ The channel setup sequence varies by unicast vs. multicast transmission media an
 
 * For unicast
     1. Receiver listens on a given unicast endpoint.
-    1. Sender sends a 0 length Data Frame (data length is 0) to the Receiver. And waits for Status Message to be sent back. If no response, the Sender then can retransmit the Data Frame until it gets a Status Message back.
+    1. Sender sends a 0 length Data Frame (data length is 0) to the Receiver. And waits for a Status Message to be sent back. If no response, the Sender then can retransmit the Data Frame until it gets a Status Message back.
     1. Receiver sees a 0 length Data Frame and sends unicast directly back to Sender with initial buffer status and receiver window.
     1. Sender sees a Status Message and can commence streaming data to receiver honoring receiver window.
-    1. __NOTES__: NAKs are always sent unicast back to Senders.
+    1. __NOTES__: NAKs and SMs are always sent unicast back to Senders.
 * For multicast, there is a channel for data and a channel for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Protocol-Specification#multicast-mode-of-operation) for how these channels map onto UDP multicast addresses.
-    1. Receiver listens on a given multicast endpoint for data and another for control.
-    1. Receiver periodically sends out Status Messages that include receiver windows per channel, and channel ID interest to control channel.
-    1. Sender listens on control channel. If it sees a Status Message, then checks there is a channel ID of interest that matches. If so, then Sender may send based on receiver window initial value.
-    1. To shorten the time to initial send, a Sender MAY send a single 0 length Data Frame to the data channel to elicit Status Messages from Receivers akin to the unicast case. If so, a Receiver can response by sending a single Status Message to the control channel immediately (if the Sender is not known already).
-    1. Receiver who sees Data Frames (0 length or not) will start to include Status Messages that include given session IDs for active sources to the control channel.
-    1. __NOTES__: NAKs and SMs are always sent to the control channel. Receivers may listen to the control channel and suppress NAK generation. But this is a receiver-by-receiver choice.
+    1. Receiver listens on a given multicast endpoint for data and MAY listen on another for control.
+    1. Receiver periodically sends out Status Messages that include receiver windows per channel, and channel ID interest to control channel as mentioned in [Status Messages](Protocol-Specification#status-messages).
+    1. Sender listens on control channel endpoint. If Sender sees a Status Message, then checks there is a channel ID of interest that matches. If so, then Sender may send based on receiver window initial value.
+    1. To shorten the time to initial send, a Sender MAY send a single 0 length Data Frame to the data channel to elicit Status Messages from Receivers akin to the unicast case. If so, a Receiver can respond by sending a single Status Message to the control channel immediately (if the Sender is not known already).
+    1. Receivers who see Data Frames (0 length or not) will start to include Status Messages that include given session IDs for active sources to the control channel.
+    1. __NOTES__: NAKs and SMs are always sent to the control channel. Receivers may listen to the control channel and suppress NAK generation. But this is a receiver-by-receiver choice. Senders never need to listen to the data channel.
 
 ### Data Frame
 
@@ -173,7 +173,7 @@ __NOTE__: Multiple sources sending redundant data is supported. Can be as simple
 
 __NOTE__: The R-bits for Term ID and Sequence Number fields are for expansion (currently) and also to adjust the field sizes to 31-bits for efficiency with Java. These bits are to be sent as 0 and will be ignored by current receivers.
 
-__NOTE__: 0 Length Data Frame headers are Data Frames with 0 data bytes. These are to be used for heartbeating as well as for initial channel setup.
+__NOTE__: 0 Length Data Frame headers are Data Frames with 0 data bytes. These are to be used for heartbeat messages as well as for initial channel setup.
 
 ### Data Recovery via Retransmit Request
 
@@ -278,7 +278,7 @@ On Aeron source connect, Aeron receivers send initial SMs to set initial window 
 * __Receiver Window__: (32) Reciever advertised window.
 * __Application Specific Feedback__: (Varies) Application feedback piggybacked with response. Not interpreted by Aeron.
 
-__NOTE__: For multicast operation, receivers periodically send Status Messages with Term ID set to 0 and High Contiguous Sequence Number to 0 to indicate a channel ID that it is interested in, but has no known senders.
+__NOTE__: For multicast operation, receivers periodically send Status Messages with Session ID and Term ID set to 0 and High Contiguous Sequence Number to 0 to indicate a channel ID that it is interested in, but has no known senders. These SMs stop once periodic SMs are being sent for known Session IDs as the channel ID is active by at least one source on the given data channel and control channel.
 
 __NOTE__: Congestion control needs to be prototyped and tried. The receiver may elect to implement congestion control and act like a TCP source would. This entails adjusting the window like a TCP source would to be TCP-friendly. Specifically, linear increase and multiplicative decrease. However, when an SM is sent is going to be adjustable and will require some tuning. It could be time based and periodic, and/or it could be event based (like sending one right after a loss), and/or could be flow rate based. Or it could be totally different. But the mechanism is to send out SMs as a means to tell a source what it can send. An advantage of this scheme is that the SMs could be sent out as monitoring info to other parties as well.
 
