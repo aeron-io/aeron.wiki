@@ -83,31 +83,28 @@ Aeron Frames begin with a header. The specifics of the header change based on op
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers | Flags |    Type       |        Frame Length           |
-    +-------+-+-+-+-+---------------+-------------------------------+
-    |                          Session ID                           |
-    +---------------------------------------------------------------+
-    |                          Channel ID                           |
-    +---------------------------------------------------------------+
+    |  Vers |         Flags         |             Type              |
+    +-------+-+-+-+-+-+-+-+-+-+-+-+-+-------------------------------+
+    |R|                       Frame Length                          |
+    +-------------------------------+-------------------------------+
     |                       Depends on Type                        ...
 
 ```
 
 * __Version__: (4) Current version is 0.
-* __Flags__: (4) Depend on Type.
-* __Type__: (8) Indicates the type of header and any format after Session ID.
-* __Frame Length__: (16 = max 64KB) Length of Frame. Including header.
-* __Session ID__: (32) Session ID.
-* __Channel ID__: (32) Channel ID.
+* __Flags__: (12) Depend on Type.
+* __Type__: (16) Indicates the type of header and any format after Session ID.
+* __Frame Length__: (31 = max 2147483648B) Length of Frame. Including header.
 
 ### Header Types
 
 |  Type | Value  | Description |
 |:------|:-------|:------------|
-| __HDR_TYPE_DATA__ | 0x00 | __Data__: Data Fragment. |
-| __HDR_TYPE_NAK__  | 0x01 | __NAK__: Request retransmission. |
-| __HDR_TYPE_SM__   | 0x02 | __Status Messages__: Feedback from receiver on window and buffer status. |
-| __HDR_TYPE_EXT__  | 0xFF | __Extension Header__: Used to extend more options as well as extensions (TBD) |
+| __HDR_TYPE_DATA__ | 0x0000 | __Data__: Data Fragment. |
+| __HDR_TYPE_NAK__  | 0x0001 | __NAK__: Request retransmission. |
+| __HDR_TYPE_SM__   | 0x0002 | __Status Messages__: Feedback from receiver on window and buffer status. |
+| __HDR_TYPE_ERR__  | 0x0003 | __Error__: Error. |
+| __HDR_TYPE_EXT__  | 0xFFFF | __Extension Header__: Used to extend more options as well as extensions (TBD) |
 
 ### Channel Setup
 
@@ -139,8 +136,10 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |S|E|Rsv| Type (=0x00)  |   Frame Length (=data + 20)   |
-    +-------+-+-+-+-+---------------+-------------------------------+
+    |  Vers |S|E|     Flags         |             Type (=0x00)      |
+    +-------+-+-+-+-+-+-+-+-+-+-+-+-+-------------------------------+
+    |R|                    Frame Length (=data + 24)                |
+    +---------------------------------------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
     |                          Channel ID                           |
@@ -156,12 +155,11 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
 ```
 
 * __Version__: (4) Current version is 0.
-* __Flags__: (4) Depend on Type.
+* __Flags__: (12) Depend on Type.
      * __(S)tart Message__: Fragment starts an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
-     * __(Rsv)Reserved__: Reserved flags.
-* __Type__: (8) __HDR_TYPE_DATA__
-* __Frame Length__: (16) Value is length of data + 20.
+* __Type__: (16) __HDR_TYPE_DATA__
+* __Frame Length__: (32) Value is length of data + 24.
 * __Session ID__: (32) Session ID.
 * __Channel ID__: (32) Channel that message is for.
 * __Term ID__: (31) Term that message is for within the Channel.
@@ -193,8 +191,10 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers | Num   | Type (=0x02)  |       Frame Length (varies)   |
-    +-------+-+-+-+-+---------------+-------------------------------+
+    |  Vers |  Num  |    Flags      |             Type (=0x01)      |
+    +-------+-+-+-+-+-+-+-+-+-+-+-+-+-------------------------------+
+    |R|                    Frame Length (varies)                    |
+    +---------------------------------------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
     |                          Channel ID                           |
@@ -222,8 +222,9 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
 
 * __Version__: (4) Current version is 0.
 * __Num NAKs__: (4) Number of NAK ranges in Frame. Max 16.
-* __Type__: (8) __HDR_TYPE_NAK__
-* __Frame Length__: (16) Varies by Num NAKs.
+* __Flags__: (8) Reserved.
+* __Type__: (16) __HDR_TYPE_NAK__
+* __Frame Length__: (32) Varies by Num NAKs.
 * __Session ID__: (32) Session for retransmissions.
 * __Channel ID__: (32) Channel for retransmissions.
 * __Start/End Term ID__: (31) Term ID for the Term to request retransmission for.
@@ -249,8 +250,10 @@ On Aeron source connect, Aeron receivers send initial SMs to set initial window 
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |  Res  | Type (=0x02)  |   Frame Length (=24 + data)   |
-    +-------+-+-+-+-+---------------+-------------------------------+
+    |  Vers |         Flags         |             Type (=0x02)      |
+    +-------+-+-+-+-+-+-+-+-+-+-+-+-+-------------------------------+
+    |R|                 Frame Length (=28 + data)                   |
+    +---------------------------------------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
     |                          Channel ID                           |
@@ -268,9 +271,9 @@ On Aeron source connect, Aeron receivers send initial SMs to set initial window 
 ```
 
 * __Version__: (4) Current version is 0.
-* __Flags__: (4) Reserved.
-* __Type__: (8) __HDR_TYPE_SM__
-* __Frame Length__: (16) Value is 24 + length of application specific data
+* __Flags__: (12) Reserved.
+* __Type__: (16) __HDR_TYPE_SM__
+* __Frame Length__: (32) Value is 28 + length of application specific data
 * __Session ID__: (32) Session for response.
 * __Channel ID__: (32) Channel for response.
 * __Term ID__: (31) Term that SM pertains to.
@@ -287,6 +290,41 @@ __Multipath TCP Congestion Control__: http://tools.ietf.org/html/rfc6356
 
 __WARNING__: Applications may piggyback feedback to sources on SMs for application rate controls or other means. This data is unreliable. It will not be retransmitted if lost.
 
+### Error Header
+
+Aeron uses a generic error handling method similar to ICMP errors like Destination Unreachable, etc. The first set of bytes from the offending frame is included in the error message.
+
+```
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |  Vers | Flags |   Error Code  |          Type (=0x03)         |
+    +-------+-+-+-+-+-+-+-+-+-+-+-+-+-------------------------------+
+    |R|                 Frame Length (varies)                       |
+    +---------------------------------------------------------------+
+    |R|             Frame Length of Offending Header (varies)       | 
+    +---------------------------------------------------------------+
+    |                      Offending Header                        ...
+    +---------------------------------------------------------------+
+   ...                                                              |
+    +---------------------------------------------------------------+
+    |                         Error String                         ...
+    +---------------------------------------------------------------+
+   ...                                                              |
+    +---------------------------------------------------------------+
+
+```
+
+* __Version__: (4) Current version is 0.
+* __Flags__: (4) Reserved.
+* __Error Code__: (8) Type of Error. May be specific to the Offending Header contents.
+* __Type__: (16) __HDR_TYPE_ERR__
+* __Frame Length__: (32) Value varies based on length of Offending Header, length of Error String, and length of Error Header itself.
+* __Frame Length of Offending Header__: (32) Length of the Offending Header
+* __Offending Header__: (Varies) Frame Header that generated error. Does not include any Data.
+* __Error String__: (Optional, Varies) Human reabable string for error. Length determined by Frame
+Length - Frame Length of Offending Header - Error Header length.
+
 ### Lifetime & Heartbeats
 
 Sessions must be reclaimed after a period of inactivity. Heartbeats are Frames sent with no data, but a previous sequence number. They keep the session alive, but do not contain new data and can leverage the existing duplicate detection logic as they use old sequence numbers.
@@ -295,10 +333,10 @@ Sessions must be reclaimed after a period of inactivity. Heartbeats are Frames s
 
 ### Network Utilization
 
-Assume ignoring Ethernet. IP = 20 bytes, UDP = 8 bytes, Aeron = 20 bytes (Data Frame)
+Assume ignoring Ethernet. IP = 20 bytes, UDP = 8 bytes, Aeron = 24 bytes (Data Frame)
 
-* Payload of 256 bytes + 48 bytes overhead = 84.2% efficiency
-* Payload of 1024 bytes + 48 bytes overhead = 95.5% efficiency
+* Payload of 256 bytes + 52 bytes overhead = 83.1% efficiency
+* Payload of 1024 bytes + 52 bytes overhead = 95.2% efficiency
 
 ### Epochs
 
