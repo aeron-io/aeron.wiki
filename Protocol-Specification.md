@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-04-01: Reworked general header layout to expand frame length to 32-bits on a 32-bit word boundary.
 - 2014-03-31: Reworked Channel Setup (replacing Channel Announcement). Renamed FCRs to Status Messages.
 - 2014-03-18: Reworked Connection Management
 - 2014-03-17: Rename mediadriver to Media Driver, so formatting is consistent.
