@@ -131,23 +131,23 @@ The channel setup sequence varies by unicast vs. multicast transmission media an
 
 Aeron uses the Data Header to hold all data. The data may represent a single APDU or a fragment.
 
-Fragmentation & reassembly information is carried in each fragment via the S & E flags and the sequence number. The sequence number is the offset of the fragment in the Term (and Channel). The S bit indicates this fragment starts an application APDU (or Message). The E bit indicates this fragment ends an APDU. For a self-contained APDU, the S and E bits will always be set together.
+Fragmentation & reassembly information is carried in each fragment via the B & E flags and the sequence number. The sequence number is the offset of the fragment in the Term (and Channel). The B bit indicates this fragment begins an application APDU (or Message). The E bit indicates this fragment ends an APDU. For a self-contained APDU, the B and E bits will always be set together.
 
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |S|E|     Flags         |             Type (=0x00)      |
+    |  Vers |B|E|     Flags         |             Type (=0x00)      |
     +-------+-+-+-+-+-+-+-+-+-+-+-+-+-------------------------------+
     |R|                    Frame Length (=data + 24)                |
+    +---------------------------------------------------------------+
+    |R|                      Sequence Number                        |
     +---------------------------------------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
     |                          Channel ID                           |
     +---------------------------------------------------------------+
     |R|                          Term ID                            |
-    +---------------------------------------------------------------+
-    |R|                      Sequence Number                        |
     +---------------------------------------------------------------+
     |                             Data                             ...
    ...                                                              |
@@ -157,14 +157,14 @@ Fragmentation & reassembly information is carried in each fragment via the S & E
 
 * __Version__: (4) Current version is 0.
 * __Flags__: (12) Depend on Type.
-     * __(S)tart Message__: Fragment starts an APDU.
+     * __(B)egin Message__: Fragment begins an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
 * __Type__: (16) __HDR_TYPE_DATA__
 * __Frame Length__: (32) Value is length of data + 24.
+* __Sequence Number__: (31) Sequence number of first byte of the frame header within the Term.
 * __Session ID__: (32) Session ID.
 * __Channel ID__: (32) Channel that message is for.
 * __Term ID__: (31) Term that message is for within the Channel.
-* __Sequence Number__: (31) Sequence number of first byte of Data within the Term.
 * __Data__: (varies) Data Fragment or entire APDU.
 * __(R)eserved__: (1) Sequence Number and Term ID both have 1 reserved bit. These are currently unused.
 
