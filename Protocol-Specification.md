@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-04-02: Changed Data Header layout to move sequence number field right after frame length. Changed S bit to B bit and reworded sequence number definition.
 - 2014-04-01: Reworked general header layout to expand frame length to 32-bits on a 32-bit word boundary. Added Error Header.
 - 2014-03-31: Reworked Channel Setup (replacing Channel Announcement). Renamed FCRs to Status Messages.
 - 2014-03-18: Reworked Connection Management
