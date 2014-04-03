@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-04-03: Expanded version field to 8 bits.
 - 2014-04-02: Changed Data Header layout to move sequence number field right after frame length. Changed S bit to B bit and reworded sequence number definition.
 - 2014-04-01: Reworked general header layout to expand frame length to 32-bits on a 32-bit word boundary. Added Error Header.
 - 2014-03-31: Reworked Channel Setup (replacing Channel Announcement). Renamed FCRs to Status Messages.
@@ -85,16 +86,16 @@ Aeron Frames begin with a header. The specifics of the header change based on op
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |         Flags         |             Type              |
-    +-------+-+-+-+-+-+-+-+-+-+-+-+-+-------------------------------+
+    |    Version    |     Flags     |             Type              |
+    +---------------+---------------+-------------------------------+
     |R|                       Frame Length                          |
-    +-------------------------------+-------------------------------+
+    +---------------------------------------------------------------+
     |                       Depends on Type                        ...
 
 ```
 
-* __Version__: (4) Current version is 0.
-* __Flags__: (12) Depend on Type.
+* __Version__: (8) Current version is 0.
+* __Flags__: (8) Depend on Type.
 * __Type__: (16) Indicates the type of header and any format after Session ID.
 * __Frame Length__: (31 = max 2147483648B) Length of Frame. Including header.
 
@@ -138,8 +139,8 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |B|E|     Flags         |             Type (=0x00)      |
-    +-------+-+-+-+-+-+-+-+-+-+-+-+-+-------------------------------+
+    |    Version    |B|E|   Flags   |        Type (=0x00)           |
+    +---------------+-+-+-----------+-------------------------------+
     |R|                    Frame Length (=data + 24)                |
     +---------------------------------------------------------------+
     |R|                      Sequence Number                        |
@@ -156,8 +157,8 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
 
 ```
 
-* __Version__: (4) Current version is 0.
-* __Flags__: (12) Depend on Type.
+* __Version__: (8) Current version is 0.
+* __Flags__: (8) Depend on Type.
      * __(B)egin Message__: Fragment begins an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
 * __Type__: (16) __HDR_TYPE_DATA__
@@ -193,8 +194,8 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |  Num  |    Flags      |             Type (=0x01)      |
-    +-------+-+-+-+-+-+-+-+-+-+-+-+-+-------------------------------+
+    |   Version     |  Num  | Flags |          Type (=0x01)         |
+    +---------------+-------+-------+-------------------------------+
     |R|                    Frame Length (varies)                    |
     +---------------------------------------------------------------+
     |                          Session ID                           |
@@ -222,9 +223,9 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
 
 ```
 
-* __Version__: (4) Current version is 0.
+* __Version__: (8) Current version is 0.
 * __Num NAKs__: (4) Number of NAK ranges in Frame. Max 16.
-* __Flags__: (8) Reserved.
+* __Flags__: (4) Reserved.
 * __Type__: (16) __HDR_TYPE_NAK__
 * __Frame Length__: (32) Varies by Num NAKs.
 * __Session ID__: (32) Session for retransmissions.
@@ -252,8 +253,8 @@ On Aeron source connect, Aeron receivers send initial SMs to set initial window 
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers |         Flags         |             Type (=0x02)      |
-    +-------+-+-+-+-+-+-+-+-+-+-+-+-+-------------------------------+
+    |   Version     |     Flags     |          Type (=0x02)         |
+    +---------------+---------------+-------------------------------+
     |R|                 Frame Length (=28 + data)                   |
     +---------------------------------------------------------------+
     |                          Session ID                           |
@@ -272,8 +273,8 @@ On Aeron source connect, Aeron receivers send initial SMs to set initial window 
 
 ```
 
-* __Version__: (4) Current version is 0.
-* __Flags__: (12) Reserved.
+* __Version__: (8) Current version is 0.
+* __Flags__: (8) Reserved.
 * __Type__: (16) __HDR_TYPE_SM__
 * __Frame Length__: (32) Value is 28 + length of application specific data
 * __Session ID__: (32) Session for response.
@@ -300,8 +301,8 @@ Aeron uses a generic error handling method similar to ICMP errors like Destinati
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |  Vers | Flags |   Error Code  |          Type (=0x03)         |
-    +-------+-+-+-+-+-+-+-+-+-+-+-+-+-------------------------------+
+    |   Version     |   Error Code  |         Type (=0x03)          |
+    +---------------+---------------+-------------------------------+
     |R|                 Frame Length (varies)                       |
     +---------------------------------------------------------------+
     |R|             Frame Length of Offending Header (varies)       | 
@@ -317,8 +318,7 @@ Aeron uses a generic error handling method similar to ICMP errors like Destinati
 
 ```
 
-* __Version__: (4) Current version is 0.
-* __Flags__: (4) Reserved.
+* __Version__: (8) Current version is 0.
 * __Error Code__: (8) Type of Error. May be specific to the Offending Header contents.
 * __Type__: (16) __HDR_TYPE_ERR__
 * __Frame Length__: (32) Value varies based on length of Offending Header, length of Error String, and length of Error Header itself.
