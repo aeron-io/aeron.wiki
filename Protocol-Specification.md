@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-05-13: Rename Sequence Number to Term Offset. Change Header Type to avoid 0x0000.
 - 2014-04-03: Expanded version field to 8 bits.
 - 2014-04-02: Changed Data Header layout to move sequence number field right after frame length. Changed S bit to B bit and reworded sequence number definition.
 - 2014-04-01: Reworked general header layout to expand frame length to 32-bits on a 32-bit word boundary. Added Error Header.
@@ -47,7 +48,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 * __Channel ID__: A unique identifier for a Channel. A value of 0 is reserved for session oriented operations.
 * __Term__: A period of time within a Channel. Each Term is associated with a Media Driver send and receive buffer.
 * __Term ID__: A unique identifier for a Term within a Channel. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value.
-* __Sequence Number__: Identifier of a single byte within the Term. Always start at 0. This is the number of the byte within a given term.
+* __Term Offset__: Identifier of a single byte within the Term. Always start at 0. This is the number of the byte within a given term starting from the beginning.
 * __Frame__: The unit of data for Aeron. Measured in bytes. The transmission media may include multiple Frames into a single packet of data for batching.
 * __Message__ (aka __APDU__): The unit of data for the application. APDU means APplication Data Unit. A single Message may be fragmented over multiple Frames. Alternatively, a single Message may fit into a single Frame. A message, all of its fragments, must fit into a single Term.
 * __Fragment__: The unit of data for a fragmented Message that fits into a single Frame.
@@ -101,10 +102,10 @@ Aeron Frames begin with a header. The specifics of the header change based on op
 
 |  Type | Value  | Description |
 |:------|:-------|:------------|
-| __HDR_TYPE_DATA__ | 0x0000 | __Data__: Data Fragment. |
-| __HDR_TYPE_NAK__  | 0x0001 | __NAK__: Request retransmission. |
-| __HDR_TYPE_SM__   | 0x0002 | __Status Messages__: Feedback from receiver on window and buffer status. |
-| __HDR_TYPE_ERR__  | 0x0003 | __Error__: Error. |
+| __HDR_TYPE_DATA__ | 0x0001 | __Data__: Data Fragment. |
+| __HDR_TYPE_NAK__  | 0x0002 | __NAK__: Request retransmission. |
+| __HDR_TYPE_SM__   | 0x0003 | __Status Messages__: Feedback from receiver on window and buffer status. |
+| __HDR_TYPE_ERR__  | 0x0004 | __Error__: Error. |
 | __HDR_TYPE_EXT__  | 0xFFFF | __Extension Header__: Used to extend more options as well as extensions (TBD) |
 
 ### Channel Setup
@@ -137,11 +138,11 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |    Version    |B|E|   Flags   |        Type (=0x00)           |
+    |    Version    |B|E|   Flags   |        Type (=0x01)           |
     +---------------+-+-+-----------+-------------------------------+
     |R|                    Frame Length (=data + 24)                |
     +---------------------------------------------------------------+
-    |R|                      Sequence Number                        |
+    |R|                        Term Offset                          |
     +---------------------------------------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
@@ -161,14 +162,14 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
      * __(E)nd Message__: Fragment ends an APDU.
 * __Type__: (16) __HDR_TYPE_DATA__
 * __Frame Length__: (32) Value is length of data + 24.
-* __Sequence Number__: (31) Sequence number of first byte of the frame header within the Term.
+* __Term Offset__: (31) Offset of the first byte of the frame header within the Term.
 * __Session ID__: (32) Session ID.
 * __Channel ID__: (32) Channel that message is for.
 * __Term ID__: (31) Term that message is for within the Channel.
 * __Data__: (varies) Data Fragment or entire APDU.
 * __(R)eserved__: (1) Sequence Number and Term ID both have 1 reserved bit. These are currently unused.
 
-__NOTE__: Multiple sources sending redundant data is supported. Can be as simple as having each use the same Session ID, Channel ID, Term ID, and sequence number. Then normal duplicate elimination works. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used for providing multipath support. This means that applications need to be able to set Session ID, Channel ID, Term ID, and sequence number on each send call.
+__NOTE__: Multiple sources sending redundant data is supported. Can be as simple as having each use the same Session ID, Channel ID, Term ID, and term offset. Then normal duplicate elimination works. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used for providing multipath support. This means that applications need to be able to set Session ID, Channel ID, Term ID, and term offset on each send call.
 
 __NOTE__: The R-bits for Term ID and Sequence Number fields are for expansion (currently) and also to adjust the field sizes to 31-bits for efficiency with Java. These bits are to be sent as 0 and will be ignored by current receivers.
 
@@ -180,11 +181,11 @@ Data recovery in Aeron is negative acknowledgement (NAK) based. It is the receiv
 
 __NOTE__: For background on NAK processing dynamics, please see [IETF RFC 5401 - Multicast Negative-Acknowledgment (NACK) Building Blocks](http://tools.ietf.org/html/rfc5401). Aeron will adopt and adapt many of these aspects going forward.
 
-When an Aeron receiver sees missing sequence numbers, it can send a retransmit request (NAK) to the source. The source will send the Frame again. Retransmissions will be rate controlled, however.
+When an Aeron receiver sees missing data, it can send a retransmit request (NAK) to the source. The source will send the Frame again. Retransmissions will be rate controlled, however.
 
 Aeron sources may ignore NAKs for a particular sequence number for a time after sending retransmissions.
 
-The NAK Frame can carry multiple ranges of lost sequence numbers. These are expressed as a start and end term and sequence number. An Aeron source will know how many Frames to retransmit based on these ranges and MUST preserve the Frame boundaries when sending retransmits. But batching may occur by the transmission media.
+The NAK Frame can carry multiple ranges of lost term offsets. These are expressed as a start and end term and term offset. An Aeron source will know how many Frames to retransmit based on these ranges and MUST preserve the Frame boundaries when sending retransmits. But batching may occur by the transmission media.
 
 Aeron receivers may not request more than 16 sequence number ranges at any one time. This effectively does limit the amount of requested data frames by an individual receiver. Aeron sources may, and most likely will rate control retransmissions. Either on a per Term or Session basis.
 
@@ -192,7 +193,7 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |   Version     |  Num  | Flags |          Type (=0x01)         |
+    |   Version     |  Num  | Flags |          Type (=0x02)         |
     +---------------+-------+-------+-------------------------------+
     |R|                    Frame Length (varies)                    |
     +---------------------------------------------------------------+
@@ -202,21 +203,21 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
     +---------------------------------------------------------------+
     |R|                      Start Term ID [0]                      |
     +---------------------------------------------------------------+
-    |R|                  Start Sequence Number [0]                  |
+    |R|                    Start Term Offset [0]                    |
     +---------------------------------------------------------------+
     |R|                       End Term ID [0]                       |
     +---------------------------------------------------------------+
-    |R|                   End Sequence Number [0]                   |
+    |R|                     End Term Offset [0]                     |
     +---------------------------------------------------------------+
                                    ...
     +---------------------------------------------------------------+
     |R|                    Start Term ID [Num-1]                    |
     +---------------------------------------------------------------+
-    |R|                Start Sequence Number [Num-1]                |
+    |R|                  Start Term Offset [Num-1]                  |
     +---------------------------------------------------------------+
     |R|                     End Term ID [Num-1]                     |
     +---------------------------------------------------------------+
-    |R|                 End Sequence Number [Num-1]                 |
+    |R|                   End Term Offset [Num-1]                   |
     +---------------------------------------------------------------+
 
 ```
@@ -229,7 +230,7 @@ Aeron receivers may not request more than 16 sequence number ranges at any one t
 * __Session ID__: (32) Session for retransmissions.
 * __Channel ID__: (32) Channel for retransmissions.
 * __Start/End Term ID__: (31) Term ID for the Term to request retransmission for.
-* __Start/End Sequence Number__: (31) Ranges of lost sequence numbers.
+* __Start/End Term Offset__: (31) Ranges of lost data.
 
 ### Status Messages
 
@@ -251,7 +252,7 @@ On Aeron source connect, Aeron receivers send initial SMs to set initial window 
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |   Version     |     Flags     |          Type (=0x02)         |
+    |   Version     |     Flags     |          Type (=0x03)         |
     +---------------+---------------+-------------------------------+
     |R|                 Frame Length (=28 + data)                   |
     +---------------------------------------------------------------+
@@ -261,7 +262,7 @@ On Aeron source connect, Aeron receivers send initial SMs to set initial window 
     +---------------------------------------------------------------+
     |R|                          Term ID                            |
     +---------------------------------------------------------------+
-    |R|              High Contiguous Sequence Number                |
+    |R|                High Contiguous Term Offset                  |
     +---------------------------------------------------------------+
     |                        Receiver Window                        |
     +---------------------------------------------------------------+
@@ -278,7 +279,7 @@ On Aeron source connect, Aeron receivers send initial SMs to set initial window 
 * __Session ID__: (32) Session for response.
 * __Channel ID__: (32) Channel for response.
 * __Term ID__: (31) Term that SM pertains to.
-* __Sequence Number__: (31) Sequence number of last byte of contiguous data received.
+* __Term Offset__: (31) Term Offset of last byte of contiguous data received.
 * __Receiver Window__: (32) Reciever advertised window.
 * __Application Specific Feedback__: (Varies) Application feedback piggybacked with response. Not interpreted by Aeron.
 
@@ -299,7 +300,7 @@ Aeron uses a generic error handling method similar to ICMP errors like Destinati
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |   Version     |   Error Code  |         Type (=0x03)          |
+    |   Version     |   Error Code  |         Type (=0x04)          |
     +---------------+---------------+-------------------------------+
     |R|                 Frame Length (varies)                       |
     +---------------------------------------------------------------+
@@ -340,7 +341,7 @@ Assume ignoring Ethernet. IP = 20 bytes, UDP = 8 bytes, Aeron = 24 bytes (Data F
 
 ### Epochs
 
-31-bit unsigned (32-bit signed) Sequence Number space exhausts every 2 seconds at 1 GBps (8 Gbps) when at a constant rate. Thus Term IDs tick every 2 seconds. With that rate, 31-bit unsigned (32-bit signed) Term ID space is exhausted at the rate of 2386092.9 hours or 272 years.
+31-bit unsigned (32-bit signed) data space exhausts every 2 seconds at 1 GBps (8 Gbps) when at a constant rate. Thus Term IDs tick every 2 seconds. With that rate, 31-bit unsigned (32-bit signed) Term ID space is exhausted at the rate of 2386092.9 hours or 272 years.
 
 ## Aeron Over UDP
 
