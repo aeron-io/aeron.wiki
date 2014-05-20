@@ -138,7 +138,7 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |    Version    |B|E|   Flags   |        Type (=0x01)           |
+    |    Version    |B|E|R|  Flags  |        Type (=0x01)           |
     +---------------+-+-+-----------+-------------------------------+
     |R|                    Frame Length (=data + 24)                |
     +---------------------------------------------------------------+
@@ -160,6 +160,7 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
 * __Flags__: (8) Depend on Type.
      * __(B)egin Message__: Fragment begins an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
+     * __(R)etransmit__: Frame is a retransmit.
 * __Type__: (16) __HDR_TYPE_DATA__
 * __Frame Length__: (32) Value is length of data + 24.
 * __Term Offset__: (31) Offset of the first byte of the frame header within the Term.
