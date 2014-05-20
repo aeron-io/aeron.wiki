@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-05-20: Added (R)etransmit Flag to Data Frame.
 - 2014-05-13: Rename Sequence Number to Term Offset. Change Header Type to avoid 0x0000.
 - 2014-04-03: Expanded version field to 8 bits.
 - 2014-04-02: Changed Data Header layout to move sequence number field right after frame length. Changed S bit to B bit and reworded sequence number definition.
