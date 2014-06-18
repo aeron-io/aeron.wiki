@@ -18,6 +18,7 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## ChangeLog
 
+- 2014-06-17: Refactored NAK Headers.
 - 2014-05-20: Added (R)etransmit Flag to Data Frame.
 - 2014-05-13: Rename Sequence Number to Term Offset. Change Header Type to avoid 0x0000.
 - 2014-04-03: Expanded version field to 8 bits.
@@ -183,56 +184,39 @@ Data recovery in Aeron is negative acknowledgement (NAK) based. It is the receiv
 
 __NOTE__: For background on NAK processing dynamics, please see [IETF RFC 5401 - Multicast Negative-Acknowledgment (NACK) Building Blocks](http://tools.ietf.org/html/rfc5401). Aeron will adopt and adapt many of these aspects going forward.
 
-When an Aeron receiver sees missing data, it can send a retransmit request (NAK) to the source. The source will send the Frame again. Retransmissions will be rate controlled, however.
+When an Aeron receiver sees missing data, it can send a retransmit request (NAK) to the source. The source will send the Frame again. Retransmissions may be rate controlled, however.
 
-Aeron sources may ignore NAKs for a particular sequence number for a time after sending retransmissions.
-
-The NAK Frame can carry multiple ranges of lost term offsets. These are expressed as a start and end term and term offset. An Aeron source will know how many Frames to retransmit based on these ranges and MUST preserve the Frame boundaries when sending retransmits. But batching may occur by the transmission media.
-
-Aeron receivers may not request more than 16 sequence number ranges at any one time. This effectively does limit the amount of requested data frames by an individual receiver. Aeron sources may, and most likely will rate control retransmissions. Either on a per Term or Session basis.
+Aeron sources should ignore NAKs for a particular sequence number for a time after sending retransmissions.
 
 ```
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |   Version     |  Num  | Flags |          Type (=0x02)         |
-    +---------------+-------+-------+-------------------------------+
+    |   Version     |     Flags     |          Type (=0x02)         |
+    +---------------+---------------+-------------------------------+
     |R|                    Frame Length (varies)                    |
     +---------------------------------------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
     |                          Channel ID                           |
     +---------------------------------------------------------------+
-    |R|                      Start Term ID [0]                      |
+    |R|                          Term ID                            |
     +---------------------------------------------------------------+
-    |R|                    Start Term Offset [0]                    |
+    |R|                        Term Offset                          |
     +---------------------------------------------------------------+
-    |R|                       End Term ID [0]                       |
+    |                            Length                             |
     +---------------------------------------------------------------+
-    |R|                     End Term Offset [0]                     |
-    +---------------------------------------------------------------+
-                                   ...
-    +---------------------------------------------------------------+
-    |R|                    Start Term ID [Num-1]                    |
-    +---------------------------------------------------------------+
-    |R|                  Start Term Offset [Num-1]                  |
-    +---------------------------------------------------------------+
-    |R|                     End Term ID [Num-1]                     |
-    +---------------------------------------------------------------+
-    |R|                   End Term Offset [Num-1]                   |
-    +---------------------------------------------------------------+
-
 ```
 
 * __Version__: (8) Current version is 0.
-* __Num NAKs__: (4) Number of NAK ranges in Frame. Max 16.
-* __Flags__: (4) Reserved.
+* __Flags__: (8) Reserved.
 * __Type__: (16) __HDR_TYPE_NAK__
-* __Frame Length__: (32) Varies by Num NAKs.
+* __Frame Length__: (32) Value is 28.
 * __Session ID__: (32) Session for retransmissions.
 * __Channel ID__: (32) Channel for retransmissions.
-* __Start/End Term ID__: (31) Term ID for the Term to request retransmission for.
-* __Start/End Term Offset__: (31) Ranges of lost data.
+* __Term ID__: (31) Term ID for the Term to request retransmission for.
+* __Term Offset__: (31) Term Offset being requested.
+* __Length__: (32) Length of data being requested.
 
 ### Status Messages
 
