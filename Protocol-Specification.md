@@ -35,10 +35,10 @@ Aeron allows per channel flow control and QoS via receiver control. Receivers pr
 
 ## Terminology
 
-* __Producer__: This is the client application which emits messages.
-* __Sender__: The media driver which transmits the messages produced by the Producer.
-* __Receiver__: The media driver in charge of message receipt. These messages are passed onto Consumers.
-* __Consumer__: The client application which is passed messages by a receiver.
+* __Publisher__: This is the client application which emits messages.
+* __Sender__: The media driver which transmits the messages produced by the Publisher.
+* __Receiver__: The media driver in charge of message receipt. These messages are passed onto Subscribers.
+* __Subscriber__: The client application which is passed messages by a receiver.
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, shared memory, etc.
 * __Media Driver__: Driver for read/writing to/from transmission media for Aeron.
 * __Session__: A unique invocation of Aeron that identifies a source and all receivers.
