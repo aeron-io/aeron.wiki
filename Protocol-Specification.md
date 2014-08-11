@@ -90,8 +90,8 @@ Aeron Frames begin with a header. The specifics of the header change based on op
 
 ### Header Types
 
-|  Type | Value  | Description |
-|:------|:-------|:------------|
+|  Type             | Value  | Description |
+|:------------------|:-------|:------------|
 | Reserved          | 0x0000 | __Reserved__: Reserved. |
 | __HDR_TYPE_DATA__ | 0x0001 | __Data__: Data Fragment. |
 | __HDR_TYPE_NAK__  | 0x0002 | __NAK__: Request retransmission. |
