@@ -1,7 +1,7 @@
 ## Introduction
 
 Aeron tries to address the following:
-* high performance, low latency communication for unicast and multicast
+* high-throughput and low-latency communication for unicast and multicast
 * reliable multicast operation for modest receiver set size (< 100 receivers)
 * multiple transmission media support (UDP, InfiniBand, Shared Memory, etc.)
 * multiple streams that can provide different QoS
@@ -18,9 +18,9 @@ Aeron is influenced by several other modern protocols. Such as, but not limited 
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, shared memory, etc.
 * __Media Driver__: Driver for read/writing to/from transmission media for Aeron.
-* __Publication__: This is the client application which emits messages.
-* __Drive Publication__: The media driver which transmits the messages produced by the client Publication application.
-* __Subscription__: The client application which is receiving messages.
+* __Publisher__: This is the client application which emits messages.
+* __Sender__: The media driver which transmits the messages produced by the client publisher.
+* __Receiver__: The client application which is receiving messages.
 * __Driver Subscription__: The media driver in charge of message receipt. These messages are passed on to client Subscription applications.
 * __Session__: A unique invocation of Aeron that identifies a single Publication and all Subscriptions for that Publication.
 * __Session ID__: A unique identifier for a Session.
@@ -106,20 +106,20 @@ Data flow in Aeron is uni-directional. Bi-directional communication is accomplis
 The stream setup sequence varies by unicast vs. multicast transmission media and is intimately tied to [Status Messages](Protocol-Specification#status-messages).
 
 * For unicast
-    1. Subscription listens on a given unicast channel.
-    1. Publication sends a 0 length Data Frame (data length is 0) to the Subscription. And waits for a Status Message to be sent back. If no response, the Publication then can retransmit the Data Frame until it gets a Status Message back.
-    1. Subscription sees a 0 length Data Frame and sends unicast directly back to Publication with initial buffer status and reception window.
-    1. Publication sees a Status Message and can commence streaming data and honoring reception window.
+    1. Receiver listens on a given unicast channel.
+    1. Sender sends a 0 length Data Frame (data length is 0) to the Receiver. And waits for a Status Message to be sent back. If no response, the Sender then can retransmit the Data Frame until it gets a Status Message back.
+    1. Receiver sees a 0 length Data Frame and sends unicast directly back to Sender with initial buffer status and reception window.
+    1. Sender sees a Status Message and can commence streaming data and honouring reception window.
     1. __NOTES__: NAKs and SMs are always sent unicast back to Publications.
 * For multicast, there is an endpoint for data and an endpoint for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Protocol-Specification#multicast-mode-of-operation) for how these endpoints map onto UDP multicast addresses.
-    1. Subscriptions listen on a given multicast endpoint for data and MAY listen on another for control.
-    1. Publication listens on a given multicast endpoint for control and sends periodic 0 length Data Frame or real Data Frames to the data endpoint. A Publication may not send real Data Frames until it knows of at least one Subscription for the Stream ID via a Status Message.
-    1. Subscriptions that see Data Frames, 0 length or not, for Stream IDs of interest to it, send back Status Messages on the control endpoint and start receiving data.
+    1. Receivers listen on a given multicast endpoint for data and MAY listen on another for control.
+    1. Senders listens on a given multicast endpoint for control and sends periodic 0 length Data Frame or real Data Frames to the data endpoint. A Publication may not send real Data Frames until it knows of at least one Subscription for the Stream ID via a Status Message.
+    1. Receivers that see Data Frames, 0 length or not, for Stream IDs of interest to it, send back Status Messages on the control endpoint and start receiving data.
     1. __NOTES__:
         1. Multicast setup is in general the same as unicast setup aside from also supporting joining existing data streams.
         1. NAKs and SMs are always sent to the control endpoint.
-        1. Subscriptions may listen to the control frames and suppress NAK generation. But this is an implementation choice.
-        1. Publications never need to listen to the data endpoint.
+        1. Receivers may listen to the control frames and suppress NAK generation. But this is an implementation choice.
+        1. Senders never need to listen to the data endpoint.
 
 ### Data Frame
 
@@ -163,7 +163,7 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
 * __Term ID__: (32) Term that message is for within the Stream.
 * __Data__: (varies) Data Fragment or entire APDU.
 
-__NOTE__: Multiple sources sending redundant data is supported. Can be as simple as having each use the same Session ID, Stream ID, Term ID, and term offset. Then normal duplicate elimination works. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used for providing multipath support. This means that applications need to be able to set Session ID, Stream ID, Term ID, and send consistently the same term offset and data length.
+__NOTE__: Multiple Senders sending redundant data is supported. Can be as simple as having each use the same Session ID, Stream ID, Term ID, and term offset. Then normal duplicate elimination works. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used for providing multipath support. This means that applications need to be able to set Session ID, Stream ID, Term ID, and send consistently the same term offset and data length.
 
 __NOTE__: The R-bit for Term Offset is to capture the effect that Term Offset must be a positive integer on languages not supporting unsigned 32-bit values naturally (such as Java) without resorting to 64-bit signed values.
 
@@ -181,9 +181,9 @@ __NOTE__: For background on NAK processing dynamics, please see [IETF RFC 5401 -
 
 Aeron places very little requirements on NAK processing, but the following are general guidelines for how Aeron publications and subscriptions implementations should behave.
 
-1. When a Subscription notices missing data, it MUST send a NAK to the publication immediately (in the case of unicast) or after some delay (in the case of multicast).
-1. When a Publication receives a NAK, it MUST send the indicated Data Frame again immediately if possible. Retransmissions MAY be rate controlled based on the implementation.
-1. Publications MUST ignore NAKs for a particular Data Frame for a time after sending a retransmission.
+1. When a Receiver notices missing data, it MUST send a NAK to the publication immediately (in the case of unicast) or after some delay (in the case of multicast).
+1. When a Sender receives a NAK, it MUST send the indicated Data Frame again immediately if possible. Retransmissions MAY be rate controlled based on the implementation.
+1. Senders MUST ignore NAKs for a particular Data Frame for a time after sending a retransmission.
 
 ```
      0                   1                   2                   3
@@ -229,7 +229,7 @@ For more information on flow control, please see [here](Flow-Control).
 
 Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of bytes that a subscription is willing to immediately receive. A value of 0 means no data. A value of 1000 means 1000 bytes. This number does _NOT_ count any retransmissions. This window is essentially the same flow control window used in TCP and can be managed in a similar manner.
 
-On Aeron stream setup, subscriptions send initial SMs to set initial window size. A suggested initial window size is limited to no more than 1/4th the Term size in bytes. Enough that fits into a single Data Frame. A media driver _MAY_ be configured to set the initial window to 0 to prevent a publication from sending immediately.
+On Aeron stream setup, Receivers send initial SMs to set initial window size. A suggested initial window size is limited to no more than 1/4th the Term size in bytes. Enough that fits into a single Data Frame. A media driver _MAY_ be configured to set the initial window to 0 to prevent a publication from sending immediately.
 
 #### Status Message Header
 
@@ -343,9 +343,9 @@ Subscription address and port means slightly different things based on unicast v
 
 ### Unicast Mode of Operation
 
-Aeron subscriptions listen on specific interface (IP address) and UDP port for Data Frames. Subscriptions send SMs and NAKs unicast back to the publication. Aeron subscriptions must send SMs and NAKs back to the IP address of source of the Data Frames.
+Aeron Receivers listen on specific interface (IP address) and UDP port for Data Frames. Subscriptions send SMs and NAKs unicast back to the publication. Aeron Receivers must send SMs and NAKs back to the IP address of source of the Data Frames.
 
-Aeron publications send Data Frames to subscription IP address and UDP port. However, publications may listen for SMs and NAKs on any port, including an ephemeral port.
+Aeron Senders send Data Frames to subscription IP address and UDP port. However, Senders may listen for SMs and NAKs on any port, including an ephemeral port.
 
 __Example URIs__:
 
@@ -353,16 +353,16 @@ __Example URIs__:
 
 ### Multicast Mode of Operation
 
-Aeron publications and subscriptions send to and listen on specific interface (IP address), specific IP multicast address/group, and destination UDP port for the data endpoint. Traffic on this endpoint is Data Frames. The IP multicast address must be odd.
+Aeron senders and receivers send to and listen on specific interface (IP address), specific IP multicast address/group, and destination UDP port for the data endpoint. Traffic on this endpoint is Data Frames. The IP multicast address must be odd.
 
-Aeron publications and subscriptions send to and listen on specific interface (IP address), specific IP multicast address/group, and destination UDP port for the control endpoint. Traffic on this endpoint is Status Messages and NAKs. The IP multicast address must be the next even address bigger than the data endpoint multicast address.
+Aeron senders and receivers sent to and listen on specific interface (IP address), specific IP multicast address/group, and destination UDP port for the control endpoint. Traffic on this endpoint is Status Messages and NAKs. The IP multicast address must be the next even address bigger than the data endpoint multicast address.
 
 An example of the relationship between data and control multicast addresses would be, data on `224.10.9.7` and control on `224.10.9.8`.
 
 __Example URIs__:
 
-1. `udp://224.10.9.7:4050`: Subscriptions join IP multicast address `224.10.9.7` on destination port 4050 for data. And will send SMs and NAKs to IP multicast address `224.10.9.8` destination port 4050.
-Publication joins IP multicast address `224.10.9.8` on destination port 4050 for SMs and NAKs. And will send data to `224.10.9.7` destination port 4050.
+1. `udp://224.10.9.7:4050`: Receivers join IP multicast address `224.10.9.7` on destination port 4050 for data. And will send SMs and NAKs to IP multicast address `224.10.9.8` destination port 4050.
+Sender joins IP multicast address `224.10.9.8` on destination port 4050 for SMs and NAKs. And will send data to `224.10.9.7` destination port 4050.
 
 ## Aeron Over InfiniBand
 
