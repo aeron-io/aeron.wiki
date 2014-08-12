@@ -1,11 +1,111 @@
 # Flow Control
 
+Aeron uses flow control to keep publications from sending too fast that subscriptions can not keep up. To this end, if a publication
+attempts to send a piece of data that is too far ahead of where subscriptions are consuming data, that publications `offer()` will not
+be allowed to succeed. This is a temporary condition and the publication should attempt the call again.
 
+From a users perspective, flow control is based on subscriptions rate of consumption and publications rate of publish. But internally,
+flow control is more complex. In this section, we will try to discuss the intricacies of flow and congestion control.
 
-# Congestion Control
+Flow and congestion control in Aeron are operational on a per Stream basis. One streams operation SHOULD not effect another streams operation.
 
-__NOTE__: Congestion control needs to be prototyped and tried. The receiver may elect to implement congestion control and act like a TCP source would. This entails adjusting the window like a TCP source would to be TCP-friendly. Specifically, linear increase and multiplicative decrease. However, when an SM is sent is going to be adjustable and will require some tuning. It could be time based and periodic, and/or it could be event based (like sending one right after a loss), and/or could be flow rate based. Or it could be totally different. But the mechanism is to send out SMs as a means to tell a source what it can send. An advantage of this scheme is that the SMs could be sent out as monitoring info to other parties as well.
+## Terminology
 
-__TCP-friend Rate Control__: http://tools.ietf.org/html/rfc5348  
-__Multipath TCP Congestion Control__: http://tools.ietf.org/html/rfc6356  
+For background, please see [here](Protocol-Specification) for basic Aeron terminology. In addition, there are some terminology used
+for flow and congestion control.
 
+* __Consumption Point__: The byte offset within a stream that has been processed by a consuming entity, such as a Driver Publication, Driver
+Subscription, or client application Subscription.
+* __Status Message (SM)__: A special Aeron frame sent from subscriptions back to publication to inform publication of consumption state.
+* __Publication Strategy__: The strategy that a driver publication employs in terms of how it treats SMs from multiple subscriptions.
+* __Subscription Strategy__: The strategy that a driver subscription employs in terms of how it treats flow control information from multiple
+client subscriptions.
+* __Publication Term Window Size__: The amount of window the client application publication has to exceed the driver publication. In other words,
+how much additional buffering space the client application can be ahead of the driver when sending data.
+* __Subscription Term Window Size__: The amount of window the driver subscription has to exceed the client application subscription. In other
+words, how much additional buffering space the driver can be ahead of the client application when receiving data.
+
+## Unicast Operation
+
+There are three places of flow control in an Aeron stream.
+
+1. _From client application Publication to Driver Publication_: An application is allowed to succeed a call to `offer` as long as it will not
+exceed the consumption point of the Driver Publication plus the Publication Term Window Size. The Publication Term Window Size is set by the
+media driver.
+1. _From Driver Publication to Driver Subscription_: A Driver Publication is allowed to immediately send data frames if doing so will not exceed
+the Highest Contiguous Term Offset plus Receiver Window set by the Publication Strategy from SM information from the subscriptions.
+1. _From Driver Subscription to client application Subscription_: A Driver Subscription is allowed to receive data and buffer it if the data
+lies within the Highest Contiguous Term Offset plus the Subscription Term Window Size. Normally, the Subscription Term Window Size and the
+Receiver Window size are equal, but do not have to. The only restriction is that Receiver Window must be less than or equal to Subscription
+Term Window Size.
+
+From an end-to-end perspective, a publication in a client application may be ahead of a subscription by
+
+```
+Publication Term Window Size + min(Receiver Window, Subscription Term Window Size)
+```
+
+## Multicast Operation
+
+Multicast operation subsumes all of unicast operation. In addition, the handling of multiple subscriptions via Driver Publications and
+Driver Subscriptions is added. These are decoupled via Publication Strategy and Subscription Strategy.
+
+### Publication Strategies
+
+Publication Strategy is concerned with how multiple driver subscription feedback via SMs is treated to arrive at a single view of
+the subscriptions.
+
+### Subscription Strategies
+
+Subscription Strategy is concerned with how multiple client application subscriptions are accounted for by a Driver Subscription so that it
+can send SM information back.
+
+## Status Message Generation
+
+SMs are generated by Driver Subscriptions and sent periodically back to Driver Publications. They include the following information:
+
+* _Term ID_: The term ID for the highest contiguous byte in the stream.
+* _Highest Contiguous Term Offset_: The byte offset within the term of the highest contiguous byte in the stream.
+* _Receiver Window_: The advertised window to the driver publication of how much data the driver subscription is willing to receive.
+
+SMs are generated periodically via the following rules:
+
+* Generate an SM if the Term ID goes up (i.e. rotation of Term buffers)
+* Generate an SM if the difference between the highest seen term offset and the last sent SM Highest Contiguous Term Offset is greater than 25% of the Receiver Window.
+* Generate an SM if not sent an SM in more than a certain configurable timeout
+
+## Congestion Control
+
+Flow control is concerned with avoiding a publication from overrunning subscriptions. Congestion control tries to slow a publication down
+so that it does not overrun the network.
+
+Congestion control is not mandatory for Aeron implementations and may or may not be used depending on use case. Congestion control is enforced on
+a per stream basis and is totally controlled by the driver subscription as it is the one sending the Receiver Window to the driver publication.
+
+__NOTE__: Congestion control is not implemented nor planned to be implemented. So, the information below should be considered research.
+
+Congestion Control in Aeron is accomplished by manipulating the Receiver Window. To mimic TCP operation, the receiver window may be adjusted as a normal
+TCP sender would manipulate its own congestion window. Unlike TCP, Aeron flow control can deal with window sizes varying and changing. Specifically, when
+a window shrinks without ACKing data.
+
+1. Receiver Window is configured with a maximum value based on Subscription Term Window Size.
+1. Slow Start (Exponential Increase):
+	1. Receiver Window starts at 0.
+	1. Receiver Window is incremented by 1 MTU on reception of a data frame _if_ loss is not encountered up to the maximum value. SMs should be
+	generated more frequently during Slow Start.
+1. Multiplicative Decrease:
+	1. On loss, the Receiver Window is set to half its current value. With a minimum of 1 MTU. SMs should be generated immediately on loss.
+1. Congestion Avoidance (Linear Increase):
+	1. Receiver Window is incremented by 1 MTU / RTT Estimate on reception of a data frame _if_ loss is not encountered up to maximum value. SMs should
+	be generated 
+
+Aeron is designed to work with low latency, high performant systems in controlled environments where lower latency is traded off against congestion
+control for burst situations. In such systems, it is unlikely that congestion control is desired or advisable. And if so, it is probably not TCP-friendly
+congestion control. As such, other manipulation techniques of the Receiver Window probably make more sense.
+
+### Background Information
+
+For more information on concerns with congestion control and TCP, please see the following.
+
+* [__TCP-friend Rate Control__](http://tools.ietf.org/html/rfc5348)
+* [__Multipath TCP Congestion Control__](http://tools.ietf.org/html/rfc6356)

@@ -217,7 +217,7 @@ Aeron places very little requirements on NAK processing, but the following are g
 
 ### Status Messages
 
-Aeron's Status Messages are used for both flow and congestion control. These are used to control feedback from subscriptions to publications as well as monitoring and status indicators. Applications can utilize different strategies to how subscriptions send SMs and how the Receiver Window is managed.
+Aeron's Status Messages are used for both flow and congestion control. These are used to control feedback from subscriptions to publications as well as monitoring and status indicators. Users can utilize different strategies to how subscriptions send SMs and how the Receiver Window is managed.
 
 Flow control in Aeron is Stream specific. When used over UDP or non-rate controlled media, each Stream has, in effect, a different QoS.
 
@@ -333,7 +333,13 @@ Aeron functions over UDP in one of two modes. The first is Unicast (or point-to-
 
 Aeron over UDP may pack more than 1 Frame into a single datagram as it sees fit and the Frame will fit.
 
-Channel designation for Aeron over UDP is based on the following URI scheme `udp://[local-interface[:local-port]] @ subscription-address : subscription-port`. Subscription address and port means slightly different things based on unicast vs. multicast operation.
+Channel designation for Aeron over UDP is based on the following URI scheme
+
+```
+udp://[local-interface[:local-port]] @ subscription-address : subscription-port
+```
+
+Subscription address and port means slightly different things based on unicast vs. multicast operation.
 
 ### Unicast Mode of Operation
 
