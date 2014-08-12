@@ -1,11 +1,8 @@
 # Flow Control
 
-Aeron uses flow control to keep publications from sending too fast that subscriptions can not keep up. To this end, if a publication
-attempts to send a piece of data that is too far ahead of where subscriptions are consuming data, that publications `offer()` will not
-be allowed to succeed. This is a temporary condition and the publication should attempt the call again.
+Aeron uses flow control to keep publishers from sending too fast so that subscribers can not keep up. To this end, if a publication attempts to send a piece of data that is too far ahead of where subscriptions are consuming data, that publications `offer()` will not be allowed to succeed. This is a temporary condition and the publication should attempt the call again.
 
-From a users perspective, flow control is based on subscriptions rate of consumption and publications rate of publish. But internally,
-flow control is more complex. In this section, we will try to discuss the intricacies of flow and congestion control.
+From a users perspective, flow control is based on subscriptions rate of consumption and publications rate of publish. But internally, flow control is more complex. In this section, we will try to discuss the intricacies of flow and congestion control.
 
 Flow and congestion control in Aeron are operational on a per Stream basis. One streams operation SHOULD not effect another streams operation.
 
