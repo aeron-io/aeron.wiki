@@ -1,6 +1,6 @@
 # Flow Control
 
-Aeron uses flow control to keep publishers from sending too fast so that subscribers cannot keep up. To this end, if a publisher attempts to send data that is too far ahead of where subscribers are consuming data, that publishers `offer()` will not be allowed to succeed. This is a temporary condition and the publisher should attempt the offer again.
+Aeron uses flow control to keep publishers from sending too fast so that subscribers cannot keep up. To this end, if a publisher attempts to send data that is too far ahead of where subscribers are consuming data, that publisher's `offer()` will not be allowed to succeed. This is a temporary condition and the publisher should attempt the offer again.
 
 From a users perspective, flow control is based on subscribers rate of consumption and publishers rate of publication. But internally, flow control is more complex. In this section, we will try to discuss the intricacies of flow and congestion control.
 
