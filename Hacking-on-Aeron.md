@@ -12,11 +12,11 @@ The Aeron project has set up the gradle build such that it is able to generate t
 You should now have 5 new projects within Eclipse:
 
 * Aeron
-* aeron-benchmark
-* aeron-core
-* aeron-example
-* aeron-mediadriver
-* aeron-util
+* aeron-benchmarks
+* aeron-client
+* aeron-examples
+* aeron-driver
+* aeron-common
 
 ### Working in IDEA
 
