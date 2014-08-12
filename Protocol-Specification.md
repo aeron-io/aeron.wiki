@@ -26,7 +26,7 @@ Aeron is influenced by several other modern protocols. Such as, but not limited 
 * __Session__: A unique invocation of Aeron that identifies a single Publication and all Subscriptions for that Publication.
 * __Session ID__: A unique identifier for a Session.
 * __Channel__: A transmission media needs to have a means of identifying a flow of data and the addressing model of the media. For Aeron, this is called
-a Channel. For different transmission media, the channel is defined differently. In general, a URI is used for specifiying a channel.
+a Channel. For different transmission media, the channel is defined differently. In general, a URI is used for specifying a channel.
 * __Physical Source__: Source of a Session.
 * __Physical Receiver__: Receiver of a Session.
 * __Stream__: A Session carries sub-sessions within it. Streams are these sub-sessions.
