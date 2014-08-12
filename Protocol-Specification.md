@@ -19,8 +19,9 @@ Aeron is influenced by several other modern protocols. Such as, but not limited 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, shared memory, etc.
 * __Media Driver__: Driver for read/writing to/from transmission media for Aeron.
 * __Publisher__: This is the client application which emits messages.
-* __Sender__: The media driver which transmits the messages produced by the client publisher.
-* __Receiver__: The client application which is receiving messages.
+* __Sender__: The media driver which sends the messages produced by the client publisher.
+* __Receiver__: The media driver which receives messages send by the Sender.
+* __Subscriber__: The client application which is receiving messages.
 * __Driver Subscription__: The media driver in charge of message receipt. These messages are passed on to client Subscription applications.
 * __Session__: A unique invocation of Aeron that identifies a single Publication and all Subscriptions for that Publication.
 * __Session ID__: A unique identifier for a Session.
