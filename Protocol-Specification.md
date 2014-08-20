@@ -93,7 +93,7 @@ Aeron Frames begin with a header. The specifics of the header change based on op
 
 |  Type             | Value  | Description |
 |:------------------|:-------|:------------|
-| Reserved          | 0x0000 | __Reserved__: Reserved. |
+| __HDR_TYPE_PAD__  | 0x0000 | __Padding__: Padding Frame. |
 | __HDR_TYPE_DATA__ | 0x0001 | __Data__: Data Fragment. |
 | __HDR_TYPE_NAK__  | 0x0002 | __NAK__: Request retransmission. |
 | __HDR_TYPE_SM__   | 0x0003 | __Status Messages__: Feedback from subscription on window and buffer status. |
@@ -132,8 +132,8 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |    Version    |B|E|R|P| Flags |        Type (=0x01)           |
-    +---------------+-+-+-+-+-------+-------------------------------+
+    |    Version    |B|E|R|  Flags  |        Type (=0x01)           |
+    +---------------+-+-+-+---------+-------------------------------+
     |R|                    Frame Length (=data + header)            |
     +---------------------------------------------------------------+
     |R|                        Term Offset                          |
@@ -155,7 +155,6 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
      * __(B)egin Message__: Fragment begins an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
      * __(R)etransmit__: Frame is a retransmit.
-     * __(P)adding__: Frame is a padding frame.
 * __Type__: (16) __HDR_TYPE_DATA__
 * __Frame Length__: (32) Value is length of data + size of Data Frame Header.
 * __Term Offset__: (31) Offset of the first byte of the frame header within the Term.
@@ -170,9 +169,11 @@ __NOTE__: The R-bit for Term Offset is to capture the effect that Term Offset mu
 
 __NOTE__: 0 Length Data Frame headers are Data Frames with 0 data bytes. These are to be used for heartbeat messages as well as for initial channel setup.
 
-__NOTE__: The P-bit is used to indicate the frame is a padding frame and indicates the end of the current Term ID. When set, this frame must have 0 data, but the Frame Length field will indicate data is present. A padding frame may exist at the end of a set of frames within a single transmission media packet or it might be at the front.
-
 __NOTE__: Aeron aligns frames to a given frame boundary, currently 8 bytes. So, an individual frame might have a frame length value less than the given data transmitted on the wire. An example would be a message of length 19 data bytes would seem to be 48 bytes on the wire, but have a frame length of 43 (24 bytes header + 19 data bytes). The inclusion of this alignment padding on the wire is for efficiency of operation and reducing latency.
+
+### Padding Frames
+
+At the end of a term, there may be a padding frame. A padding frame is always the length of a Data Frame without any data. However, the frame length field value will be the length of the padding. A padding frame may exist at the end of a set of frames within a single transmission media packet or it might be at the front.
 
 ### Data Recovery via Retransmit Request
 
