@@ -91,14 +91,15 @@ Aeron Frames begin with a header. The specifics of the header change based on op
 
 ### Header Types
 
-|  Type             | Value  | Description |
-|:------------------|:-------|:------------|
-| __HDR_TYPE_PAD__  | 0x0000 | __Padding__: Padding Frame. |
-| __HDR_TYPE_DATA__ | 0x0001 | __Data__: Data Fragment. |
-| __HDR_TYPE_NAK__  | 0x0002 | __NAK__: Request retransmission. |
-| __HDR_TYPE_SM__   | 0x0003 | __Status Messages__: Feedback from subscription on window and buffer status. |
-| __HDR_TYPE_ERR__  | 0x0004 | __Error__: Error. |
-| __HDR_TYPE_EXT__  | 0xFFFF | __Extension Header__: Used to extend more options as well as extensions (TBD). |
+|  Type              | Value  | Description |
+|:-------------------|:-------|:------------|
+| __HDR_TYPE_PAD__   | 0x0000 | __Padding__: Padding Frame. |
+| __HDR_TYPE_DATA__  | 0x0001 | __Data__: Data Fragment. |
+| __HDR_TYPE_NAK__   | 0x0002 | __NAK__: Request retransmission. |
+| __HDR_TYPE_SM__    | 0x0003 | __Status Messages__: Feedback from subscription on window and buffer status. |
+| __HDR_TYPE_ERR__   | 0x0004 | __Error__: Error. |
+| __HDR_TYPE_SETUP__ | 0x0005 | __Setup__: Setup. |
+| __HDR_TYPE_EXT__   | 0xFFFF | __Extension Header__: Used to extend more options as well as extensions (TBD). |
 
 ### Stream Setup
 
@@ -108,19 +109,48 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 
 * For unicast
     1. Receiver listens on a given unicast channel.
-    1. Sender sends a 0 length Data Frame (data length is 0) to the Receiver. And waits for a Status Message to be sent back. If no response, the Sender then can retransmit the Data Frame until it gets a Status Message back.
-    1. Receiver sees a 0 length Data Frame and sends unicast directly back to Sender with initial buffer status and reception window.
+    1. Sender sends a SETUP Frame to the Receiver. And waits for a Status Message to be sent back. If no response, the Sender then can retransmit the SETUP Frame until it gets a Status Message back.
+    1. Receiver sees a SETUP Frame and sends unicast directly back to Sender with initial buffer status and reception window.
     1. Sender sees a Status Message and can commence streaming data and honouring reception window.
     1. __NOTES__: NAKs and SMs are always sent unicast back to Publications.
 * For multicast, there is an endpoint for data and an endpoint for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Protocol-Specification#multicast-mode-of-operation) for how these endpoints map onto UDP multicast addresses.
     1. Receivers listen on a given multicast endpoint for data and MAY listen on another for control.
-    1. Senders listens on a given multicast endpoint for control and sends periodic 0 length Data Frame or real Data Frames to the data endpoint. A Publication may not send real Data Frames until it knows of at least one Subscription for the Stream ID via a Status Message.
-    1. Receivers that see Data Frames, 0 length or not, for Stream IDs of interest to it, send back Status Messages on the control endpoint and start receiving data.
+    1. Senders listens on a given multicast endpoint for control and sends periodic Data Frames to the data endpoint. A Publication MUST not send Data Frames until it knows of at least one Subscription for the Stream ID via a Status Message.
+    1. Receivers that see Data Frames for Stream IDs of interest to it, send back Status Messages on the control endpoint with the SETUP flag set to elicit a SETUP Frame from the sender. Receivers MUST not send a Status Message with the SETUP flag set more than a few times a second.
+    1. Senders that receive a Status Message with the SETUP flag set should respond by sending a SETUP Frame to the control endpoint.
+    1. Receiver sees a SETUP Frame and sends unicast directly back to Sender with initial buffer status and reception window.
     1. __NOTES__:
         1. Multicast setup is in general the same as unicast setup aside from also supporting joining existing data streams.
         1. NAKs and SMs are always sent to the control endpoint.
         1. Receivers may listen to the control frames and suppress NAK generation. But this is an implementation choice.
         1. Senders never need to listen to the data endpoint.
+
+#### Setup Frame
+
+```
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |    Version    |    Flags      |        Type (=0x05)           |
+    +---------------+---------------+-------------------------------+
+    |R|                    Frame Length (= header size)             |
+    +---------------------------------------------------------------+
+    |                          Session ID                           |
+    +---------------------------------------------------------------+
+    |                           Stream ID                           |
+    +---------------------------------------------------------------+
+    |                            Term ID                            |
+    +---------------------------------------------------------------+
+
+```
+
+* __Version__: (8) Current version is 0.
+* __Flags__: (8) Depend on Type.
+* __Type__: (16) __HDR_TYPE_SETUP__
+* __Frame Length__: (32) Value is length of SETUP Frame Header.
+* __Session ID__: (32) Session ID.
+* __Stream ID__: (32) Stream ID.
+* __Term ID__: (32) Term ID of latest Term within the Stream that has been sent.
 
 ### Data Frame
 
@@ -239,7 +269,7 @@ On Aeron stream setup, Receivers send initial SMs to set initial window size. A 
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |   Version     |     Flags     |          Type (=0x03)         |
+    |   Version     |S|    Flags    |          Type (=0x03)         |
     +---------------+---------------+-------------------------------+
     |R|                 Frame Length (=header + data)               |
     +---------------------------------------------------------------+
@@ -261,6 +291,7 @@ On Aeron stream setup, Receivers send initial SMs to set initial window size. A 
 
 * __Version__: (8) Current version is 0.
 * __Flags__: (8) Reserved.
+    * __(S)ETUP__: SETUP Flag
 * __Type__: (16) __HDR_TYPE_SM__
 * __Frame Length__: (32) Value is 28 + length of application specific data (if present)
 * __Session ID__: (32) Session that SM pertains to.
