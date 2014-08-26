@@ -279,7 +279,7 @@ On Aeron stream setup, Receivers send initial SMs to set initial window size. A 
     +---------------------------------------------------------------+
     |                            Term ID                            |
     +---------------------------------------------------------------+
-    |R|                High Contiguous Term Offset                  |
+    |R|                   Completed Term Offset                     |
     +---------------------------------------------------------------+
     |                        Receiver Window                        |
     +---------------------------------------------------------------+
@@ -297,7 +297,7 @@ On Aeron stream setup, Receivers send initial SMs to set initial window size. A 
 * __Session ID__: (32) Session that SM pertains to.
 * __Stream ID__: (32) Stream that SM pertains to.
 * __Term ID__: (32) Term that SM pertains to.
-* __Term Offset__: (31) Term Offset of last byte of contiguous data received.
+* __Term Offset__: (31) Term Offset of last byte of complete data received.
 * __Receiver Window__: (32) Subscription advertised window.
 * __Application Specific Feedback__: (Varies) Application feedback piggybacked with response. Not interpreted by Aeron. MAY not be supported by implementation.
 
