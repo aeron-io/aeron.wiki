@@ -153,7 +153,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 * __Session ID__: (32) Session ID.
 * __Stream ID__: (32) Stream ID.
 * __Term ID__: (32) Term ID of latest Term within the Stream that has been sent.
-* __Term Size__: (32) SIze of Term.
+* __Term Size__: (32) Size of Term. Must be positive power of 2.
 
 ### Data Frame
 
