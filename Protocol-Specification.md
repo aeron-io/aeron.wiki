@@ -135,6 +135,8 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
     +---------------+---------------+-------------------------------+
     |R|                    Frame Length (= header size)             |
     +---------------------------------------------------------------+
+    |R|                        Term Offset                          |
+    +---------------------------------------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
     |                           Stream ID                           |
@@ -150,6 +152,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 * __Flags__: (8) Depend on Type.
 * __Type__: (16) __HDR_TYPE_SETUP__
 * __Frame Length__: (32) Value is length of SETUP Frame Header.
+* __Term Offset__: (31) Offset of the first byte of the stream to start reception on.
 * __Session ID__: (32) Session ID.
 * __Stream ID__: (32) Stream ID.
 * __Term ID__: (32) Term ID of latest Term within the Stream that has been sent.
