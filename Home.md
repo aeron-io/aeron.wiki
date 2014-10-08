@@ -20,7 +20,7 @@ FAQ
 
     __A__: Yes, it is a brokered architecture. However, it is unlike traditional brokered architectures
     in a number of ways. First, the driver only communicates via shared memory with clients.
-    Secondly, the driver uses dedicated threads on lock-free data structures for sending and
+    Secondly, the driver uses dedicated threads on lock-free & wait-free data structures for sending and
     receiving. Third, the use case primarily is one of those threads being pinned to dedicated CPUs to avoid
     cache polution and scheduling jitter. And Fourth, the driver can be embedded into an application
     if desired.
