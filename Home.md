@@ -24,3 +24,11 @@ FAQ
     receiving. Third, the use case primarily is one of those threads being pinned to dedicated CPUs to avoid
     cache polution and scheduling jitter. And Fourth, the driver can be embedded into an application
     if desired.
+
+1.  __Q__: The [protocol specification](Protocol-Specification) says that Little Endian is used for byte order
+    of fields. Network order is always Big Endian. Why doesn't Aeron use Big Endian?
+
+    __A__: The primary latency sensitive systems in use today are Little Endian. Adding unnecessary byte
+    reversal would be wasteful. Adding conditional checks for byte ordering to frames would be wasteful.
+    If the need arises in the future, highly doubtful, to be conditionally Big Endian, then the Version
+    field would be used to hold a Big Endian field bit flag.
