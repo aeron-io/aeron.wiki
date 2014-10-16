@@ -23,7 +23,9 @@ FAQ
     Secondly, the driver uses dedicated threads on lock-free & wait-free data structures for sending and
     receiving. Third, the use case primarily is one of those threads being pinned to dedicated CPUs to avoid
     cache polution and scheduling jitter. And Fourth, the driver can be embedded into an application
-    if desired.
+    if desired. Fundamentally, the difference is that whether isolated by threads or processes, the
+    application is separated from the protocol driver logic via core-to-core communication over lock-free
+    & wait-free data structures.
 
 1.  __Q__: The [protocol specification](Protocol-Specification) says that Little Endian is used for byte order
     of fields. Network order is always Big Endian. Why doesn't Aeron use Big Endian?
