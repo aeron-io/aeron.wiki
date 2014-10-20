@@ -32,7 +32,7 @@ When a new send or recv buffer is created, a control message for mediadriver <â€
 
 A typical mediadriver has 3 threads.
 
-__Admin Thread__:
+__Condutor Thread__:
  * This reads from the incoming control buffer setting up and tearing down new sessions, channels and receivers. This thread also deals with detecting loss, handling NAK state, and retransmitting based on received NAKs.
  * Manages the allocation of buffers.
  * Sends errors or acknowledgement messages on the outgoing control buffer.
@@ -104,7 +104,7 @@ The API and the mediadriver communicate with one another via the control buffer.
 
 The Core Stack also spins up an admin thread which communicates with the admin thread in the mediadriver via the control protocol.  The Receiver and Sender integrate into the existing application's threading model so don't run on their own threads.  The receiver and sender communicate with the admin thread by sending messages to its command buffer.
 
-__Admin Thread__:
+__Conductor Thread__:
  * Receives information about how fast data is being written into channels via the command buffer. It then calculates the rate and remaining time before a term buffer is exhausted. When the term buffer is expected to be exhausted soon the admin thread sends out a message to request a new term buffer across its outgoing control buffer.
  * Receives responses when new term buffers are mapped by the mediadriver. These are then communicated to the receiver and sender.
 
