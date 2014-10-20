@@ -22,3 +22,15 @@ Run the Publisher:
 
 
 ## Latency Testing
+
+Run the media driver:
+
+    java -cp aeron-examples/build/libs/examples.jar  -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.examples.LowLatencyMediaDriver
+
+Run the Subscriber:
+
+    java -cp aeron-examples/build/libs/examples.jar -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.examples.Pong
+
+Run the Publisher:
+
+    java -cp aeron-examples/build/libs/examples.jar -Daeron.example.messages=50000 -Daeron.example.messageLength=40 -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.examples.Ping
