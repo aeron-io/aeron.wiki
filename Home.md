@@ -7,6 +7,7 @@ Some handy links.
 1. [Flow Control Semantics](Flow-Control)
 1. [Media Driver Operation](Media-Driver-Operation)
 1. [Hacking on Aeron](Hacking-on-Aeron)
+1. [Performance Testing](Performance-Testing)
 
 FAQ
 
