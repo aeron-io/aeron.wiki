@@ -4,11 +4,11 @@ A number of tests are provided in the examples module to test both latency and t
 
 ## Throughput Testing
 
-java -cp aeron-examples/build/libs/examples.jar -Daeron.mtu.length=16348 -Daeron.socket.so_sndbuf=16348 -Daeron.rcv.initial.window.size=2097152 -Daeron.socket.so_rcvbuf=4194304 -Daeron.rcv.buffer.size=16384 -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.examples.LowLatencyMediaDriver
+    java -cp aeron-examples/build/libs/examples.jar -Daeron.mtu.length=16348 -Daeron.socket.so_sndbuf=16348 -Daeron.rcv.initial.window.size=2097152 -Daeron.socket.so_rcvbuf=4194304 -Daeron.rcv.buffer.size=16384 -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.examples.LowLatencyMediaDriver
 
-java -cp aeron-examples/build/libs/examples.jar -Daeron.disable.bounds.checks=true -Daeron.example.frameCountLimit=256 uk.co.real_logic.aeron.examples.RateSubscriber
+    java -cp aeron-examples/build/libs/examples.jar -Daeron.disable.bounds.checks=true -Daeron.example.frameCountLimit=256 uk.co.real_logic.aeron.examples.RateSubscriber
 
-java -cp aeron-examples/build/libs/examples.jar -Daeron.example.messageLength=40 -Daeron.example.messages=100000000 -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.examples.StreamingPublisher
+    java -cp aeron-examples/build/libs/examples.jar -Daeron.example.messageLength=40 -Daeron.example.messages=100000000 -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.examples.StreamingPublisher
 
 
 ## Latency Testing
