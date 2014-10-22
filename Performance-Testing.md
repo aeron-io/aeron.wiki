@@ -25,7 +25,7 @@ Run the Publisher:
 
 Run the media driver:
 
-    java -cp aeron-examples/build/libs/examples.jar  -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.examples.LowLatencyMediaDriver
+    java -cp aeron-examples/build/libs/examples.jar -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.examples.LowLatencyMediaDriver
 
 Run the Subscriber:
 
