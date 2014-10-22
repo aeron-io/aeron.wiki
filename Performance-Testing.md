@@ -34,3 +34,9 @@ Run the Subscriber:
 Run the Publisher:
 
     java -cp aeron-examples/build/libs/examples.jar -Daeron.example.messages=50000 -Daeron.example.messageLength=40 -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.examples.Ping
+
+## Profiling
+
+ * Java Flight Recorder: `-XX:+UnlockCommercialFeatures -XX:+FlightRecorder`
+ * Get the hotspot log: `-XX:+UnlockDiagnosticVMOptions -XX:+TraceClassLoading -XX:+LogCompilation -XX:+PrintAssembly` (see also http://mechanical-sympathy.blogspot.co.uk/2013/06/printing-generated-assembly-code-from.html)
+
