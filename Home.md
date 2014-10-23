@@ -17,6 +17,16 @@ FAQ
     god of battle or slaughter. It's also the name of this project... and the name of a 
     [chair](http://www.hermanmiller.com/products/seating/performance-work-chairs/aeron-chairs.html).
 
+1.  __Q__: Why? Isn't TCP enough for anyone?
+
+    __A__: There is a need for low latency transport protocols for capital markets use cases. TCP is not
+    suitable for low latency due to the tradeoff between bandwidth usage after loss and responsiveness.
+    In addition, modifying TCP congestion control to make a different tradeoff is fraught with peril.
+    The API provided by TCP in the form of BSD sockets is not suited well to applications that require
+    message boundaries to be preserved as is most non-file transfer use cases, which is, well, pretty much
+    everything in a low latency environment. Also, TCP does not support reliable multicast communication.
+    All these combine to make TCP a very very poor choice as a transport protocol for low latency applications.
+
 1.  __Q__: Isn't this a brokered architecture? Isn't that bad for latency?
 
     __A__: Yes, it is a brokered architecture. However, it is unlike traditional brokered architectures
