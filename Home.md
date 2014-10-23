@@ -1,7 +1,5 @@
 Welcome to the Aeron wiki!
 
-Some handy links.
-
 1. [Protocol Specification](Protocol-Specification)
 1. [Design Overview](Design-Overview)
 1. [Flow Control Semantics](Flow-Control)

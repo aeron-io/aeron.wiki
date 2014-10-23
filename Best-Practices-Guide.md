@@ -1,2 +1,2 @@
-Best Practices Guide
+## Best Practices Guide
 
