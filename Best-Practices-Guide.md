@@ -92,7 +92,7 @@ during connection setup to verify that the sender MTU is too big for the tempora
 connection setup and will throw an exception that will print to the console of the Media Driver. If this message is seen, then please adjust
 the `aeron.rcv.buffer.size` value to be the value of the MTU in use or larger.
 
-MTU size also has implications for socket buffer sizing. Please see [below](#os-related-sonsiderations).
+MTU size also has implications for socket buffer sizing. Please see [below](#os-related-considerations).
 
 ### Buffering Considerations
 
