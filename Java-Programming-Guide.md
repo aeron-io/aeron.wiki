@@ -37,9 +37,12 @@ comes in from `ClientConductor` thread
 
 `Subscription.poll` usage and considerations
 
+#### Reassembler
+
 ### Publication
 
 `Publication` instance creation and usage
+Fragmentation handler for the application
 
 #### Handling Offering Returning false
 

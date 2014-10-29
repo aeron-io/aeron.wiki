@@ -75,6 +75,25 @@ Subscribers must routinely call `Subscription.poll` to check for and deliver mes
 it is recommended to use a high frame limit for this call as well as `BusySpinIdleStrategy` or equivalent application control and dedicate a core
 to reception. The `Agent` class could be used to encapsulate this behavior easily.
 
+### MTU Considerations
+
+The Aeron MTU value has impact on a lot of various things. The default MTU is set to a value that is a good tradeoff. However, it is suboptimal for
+some use cases involving very large (> 4KB) messages and for maximizing throughput above everything else. Various checks during publication
+and subscription/connection setup are done to verify a decent relationship with MTU. However, it is good to understand these relationships.
+
+`aeron.mtu.length` on the Media Driver controls the size of the MTU of data frames. This value is communicated to the Aeron clients during registration.
+So, applications do not have to concern themselves with the MTU value used by the Media Driver and use the same value.
+
+An MTU value over the interface MTU will cause IP to fragment the datagram. This may increase the likelihood of loss under several circumstances.
+If increasing the MTU over the interface MTU, consider various ways to increase the interface MTU first in preparation.
+
+The MTU value indicates the largest message that Aeron will send as a single data frame. For this reason, the receiver in the Media Driver checks
+during connection setup to verify that the sender MTU is too big for the temporary buffer it will use for reception. If too small, it will not complete
+connection setup and will throw an exception that will print to the console of the Media Driver. If this message is seen, then please adjust
+the `aeron.rcv.buffer.size` value to be the value of the MTU in use or larger.
+
+MTU size also has implications for socket buffer sizing. Please see [below](#OS-Related-Considerations).
+
 ### Buffering Considerations
 
 `Aeron` instances in application, commonly referred to as "clients", communicate with Media Drivers via a set of buffers. The location of these buffers
@@ -86,7 +105,6 @@ places. The following properties control the directories that Media Drivers and 
 * `aeron.dir.counters` is the location of buffers associated with monitoring variables, flow control counters, etc.
 
 `aeron.disable.bounds.checks`
-MTU size vs. read ByteBuffer
 Term Buffer sizing. Mostly a concern for how much to flow control publishers
 
 ### Monitoring Considerations
@@ -102,9 +120,8 @@ No implemented congestion control, so be careful of unrestrained flows on infras
 ### OS Related Considerations
 
 MTU size vs. SO_SNDBUF vs. SO_RCVBUF
+MTU size vs. OS interface MTU size
 Window size vs. SO_RCVBUF
-
-### OS Specific Considerations
 
 #### Linux
 
