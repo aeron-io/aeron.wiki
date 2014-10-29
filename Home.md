@@ -7,7 +7,7 @@ Welcome to the Aeron wiki!
 1. [Hacking on Aeron](Hacking-on-Aeron)
 1. [Performance Testing](Performance-Testing)
 1. [Best Practices Guide](Best-Practices-Guide)
-1. [Programming Guide](Programming-Guide)
+1. [Java Programming Guide](Java-Programming-Guide)
 
 FAQ
 
