@@ -33,6 +33,7 @@ A Media Driver, whether being run embedded or not, needs at least 1-3 threads to
 controls how many threads a Media Driver instance needs to use for operation.
 
 There are three main Agents in the driver:
+
 1. __Conductor__: Responsible for reacting to client requests and house keeping duties as well as detecting loss, sending NAKs, rotating buffers, etc.
 1. __Sender__: Responsible for shoveling messages from publishers to the network.
 1. __Receiver__: Responsible for shoveling messages from the network to subscribers.
