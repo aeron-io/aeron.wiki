@@ -160,8 +160,8 @@ Linux normally requires some settings of sysctl values. One is `net.core.rmem_ma
 
 #### Windows
 
-Windows tends to use too small `SO_SNDBUF` values. It is recommended to use values more like 1MB or so.
+Windows tends to use `SO_SNDBUF` values that are too small. It is recommended to use values more like 1MB or so.
 
 #### Mac/Darwin
 
-Mac tends to use too small `SO_SNDBUF` values. It is recommended to use larger values, like 16KB.
+Mac tends to use `SO_SNDBUF` values that are too small. It is recommended to use larger values, like 16KB.
