@@ -29,7 +29,7 @@ Applications as well as the Media Driver may have a number of threads concerned 
 
 #### Media Driver
 
-A Media Driver, whether being run embedded or not, needs at least 1-3 threads to perform its operation. The system property `aeron.threading.mode`
+A Media Driver, whether being run embedded or not, needs 1-3 threads to perform its operation. The system property `aeron.threading.mode`
 controls how many threads a Media Driver instance needs to use for operation.
 
 There are three main Agents in the driver:
