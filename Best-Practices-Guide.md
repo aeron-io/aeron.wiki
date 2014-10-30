@@ -3,6 +3,17 @@
 Just like any non-trivial system, Aeron has a set of best current practices associated with using it. This guide aims to provide the best
 practices with running Aeron applications. It is hoped this document will be a living document.
 
+### System Design
+
+Systems utilizing Aeron as a transport should consider the number of Channels and Streams as well as the number of Publishers and Subscribers
+on each channel and stream. A stream, while only being a number, requires a fixed amount of resources. This includes buffering between the
+Media Driver and the client applications. Aeron has been designed so that the normal number of streams in use will be 10s or 100s. Maybe
+1000s, but very very unlikely.
+
+By the fact that streams are within a channel, the number of channels is assumed to be small in number as well.
+
+Systems that need large numbers of streams for separation should consider a framing (and muxing) protocol on top of Aeron.
+
 ### Settings
 
 Aeron has many settings that can be used to tweak various aspects of operation. However, it should only be necessary to adjust these settings to
@@ -119,32 +130,37 @@ Driver and clients. In addition, reading these counters [programmatically](Java-
 
 ### Flow Control Considerations
 
-[Flow Control](Flow-Control) is discussed in terms of how it functions. However, the implications for usage may not be obvious.
+Flow control is [discussed](Flow Control) in terms of how it functions. However, the implications for usage may not be obvious.
 
-The Reciever Window is how much data a publisher can send immediately to a receiver. This window size 
-
-Window size as function of term buffer size
-Window size as a function of throughput
-No implemented congestion control, so be careful of unrestrained flows on infrastructure
+The Reciever Window is how much data a publisher can send immediately to a receiver. This window size has a lot to do with the maximum throughput
+of a stream. The larger the window, the more throughput. The default window size allows for decent rates while limiting the amount of outstanding
+data before a publisher is flow controlled. Increasing the size of the window to 2MB or more should be plenty in most situations to allow high
+throughput rates.
 
 ### OS Related Considerations
 
-Loss possibility and SO_RCVBUF
-MTU size vs. SO_SNDBUF vs. SO_RCVBUF
-MTU size vs. OS interface MTU size
-Window size vs. SO_RCVBUF
+Operating system socket buffers have an impact on some of the settings within Aeron.
+
+* `SO_RCVBUF` can impact loss rates when too slow for the given processing. If too large, this buffer can increase latency. Values that tend to
+work well with Aeron are 2MB to 4MB. This setting must be large enough for the MTU of the sender. If not, persistent loss can result. In addition,
+the receiver window size should be less than or equal to this value to allow plenty of space for burst traffic from a sender.
+
+* `SO_SNDBUF` can impact loss rate as well. Loss can occur on the sender side due to this buffer being too small. This buffer must be large
+enough to accomodate the MTU. In addition, some systems, most notably Windows, need plenty of buffering on the send side to reach adequate
+throughput rates. If too large, this buffer can increase latency or cause loss. This usually should be less than 2MB.
 
 #### Linux
 
-`/dev/shm` is the preferred location of the buffers used by the Media Driver and clients. The `SampleUtils.useSharedMemoryOnLinux` method
-is a convenient way to set these settings.
+As was mentioned [above](#buffering-considerations), changing the location of the buffers for Aeron can be a good thing. For Linux, this means
+that `/dev/shm` should be the location of the buffers. There is even a provided static method, `SampleUtils.useSharedMemoryOnLinux`, that may
+be used to set these settings conveniently.
 
-SO_SNDBUF values
+Linux normally requires some settings of sysctl values. One is `net.core.rmem_max` to allow larger `SO_RCVBUF` values to be set.
 
 #### Windows
 
-SO_SNDBUF values
+Windows tends to use too small `SO_SNDBUF` values. It is recommended to use values more like 1MB or so.
 
 #### Mac/Darwin
 
-SO_SNDBUF values
+Mac tends to use too small `SO_SNDBUF` values. It is recommended to use larger values, like 16KB.
