@@ -104,14 +104,24 @@ places. The following properties control the directories that Media Drivers and 
 * `aeron.dir.data` is the location of buffers associated with data to/from the Media Driver
 * `aeron.dir.counters` is the location of buffers associated with monitoring variables, flow control counters, etc.
 
-`aeron.disable.bounds.checks`
-Term Buffer sizing. Mostly a concern for how much to flow control publishers
+Bounds checks are done by the buffer primitives by default in Aeron. These do take up some CPU cycles, but normally are predicted out. However,
+they can be total disabled by setting `aeron.disable.bounds.checks` to false.
+
+The size of term buffers is controlled by `aeron.term.buffer.size` and `aeron.term.buffer.size.max`. The max is the max size that any senders
+term buffers may be. If larger than this, an exception will be generated and shown on the Media Driver console. Setting the term buffer size
+is mostly a concern for how far ahead a Publisher might be over Subscribers. As a quick and dirty measure, the a single term buffer is the
+measure. For more details see [Flow Control](Flow-Control).
 
 ### Monitoring Considerations
+
+Monitoring of various aspects of operation can be done by using the `AeronStat` utility to display the value of the various counters of the Media
+Driver and clients. In addition, reading these counters [programmatically](Java-Programming-Guide#monitoring) is quite simple.
 
 ### Flow Control Considerations
 
 [Flow Control](Flow-Control) is discussed in terms of how it functions. However, the implications for usage may not be obvious.
+
+The Reciever Window is how much data a publisher can send immediately to a receiver. This window size 
 
 Window size as function of term buffer size
 Window size as a function of throughput
@@ -119,6 +129,7 @@ No implemented congestion control, so be careful of unrestrained flows on infras
 
 ### OS Related Considerations
 
+Loss possibility and SO_RCVBUF
 MTU size vs. SO_SNDBUF vs. SO_RCVBUF
 MTU size vs. OS interface MTU size
 Window size vs. SO_RCVBUF
