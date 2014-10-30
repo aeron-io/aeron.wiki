@@ -20,7 +20,7 @@ Aeron has many settings that can be used to tweak various aspects of operation. 
 get the most out of the system. In most cases, the defaults should operate just fine and provide, if not optimal, at least a decent starting
 point for further optimizations via resource tradeoffs.
 
-Scattered out through the topics below, you will see some settings mentioned. This is not an exhaustive list of settings. For that, please
+Scattered throughout the topics below, you will see some settings mentioned. This is not an exhaustive list of settings. For that, please
 see the source or feel free to ask questions.
 
 ### Threading
