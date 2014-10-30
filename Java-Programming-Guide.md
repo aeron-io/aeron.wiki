@@ -22,7 +22,7 @@ When running an embedded media driver, it is recommended to set the following vi
 passed into `MediaDriver.launch`:
 
 * Buffer Locations should point to a specific location as to not interfere with other Media Driver instances and
-* Threading Modes should be considered carefully as they will be spawned from your process.
+* Threading Modes should be considered carefully as they will be spawned within the parent process.
 
 An example of starting up an embedded Media Driver.
 
@@ -32,17 +32,14 @@ final MediaDriver driver = MediaDriver.launch();
 
 ### Aeron
 
-Aeron client applications need to coordinate operation with a running Media Driver. Either an embedded one or one that is standalone.
-This interaction handles creating `Publication`s and `Subscription`s and housekeeping. The interaction point for the application
-is the `Aeron` object.
+Aeron client applications need to coordinate operation with a running Media Driver. Either an embedded one or one that is standalone. This interaction handles creating `Publication`s and `Subscription`s and housekeeping. The interaction point for the application
+is the `Aeron` class.
 
 ```java
 final Aeron aeron = Aeron.connect(new Aeron.Context());
 ```
 
-Settings for the instance may be changed via an `Aeron.Context` instance that is passed into the `Aeron.connect` method.
-As mentioned [here](Best-Practices-Guide#application-threads), an `Executor` may be passed to this method to have the `ClientConductor`
-thread use said `Executor`.
+Settings for the instance may be changed via an `Aeron.Context` instance that is passed into the `Aeron.connect` method. As mentioned [here](Best-Practices-Guide#application-threads), an `Executor` may be passed to this method to have the `ClientConductor` thread use said `Executor`.
 
 #### Event Handling
 
