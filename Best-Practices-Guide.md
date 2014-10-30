@@ -1,7 +1,7 @@
 ## Best Practices Guide
 
 Just like any non-trivial system, Aeron has a set of best current practices associated with using it. This guide aims to provide the best
-practices with running Aeron applications. It is hoped this document will be a living document.
+practices with using Aeron for your message based communications. It is hoped this document will be a living document.
 
 ### System Design
 
@@ -20,7 +20,7 @@ Aeron has many settings that can be used to tweak various aspects of operation. 
 get the most out of the system. In most cases, the defaults should operate just fine and provide, if not optimal, at least a decent starting
 point for further optimizations via resource tradeoffs.
 
-Scattered out through the topics below, you will see some settings mentioned. This is not an exhaustive list of settings. For that, please
+Scattered throughout the topics below, you will see some settings mentioned. This is not an exhaustive list of settings. For that, please
 see the source or feel free to ask questions.
 
 ### Threading
@@ -29,7 +29,7 @@ Applications as well as the Media Driver may have a number of threads concerned 
 
 #### Media Driver
 
-A Media Driver, whether being run embedded or not, needs at least 1-3 threads to perform its operation. The system property `aeron.threading.mode`
+A Media Driver, whether being run embedded or not, needs 1-3 threads to perform its operation. The system property `aeron.threading.mode`
 controls how many threads a Media Driver instance needs to use for operation.
 
 There are three main Agents in the driver:
