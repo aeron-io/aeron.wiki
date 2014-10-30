@@ -7,8 +7,6 @@ below.
 * [BasicPublisher](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/java/uk/co/real_logic/aeron/samples/BasicPublisher.java)
 * [BasicSubscriber](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/java/uk/co/real_logic/aeron/samples/BasicSubscriber.java)
 * [AeronStat](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/java/uk/co/real_logic/aeron/samples/AeronStat.java)
-* [Ping](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/java/uk/co/real_logic/aeron/samples/Ping.java)
-* [Pong](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/java/uk/co/real_logic/aeron/samples/Pong.java)
 
 NOTE: The javadoc is the definitive source of documentation. Please consider this guide as only a starting point.
 
@@ -82,7 +80,7 @@ private static final UnsafeBuffer BUFFER = new UnsafeBuffer(ByteBuffer.allocateD
 
 ...
 
-    final String message = "Hello World! " + i;
+    final String message = "Hello World!";
     BUFFER.putBytes(0, message.getBytes());
 ```
 
@@ -139,7 +137,7 @@ Subscribing applications totally control when data is delivered to the [DataHand
 method. When called, this method determines if there is any messages to deliver and delivers them via the `DataHandler` interface up
 to the limit of the number of messages to deliver before returning.
 
-Example of polling for new messages with a per poll limit of 10 messages and an [Idle Streategy](Best-Practices-Guide#idle-strategies):
+Example of polling for new messages with a per poll limit of 10 messages and an [Idle Strategy](Best-Practices-Guide#idle-strategies):
 ```java
 final IdleStrategy idleStrategy = new BackoffIdleStrategy(
     100, 10, TimeUnit.MICROSECONDS.toNanos(1), TimeUnit.MICROSECONDS.toNanos(100));
@@ -182,7 +180,7 @@ Afterward, the application is free to send data via the `Publication.offer` meth
 private static final UnsafeBuffer BUFFER = new UnsafeBuffer(ByteBuffer.allocateDirect(256));
 
 ...
-final String message = "Hello World! ";
+final String message = "Hello World!";
 BUFFER.putBytes(0, message.getBytes());
 
 final boolean result = publication.offer(BUFFER, 0, message.getBytes().length);
