@@ -45,3 +45,9 @@ FAQ
     reversal would be wasteful. Adding conditional checks for byte ordering to frames would be wasteful.
     If the need arises in the future, highly doubtful, to be conditionally Big Endian, then the Version
     field would be used to hold a Big Endian field bit flag.
+
+1.  __Q__: Why aren't streams identified with Strings instead of numbers?
+
+    __A__: This is pure efficiency. Handling of strings in some languages is prohibitively expensive. Aeron
+    tries to be as efficient as possible and provide the basic functionality that more complex systems can
+    be composed with. If desired, the application, or a library, could provide String to Stream ID lookup.
