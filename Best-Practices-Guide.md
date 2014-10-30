@@ -1,7 +1,7 @@
 ## Best Practices Guide
 
 Just like any non-trivial system, Aeron has a set of best current practices associated with using it. This guide aims to provide the best
-practices with running Aeron applications. It is hoped this document will be a living document.
+practices with using Aeron for your message based communications. It is hoped this document will be a living document.
 
 ### System Design
 
