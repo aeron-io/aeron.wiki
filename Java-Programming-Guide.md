@@ -46,44 +46,226 @@ thread use said `Executor`.
 
 #### Event Handling
 
-Exception handler
-New/Inactive connection handler
-comes in from `ClientConductor` thread
+`Aeron` instances have a set of handlers that might be called for some events. The application can specify these handlers via
+the `Aeron.Context` instance used to create the instance.
+
+* `Aeron.Context.errorHandler` lets the application specify a lambda to call when errors/exceptions occur.
+* `Aeron.Context.newConnectionHandler` specifies a lambda to call when new connections are encountered.
+* `Aeron.Context.inactiveConnectionHandler` specifies a lambda to call when a connection becomes inactive.
+
+These handlers are called from the `ClientConductor` thread.
+
+From `BasicSubscriber`:
+```java
+final Aeron.Context ctx = new Aeron.Context()
+    .newConnectionHandler(SamplesUtil::printNewConnection)
+    .inactiveConnectionHandler(SamplesUtil::printInactiveConnection);
+```
 
 ### DirectBuffer
 
-`DirectBuffer` usage and differences between other buffer types.
+Accessing and modifying buffers that Aeron uses for sending and receiving of messages is done via a set of
+interfaces.
 
-* `DirectBuffer`
-* `MutableDirectBuffer`
-* `UnsafeBuffer`
+* [`DirectBuffer`](https://github.com/real-logic/Aeron/blob/master/aeron-common/src/main/java/uk/co/real_logic/aeron/common/DirectBuffer.java)
+* [`MutableDirectBuffer`](https://github.com/real-logic/Aeron/blob/master/aeron-common/src/main/java/uk/co/real_logic/aeron/common/MutableDirectBuffer.java)
+
+The methods should look familiar to anyone you uses `ByteBuffer` regularly. However, it extends and provides a more appropriate
+implementation for efficient handling of data layout.
+
+In many cases, the use of [`UnsafeBuffer`](https://github.com/real-logic/Aeron/blob/master/aeron-common/src/main/java/uk/co/real_logic/aeron/common/concurrent/UnsafeBuffer.java)
+will allow for the most efficient operation. To be useful, a `ByteBuffer`, `byte[]`, etc. must be wrapped. Once wrapped, then mutation or access of the underlying
+data can be done.
+
+From `BasicPublisher`, putting some bytes into a buffer:
+```java
+private static final UnsafeBuffer BUFFER = new UnsafeBuffer(ByteBuffer.allocateDirect(256));
+
+...
+
+    final String message = "Hello World! " + i;
+    BUFFER.putBytes(0, message.getBytes());
+```
+
+For a subscriber, grabbing some bytes from a buffer:
+```java
+(buffer, offset, length, header) ->
+{
+	final byte[] data = new byte[length];
+	buffer.getBytes(offset, data);
+	...
+}
+```
 
 ### Subscription
 
-`Subscription` instance creation and usage
+An application that desires to listen to data needs to use a [channel and stream](Protocol-Specification#terminology) to listen on.
+
+From `BasicSubscriber`, listen on channel `udp://localhost:40123` and stream 10 and call `dataHandler` on each message:
+```java
+final DataHandler dataHandler = printStringMessage(10);
+final Aeron aeron = Aeron.connect(new Aeron.Context());
+final Subscription subscription = aeron.addSubscription("udp://localhost:40123", 10, dataHandler));
+```
+
+NOTE: The `Aeron.addSubscription` method will block until the Media Driver acknowledges the request or a timeout occurs.
 
 #### DataHandler
 
-`DataHandler` interface
+Messages arrive into `Subscription` instances via `DataHandler` method calls. This interface is a functional interface.
+The arguments are:
+
+* buffer holding the data
+* offset indicating the offset in the buffer that starts the message
+* length of the message
+* header holding the metadata of the message
+
+Example of printing the contents of a message as a string along with some metadata:
+```java
+(buffer, offset, length, header) ->
+{
+    final byte[] data = new byte[length];
+    buffer.getBytes(offset, data);
+
+    System.out.println(
+        String.format(
+            "message to stream %d from session %x (%d@%d) <<%s>>",
+            header.streamId(), header.sessionId(), length, offset, new String(data)));
+};
+```
 
 #### Polling
 
-`Subscription.poll` usage and considerations
+Subscribing applications totally control when data is delivered to the [DataHandler](#datahandler) methods via the `Subscription.poll`
+method. When called, this method determines if there is any messages to deliver and delivers them via the `DataHandler` interface up
+to the limit of the number of messages to deliver before returning.
 
-#### Reassembler
+Example of polling for new messages with a per poll limit of 10 messages and an [Idle Streategy](Best-Practices-Guide#idle-strategies):
+```java
+final IdleStrategy idleStrategy = new BackoffIdleStrategy(
+    100, 10, TimeUnit.MICROSECONDS.toNanos(1), TimeUnit.MICROSECONDS.toNanos(100));
+
+while (...)
+{
+    final int fragmentsRead = subscription.poll(10);
+    idleStrategy.idle(fragmentsRead);
+}
+```
+
+#### Message Reassembly
+
+`Publication` instances automatically fragment large messages into data frames that Aeron sends. `Subscription` instances that desire
+these fragments to be reassembled prior to delivery to the `DataHandler` can use an instance of `FragmentAssemblyAdapter` to do this.
+
+```java
+final DataHandler dataHandler = printStringMessage(10);
+final Subscription subscription = aeron.addSubscription("udp://localhost:40123", 10, new FragmentAssemblyAdapter(dataHandler)));
+```
+
+NOTE: Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then
+limiting message sizes to MTU size is a good practice.
 
 ### Publication
 
-`Publication` instance creation and usage
-Fragmentation handler for the application
+An application that desires to send data needs to specify a [channel and stream](Protocol-Specification#terminology) to send to.
 
-#### Handling Offering Returning false
+From `Basicpublisher`, send to channel `udp://localhost:40123` and stream 10:
+```java
+final Aeron aeron = Aeron.connect(new Aeron.Context());
+final Publication publication = aeron.addPublication("udp://localhost:40123", 10))
+```
 
-`Publication.offer` returning false
+NOTE: The `Aeron.addPublication` method will block until the Media Driver acknowledges the request or a timeout occurs.
+
+Afterward, the application is free to send data via the `Publication.offer` method.
+
+```java
+private static final UnsafeBuffer BUFFER = new UnsafeBuffer(ByteBuffer.allocateDirect(256));
+
+...
+final String message = "Hello World! ";
+BUFFER.putBytes(0, message.getBytes());
+
+final boolean result = publication.offer(BUFFER, 0, message.getBytes().length);
+```
+
+#### Handling Back Pressure
+
+Aeron has built in back pressure for a publisher. It will not allow a publisher to send data that exceeds proscribed flow control
+limits.
+
+When calling `Publication.offer` a return value of `true` indicates the message was sent. A return value of `false` indicates the
+message was not sent, but can be retried if desired.
+
+The ways that an application may handle back pressure are, by necessity, dependent on the application semantics. Here are a few
+options. This is __not__ and exhaustive list.
+
+* Retry until success. Keep calling `Publication.offer` until it succeeds. This may spin or have some sort
+of idle strategy. Many examples do this.
+* Ignore failure and continue. Ignore that the data didn't send and move on. This is usually appropriate for situations where
+the data being sent has some lifetime and it would be better to not send stale data.
+* Retry until success or timeout. As normal retry with or without some sort of idle strategy but with a timeout attached.
+* Retry asynchrnously. Retry periodically, but instead of idling, do some other work.
+
+The needs of an application, or system, are quite complex. The common use case is one of non-blocking offer, though. Out of
+this more complex scenarios may be developed.
 
 ### Monitoring
 
-Walk through AeronStat
+The Aeron Media Driver and the status of various buffers may be monitored outside of the driver via the counter files in use
+by the driver. Below is an example application that reads this data and prints it periodically.
+
+```java
+public class AeronStat
+{
+    public static void main(final String[] args) throws Exception
+    {
+        SamplesUtil.useSharedMemoryOnLinux();
+
+        final File labelsFile = CommonContext.newDefaultLabelsFile();
+        final File valuesFile = CommonContext.newDefaultValuesFile();
+
+        System.out.println("Labels file " + labelsFile);
+        System.out.println("Values file " + valuesFile);
+
+        final MappedByteBuffer labelsByteBuffer = IoUtil.mapExistingFile(labelsFile, "labels");
+        final MappedByteBuffer valuesByteBuffer = IoUtil.mapExistingFile(valuesFile, "values");
+
+        final UnsafeBuffer valuesBuffer = new UnsafeBuffer(valuesByteBuffer);
+        final CountersManager countersManager = new CountersManager(new UnsafeBuffer(labelsByteBuffer), valuesBuffer);
+
+        final AtomicBoolean running = new AtomicBoolean(true);
+        SigInt.register(() -> running.set(false));
+
+        while (running.get())
+        {
+            final double timestamp = System.nanoTime() / 1000_000_000.0d;
+
+            countersManager.forEach(
+                (id, label) ->
+                {
+                    final int offset = CountersManager.counterOffset(id);
+                    final long value = valuesBuffer.getLongVolatile(offset);
+
+                    System.out.println(String.format("[%f] %d:\t%s: %,d", timestamp, id, label, value));
+                });
+
+            Thread.sleep(1000);
+        }
+    }
+}
+```
+
+The `AeronStat` application above does the following:
+
+1. Find labels and values files in the file system
+1. Map the files into `MappedByteBuffer` instances
+1. Use an `UnsafeBuffer` to read the values
+1. use a CountersManager` to grab context for the values and labels.
+1. Set up a `SigInt` to handle control-C out of the application
+1. While running, in a loop do the following:
+    1. Grab the time
+    1. For each counter, grab it's value and print out a line with the timestamp, label, and value.
 
 ### Use Case: Ping-Pong
 
