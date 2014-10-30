@@ -10,6 +10,8 @@ below.
 * [Ping](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/java/uk/co/real_logic/aeron/samples/Ping.java)
 * [Pong](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/java/uk/co/real_logic/aeron/samples/Pong.java)
 
+NOTE: The javadoc is the definitive source of documentation. Please consider this guide as only a starting point.
+
 ### Embedded Media Driver
 
 The Aeron Media Driver can be run standalone and handle many applications. However, in some situations, it is desirable to run
@@ -263,7 +265,3 @@ The `AeronStat` application above does the following:
 1. While running, in a loop do the following:
     1. Grab the time
     1. For each counter, grab it's value and print out a line with the timestamp, label, and value.
-
-### Use Case: Ping-Pong
-
-Walk through Ping/Pong
