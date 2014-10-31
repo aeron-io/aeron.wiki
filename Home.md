@@ -1,16 +1,16 @@
-## I want to use Aeron
+## How do I use Aeron?
 
 1. [Java Programming Guide](Java-Programming-Guide)
 1. [Best Practices Guide](Best-Practices-Guide)
 
-## I want to understand Aeron
+## How does Aeron work?
 
 1. [Protocol Specification](Protocol-Specification)
 1. [Design Overview](Design-Overview)
 1. [Flow Control Semantics](Flow-Control)
 1. [Media Driver Operation](Media-Driver-Operation)
 
-## I want to develop Aeron
+## How do I hack on Aeron?
 
 1. [Hacking on Aeron](Hacking-on-Aeron)
 1. [Performance Testing](Performance-Testing)
