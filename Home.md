@@ -20,7 +20,7 @@
 1.  __Q__: What does the name, Aeron, mean?
 
     __A__: In Celtic mythology, [Aeron](http://en.wikipedia.org/wiki/Aeron_(Celtic_mythology)) is the
-    god of battle or slaughter. When used as a name it can be given to a girl or a boy and can mean "battle ending". It's the name of this project... and the name of a 
+    god of battle or slaughter. When used as a name it can be given to a girl or a boy and means "battle ending". It's the name of this project... and the name of a 
     [chair](http://www.hermanmiller.com/products/seating/performance-work-chairs/aeron-chairs.html).
 
 1.  __Q__: Why? Isn't TCP enough for anyone?
