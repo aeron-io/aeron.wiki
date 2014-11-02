@@ -2,6 +2,7 @@ To achieve low-latency with minimal variance, while achieving high throughput, i
 
 Many design principles come to bear on any implementation. Not all design principles require trade-offs but many do. The following set of design principles are key to the design of Aeron and the likely to drive most trade-offs.
 
+1. [Apply Smart Batching in the message path](apply-smart-batching-in-the-message-path)
 1. [Strict Separation of Concerns](Design-Principles#strict-separation-of-concerns)
 1. [Garbage free in steady state running](Design-Principles#garbage-free-in-steady-state-running)
 1. [Wait-free algorithms in the message path](Design-Principles#wait-free-algorithms-in-the-message-path)
@@ -10,6 +11,10 @@ Many design principles come to bear on any implementation. Not all design princi
 1. [Prefer unshared state](Design-Principles#prefer-unshared-state)
 1. [Do not burden the main path with exceptional cases](Design-Principles#do-not-burden-the-main-path-with-exceptional-cases)
 1. [Non-blocking IO in the message path](Design-Principles#Non-blocking-IO-in-the-message-path)
+
+### Apply Smart Batching in the message path
+
+Stuff
 
 ### Strict Separation of Concerns
 
