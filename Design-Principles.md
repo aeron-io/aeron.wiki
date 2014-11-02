@@ -2,13 +2,13 @@ To achieve low-latency with minimal variance, while achieving high throughput, i
 
 Many design principles come to bear on any implementation. Not all design principles require trade-offs but many do. The following set of design principles are key to the design of Aeron and the likely to drive most trade-offs.
 
-1. [Strict Separation of Concerns](Design-Principles#Strict-Separation-of-Concerns)
-1. [Garbage free in steady state running](Design-Principles#Garbage-free-in-steady-state-running)
-1. [Wait-free algorithms in the message path](Design-Principles#Wait-free-algorithms-in-the-message-path)
-1. [Avoid unnecessary data copies](Design-Principles#Avoid-unnecessary-data-copies)
-1. [Respect the Single Writer Principle](Design-Principles#Respect-the-Single-Writer-Principle)
-1. [Prefer unshared state](Design-Principles#Prefer-unshared-state)
-1. [Do not burden the main path with exceptional cases](Design-Principles#Do-not-burden-the-main-path-with-exceptional-cases)
+1. [Strict Separation of Concerns](Design-Principles#strict-separation-of-concerns)
+1. [Garbage free in steady state running](Design-Principles#garbage-free-in-steady-state-running)
+1. [Wait-free algorithms in the message path](Design-Principles#wait-free-algorithms-in-the-message-path)
+1. [Avoid unnecessary data copies](Design-Principles#avoid-unnecessary-data-copies)
+1. [Respect the Single Writer Principle](Design-Principles#respect-the-Single-Writer-Principle)
+1. [Prefer unshared state](Design-Principles#prefer-unshared-state)
+1. [Do not burden the main path with exceptional cases](Design-Principles#do-not-burden-the-main-path-with-exceptional-cases)
 1. [Non-blocking IO in the message path](Design-Principles#Non-blocking-IO-in-the-message-path)
 
 ### Strict Separation of Concerns
