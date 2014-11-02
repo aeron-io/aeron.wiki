@@ -28,7 +28,7 @@ Stuff
 
 Stuff
 
-### Strict Separation of Concerns
+### No exceptional cases in the message path
 
 Stuff
 
@@ -40,7 +40,7 @@ Stuff
 
 Stuff
 
-### No exceptional cases in the message path
+### Strict Separation of Concerns
 
 Stuff
 
