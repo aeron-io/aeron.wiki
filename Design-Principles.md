@@ -9,7 +9,7 @@ Many design principles come to bear on any implementation. Not all design princi
 1. [Avoid unnecessary data copies](Design-Principles#avoid-unnecessary-data-copies)
 1. [Respect the Single Writer Principle](Design-Principles#respect-the-Single-Writer-Principle)
 1. [Prefer unshared state](Design-Principles#prefer-unshared-state)
-1. [Do not burden the main path with exceptional cases](Design-Principles#do-not-burden-the-main-path-with-exceptional-cases)
+1. [No exceptional cases in the message path](Design-Principles#no-exceptional-cases-in-the-message-path)
 1. [Non-blocking IO in the message path](Design-Principles#Non-blocking-IO-in-the-message-path)
 
 ### Apply Smart Batching in the message path
@@ -40,7 +40,7 @@ Stuff
 
 Stuff
 
-### Do not burden the main path with exceptional cases
+### No exceptional cases in the message path
 
 Stuff
 
