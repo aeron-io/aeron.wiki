@@ -9,7 +9,6 @@ Many design principles come to bear on any implementation. Not all design princi
 1. [No exceptional cases in the message path](Design-Principles#no-exceptional-cases-in-the-message-path)
 1. [Apply the Single Writer Principle](Design-Principles#apply-the-Single-Writer-Principle)
 1. [Prefer unshared state](Design-Principles#prefer-unshared-state)
-1. [Strict Separation of Concerns](Design-Principles#strict-separation-of-concerns)
 1. [Avoid unnecessary data copies](Design-Principles#avoid-unnecessary-data-copies)
 
 When talking about the "message path" we are referring to the path taken through Aeron by data messages sent from a publisher to a subscriber, and not any internal messages Aeron may use for it operational purposes.
@@ -42,10 +41,6 @@ Contended access to mutable state requires mutual exclusion or conditional updat
 
 Even when state is only updated by a single writer, the updates need to happen atomically with the correct memory ordering. This can involve data copies, memory fences, and algorithm complexity. It is better to have keep data private and local to individual threads. Local data can be optimal for access patterns and simple due to not being concurrent. Local unshared state can be updated by sending messages between threads to indicate state changes or events.
 
-### Strict Separation of Concerns
-
-Stuff
-
 ### Avoid unnecessary data copies
 
-Stuff
+Creating copies of data is relatively cheap on modern hardware, however it is not free. Copying of data will take time and involve the required cache lines being pulled through the cache sub-system, thus evicting other data. Data should only be copied when necessary to the algorithm or if significant complexity can be avoided. Data should not be copied without consideration to its life-cycle, that is one should not be inconsiderate or lazy.
