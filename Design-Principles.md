@@ -40,7 +40,7 @@ Contended access to mutable state requires mutual exclusion or conditional updat
 
 ### Prefer unshared state
 
-Stuff
+Even when state is only updated by a single writer, the updates need to happen atomically with the correct memory ordering. This can involve data copies, memory fences, and algorithm complexity. It is better to have keep data private and local to individual threads. Local data can be optimal for access patterns and simple due to not being concurrent. Local unshared state can be updated by sending messages between threads to indicate state changes or events.
 
 ### Strict Separation of Concerns
 
