@@ -7,6 +7,7 @@
 
 1. [Protocol Specification](Protocol-Specification)
 1. [Design Overview](Design-Overview)
+1. [Design Principles](Design-Principles)
 1. [Flow Control Semantics](Flow-Control)
 1. [Media Driver Operation](Media-Driver-Operation)
 
