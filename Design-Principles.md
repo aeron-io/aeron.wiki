@@ -12,13 +12,15 @@ Many design principles come to bear on any implementation. Not all design princi
 1. [Strict Separation of Concerns](Design-Principles#strict-separation-of-concerns)
 1. [Avoid unnecessary data copies](Design-Principles#avoid-unnecessary-data-copies)
 
+When talking about the "message path" we are referring to the path taken through Aeron by data messages sent from a publisher to a subscriber, and not any internal messages Aeron may use for it operational purposes.
+
 ### Garbage free in steady state running
 
-Stuff
+Garbage collection pauses are one of the biggest causes of latency in a virtual machine. The best cases for these pauses are just under a millisecond which is a significantly longer duration than the round trip time being two computers over a local area network.  Aeron should not contribute to GC pauses and thus makes it a candidate to be included in an application that carefully manages its own allocation.
 
 ### Apply Smart Batching in the message path
 
-Stuff
+Communications traffic tends to be very bursty in nature. To mitigate the queuing latency introduced by burst traffic then [Smart Batching](http://mechanical-sympathy.blogspot.co.uk/2011/10/smart-batching.html) should be employed to amortise the expensive costs within an algorithm.
 
 ### Wait-free algorithms in the message path
 
