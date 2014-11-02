@@ -3,7 +3,7 @@ To achieve low-latency with minimal variance, while achieving high throughput, i
 Many design principles come to bear on any implementation. Not all design principles require trade-offs but many do. The following set of design principles are key to the design of Aeron and the likely to drive most trade-offs. When two or more design principles conflict with each other then the one with the highest rank wins.
 
 1. [Garbage free in steady state running](Design-Principles#garbage-free-in-steady-state-running)
-1. [Apply Smart Batching in the message path](apply-smart-batching-in-the-message-path)
+1. [Apply Smart Batching in the message path](Design-Principles#apply-smart-batching-in-the-message-path)
 1. [Wait-free algorithms in the message path](Design-Principles#wait-free-algorithms-in-the-message-path)
 1. [Non-blocking IO in the message path](Design-Principles#Non-blocking-IO-in-the-message-path)
 1. [No exceptional cases in the message path](Design-Principles#no-exceptional-cases-in-the-message-path)
@@ -24,19 +24,19 @@ Communications traffic tends to be very bursty in nature. To mitigate the queuin
 
 ### Wait-free algorithms in the message path
 
-Stuff
+A thread can be subject to an interrupt at any stage in its execution. If an algorithm is not wait-free then other threads can be blocked until the interrupted can resume. To avoid this blocking, all concurrent algorithms must be able to complete in a finite number of steps without blocking other threads.
 
 ### Non-blocking IO in the message path
 
-Stuff
+The wakeup cost by the scheduler for a thread blocked on IO can be greater than the RTT on a fast local network. Also a blocked thread cannot do other work while blocked. To avoid this cost and restriction, non-blocking IO should be employed.
 
 ### No exceptional cases in the message path
 
-Stuff
+To keep code paths simple and predictable to the processor, the main paths of execution in the program should not be burdened by the exceptional cases. For example the code to fragment and reassemble larger messages should not burden the path of the common small messages. Exceptional cases should take the exceptional cost.
 
 ### Apply the Single Writer Principle
 
-Stuff
+Contended access to mutable state requires mutual exclusion or conditional update protection. Either of these protection mechanisms cause queues to form as contended updates are applied. To avoid this contention and associated queueing effects all state should be owned by a single writer for mutation purposes.
 
 ### Prefer unshared state
 
