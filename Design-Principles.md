@@ -27,7 +27,7 @@ A thread can be subject to an interrupt at any stage in its execution. If an alg
 
 ### Non-blocking IO in the message path
 
-The wakeup cost by the scheduler for a thread blocked on IO can be greater than the RTT on a fast local network. Also a blocked thread cannot do other work while blocked. To avoid this cost and restriction, non-blocking IO should be employed.
+The wakeup cost by the scheduler for a thread blocked on IO can be greater than the RTT on a fast local network. Also a blocked thread cannot do other work while blocked. To avoid this cost and restriction, [non-blocking IO](http://www-01.ibm.com/support/knowledgecenter/ssw_ibm_i_71/rzab6/cnonblock.htm) should be employed.
 
 ### No exceptional cases in the message path
 
