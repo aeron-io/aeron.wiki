@@ -25,6 +25,8 @@ Communications traffic tends to be very bursty in nature. To mitigate the queuin
 
 A thread can be subject to an interrupt at any stage in its execution. If an algorithm is not [wait-free](http://concurrencyfreaks.blogspot.co.uk/2013/05/lock-free-and-wait-free-definition-and.html) then other threads can be blocked until the interrupted can resume. To avoid this blocking, all concurrent algorithms must be able to complete in a finite number of steps without blocking other threads. By being wait-free then by definition locks cannot be employed. By avoiding locks then one can avoid jitter introduced by lock inflation and re-biasing which can be significant, i.e. running into 10s of milliseconds as a JVM must reach safepoint and then be followed by OS scheduling effects.
 
+**Note:** Algorithms can only be wait-free up until the point of making system calls to the media layer. For example, the standard Java NIO libraries use locks as does the Linux sockets library. However it is possible to integrate a user space network stack such as [Open Onload](http://www.openonload.org/) which is lock-free.
+
 ### Non-blocking IO in the message path
 
 The wakeup cost by the scheduler for a thread blocked on IO can be greater than the RTT on a fast local network. Also a blocked thread cannot do other work while blocked. To avoid this cost and restriction, [non-blocking IO](http://www-01.ibm.com/support/knowledgecenter/ssw_ibm_i_71/rzab6/cnonblock.htm) should be employed.
