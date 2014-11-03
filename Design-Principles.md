@@ -19,7 +19,7 @@ Garbage collection pauses are one of the biggest causes of latency in a virtual 
 
 ### Apply Smart Batching in the message path
 
-Communications traffic tends to be very bursty in nature. To mitigate the queuing latency introduced by burst traffic then [Smart Batching](http://mechanical-sympathy.blogspot.co.uk/2011/10/smart-batching.html) should be employed to amortise the expensive costs within an algorithm.
+Communications traffic tends to be very bursty in nature. To mitigate the queuing latency introduced by burst traffic then [Smart Batching](http://mechanical-sympathy.blogspot.co.uk/2011/10/smart-batching.html) should be employed to amortise the expensive costs within an algorithm. Smart batching has the additional benefit of improving throughput by filling network packets to their optimal size.
 
 ### Wait-free algorithms in the message path
 
