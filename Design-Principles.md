@@ -23,7 +23,7 @@ Communications traffic tends to be very bursty in nature. To mitigate the queuin
 
 ### Wait-free algorithms in the message path
 
-A thread can be subject to an interrupt at any stage in its execution. If an algorithm is not wait-free then other threads can be blocked until the interrupted can resume. To avoid this blocking, all concurrent algorithms must be able to complete in a finite number of steps without blocking other threads.
+A thread can be subject to an interrupt at any stage in its execution. If an algorithm is not [wait-free](http://concurrencyfreaks.blogspot.co.uk/2013/05/lock-free-and-wait-free-definition-and.html) then other threads can be blocked until the interrupted can resume. To avoid this blocking, all concurrent algorithms must be able to complete in a finite number of steps without blocking other threads.
 
 ### Non-blocking IO in the message path
 
