@@ -35,7 +35,7 @@ To keep code paths simple and predictable to the processor, the main paths of ex
 
 ### Apply the Single Writer Principle
 
-Contended access to mutable state requires mutual exclusion or conditional update protection. Either of these protection mechanisms cause queues to form as contended updates are applied. To avoid this contention and associated queueing effects all state should be owned by a single writer for mutation purposes.
+Contended access to mutable state requires mutual exclusion or conditional update protection. Either of these protection mechanisms cause queues to form as contended updates are applied. To avoid this contention and associated queueing effects all state should be owned by a single writer for mutation purposes, thus following the [Single Writer Principle](http://mechanical-sympathy.blogspot.co.uk/2011/09/single-writer-principle.html).
 
 ### Prefer unshared state
 
