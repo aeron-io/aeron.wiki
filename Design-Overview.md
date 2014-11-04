@@ -1,5 +1,7 @@
 # Design Overview
 
+**Currently out of date and need reworked**
+
 So how does Aeron implement its [Protocol](Protocol-Specification)? This diagram shows a the communication for a channel with a single producer and a single consumer. Channels support multicast through multiple consumers.
 
 ![Bicycle Diagram](https://github.com/real-logic/Aeron/wiki/img/Aeron Design Diagram.png)
