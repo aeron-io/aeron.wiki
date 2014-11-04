@@ -4,7 +4,7 @@
 
 So how does Aeron implement its [Protocol](Protocol-Specification)? This diagram shows a the communication for a channel with a single producer and a single consumer. Channels support multicast through multiple consumers.
 
-![Bicycle Diagram](https://github.com/real-logic/Aeron/wiki/img/Aeron Design Diagram.png)
+![Aeron Architecture](https://github.com/real-logic/Aeron/wiki/img/Aeron.png)
 
 0 - Aeron uses an underlying unreliable media protocol, which could be anything, eg: UDP or Infiniband.
 
