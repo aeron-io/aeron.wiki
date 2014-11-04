@@ -14,15 +14,15 @@ Adjust Linux socket limits:
 
 Run the media driver:
 
-    $ java -cp aeron-samples/build/libs/samples.jar -Daeron.mtu.length=16384 -Daeron.socket.so_sndbuf=16384 -Daeron.rcv.initial.window.size=2097152 -Daeron.socket.so_rcvbuf=2097152 -Daeron.rcv.buffer.size=16384 -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.samples.LowLatencyMediaDriver
+    $ java -cp aeron-samples/build/libs/samples.jar -Daeron.mtu.length=16384 -Daeron.socket.so_sndbuf=16384 -Daeron.rcv.initial.window.size=2097152 -Daeron.socket.so_rcvbuf=2097152 -Daeron.rcv.buffer.size=16384 -Dagrona.disable.bounds.checks=true uk.co.real_logic.aeron.samples.LowLatencyMediaDriver
 
 Run the Subscriber:
 
-    $ java -cp aeron-samples/build/libs/samples.jar -Daeron.disable.bounds.checks=true -Daeron.sample.frameCountLimit=256 uk.co.real_logic.aeron.samples.RateSubscriber
+    $ java -cp aeron-samples/build/libs/samples.jar -Dagrona.disable.bounds.checks=true -Daeron.sample.frameCountLimit=256 uk.co.real_logic.aeron.samples.RateSubscriber
 
 Run the Publisher:
 
-    $ java -cp aeron-samples/build/libs/samples.jar -Daeron.sample.messageLength=40 -Daeron.sample.messages=500000000 -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.samples.StreamingPublisher
+    $ java -cp aeron-samples/build/libs/samples.jar -Daeron.sample.messageLength=40 -Daeron.sample.messages=500000000 -Dagrona.disable.bounds.checks=true uk.co.real_logic.aeron.samples.StreamingPublisher
 
 
 ## Latency Testing
@@ -35,15 +35,15 @@ Currently no specific changes required.
 
 Run the media driver:
 
-    $ java -cp aeron-samples/build/libs/samples.jar -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.samples.LowLatencyMediaDriver
+    $ java -cp aeron-samples/build/libs/samples.jar -Dagrona.disable.bounds.checks=true uk.co.real_logic.aeron.samples.LowLatencyMediaDriver
 
 Run the Subscriber:
 
-    $ java -cp aeron-samples/build/libs/samples.jar -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.samples.Pong
+    $ java -cp aeron-samples/build/libs/samples.jar -Dagrona.disable.bounds.checks=true uk.co.real_logic.aeron.samples.Pong
 
 Run the Publisher:
 
-    $ java -cp aeron-samples/build/libs/samples.jar -Daeron.sample.messages=50000 -Daeron.sample.messageLength=40 -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.samples.Ping
+    $ java -cp aeron-samples/build/libs/samples.jar -Dagrona.sample.messages=50000 -Daeron.sample.messageLength=40 -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.samples.Ping
 
 ## Profiling
 
