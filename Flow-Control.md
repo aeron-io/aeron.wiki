@@ -15,26 +15,26 @@ for flow and congestion control.
 * __Status Message (SM)__: A special Aeron frame sent from subscriptions back to publication to inform publication of consumption state.
 * __Publication Strategy__: The strategy that a driver publication employs in terms of how it treats SMs from multiple subscriptions.
 * __Subscription Strategy__: The strategy that a driver subscription employs in terms of how it treats flow control information from multiple client subscriptions.
-* __Publication Term Window Size__: The amount of window the client application publication has to exceed the driver publication. In other words,
+* __Publication Term Window Length__: The amount of window the client application publication has to exceed the driver publication. In other words,
 how much additional buffering space the client application can be ahead of the driver when sending data.
-* __Subscription Term Window Size__: The amount of window the driver subscription has to exceed the client application subscription. In other
+* __Subscription Term Window Length__: The amount of window the driver subscription has to exceed the client application subscription. In other
 words, how much additional buffering space the driver can be ahead of the client application when receiving data.
 
 ## Unicast Operation
 
 There are three places of flow control in an Aeron stream.
 
-1. _From client publisher application Sender_: An application is allowed to succeed a call to `offer` as long as it will not exceed the consumption point of the Driver Publication plus the Publication Term Window Size. The Publication Term Window Size is set by the media driver.
+1. _From client publisher application Sender_: An application is allowed to succeed a call to `offer` as long as it will not exceed the consumption point of the Driver Publication plus the Publication Term Window Length. The Publication Term Window Length is set by the media driver.
 1. _From Sender to Receiver_: A Sender is allowed to immediately send data frames if doing so will not exceed
 the Completed Term Offset plus Receiver Window set by the Publication Strategy from SM information from the subscriptions.
 1. _From Receiver to client subscriber: A Receiver is allowed to receive data and buffer it if the data
-lies within the Completed Term Offset plus the Subscription Term Window Size. Normally, the Subscription Term Window Size and the Receiver Window size are equal, but do not have to. The only restriction is that Receiver Window must be less than or equal to Subscription
-Term Window Size.
+lies within the Completed Term Offset plus the Subscription Term Window Length. Normally, the Subscription Term Window Length and the Receiver Window Length are equal, but do not have to. The only restriction is that Receiver Window must be less than or equal to Subscription
+Term Window Length.
 
 From an end-to-end perspective, a publisher in a client application may be ahead of a subscriber by
 
 ```
-Publication Term Window Size + min(Receiver Window, Subscription Term Window Size)
+Publication Term Window Length + min(Receiver Window, Subscription Term Window Length)
 ```
 
 ## Multicast Operation
@@ -71,9 +71,9 @@ Congestion control is not mandatory for Aeron implementations and may or may not
 
 __NOTE__: Congestion control is not implemented nor planned to be implemented. So, the information below should be considered research.
 
-Congestion Control in Aeron is accomplished by manipulating the Receiver Window. To mimic TCP operation, the receiver window may be adjusted as a normal TCP sender would manipulate its own congestion window. Unlike TCP, Aeron flow control can deal with window sizes varying and changing. Specifically, when a window shrinks without ACKing data.
+Congestion Control in Aeron is accomplished by manipulating the Receiver Window. To mimic TCP operation, the receiver window may be adjusted as a normal TCP sender would manipulate its own congestion window. Unlike TCP, Aeron flow control can deal with window lengths varying and changing. Specifically, when a window shrinks without ACKing data.
 
-1. Receiver Window is configured with a maximum value based on Subscription Term Window Size.
+1. Receiver Window is configured with a maximum value based on Subscription Term Window Length.
 1. Slow Start (Exponential Increase):
 	1. Receiver Window starts at 0.
 	1. Receiver Window is incremented by 1 MTU on reception of a data frame _if_ loss is not encountered up to the maximum value. SMs should be
