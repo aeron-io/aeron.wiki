@@ -71,14 +71,14 @@ Subscribers must routinely call `Subscription.poll` to check for and deliver mes
 
 The Aeron MTU value impacts a lot of things. The default MTU is set to a value that is a good tradeoff. However, it is suboptimal for some use cases involving very large (> 4KB) messages and for maximizing throughput above everything else. Various checks during publication and subscription/connection setup are done to verify a decent relationship with MTU. However, it is good to understand these relationships.
 
-`aeron.mtu.length` on the Media Driver controls the size of the MTU of data frames. This value is communicated to the Aeron clients during registration. So, applications do not have to concern themselves with the MTU value used by the Media Driver and use the same value.
+`aeron.mtu.length` on the Media Driver controls the length of the MTU of data frames. This value is communicated to the Aeron clients during registration. So, applications do not have to concern themselves with the MTU value used by the Media Driver and use the same value.
 
 An MTU value over the interface MTU will cause IP to fragment the datagram. This may increase the likelihood of loss under several circumstances. If increasing the MTU over the interface MTU, consider various ways to increase the interface MTU first in preparation.
 
 The MTU value indicates the largest message that Aeron will send as a single data frame. For this reason, the receiver in the Media Driver checks during connection setup to verify that the sender MTU is too big for the temporary buffer it will use for reception. If too small, it will not complete connection setup and will throw an exception that will print to the console of the Media Driver. If this message is seen, then please adjust
-the `aeron.rcv.buffer.size` value to be the value of the MTU in use or larger.
+the `aeron.rcv.buffer.length` value to be the value of the MTU in use or larger.
 
-MTU size also has implications for socket buffer sizing. Please see [below](#os-related-considerations).
+MTU length also has implications for socket buffer sizing. Please see [below](#os-related-considerations).
 
 ### Buffering Considerations
 
@@ -90,7 +90,7 @@ MTU size also has implications for socket buffer sizing. Please see [below](#os-
 
 Bounds checks are done by the buffer primitives by default in Aeron. These do take up some CPU cycles, but normally are predicted out. However, they can be disabled by setting `aeron.disable.bounds.checks` to false.
 
-The size of term buffers is controlled by `aeron.term.buffer.size` and `aeron.term.buffer.size.max` properties. The max is the max size that any senders term buffers may be. If larger than this, an exception will be generated and shown on the Media Driver console. Setting the term buffer size is mostly a concern for how far ahead a Publisher might be over Subscribers. As a quick and dirty measure, the a single term buffer is the measure. For more details see [Flow Control](Flow-Control).
+The length of term buffers is controlled by `aeron.term.buffer.length` and `aeron.term.buffer.max.length` properties. The max is the max length that any senders term buffers may be. If larger than this, an exception will be generated and shown on the Media Driver console. Setting the term buffer length is mostly a concern for how far ahead a Publisher might be over Subscribers. As a quick and dirty measure, the a single term buffer is the measure. For more details see [Flow Control](Flow-Control).
 
 ### Monitoring Considerations
 
@@ -100,13 +100,13 @@ Monitoring of various aspects of operation can be done by using the `AeronStat` 
 
 Flow control is [discussed](Flow Control) in terms of how it functions. However, the implications for usage may not be obvious.
 
-The Receiver Window is how much data a Sender can send immediately to a Receiver. This window size has a lot to do with the maximum throughput of a stream. The larger the window, the more throughput. The default window size allows for decent rates while limiting the amount of outstanding data before a publisher is flow controlled. Increasing the size of the window to 2MB or more should be plenty in most situations to allow high throughput rates.
+The Receiver Window is how much data a Sender can send immediately to a Receiver. This window length has a lot to do with the maximum throughput of a stream. The larger the window, the more throughput. The default window length allows for decent rates while limiting the amount of outstanding data before a publisher is flow controlled. Increasing the length of the window to 2MB or more should be plenty in most situations to allow high throughput rates.
 
 ### OS Related Considerations
 
 Operating system socket buffers have an impact on some of the settings within Aeron.
 
-* `SO_RCVBUF` can impact loss rates when too slow for the given processing. If too large, this buffer can increase latency. Values that tend to work well with Aeron are 2MB to 4MB. This setting must be large enough for the MTU of the sender. If not, persistent loss can result. In addition, the receiver window size should be less than or equal to this value to allow plenty of space for burst traffic from a sender.
+* `SO_RCVBUF` can impact loss rates when too slow for the given processing. If too large, this buffer can increase latency. Values that tend to work well with Aeron are 2MB to 4MB. This setting must be large enough for the MTU of the sender. If not, persistent loss can result. In addition, the receiver window length should be less than or equal to this value to allow plenty of space for burst traffic from a sender.
 
 * `SO_SNDBUF` can impact loss rate. Loss can occur on the sender side due to this buffer being too small. This buffer must be large enough to accommodate the MTU as a minimum. In addition, some systems, most notably Windows, need plenty of buffering on the send side to reach adequate throughput rates. If too large, this buffer can increase latency or cause loss. This usually should be less than 2MB.
 
