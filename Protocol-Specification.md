@@ -31,8 +31,8 @@ a Channel. For different transmission media, the channel is defined differently.
 * __Physical Receiver__: Receiver of a Session.
 * __Stream__: A Session carries sub-sessions within it. Streams are these sub-sessions.
 * __Stream ID__: A unique identifier for a Stream. A value of 0 is reserved.
-* __Term__: A section of data within a Stream. Each Term is associated with a Media Driver send and receive buffer. The size of a Term must be a factor of
-two and must be the same size on both ends.
+* __Term__: A section of data within a Stream. Each Term is associated with a Media Driver send and receive buffer. The length of a Term must be a factor of
+two and must be the same length on both ends.
 * __Term ID__: A unique identifier for a Term within a Stream. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value.
 * __Term Offset__: Identifier of a single byte within the Term. Always start at 0. This is the number of the byte within a given term starting from the beginning.
 * __Frame__: The unit of data for Aeron. Measured in bytes. The transmission media may include multiple Frames into a single packet of data for batching.
@@ -47,7 +47,7 @@ TCP, Raw IP, HTTP, WebSocket, BLE, etc. This means that the following assumption
 
 * Transmission Media may be a stream media, such as TCP or RDMA without inherent frame boundaries.
 * Transmission Media may have only unicast modes of operation.
-* Byte ordering of fields of size 16-bits and larger use Little [Endian](http://en.wikipedia.org/wiki/Endianness). This is for pure efficiency
+* Byte ordering of fields of length 16-bits and larger use Little [Endian](http://en.wikipedia.org/wiki/Endianness). This is for pure efficiency
 on performance sensitive platforms. Sub-byte ordering is not a concern as the byte is treated as the atomic unit.
 
 Aeron is a transport protocol and may operate over unreliable media. For this reason, some additional assumptions must be embraced, such as:
@@ -133,7 +133,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
     |    Version    |    Flags      |        Type (=0x05)           |
     +---------------+---------------+-------------------------------+
-    |R|                    Frame Length (= header size)             |
+    |R|                    Frame Length (= header length)           |
     +---------------------------------------------------------------+
     |R|                        Term Offset                          |
     +---------------------------------------------------------------+
@@ -143,7 +143,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
     +---------------------------------------------------------------+
     |                            Term ID                            |
     +---------------------------------------------------------------+
-    |                           Term Size                           |
+    |                          Term Length                          |
     +---------------------------------------------------------------+
     |                              MTU                              |
     +---------------------------------------------------------------+
@@ -158,7 +158,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 * __Session ID__: (32) Session ID.
 * __Stream ID__: (32) Stream ID.
 * __Term ID__: (32) Term ID of latest Term within the Stream that has been sent.
-* __Term Size__: (32) Size of Term. Must be positive power of 2.
+* __Term Length__: (32) Length of Term. Must be positive power of 2.
 * __MTU__: (32) Sender MTU length in bytes.
 
 ### Data Frame
@@ -194,7 +194,7 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
      * __(B)egin Message__: Fragment begins an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
 * __Type__: (16) __HDR_TYPE_DATA__
-* __Frame Length__: (32) Value is length of data + size of Data Frame Header.
+* __Frame Length__: (32) Value is length of data + length of Data Frame Header.
 * __Term Offset__: (31) Offset of the first byte of the frame header within the Term.
 * __Session ID__: (32) Session ID.
 * __Stream ID__: (32) Stream that message is for.
@@ -231,7 +231,7 @@ Aeron places very little requirements on NAK processing, but the following are g
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
     |   Version     |     Flags     |          Type (=0x02)         |
     +---------------+---------------+-------------------------------+
-    |R|                    Frame Length (=header size)              |
+    |R|                    Frame Length (=header length)            |
     +---------------------------------------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
@@ -269,7 +269,7 @@ For more information on flow control, please see [here](Flow-Control).
 
 Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of bytes that a subscription is willing to immediately receive. A value of 0 means no data. A value of 1000 means 1000 bytes. This number does _NOT_ count any retransmissions. This window is essentially the same flow control window used in TCP and can be managed in a similar manner.
 
-On Aeron stream setup, Receivers send initial SMs to set initial window size. A suggested initial window size is limited to no more than 1/4th the Term size in bytes. Enough that fits into a single Data Frame. A media driver _MAY_ be configured to set the initial window to 0 to prevent a publication from sending immediately.
+On Aeron stream setup, Receivers send initial SMs to set initial window length. A suggested initial window length is limited to no more than 1/4th the Term length in bytes. Enough that fits into a single Data Frame. A media driver _MAY_ be configured to set the initial window to 0 to prevent a publication from sending immediately.
 
 #### Status Message Header
 
