@@ -14,7 +14,7 @@ Adjust Linux socket limits:
 
 Run the media driver:
 
-    $ java -cp aeron-samples/build/libs/samples.jar -Daeron.mtu.length=16384 -Daeron.socket.so_sndbuf=16384 -Daeron.rcv.initial.window.size=2097152 -Daeron.socket.so_rcvbuf=2097152 -Daeron.rcv.buffer.size=16384 -Dagrona.disable.bounds.checks=true uk.co.real_logic.aeron.samples.LowLatencyMediaDriver
+    $ java -cp aeron-samples/build/libs/samples.jar -Daeron.mtu.length=16384 -Daeron.socket.so_sndbuf=16384 -Daeron.rcv.initial.window.length=2097152 -Daeron.socket.so_rcvbuf=2097152 -Daeron.rcv.buffer.length=16384 -Dagrona.disable.bounds.checks=true uk.co.real_logic.aeron.samples.LowLatencyMediaDriver
 
 Run the Subscriber:
 
