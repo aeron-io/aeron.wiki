@@ -5,7 +5,7 @@ To support the transport of messages from senders to receivers a number of data 
 1. **Lock-Free**: Lock-free techniques are employed to manage concurrent access. 
 1. **Wait-Free**: Concurrent algorithms will complete within a finite number of steps.
 1. **Persistent/Immutable**: Message buffers for send and receive record immutable history to allow replay and resend semantics.
-1. **O(1) Cost**: All operations are constant time regardless of buffer size, senders, receivers, contention, etc.
+1. **O(1) Cost**: All operations are constant time regardless of buffer length, senders, receivers, contention, etc.
 
 ## Sender Archive
 
@@ -22,10 +22,10 @@ Messages are stored to the buffer in preparation for transmission as a sequentia
 
 The producers of message call `send(bytes)` on a source object passing the bytes to be sent. The send call then follows the following algorithm:
 
-1. IF message is bigger than transmission frame size THEN
+1. IF message is bigger than transmission frame length THEN
     1. Send in chunks
 1. END IF
-1. WHILE next capacity claim < message size
+1. WHILE next capacity claim < message length
     1. Mark claimed capacity with tombstone
     1. Move on to next term
 1. END WHILE
