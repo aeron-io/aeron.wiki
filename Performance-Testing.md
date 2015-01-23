@@ -43,7 +43,7 @@ Run the Subscriber:
 
 Run the Publisher:
 
-    $ java -cp aeron-samples/build/libs/samples.jar -Dagrona.sample.messages=50000 -Daeron.sample.messageLength=40 -Daeron.disable.bounds.checks=true uk.co.real_logic.aeron.samples.Ping
+    $ java -cp aeron-samples/build/libs/samples.jar -Daeron.sample.messages=100000 -Daeron.sample.messageLength=40 -Dagrona.disable.bounds.checks=true uk.co.real_logic.aeron.samples.Ping
 
 ## Profiling
 
