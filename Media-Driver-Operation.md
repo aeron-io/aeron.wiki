@@ -30,7 +30,7 @@ When a new send or recv buffer is created, a control message for mediadriver <â€
 
 A typical mediadriver has 3 threads.
 
-__Condutor Thread__:
+__Conductor Thread__:
  * This reads from the incoming control buffer setting up and tearing down new sessions, channels and receivers. This thread also deals with detecting loss, handling NAK state, and retransmitting based on received NAKs.
  * Manages the allocation of buffers.
  * Sends errors or acknowledgement messages on the outgoing control buffer.
