@@ -141,7 +141,9 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
     +---------------------------------------------------------------+
     |                           Stream ID                           |
     +---------------------------------------------------------------+
-    |                            Term ID                            |
+    |                       Initial Term ID                         |
+    +---------------------------------------------------------------+
+    |                        Active Term ID                         |
     +---------------------------------------------------------------+
     |                          Term Length                          |
     +---------------------------------------------------------------+
@@ -157,7 +159,8 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 * __Term Offset__: (31) Offset of the first byte of the stream to start reception on.
 * __Session ID__: (32) Session ID.
 * __Stream ID__: (32) Stream ID.
-* __Term ID__: (32) Term ID of latest Term within the Stream that has been sent.
+* __initial Term ID__: (32) Term ID of first Term within the Stream that has been sent.
+* __Active Term ID__: (32) Term ID of latest Term within the Stream that has been sent.
 * __Term Length__: (32) Length of Term. Must be positive power of 2.
 * __MTU__: (32) Sender MTU length in bytes.
 
