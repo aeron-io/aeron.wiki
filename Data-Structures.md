@@ -9,7 +9,7 @@ To support the transport of messages from senders to receivers a number of data 
 
 ## Sender Log Buffer
 
-The sender needs to be able to support the efficient retransmission of messages. Messages may need to be retransmitted to cope with loss or late joiners to a communications stream. Each archive represents a term in the communication history from the source.
+The sender needs to be able to support the efficient retransmission of messages. Messages may need to be retransmitted to cope with loss or late joiners to a communications stream. Each log partition represents a term in the communication history from the source.
 
 <pre>
  Log Buffer - Memory Mapped File
@@ -38,16 +38,15 @@ The producers of message call `send(bytes)` on a source object passing the bytes
     1. Send in chunks
 1. END IF
 1. WHILE next capacity claim < message length
-    1. Mark claimed capacity with tombstone
+    1. Mark claimed capacity with padding
     1. Move on to next term
 1. END WHILE
 1. Copy in message
-1. Mark record in archive as complete
+1. Mark record in log as complete
 
 A sender thread observes the sender archive and repeatedly performs the following algorithm:
 
-1. Assign message sequence
-1. Update index for message sequence offset
+1. Scan forward for new frames
 1. Send message on underlying network layer
 
 ### State Trailer
@@ -55,9 +54,7 @@ A sender thread observes the sender archive and repeatedly performs the followin
 The state trailer contains the variables describing the current state of the archive for the communications term. Variables are stored with consideration for false sharing issues when concurrent access is required.
 
 - **tail**: buffer offset at which the next message can be added. An atomic get-and-increment operation is used to advance the tail for claiming capacity in the buffer.
-- **head**: the offset in the buffer up to which messages have be transported.
-- **term**: current term of the archive
-- **source**: identifier for the source of messages
+- **status**: Used to indicate if the term buffer needs cleaning before reuse.
 
 ## Receiver Log Buffer
 
