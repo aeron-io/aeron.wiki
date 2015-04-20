@@ -2,8 +2,8 @@ To support the transport of messages from senders to receivers a number of data 
 
 1. **Copy-Free**: The send and receive buffer is directly used.
 1. **Allocation-Free**: The send and receive buffer is pre-allocated so that the transport path is free from the allocation or reclamation of memory.
-1. **Lock-Free**: Lock-free techniques are employed to manage concurrent access. 
-1. **Wait-Free**: Concurrent algorithms will complete within a finite number of steps.
+1. **Lock-Free**: Lock-free techniques are employed to manage concurrent access by multiple producers. 
+1. **Wait-Free**: Concurrent algorithms will complete within a finite number of steps by multiple producers.
 1. **Persistent/Immutable**: Message buffers for send and receive record immutable history to allow replay and resend semantics.
 1. **O(1) Cost**: All operations are constant time regardless of buffer length, senders, receivers, contention, etc.
 
