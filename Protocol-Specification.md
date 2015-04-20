@@ -290,7 +290,7 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
     +---------------------------------------------------------------+
     |                            Term ID                            |
     +---------------------------------------------------------------+
-    |R|                   Completed Term Offset                     |
+    |R|                    Rebuild Term Offset                      |
     +---------------------------------------------------------------+
     |                        Receiver Window                        |
     +---------------------------------------------------------------+
@@ -308,7 +308,7 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
 * __Session ID__: (32) Session that SM pertains to.
 * __Stream ID__: (32) Stream that SM pertains to.
 * __Term ID__: (32) Term that SM pertains to.
-* __Term Offset__: (31) Term Offset of last byte of complete data received.
+* __Term Offset__: (31) Term Offset of last byte of complete data received for rebuilding.
 * __Receiver Window__: (32) Subscription advertised window.
 * __Application Specific Feedback__: (Varies) Application feedback piggybacked with response. Not interpreted by Aeron. MAY not be supported by implementation.
 
