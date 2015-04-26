@@ -10,6 +10,7 @@
 1. [Design Principles](Design-Principles)
 1. [Flow Control Semantics](Flow-Control)
 1. [Media Driver Operation](Media-Driver-Operation)
+1. [Channel Configuration](Channel-Configuration)
 
 ## How do I hack on Aeron?
 
