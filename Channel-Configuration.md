@@ -57,7 +57,7 @@ However, having to specify a full ip for the interface can be difficult.  Especi
 
 Specifically the `/24` means that the first 24 bits of the IP address will be used when comparing against the IP addresses on the interface.  Similarly for ipV6.
 
-    aeron:udp?group=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3]/24
+    aeron:udp?group=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3]/88
 
 Hostnames can be used instead of ip addresses for both the group and interface parameters.
 
