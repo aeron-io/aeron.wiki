@@ -45,7 +45,7 @@ To specify which interface to use, add the interface parameter.  It will find th
 
 Then the following configuration will ensure that the 'en0' interface is used.
 
-    aeron:udp:group?224.0.1.1:40456|interface=192.168.1.4
+    aeron:udp?group=224.0.1.1:40456|interface=192.168.1.4
 
 Or similarly for IPv6.
 
@@ -53,7 +53,7 @@ Or similarly for IPv6.
 
 However, having to specify a full ip for the interface can be difficult.  Especially if you want to share the configuration throughout a number of machines in the same network.  Therefore with the interface specification you specify a subnet mask to allow Aeron to search for an appropriate interface.  The following will find an interface on the 192.168.1.x network.  If there are multiple interfaces that match the criteria, the result will be undefined.  The first interface returned from `NetworkInterface.getNetworkInterfaces()` that matches the ip address pattern and supports multicast will be used.  
 
-    aeron:udp:group?224.0.1.1:40456|interface=192.168.1.0/24
+    aeron:udp?group=224.0.1.1:40456|interface=192.168.1.0/24
 
 Specifically the `/24` means that the first 24 bits of the IP address will be used when comparing against the IP addresses on the interface.  Similarly for IPv6.
 
