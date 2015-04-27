@@ -12,11 +12,11 @@ The Aeron URI has has the following format:
 
 The Aeron URI uses a media value of 'udp' to determine that messages will be sent via the UDP protocol.  To distinguish between Unicast and Multicast, the UdpChannel will look at the specific parameters supplied and infer the appropriate choice.
 
-### UDP Unicast Configuration
+### Unicast Configuration
 
 TBD, still debating parameter names.
 
-### UDP Multicast Configuration
+### Multicast Configuration
 
 UDP Multicast has to configuration options:
 
@@ -47,7 +47,7 @@ Then the following configuration will ensure that the 'en0' interface is used.
 
     aeron:udp:group?224.0.1.1:40456|interface=192.168.1.4
 
-Or similarly for ipV6
+Or similarly for ipV6.
 
     aeron:udp?group=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3:c8c0]
 
@@ -55,6 +55,10 @@ However, having to specify a full ip for the interface can be difficult.  Especi
 
     aeron:udp:group?224.0.1.1:40456|interface=192.168.1.0/24
 
-Specifically the `/24` means that the first 24 bits of the IP address will be used when comparing against the IP addresses on the interface.  Similarly for ipV6
+Specifically the `/24` means that the first 24 bits of the IP address will be used when comparing against the IP addresses on the interface.  Similarly for ipV6.
 
     aeron:udp?group=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3]/24
+
+Hostnames can be used instead of ip addresses for both the group and interface parameters.
+
+    aeron:udp?group=all-systems.mcast.net:40456|interface=localhost
