@@ -20,7 +20,7 @@ TBD, still debating parameter names.
 
 UDP Multicast has to configuration options:
 
-* 'group' (required) The socket address of the [multicast group](http://en.wikipedia.org/wiki/Multicast_address) used by peers to communicate.  This needs to be a host name, ipV4, or ipV6 address followed by a port number.
+* 'group' (required) The socket address of the [multicast group](http://en.wikipedia.org/wiki/Multicast_address) used by peers to communicate.  This needs to be a host name, IPv4, or IPv6 address followed by a port number.
 * 'interface' (optional) The local network interface used to send and receive multicast messages.  If this is not specified, then the a search will be performed for an appropriate network interface.  This is will be the first non-loopback interface that supports multicast or the loopback interface if none can be found.  The interface address can be followed by a subnet mask that will allow Aeron to search for an interface, based on the specified criteria.
 
 Examples:
@@ -29,7 +29,7 @@ Specify multicast group and use default interface search.  This is the simplest 
 
     aeron:udp?group=224.0.1.1:40456
 
-It is also possible to specify an ipV6 address, but the ipV6 address portion needs to placed inside square brackets `[]`.
+It is also possible to specify an IPv6 address, but the IPv6 address portion needs to placed inside square brackets `[]`.
 
     aeron:udp?group=[ff02::1]:40456
 
@@ -47,7 +47,7 @@ Then the following configuration will ensure that the 'en0' interface is used.
 
     aeron:udp:group?224.0.1.1:40456|interface=192.168.1.4
 
-Or similarly for ipV6.
+Or similarly for IPv6.
 
     aeron:udp?group=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3:c8c0]
 
@@ -55,7 +55,7 @@ However, having to specify a full ip for the interface can be difficult.  Especi
 
     aeron:udp:group?224.0.1.1:40456|interface=192.168.1.0/24
 
-Specifically the `/24` means that the first 24 bits of the IP address will be used when comparing against the IP addresses on the interface.  Similarly for ipV6.
+Specifically the `/24` means that the first 24 bits of the IP address will be used when comparing against the IP addresses on the interface.  Similarly for IPv6.
 
     aeron:udp?group=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3]/88
 
