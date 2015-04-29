@@ -11,6 +11,7 @@
 1. [Flow Control Semantics](Flow-Control)
 1. [Media Driver Operation](Media-Driver-Operation)
 1. [Channel Configuration](Channel-Configuration)
+1. [Configuration Options](Configuration-Options)
 
 ## How do I hack on Aeron?
 
