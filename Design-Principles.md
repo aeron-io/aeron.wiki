@@ -4,7 +4,7 @@ Many design principles come to bear on any implementation. Not all design princi
 
 1. [Garbage free in steady state running](Design-Principles#garbage-free-in-steady-state-running)
 1. [Apply Smart Batching in the message path](Design-Principles#apply-smart-batching-in-the-message-path)
-1. [Wait-free algorithms in the message path](Design-Principles#wait-free-algorithms-in-the-message-path)
+1. [Lock-free algorithms in the message path](Design-Principles#lock-free-algorithms-in-the-message-path)
 1. [Non-blocking IO in the message path](Design-Principles#Non-blocking-IO-in-the-message-path)
 1. [No exceptional cases in the message path](Design-Principles#no-exceptional-cases-in-the-message-path)
 1. [Apply the Single Writer Principle](Design-Principles#apply-the-Single-Writer-Principle)
@@ -21,11 +21,11 @@ Garbage collection pauses are one of the biggest causes of latency in a virtual 
 
 Communications traffic tends to be very bursty in nature. To mitigate the queuing latency introduced by burst traffic then [Smart Batching](http://mechanical-sympathy.blogspot.co.uk/2011/10/smart-batching.html) should be employed to amortise the expensive costs within an algorithm. Smart batching has the additional benefit of improving throughput by filling network packets to their optimal size.
 
-### Wait-free algorithms in the message path
+### Lock-free algorithms in the message path
 
-A thread can be subject to an interrupt at any stage in its execution. If an algorithm is not [wait-free](http://concurrencyfreaks.blogspot.co.uk/2013/05/lock-free-and-wait-free-definition-and.html) then other threads can be blocked until the interrupted can resume. To avoid this blocking, all concurrent algorithms must be able to complete in a finite number of steps without blocking other threads. By being wait-free then by definition locks cannot be employed. By avoiding locks then one can avoid jitter introduced by lock inflation and re-biasing which can be significant, i.e. running into 10s of milliseconds as a JVM must reach safepoint and then be followed by OS scheduling effects.
+A thread can be subject to an interrupt at any stage in its execution. If an algorithm is not [lock-free](http://concurrencyfreaks.blogspot.co.uk/2013/05/lock-free-and-wait-free-definition-and.html) then other threads can be blocked until the interrupted can resume. To avoid this blocking, all concurrent algorithms must be able to complete in a finite number of steps without blocking other threads. By being lock-free then by definition locks cannot be employed. By avoiding locks then one can avoid jitter introduced by lock inflation and re-biasing which can be significant, i.e. running into 10s of milliseconds as a JVM must reach safepoint and then be followed by OS scheduling effects.
 
-**Note:** Algorithms can only be wait-free up until the point of making system calls to the media layer. For example, the standard Java NIO libraries use locks as does the Linux sockets library. However it is possible to integrate a user space network stack such as [Open Onload](http://www.openonload.org/) which is lock-free.
+**Note:** Algorithms can only be lock-free up until the point of making system calls to the media layer. For example, the standard Java NIO libraries use locks as does the Linux sockets library. However it is possible to integrate a user space network stack such as [Open Onload](http://www.openonload.org/) which is lock-free.
 
 ### Non-blocking IO in the message path
 
