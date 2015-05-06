@@ -183,16 +183,14 @@ private static final UnsafeBuffer BUFFER = new UnsafeBuffer(ByteBuffer.allocateD
 final String message = "Hello World!";
 BUFFER.putBytes(0, message.getBytes());
 
-final boolean result = publication.offer(BUFFER, 0, message.getBytes().length);
+final long resultingPosition = publication.offer(BUFFER, 0, message.getBytes().length);
 ```
 
 #### Handling Back Pressure
 
-Aeron has built in back pressure for a publisher. It will not allow a publisher to send data that exceeds proscribed flow control
-limits.
+Aeron has built in back pressure for a publisher. It will not allow a publisher to send data that exceeds proscribed flow control limits.
 
-When calling `Publication.offer` a return value of `true` indicates the message was sent. A return value of `false` indicates the
-message was not sent, but can be retried if desired.
+When calling `Publication.offer` a return value greater than 0 indicates the message was sent. A return value of `BACK_PRESSURE` indicates the message was not sent, but can be retried if desired. A return value of `NOT_CONNECTED` means no subscriber has yet connected to the publication.
 
 The ways that an application may handle back pressure are, by necessity, dependent on the application semantics. Here are a few
 options. This is __not__ and exhaustive list.
