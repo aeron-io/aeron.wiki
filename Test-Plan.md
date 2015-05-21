@@ -176,14 +176,14 @@ Resume the driver, verify communication resumes
 
 **id0065:  KillComponentTest **
 *Summary:*  The media driver fails while the publisher is actively sending messages to the 
-subscriber.  Start a media driver and subscriber on machine A .  Start another media driver and publisher on machine B.  Allow the publisher to send a few messages to the subscriber  before causing media driver on machine B to fail using one of the methods described in the [TestPlanning Spreadsheet](https://github.com/real-logic/Aeron/tree/master/aeron-tools/testplanning/TestPLanning.xlsx) under the 'KillComponentTestâ' Config options.
+subscriber.  Start a media driver and subscriber on machine A .  Start another media driver and publisher on machine B.  Allow the publisher to send a few messages to the subscriber  before causing media driver on machine B to fail using one of the methods described in the [TestPlanning Spreadsheet](https://github.com/real-logic/Aeron/tree/master/aeron-tools/testplanning/TestPLanning.xlsx) under the 'KillComponentTest' Config options.
   
 *Expected Results:* 
  
 *NOTE:*  This scenario will be re-executed using the various config options documented in the [TestPlanning SpreadSheet](https://github.com/real-logic/Aeron/tree/master/aeron-tools/testplanning/TestPLanning.xlsx) in the 'KillComponentTest' section
 
 **id0070:  KillComponentTest **
-*Summary:*  The media driver fails while the subscriber is actively receiving messages from the publisher.  Start a media driver and subscriber.  Start another media driver and publisher.  (All processes are running on the same machine).   Allow the publisher to send a few messages to the subscriber  before causing  one of the media drivers to fail using one of the methods described in the [TestPlanning Spreadsheet](https://github.com/real-logic/Aeron/tree/master/aeron-tools/testplanning/TestPLanning.xlsx) under the 'KillComponentTest' Config options.  (does this make sense?  is this supported? more than one media driver on the same machine?
+*Summary:*  The media driver fails while the subscriber is actively receiving messages from the publisher.  Start a media driver and subscriber.  Start another media driver and publisher.  (All processes are running on the same machine).   Allow the publisher to send a few messages to the subscriber  before causing  one of the media drivers to fail using one of the methods described in the [TestPlanning Spreadsheet](https://github.com/real-logic/Aeron/tree/master/aeron-tools/testplanning/TestPLanning.xlsx) under the 'KillComponentTest' Config options.  (does this make sense?  is this supported? more than one media driver on the same machine?)
 
 *Expected Results:*
 
