@@ -38,7 +38,7 @@ Used to set TERM buffer length on the Publication This buffer is created when a 
 |Type| Integer
 |Units| Bytes
 |Default| 16 \* 1024 \* 1024
-Used to set the maximum length buffer that is created when a subscriber connects to a publication.  The term buffer size is dictated by the publication, but if it exceeds that of the locally set TERM_BUFFER_MAX_LENGTH on subscribers MediaDriver, the subscriber will fail to connect to the publication. (Driver log and error to receiver app)
+Used to set the maximum length buffer that is created when a subscriber connects to a publication.  The term buffer size is dictated by the publication, but if it exceeds that of the locally set TERM_BUFFER_MAX_LENGTH on subscribers MediaDriver, the subscriber will fail to connect to the publication. (Driver will log and send an error to the receiver app)
 ###Conductor Buffer Length
 |Prop Name | aeron.conductor.buffer.length
 |---|---|
@@ -102,13 +102,13 @@ Time for publications to linger before cleanup.
 |Type| Integer
 |Units| Bytes
 |Default| 0
-Window size in bytes that the publication can be ahead of the current flow control strategies last consumed message.
+Window size in bytes that the publication can be ahead of the current flow control strategy's last consumed message.
 ###Subscription Term Window Length
 |Prop Name | aeron.subscription.term.window.length
 |---|---|
 |Type| Integer
 |Units| Bytes
-|Default| 0 (Need clarification)
+|Default| 0
 Window size in bytes that the subscription can be behind the current publications buffer position or the MediaDriver’s receiver buffer position.
 ###Client Liveness Timeout
 |Prop Name | aeron.client.liveness.timeout
@@ -161,18 +161,18 @@ Supported Values:
 * `uk.co.real_logic.agrona.concurrent.NoOpIdleStrategy`
 
 ###Sender Unicast Flow Control Strategy
-|Prop Name | aeron.sender.unicast.flow.control.strategy
+|Prop Name | aeron.unicast.flow.control.strategy
 |---|---|
 |Type| String
 |Default| `uk.co.real_logic.aeron.driver.UnicastSenderFlowControl`
-Specifies the SenderFlowControl interface implementation to be used when determining when the unicast source shall become flow controlled. The default implementation will allow a publisher to continue sending while atleast one subscriber has consumed data up to the window length behind the publishers current position.
+Specifies the SenderFlowControl interface implementation to be used when determining when the unicast source shall become flow controlled. The default implementation will allow a publisher to continue sending while at least one subscriber has consumed data up to the window length behind the publisher's current position.
 
 ###Sender Multicast Flow Control Strategy
-| Prop Name | aeron.sender.multicast.flow.control.strategy
+| Prop Name | aeron.multicast.flow.control.strategy
 |---|---|
 |Type| String
 |Default| `uk.co.real_logic.aeron.driver.UnicastSenderFlowControl`
-Specifies the SenderFlowControl interface implementation to be used when determining when the multicast source shall become flow controlled. The default implementation will allow a publisher to continue sending while atleast one subscriber has consumed data up to the window length behind the publishers current position.
+Specifies the SenderFlowControl interface implementation to be used when determining when the multicast source shall become flow controlled. The default implementation will allow a publisher to continue sending while at least one subscriber has consumed data up to the window length behind the publisher's current position.
 
 ###MTU Length
 | Prop Name | aeron.mtu.length
@@ -180,7 +180,7 @@ Specifies the SenderFlowControl interface implementation to be used when determi
 |Type| Integer
 |Default| 4096
 |Units| Bytes
-Maximum Transmission Unit.  Largest unit of data that will actually be sent before fragmentation logic handles splitting up the data. Cant have `SO_RCVBUF` smaller than the MTU
+Maximum Transmission Unit.  Largest unit of data that will actually be sent before fragmentation logic handles splitting up the data. Can't have `SO_RCVBUF` smaller than the MTU.
 ###Driver Threading Mode
 |Prop Name | aeron.threading.mode
 |---|---|
