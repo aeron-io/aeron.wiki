@@ -10,9 +10,7 @@ Aeron tries to address the following:
 * easy monitoring of buffering on a per stream basis
 * flow control tied to message processing (as opposed to just delivery for processing later)
 
-Aeron is influenced by several other modern protocols. Such as, but not limited to, the following:
-- __WebSocket__: https://tools.ietf.org/html/rfc6455
-- __HTTP/2.0__: https://github.com/http2/http2-spec
+Aeron is influenced by several other modern protocols. Such as, but not limited to, SPDY, HTTP/2, IPv6, WebSocket.
 
 ## Terminology
 
@@ -61,6 +59,10 @@ Aeron assumes some operational conditions, such as:
 * Low number of Streams. As each Term is a buffer for the Media Driver, and a Stream has a number of terms, the number of assumed Streams is assumed to be less than
 1000 or even less than 100.
 
+Aeron is designed to work hand-in-hand with the underlying concurrent data structures it is founded upon. In this regard, the header layout
+has a dual purpose in that it is also the data structure framing layout. This leads to a symbiotic relationship between the data structure
+and the base protocol operation, framing, etc.
+
 ### Session ID and Term ID Generation
 
 Session IDs and initial Term IDs need to be generated in a pseudo-random manner. Term IDs will progress monotonically after generation, but need to start out randomly.
@@ -76,18 +78,18 @@ Aeron Frames begin with a header. The specifics of the header change based on op
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |R|                       Frame Length                          |
+    +---------------+---------------+-------------------------------+
     |    Version    |     Flags     |             Type              |
     +---------------+---------------+-------------------------------+
-    |R|                       Frame Length                          |
-    +---------------------------------------------------------------+
     |                       Depends on Type                        ...
 
 ```
 
+* __Frame Length__: (31 = max 2147483647 bytes) Length of Frame. Including header.
 * __Version__: (8) Current version is 0.
 * __Flags__: (8) Depend on Type.
 * __Type__: (16) Indicates the type of header and any format after Frame Length.
-* __Frame Length__: (31 = max 2147483647 bytes) Length of Frame. Including header.
 
 ### Header Types
 
@@ -131,10 +133,10 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |R|                    Frame Length (= header length)           |
+    +---------------+---------------+-------------------------------+
     |    Version    |    Flags      |        Type (=0x05)           |
     +---------------+---------------+-------------------------------+
-    |R|                    Frame Length (= header length)           |
-    +---------------------------------------------------------------+
     |R|                        Term Offset                          |
     +---------------------------------------------------------------+
     |                          Session ID                           |
@@ -152,10 +154,10 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 
 ```
 
+* __Frame Length__: (32) Value is length of SETUP Frame Header.
 * __Version__: (8) Current version is 0.
 * __Flags__: (8) Depend on Type.
 * __Type__: (16) __HDR_TYPE_SETUP__
-* __Frame Length__: (32) Value is length of SETUP Frame Header.
 * __Term Offset__: (31) Offset of the first byte of the stream to start reception on.
 * __Session ID__: (32) Session ID.
 * __Stream ID__: (32) Stream ID.
@@ -174,10 +176,10 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |    Version    |B|E|    Flags  |        Type (=0x01)           |
-    +---------------+-+-+-+---------+-------------------------------+
     |R|                    Frame Length (=data + header)            |
-    +---------------------------------------------------------------+
+    +---------------+-+-+-----------+-------------------------------+
+    |    Version    |B|E|    Flags  |        Type (=0x01)           |
+    +---------------+-+-+-----------+-------------------------------+
     |R|                        Term Offset                          |
     +---------------------------------------------------------------+
     |                          Session ID                           |
@@ -192,12 +194,12 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
 
 ```
 
+* __Frame Length__: (32) Value is length of data + length of Data Frame Header.
 * __Version__: (8) Current version is 0.
 * __Flags__: (8) Depend on Type.
      * __(B)egin Message__: Fragment begins an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
 * __Type__: (16) __HDR_TYPE_DATA__
-* __Frame Length__: (32) Value is length of data + length of Data Frame Header.
 * __Term Offset__: (31) Offset of the first byte of the frame header within the Term.
 * __Session ID__: (32) Session ID.
 * __Stream ID__: (32) Stream that message is for.
@@ -232,10 +234,10 @@ Aeron places very little requirements on NAK processing, but the following are g
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |R|                    Frame Length (=header length)            |
+    +---------------+---------------+-------------------------------+
     |   Version     |     Flags     |          Type (=0x02)         |
     +---------------+---------------+-------------------------------+
-    |R|                    Frame Length (=header length)            |
-    +---------------------------------------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
     |                           Stream ID                           |
@@ -248,10 +250,10 @@ Aeron places very little requirements on NAK processing, but the following are g
     +---------------------------------------------------------------+
 ```
 
+* __Frame Length__: (32) Value is 28.
 * __Version__: (8) Current version is 0.
 * __Flags__: (8) Reserved.
 * __Type__: (16) __HDR_TYPE_NAK__
-* __Frame Length__: (32) Value is 28.
 * __Session ID__: (32) Session for retransmission.
 * __Stream ID__: (32) Stream for retransmission.
 * __Term ID__: (32) Term ID for the Term to request retransmission for.
@@ -280,10 +282,10 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    |   Version     |S|    Flags    |          Type (=0x03)         |
-    +---------------+---------------+-------------------------------+
     |R|                 Frame Length (=header + data)               |
-    +---------------------------------------------------------------+
+    +---------------+-+-------------+-------------------------------+
+    |   Version     |S|    Flags    |          Type (=0x03)         |
+    +---------------+-+-------------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
     |                           Stream ID                           |
@@ -300,11 +302,11 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
 
 ```
 
+* __Frame Length__: (32) Value is 28 + length of application specific data (if present)
 * __Version__: (8) Current version is 0.
 * __Flags__: (8) Reserved.
     * __(S)ETUP__: SETUP Flag
 * __Type__: (16) __HDR_TYPE_SM__
-* __Frame Length__: (32) Value is 28 + length of application specific data (if present)
 * __Session ID__: (32) Session that SM pertains to.
 * __Stream ID__: (32) Stream that SM pertains to.
 * __Consumption Term ID__: (32) Term ID of last byte of complete data consumed by subscribers.
@@ -324,10 +326,10 @@ The sending of Error Headers is implementation dependent.
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |R|                 Frame Length (varies)                       |
+    +---------------+---------------+-------------------------------+
     |   Version     |   Error Code  |         Type (=0x04)          |
     +---------------+---------------+-------------------------------+
-    |R|                 Frame Length (varies)                       |
-    +---------------------------------------------------------------+
     |R|             Frame Length of Offending Header (varies)       | 
     +---------------------------------------------------------------+
     |                      Offending Header                        ...
@@ -341,10 +343,10 @@ The sending of Error Headers is implementation dependent.
 
 ```
 
+* __Frame Length__: (32) Value varies based on length of Offending Header, length of Error String, and length of Error Header itself.
 * __Version__: (8) Current version is 0.
 * __Error Code__: (8) Type of Error. May be specific to the Offending Header contents.
 * __Type__: (16) __HDR_TYPE_ERR__
-* __Frame Length__: (32) Value varies based on length of Offending Header, length of Error String, and length of Error Header itself.
 * __Frame Length of Offending Header__: (32) Length of the Offending Header
 * __Offending Header__: (Varies) Frame Header that generated error. Does not include any Data.
 * __Error String__: (Optional, Varies) Human reabable string for error. Length determined by Frame
