@@ -88,8 +88,8 @@ For a subscriber, grabbing some bytes from a buffer:
 ```java
 (buffer, offset, length, header) ->
 {
-	final byte[] data = new byte[length];
-	buffer.getBytes(offset, data);
+    final byte[] data = new byte[length];
+    buffer.getBytes(offset, data);
 	...
 }
 ```
@@ -100,16 +100,16 @@ An application that desires to listen to data needs to use a [channel and stream
 
 From `BasicSubscriber`, listen on channel `udp://localhost:40123` and stream 10 and call `dataHandler` on each message:
 ```java
-final DataHandler dataHandler = printStringMessage(10);
+final FragmentHandler fragmentHandler = printStringMessage(10);
 final Aeron aeron = Aeron.connect(new Aeron.Context());
-final Subscription subscription = aeron.addSubscription("udp://localhost:40123", 10, dataHandler));
+final Subscription subscription = aeron.addSubscription("udp://localhost:40123", 10));
 ```
 
 NOTE: The `Aeron.addSubscription` method will block until the Media Driver acknowledges the request or a timeout occurs.
 
-#### DataHandler
+#### FragmentHandler
 
-Messages arrive into `Subscription` instances via `DataHandler` method calls. This interface is a functional interface.
+Messages arrive into `Subscription` instances via `FragmentHandler` method calls. This interface is a functional interface.
 The arguments are:
 
 * buffer holding the data
@@ -133,8 +133,8 @@ Example of printing the contents of a message as a string along with some metada
 
 #### Polling
 
-Subscribing applications totally control when data is delivered to the [DataHandler](#datahandler) methods via the `Subscription.poll`
-method. When called, this method determines if there is any messages to deliver and delivers them via the `DataHandler` interface up
+Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmentHandler) methods via the `Subscription.poll`
+method. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up
 to the limit of the number of messages to deliver before returning.
 
 Example of polling for new messages with a per poll limit of 10 messages and an [Idle Strategy](Best-Practices-Guide#idle-strategies):
@@ -152,11 +152,11 @@ while (...)
 #### Message Reassembly
 
 `Publication` instances automatically fragment large messages into data frames that Aeron sends. `Subscription` instances that desire
-these fragments to be reassembled prior to delivery to the `DataHandler` can use an instance of `FragmentAssemblyAdapter` to do this.
+these fragments to be reassembled prior to delivery to the `FragmentHandler` can use an instance of `FragmentAssemblyAdapter` to do this.
 
 ```java
-final DataHandler dataHandler = printStringMessage(10);
-final Subscription subscription = aeron.addSubscription("udp://localhost:40123", 10, new FragmentAssemblyAdapter(dataHandler)));
+final DataHandler dataHandler = new FragmentAssemblyAdapter(printStringMessage(10));
+final Subscription subscription = aeron.addSubscription("udp://localhost:40123", 10));
 ```
 
 NOTE: Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then
@@ -190,25 +190,23 @@ final long resultingPosition = publication.offer(BUFFER, 0, message.getBytes().l
 
 Aeron has built in back pressure for a publisher. It will not allow a publisher to send data that exceeds proscribed flow control limits.
 
-When calling `Publication.offer` a return value greater than 0 indicates the message was sent. A return value of `BACK_PRESSURE` indicates the message was not sent, but can be retried if desired. A return value of `NOT_CONNECTED` means no subscriber has yet connected to the publication.
+When calling `Publication.offer` a return value greater than 0 indicates the message was sent. A return value of `BACK_PRESSURED` indicates the message was not sent, but can be retried if desired. A return value of `NOT_CONNECTED` means no subscriber has yet connected to the publication.
 
 The ways that an application may handle back pressure are, by necessity, dependent on the application semantics. Here are a few
-options. This is __not__ and exhaustive list.
+options. This is __not__ an exhaustive list.
 
 * Retry until success. Keep calling `Publication.offer` until it succeeds. This may spin or have some sort
 of idle strategy. Many examples do this.
 * Ignore failure and continue. Ignore that the data didn't send and move on. This is usually appropriate for situations where
 the data being sent has some lifetime and it would be better to not send stale data.
 * Retry until success or timeout. As normal retry with or without some sort of idle strategy but with a timeout attached.
-* Retry asynchrnously. Retry periodically, but instead of idling, do some other work.
+* Retry asynchronously. Retry periodically, but instead of idling, do some other work.
 
-The needs of an application, or system, are quite complex. The common use case is one of non-blocking offer, though. Out of
-this more complex scenarios may be developed.
+The needs of an application, or system, are quite complex. The common use case is one of non-blocking offer, though. Out of this more complex scenarios may be developed.
 
 ### Monitoring
 
-The Aeron Media Driver and the status of various buffers may be monitored outside of the driver via the counter files in use
-by the driver. Below is an example application that reads this data and prints it periodically.
+The Aeron Media Driver and the status of various buffers may be monitored outside of the driver via the counter files in use by the driver. Below is an example application that reads this data and prints it periodically.
 
 ```java
 public class AeronStat
