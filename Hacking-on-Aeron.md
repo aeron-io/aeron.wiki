@@ -13,9 +13,9 @@ You should now have 5 new projects within Eclipse:
 
 * Aeron
 * aeron-client
-* aeron-common
 * aeron-driver
 * aeron-samples
+* aeron-tools
 
 ### Working in IDEA
 
