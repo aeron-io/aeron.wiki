@@ -9,12 +9,13 @@ A number of tests are provided in the samples module to test both latency and th
 Adjust Linux socket limits:
 
     $ sudo sysctl net.core.rmem_max=2097152
+    $ sudo sysctl net.core.wmem_max=2097152
 
 ### Execution
 
 Run the media driver:
 
-    $ java -cp aeron-samples/build/libs/samples.jar -XX:BiasedLockingStartupDelay=0 -Daeron.mtu.length=16384 -Daeron.socket.so_sndbuf=16384 -Daeron.socket.so_rcvbuf=2097152 -Daeron.rcv.buffer.length=16384 -Daeron.rcv.initial.window.length=2097152 -Dagrona.disable.bounds.checks=true uk.co.real_logic.aeron.samples.LowLatencyMediaDriver
+    $ java -cp aeron-samples/build/libs/samples.jar -XX:BiasedLockingStartupDelay=0 -Daeron.mtu.length=16384 -Daeron.socket.so_sndbuf=2097152 -Daeron.socket.so_rcvbuf=2097152 -Daeron.rcv.buffer.length=16384 -Daeron.rcv.initial.window.length=2097152 -Dagrona.disable.bounds.checks=true uk.co.real_logic.aeron.samples.LowLatencyMediaDriver
 
 Run the Subscriber:
 
