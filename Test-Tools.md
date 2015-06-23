@@ -1,12 +1,12 @@
 ## Test Tools
 
-Aeron comes with a number of tools for functional and performance testing, located in the [aeron-tools](aeron-tools) source tree.
+Aeron comes with a number of tools for functional and performance testing, located in the [aeron-tools](https://github.com/real-logic/Aeron/tree/master/aeron-tools) source tree.
 
 > **Nota Bene:** The tools are NOT meant to be example applications or in any way an indication of how a real application should be written.  They are test utilities, intended to exercise a wide range of Aeron's feature set.  Real application code should probably not resemble the tools code.
 
 ### MediaDriverTool
 
-[`MediaDriverTool`](aeron-tools/src/main/java/uk/co/real_logic/aeron/tools/MediaDriverTool.java) is a more configurable cousin of the much simpler [LowLatencyMediaDriver](aeron-samples/src/main/java/uk/co/real_logic/aeron/samples/LowLatencyMediaDriver.java) sample media driver application.  It allows customization of the media driver's idle strategies, loss simulation, and threading model.
+[`MediaDriverTool`](https://github.com/real-logic/Aeron/blob/master/aeron-tools/src/main/java/uk/co/real_logic/aeron/tools/MediaDriverTool.java) is a more configurable cousin of the much simpler [LowLatencyMediaDriver](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/java/uk/co/real_logic/aeron/samples/LowLatencyMediaDriver.java) sample media driver application.  It allows customization of the media driver's idle strategies, loss simulation, and threading model.
 
 To run `MediaDriverTool` using all default options:
 
@@ -60,7 +60,7 @@ aeron.tools.mediadriver.control.loss
 
 ### PublisherTool and SubscriberTool
 
-[`PublisherTool`](aeron-tools/src/main/java/uk/co/real_logic/aeron/tools/PublisherTool.java) and [`SubscriberTool`](aeron-tools/src/main/java/uk/co/real_logic/aeron/tools/SubscriberTool.java) are a pair of utility test applications that, when used together, can exercise most of the ways Aeron might be used in a real production environment.  They can also be used to exercise Aeron in very silly ways that bear no resemblance at all to a typical production environment.  This can be useful for testing the corner cases which inevitably arise when a typical production environment decides (or is induced, by cosmic rays, etc.) to act very silly.
+[`PublisherTool`](https://github.com/real-logic/Aeron/blob/master/aeron-tools/src/main/java/uk/co/real_logic/aeron/tools/PublisherTool.java) and [`SubscriberTool`](https://github.com/real-logic/Aeron/blob/master/aeron-tools/src/main/java/uk/co/real_logic/aeron/tools/SubscriberTool.java) are a pair of utility test applications that, when used together, can exercise most of the ways Aeron might be used in a real production environment.  They can also be used to exercise Aeron in very silly ways that bear no resemblance at all to a typical production environment.  This can be useful for testing the corner cases which inevitably arise when a typical production environment decides (or is induced, by cosmic rays, etc.) to act very silly.
 
 `PublisherTool` and `SubscriberTool`, like all Aeron applications, require at least one running media driver to operate.  You can use either a standalone media driver application, like `MediaDriverTool` above, or, optionally, `PublisherTool` and `SubscriberTool` have the ability to spawn and use their own embedded media driver if the `--driver=embedded` command-line option is specified.
 
