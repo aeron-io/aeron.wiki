@@ -1,6 +1,7 @@
 ## How do I use Aeron?
 
 1. [Java Programming Guide](Java-Programming-Guide)
+1. [C++11 Programming Guide](Cpp-Programming-Guide)
 1. [Best Practices Guide](Best-Practices-Guide)
 
 ## How does Aeron work?
