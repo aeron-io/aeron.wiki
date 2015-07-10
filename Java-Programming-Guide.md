@@ -12,14 +12,11 @@ NOTE: The javadoc is the definitive source of documentation. Please consider thi
 
 ### Embedded Media Driver
 
-The Aeron Media Driver can be run standalone and handle many applications. However, in some situations, it is desirable to run
-the media driver within the application.
+The Aeron Media Driver can be run standalone and handle many applications. However, in some situations, it is desirable to run the media driver within the application.
 
-In this case, a `MediaDriver` can be instantiated in the process. Only a single one is needed, but it does require some
-resources as discussed [here](Best-Practices-Guide).
+In this case, a `MediaDriver` can be instantiated in the process. Only a single one is needed, but it does require some resources as discussed [here](Best-Practices-Guide).
 
-When running an embedded media driver, it is recommended to set the following via system properties or directly via `MediaDriver.Context`
-passed into `MediaDriver.launch`:
+When running an embedded media driver, it is recommended to set the following via system properties or directly via `MediaDriver.Context` passed into `MediaDriver.launch`:
 
 * Buffer Locations should point to a specific location as to not interfere with other Media Driver instances and
 * Threading Modes should be considered carefully as they will be spawned within the parent process.
@@ -39,24 +36,23 @@ is the `Aeron` class.
 final Aeron aeron = Aeron.connect(new Aeron.Context());
 ```
 
-Settings for the instance may be changed via an `Aeron.Context` instance that is passed into the `Aeron.connect` method. As mentioned [here](Best-Practices-Guide#application-threads), an `Executor` may be passed to this method to have the `ClientConductor` thread use said `Executor`.
+Settings for the instance may be changed via an `Aeron.Context` instance that is passed into the `Aeron.connect` method. As mentioned [here](Best-Practices-Guide#application-threads).
 
 #### Event Handling
 
-`Aeron` instances have a set of handlers that might be called for some events. The application can specify these handlers via
-the `Aeron.Context` instance used to create the instance.
+`Aeron` instances have a set of handlers that might be called for some events. The application can specify these handlers via the `Aeron.Context` instance used to create the instance.
 
 * `Aeron.Context.errorHandler` lets the application specify a lambda to call when errors/exceptions occur.
-* `Aeron.Context.newConnectionHandler` specifies a lambda to call when new connections are encountered.
-* `Aeron.Context.inactiveConnectionHandler` specifies a lambda to call when a connection becomes inactive.
+* `Aeron.Context.newImageHandler` specifies a lambda to call when new images are encountered. Images are replicas of publications that have been rebuilt.
+* `Aeron.Context.inactiveImageHandler` specifies a lambda to call when a image becomes inactive.
 
 These handlers are called from the `ClientConductor` thread.
 
 From `BasicSubscriber`:
 ```java
 final Aeron.Context ctx = new Aeron.Context()
-    .newConnectionHandler(SamplesUtil::printNewConnection)
-    .inactiveConnectionHandler(SamplesUtil::printInactiveConnection);
+    .newImageHandler(SamplesUtil::printNewImage)
+    .inactiveImageHandler(SamplesUtil::printInactiveImage);
 ```
 
 ### DirectBuffer
@@ -67,12 +63,10 @@ interfaces.
 * [`DirectBuffer`](https://github.com/real-logic/Aeron/blob/master/aeron-common/src/main/java/uk/co/real_logic/aeron/common/DirectBuffer.java)
 * [`MutableDirectBuffer`](https://github.com/real-logic/Aeron/blob/master/aeron-common/src/main/java/uk/co/real_logic/aeron/common/MutableDirectBuffer.java)
 
-The methods should look familiar to anyone you uses `ByteBuffer` regularly. However, it extends and provides a more appropriate
-implementation for efficient handling of data layout.
+The methods should look familiar to anyone you uses `ByteBuffer` regularly. However, it extends and provides a more appropriate implementation for efficient handling of data layout.
 
 In many cases, the use of [`UnsafeBuffer`](https://github.com/real-logic/Aeron/blob/master/aeron-common/src/main/java/uk/co/real_logic/aeron/common/concurrent/UnsafeBuffer.java)
-will allow for the most efficient operation. To be useful, a `ByteBuffer`, `byte[]`, etc. must be wrapped. Once wrapped, then mutation or access of the underlying
-data can be done.
+will allow for the most efficient operation. To be useful, a `ByteBuffer`, `byte[]`, etc. must be wrapped. Once wrapped, then mutation or access of the underlying data can be done.
 
 From `BasicPublisher`, putting some bytes into a buffer:
 ```java
