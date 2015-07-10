@@ -1,4 +1,3 @@
-
 #Configuration Options
 
 ##Common Context Options
@@ -117,13 +116,13 @@ Window size in bytes that the subscription can be behind the current publication
 |Units| Nanoseconds
 |Default| 5000000000 (5 seconds)
 Duration the driver will wait without hearing a keepalive before timing out a locally connected client 
-###Connection Liveness Timeout
-|Prop Name | aeron.connection.liveness.timeout
+###Image Liveness Timeout
+|Prop Name | aeron.image.liveness.timeout
 |---|---|
 |Type| Long
 |Units| Nanoseconds
 |Default| 10000000000 (10 seconds)
-Duration the driver will wait without hearing a keepalive from a remote MediaDriver before timing out the connection
+Duration the driver will wait without hearing a keepalive from a remote MediaDriver before timing out the image
 ###Data Loss Rate
 |Prop Name | aeron.debug.data.loss.rate
 |---|---|
