@@ -92,7 +92,7 @@ For a subscriber, grabbing some bytes from a buffer:
 
 An application that desires to listen to data needs to use a [channel and stream](Protocol-Specification#terminology) to listen on.
 
-From `BasicSubscriber`, listen on channel `udp://localhost:40123` and stream 10 and call `dataHandler` on each message:
+From `BasicSubscriber`, listen on channel `udp://localhost:40123` and stream 10:
 ```java
 final FragmentHandler fragmentHandler = printStringMessage(10);
 final Aeron aeron = Aeron.connect(new Aeron.Context());
@@ -127,9 +127,7 @@ Example of printing the contents of a message as a string along with some metada
 
 #### Polling
 
-Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmentHandler) methods via the `Subscription.poll`
-method. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up
-to the limit of the number of messages to deliver before returning.
+Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmentHandler) methods via the `Subscription.poll` method. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of messages to deliver before returning.
 
 Example of polling for new messages with a per poll limit of 10 messages and an [Idle Strategy](Best-Practices-Guide#idle-strategies):
 ```java
@@ -138,7 +136,7 @@ final IdleStrategy idleStrategy = new BackoffIdleStrategy(
 
 while (...)
 {
-    final int fragmentsRead = subscription.poll(10);
+    final int fragmentsRead = subscription.poll(fragmentHandler, 10);
     idleStrategy.idle(fragmentsRead);
 }
 ```
@@ -146,15 +144,14 @@ while (...)
 #### Message Reassembly
 
 `Publication` instances automatically fragment large messages into data frames that Aeron sends. `Subscription` instances that desire
-these fragments to be reassembled prior to delivery to the `FragmentHandler` can use an instance of `FragmentAssemblyAdapter` to do this.
+these fragments to be reassembled prior to delivery to the `FragmentHandler` can use an instance of `FragmentAssembler` to do this.
 
 ```java
-final DataHandler dataHandler = new FragmentAssemblyAdapter(printStringMessage(10));
+final FragmentHandler fragmentHandler = new FragmentAssembler(printStringMessage(10));
 final Subscription subscription = aeron.addSubscription("udp://localhost:40123", 10);
 ```
 
-NOTE: Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then
-limiting message sizes to MTU size is a good practice.
+NOTE: Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then limiting message sizes to MTU size is a good practice.
 
 ### Publication
 
