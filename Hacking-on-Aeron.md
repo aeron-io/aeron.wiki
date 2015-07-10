@@ -3,7 +3,6 @@
 The Aeron project has set up the gradle build such that it is able to generate the appropriate eclipse project configuration files.  To get up and running in Eclipse you need to do the following
 
 1. Install the latest JDK 8 from Oracle.
-1. Install the [JDT 8 Beta](https://wiki.eclipse.org/JDT/Eclipse_Java_8_Support_(BETA)) for Eclipse Kepler
 1. Create a new JDK configuration within Eclipse pointing at the freshly installed JDK8.  Make sure that you give this JDK the name 'JDK1.8'.
 1. Clone the Aeron project.
 1. Run ./gradlew eclipse.
@@ -19,7 +18,7 @@ You should now have 5 new projects within Eclipse:
 
 ### Working in IDEA
 
-IDEA imports gradle build files itself, but unfortunately due to [a bug](http://youtrack.jetbrains.com/issue/IDEA-119755) you need to use gradle 1.10 rather than 1.11. 1.10 works fine with the gradle build.
+IDEA imports gradle build files itself.
 
 1. Install the latest JDK 8 from Oracle.
 1. Download [Gradle 1.10](http://services.gradle.org/distributions/gradle-1.10-bin.zip) and extract it to a directory.
