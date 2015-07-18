@@ -1,3 +1,5 @@
+[Change Log](Change-Log)
+
 ## How do I use Aeron?
 
 1. [Java Programming Guide](Java-Programming-Guide)
