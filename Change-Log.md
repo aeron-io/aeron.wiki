@@ -1,3 +1,1 @@
-### Change Log
-
-# 0.1 Initial Beta Release
+###  0.1 Initial Beta Release
