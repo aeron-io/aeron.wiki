@@ -64,3 +64,7 @@
     __A__: This is pure efficiency. Handling of strings in some languages is prohibitively expensive. Aeron
     tries to be as efficient as possible and provide the basic functionality that more complex systems can
     be composed with. If desired, the application, or a library, could provide String to Stream ID lookup.
+
+1.  __Q__: When using the build in fragmentation support, is there a maximum limit to the message size?
+
+    __A__: Todo
