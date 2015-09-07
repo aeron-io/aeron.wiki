@@ -25,9 +25,10 @@ Run the Publisher:
 
     $ java -cp aeron-samples/build/libs/samples.jar -XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=300000 -Daeron.sample.messageLength=40 -Daeron.sample.messages=500000000 -Dagrona.disable.bounds.checks=true uk.co.real_logic.aeron.samples.StreamingPublisher
 
-IPC throughput
+IPC throughput via Shared Memory that bypasses the network:
 
     $ java -cp aeron-samples/build/libs/samples.jar -XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=300000 -XX:BiasedLockingStartupDelay=0 -Dagrona.disable.bounds.checks=true -Daeron.sample.messageLength=40  uk.co.real_logic.aeron.samples.EmbeddedIpcThroughput
+
 ## Latency Testing
 
 ### System Preparation
