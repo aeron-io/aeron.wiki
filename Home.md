@@ -65,6 +65,10 @@
     tries to be as efficient as possible and provide the basic functionality that more complex systems can
     be composed with. If desired, the application, or a library, could provide String to Stream ID lookup.
 
-1.  __Q__: When using the build in fragmentation support, is there a maximum limit to the message size?
+1.  __Q__: When using the built in fragmentation support, is there a maximum limit to the message size?
 
     __A__: Todo
+
+1.  __Q__: Why only support for Java 8?
+
+    __A__: Some of the core algorithms for the log and broadcast buffers require access to the Fences API and the   new Unsafe intrinsics for `getAndAdd()` that are implemented at LOCK XADD on x86.
