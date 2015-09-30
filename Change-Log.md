@@ -1,4 +1,4 @@
-### 0.1.4 
+### 0.1.4 (25 Sep 2015)
 * IPC transport for high throughput and low-latency messaging inter thread and process.
 * Added configuration support via a properties file.
 * Added IPC samples.
@@ -6,23 +6,23 @@
 * Improved performance for receiving status and NAK messages.
 * Update Gradle to 2.7, Agrona to 0.4.4, HdrHistogram to 2.1.7
 
-### 0.1.3 
+### 0.1.3 (26 Aug 2015)
 * Experimentation IPC transport via shared memory.
 * Major bugfix for handling late joining publications in other Aeron clients on the same driver.
 * Added the ability to configure client keep-alives.
 * Rename client callbacks and provide access to underlying images.
 * Update to Agrona 0.4.3.
 
-### 0.1.2 
+### 0.1.2 (27 Jul 2015)
 * Rename connections to images.
 * Add NOT_CONNECTED semantics.
 * Close all publications and subscriptions with an Aeron client when it is closed.
 * Update to Agrona 0.4.2.
 
-### 0.1.1 
+### 0.1.1 (20 Jul 2015)
 * Fix bug with FileChannel being closed on Image which preventing pollFile()
 * Migrated assignment of publication session ids from client to the driver to easy the sharing of publications across processes.
 * Update Gradle to 2.5, Checkstyle to 6.8.1, and Agrona to 0.4.1.
 
-### 0.1 
+### 0.1 (09 Jul 2015)
 * Initial Beta Release
