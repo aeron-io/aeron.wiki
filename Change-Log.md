@@ -1,3 +1,9 @@
+### 0.1.5 (14 Oct 2015)
+* Latency and throughput improvements in the Publication path for both networked and IPC comms.
+* Reduced workload on the conductor thread to better support larger number of streams or when running with shared mode for agents when threads need to be conserved.
+* Apply Eclipse plugin to build files.
+* Update to Agrona 0.4.5
+
 ### 0.1.4 (25 Sep 2015)
 * IPC transport for high throughput and low-latency messaging inter thread and process.
 * Added configuration support via a properties file.
