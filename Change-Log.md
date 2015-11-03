@@ -4,7 +4,7 @@
 * Meta data available on Publications and Images for term length, source identity, stream details.
 * Detection of closed Images on poll.
 * Ability to abort a BufferClaim.
-* Update to Gradle 2.8.
+* Update to Gradle 2.8, Agrona 0.4.6 and Checkstyle 6.11.2.
 
 ### 0.1.5 (14 Oct 2015)
 * Latency and throughput improvements in the Publication path for both networked and IPC comms.
