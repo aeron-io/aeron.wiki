@@ -1,3 +1,10 @@
+### 0.2 (03 Nov 2015)
+* Ability to detect and fix a blocked Publication or command ring buffer.
+* Configuration via a properties file that is in classpath, local directory, or on a webserver.
+* Meta data available on Publications and Images for term length, source identity, stream details.
+* Detection of closed Images on poll.
+* Ability to abort a BufferClaim.
+
 ### 0.1.5 (14 Oct 2015)
 * Latency and throughput improvements in the Publication path for both networked and IPC comms.
 * Reduced workload on the conductor thread to better support larger number of streams or when running with shared mode for agents when threads need to be conserved.
