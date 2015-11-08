@@ -56,21 +56,21 @@ context.newSubscriptionHandler(
         std::cout << "Subscription: " << channel << " " << correlationId << ":" << streamId << std::endl;
     });
 
-context.newConnectionHandler([](
+context.availableImageHandler([](
     const std::string& channel,
     std::int32_t streamId,
     std::int32_t sessionId,
     std::int64_t joiningPosition,
     const std::string& sourceIdentity)
     {
-        std::cout << "New connection on " << channel << " streamId=" << streamId << " sessionId=" << sessionId;
+        std::cout << "New Image on " << channel << " streamId=" << streamId << " sessionId=" << sessionId;
         std::cout << " at position=" << joiningPosition << " from " << sourceIdentity << std::endl;
     });
 
-context.inactiveConnectionHandler(
+context.unavailableImageHandler(
     [](const std::string& channel, std::int32_t streamId, std::int32_t sessionId, std::int64_t position)
     {
-        std::cout << "Inactive connection on " << channel << "streamId=" << streamId << " sessionId=" << sessionId;
+        std::cout << "Inactive Image on " << channel << "streamId=" << streamId << " sessionId=" << sessionId;
         std::cout << " at position=" << position << std::endl;
     });
 
