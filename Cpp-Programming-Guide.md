@@ -56,7 +56,8 @@ context.newSubscriptionHandler(
         std::cout << "Subscription: " << channel << " " << correlationId << ":" << streamId << std::endl;
     });
 
-context.availableImageHandler([](
+context.availableImageHandler(
+    [](
     const std::string& channel,
     std::int32_t streamId,
     std::int32_t sessionId,
