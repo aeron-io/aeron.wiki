@@ -1,3 +1,7 @@
+### 0.2.1 (13 Nov 2015)
+* Bugfix to RingBuffer for sending client commands.
+* Update to Agrona 0.4.7.
+
 ### 0.2 (03 Nov 2015)
 * Ability to detect and fix a blocked Publication or command ring buffer.
 * Configuration via a properties file that is in classpath, local directory, or on a webserver.
