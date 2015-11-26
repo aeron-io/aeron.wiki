@@ -3,6 +3,7 @@
 * Migrate client liveness timeout to CNC file.
 * Bugfix for fragmentLimit on Subscription.poll().
 * Ignore CloseChannelException on Publication.
+* Small performance improvement to publication.
 * Update to Agrona 0.4.8.
 * Update to Gradle 2.9.
 
