@@ -1,7 +1,7 @@
 ### 0.2.2 (26 Nov 2015)
 * Add ADMIN_ACTION as return from publication.
 * Migrate client liveness timeout to CNC file.
-* Bugfix for fragmentLimit on Subscription.pool().
+* Bugfix for fragmentLimit on Subscription.poll().
 * Ignore CloseChannelException on Publication.
 * Update to Agrona 0.4.8.
 * Update to Gradle 2.9.
