@@ -2,7 +2,7 @@
 
 The Aeron API is designed to be as simple as possible and no simpler. In this guide, we will walk through a
 set of applications demonstrating specific points as we do. The entire applications can be found in the locations
-below. Note the the C++ implementation is client only, the Java Media Driver process must be running to support the C++ and Java client.
+below. Note the the C++ implementation is client only, the Java Media Driver process must be running to support the C++ and Java clients.
 
 * [BasicPublisher](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/cpp/BasicPublisher.cpp)
 * [BasicSubscriber](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/cpp/BasicSubscriber.cpp)
