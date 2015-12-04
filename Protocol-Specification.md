@@ -48,7 +48,7 @@ TCP, Raw IP, HTTP, WebSocket, BLE, etc. This means that the following assumption
 * Byte ordering of fields of length 16-bits and larger use Little [Endian](http://en.wikipedia.org/wiki/Endianness). This is for pure efficiency
 on performance sensitive platforms. Sub-byte ordering is not a concern as the byte is treated as the atomic unit.
 
-Aeron is a transport protocol and may operate over unreliable media. For this reason, some additional assumptions must be embraced, such as:
+Aeron is a transport protocol and may operate over unreliable media. For this reason, some additional assumptions must be embraced which Aeron will detect and correct, such as:
 
 * Duplication of packets may occur
 * Packets may be lost
