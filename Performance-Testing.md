@@ -27,7 +27,7 @@ Run the Publisher:
 
 IPC throughput via Shared Memory that bypasses the network:
 
-    $ java -cp aeron-samples/build/libs/samples.jar -Dagrona.disable.bounds.checks=true -Daeron.sample.messageLength=40  uk.co.real_logic.aeron.samples.EmbeddedIpcThroughput
+    $ java -cp aeron-samples/build/libs/samples.jar -Dagrona.disable.bounds.checks=true -Daeron.sample.messageLength=40 uk.co.real_logic.aeron.samples.EmbeddedIpcThroughput
 
 ## Latency Testing
 
