@@ -207,26 +207,33 @@ public class AeronStat
 {
     public static void main(final String[] args) throws Exception
     {
-        SamplesUtil.useSharedMemoryOnLinux();
+        final File cncFile = CommonContext.newDefaultCncFile();
+        System.out.println("Command `n Control file " + cncFile);
 
-        final File labelsFile = CommonContext.newDefaultLabelsFile();
-        final File valuesFile = CommonContext.newDefaultValuesFile();
+        final MappedByteBuffer cncByteBuffer = IoUtil.mapExistingFile(cncFile, "cnc");
+        final DirectBuffer metaDataBuffer = CncFileDescriptor.createMetaDataBuffer(cncByteBuffer);
+        final int cncVersion = metaDataBuffer.getInt(CncFileDescriptor.cncVersionOffset(0));
+        final long clientLiveness = metaDataBuffer.getLong(CncFileDescriptor.clientLivenessTimeoutOffset(0));
 
-        System.out.println("Labels file " + labelsFile);
-        System.out.println("Values file " + valuesFile);
+        if (CncFileDescriptor.CNC_VERSION != cncVersion)
+        {
+            throw new IllegalStateException("CNC version not supported: version=" + cncVersion);
+        }
 
-        final MappedByteBuffer labelsByteBuffer = IoUtil.mapExistingFile(labelsFile, "labels");
-        final MappedByteBuffer valuesByteBuffer = IoUtil.mapExistingFile(valuesFile, "values");
+        final AtomicBuffer labelsBuffer = CncFileDescriptor.createCounterLabelsBuffer(cncByteBuffer, metaDataBuffer);
+        final AtomicBuffer valuesBuffer = CncFileDescriptor.createCounterValuesBuffer(cncByteBuffer, metaDataBuffer);
+        final CountersManager countersManager = new CountersManager(labelsBuffer, valuesBuffer);
 
-        final UnsafeBuffer valuesBuffer = new UnsafeBuffer(valuesByteBuffer);
-        final CountersManager countersManager = new CountersManager(new UnsafeBuffer(labelsByteBuffer), valuesBuffer);
-
+        // Setup the SIGINT handler for graceful shutdown
         final AtomicBoolean running = new AtomicBoolean(true);
         SigInt.register(() -> running.set(false));
 
         while (running.get())
         {
-            final double timestamp = System.nanoTime() / 1000_000_000.0d;
+            System.out.print("\033[H\033[2J");
+            System.out.format("%1$tH:%1$tM:%1$tS - Aeron Stat", new Date());
+            System.out.format(" (CnC v%d), client liveness %,d ns\n", cncVersion, clientLiveness);
+            System.out.println("=========================");
 
             countersManager.forEach(
                 (id, label) ->
@@ -234,7 +241,7 @@ public class AeronStat
                     final int offset = CountersManager.counterOffset(id);
                     final long value = valuesBuffer.getLongVolatile(offset);
 
-                    System.out.println(String.format("[%f] %d:\t%s: %,d", timestamp, id, label, value));
+                    System.out.format("%3d: %,20d - %s\n", id, value, label);
                 });
 
             Thread.sleep(1000);
