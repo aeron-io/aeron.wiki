@@ -60,12 +60,12 @@ final Aeron.Context ctx = new Aeron.Context()
 Accessing and modifying buffers that Aeron uses for sending and receiving of messages is done via a set of
 interfaces.
 
-* [`DirectBuffer`](https://github.com/real-logic/Aeron/blob/master/aeron-common/src/main/java/uk/co/real_logic/aeron/common/DirectBuffer.java)
-* [`MutableDirectBuffer`](https://github.com/real-logic/Aeron/blob/master/aeron-common/src/main/java/uk/co/real_logic/aeron/common/MutableDirectBuffer.java)
+* [`DirectBuffer`](https://github.com/real-logic/Agrona/blob/master/src/main/java/uk/co/real_logic/agrona/DirectBuffer.java)
+* [`MutableDirectBuffer`](https://github.com/real-logic/Agrona/blob/master/src/main/java/uk/co/real_logic/agrona/MutableDirectBuffer.java)
 
 The methods should look familiar to anyone you uses `ByteBuffer` regularly. However, it extends and provides a more appropriate implementation for efficient handling of data layout.
 
-In many cases, the use of [`UnsafeBuffer`](https://github.com/real-logic/Aeron/blob/master/aeron-common/src/main/java/uk/co/real_logic/aeron/common/concurrent/UnsafeBuffer.java)
+In many cases, the use of [`UnsafeBuffer`](https://github.com/real-logic/Agrona/blob/master/src/main/java/uk/co/real_logic/agrona/concurrent/UnsafeBuffer.java)
 will allow for the most efficient operation. To be useful, a `ByteBuffer`, `byte[]`, etc. must be wrapped. Once wrapped, then mutation or access of the underlying data can be done.
 
 From `BasicPublisher`, putting some bytes into a buffer:
