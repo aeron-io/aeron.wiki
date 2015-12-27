@@ -43,16 +43,16 @@ Settings for the instance may be changed via an `Aeron.Context` instance that is
 `Aeron` instances have a set of handlers that might be called for some events. The application can specify these handlers via the `Aeron.Context` instance used to create the instance.
 
 * `Aeron.Context.errorHandler` lets the application specify a lambda to call when errors/exceptions occur.
-* `Aeron.Context.newImageHandler` specifies a lambda to call when new images are encountered. Images are replicas of publications that have been rebuilt.
-* `Aeron.Context.inactiveImageHandler` specifies a lambda to call when a image becomes inactive.
+* `Aeron.Context.availableImageHandler` specifies a lambda to call when images are available. Images are replicas of publications that have been rebuilt.
+* `Aeron.Context.unavailableImageHandler` specifies a lambda to call when a image becomes unavailable.
 
 These handlers are called from the `ClientConductor` thread.
 
 From `BasicSubscriber`:
 ```java
 final Aeron.Context ctx = new Aeron.Context()
-    .newImageHandler(SamplesUtil::printNewImage)
-    .inactiveImageHandler(SamplesUtil::printInactiveImage);
+    .availableImageHandler(SamplesUtil::printAvailableImage)
+    .unavailableImageHandler(SamplesUtil::printUnavailableImage);
 ```
 
 ### DirectBuffer
