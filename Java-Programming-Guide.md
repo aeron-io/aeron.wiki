@@ -90,7 +90,7 @@ For a subscriber, grabbing some bytes from a buffer:
 
 ### Subscription
 
-An application that desires to listen to data needs to use a [channel and stream](Protocol-Specification#terminology) to listen on.
+An application that desires to listen to data needs to use a [channel and stream](Protocol-Specification#terminology) to listen on. A `Subscription` aggregates zero or more `Image`s for the same channel and stream id. `Image`s are identified by session id from unique sources that is encoded in the opaque `Image.sourceIdentity()`.
 
 From `BasicSubscriber`, listen on channel `udp://localhost:40123` and stream 10:
 ```java
@@ -103,7 +103,7 @@ NOTE: The `Aeron.addSubscription` method will block until the Media Driver ackno
 
 #### FragmentHandler
 
-Messages arrive into `Subscription` instances via `FragmentHandler` method calls. This interface is a functional interface.
+Messages arrive into `Image` instances via `FragmentHandler` method calls. This interface is a functional interface.
 The arguments are:
 
 * buffer holding the data
@@ -127,7 +127,7 @@ Example of printing the contents of a message as a string along with some metada
 
 #### Polling
 
-Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmentHandler) methods via the `Subscription.poll` method. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of messages to deliver before returning.
+Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmentHandler) methods via the `Subscription.poll` or `Image.poll` methods, Subscription delegate polling to the aggregated Images. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of messages to deliver before returning.
 
 Example of polling for new messages with a per poll limit of 10 messages and an [Idle Strategy](Best-Practices-Guide#idle-strategies):
 ```java
