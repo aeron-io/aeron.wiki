@@ -159,6 +159,11 @@ At times you may wish to take more control in how a Subscription/Image is polled
 
 It is also possible to control the polling action with the `Image` or `Subscription.controlledPoll` method. This method takes a `ControlledFragmentHandler` that returns the action which should be taken after the message fragment is handled. 
  
+When handling a fragment with the `ControlledFragmentHandler` the following return codes can be used to control the polling action:
+ * `ABORT` the current polling operation and do not advance the position for this fragment.
+ * `BREAK` from the current polling operation and commit the position as of the end of the current fragment being handled.
+ * `COMMIT` Continue processing but commit the position as of the end of the current fragment so that flow control is applied to this point.
+ * `CONTINUE` Continue processing taking the same approach as the in the standard `FragmentHandler`
 
 ### Publication
 
