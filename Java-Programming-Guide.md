@@ -127,7 +127,7 @@ Example of printing the contents of a message as a string along with some metada
 
 #### Polling
 
-Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmentHandler) methods via the `Subscription.poll` or `Image.poll` methods, Subscription delegate polling to the aggregated Images. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of messages to deliver before returning.
+Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmentHandler) methods via the `Subscription.poll` or `Image.poll` methods, `Subscription`s delegate polling to the aggregated `Image`s. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of messages to deliver before returning.
 
 Example of polling for new messages with a per poll limit of 10 messages and an [Idle Strategy](Best-Practices-Guide#idle-strategies):
 ```java
@@ -152,6 +152,13 @@ final Subscription subscription = aeron.addSubscription("udp://localhost:40123",
 ```
 
 NOTE: Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then limiting message sizes to MTU size is a good practice.
+
+### Advanced Polling
+
+At times you may wish to take more control in how a Subscription/Image is polled. For example, if you wish to archive a stream of messages in parallel then the `Image.blockPoll` or `Image.filePoll` can be used to efficiently copy available ranges of messages in a stream to another location.
+
+It is also possible to control the polling action with the `Image` or `Subscription.controlledPoll` method. This method takes a `ControlledFragmentHandler` that returns the action which should be taken after the message fragment is handled. 
+ 
 
 ### Publication
 
