@@ -6,7 +6,7 @@
 * Added ControlledFragmentHandler to control the polling progress and position reporting from within the handler.
 * Simplified API for Image availability notification.
 * Added position tracking accessors to the Publication.
-* Improved error messages related to insufficient buffer sizes related to sockets.
+* Improved error messages for insufficient buffer sizes related to sockets.
 * Minor performance improvements for consistency.
 * Update to Gradle 2.10.
 * Update to Checkstyle 2.14.1.
