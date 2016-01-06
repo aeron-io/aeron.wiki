@@ -1,3 +1,18 @@
+### 0.2.3 (06 Jan 2016)
+* Improved unblocking code to deal with more cases of clients dying.
+* Reworked publication algorithm to be more robust on machines with limited CPU resource.
+* Reduced the potential for cache missing when publication logs rotate.
+* Updated IdleStrategies.
+* Added ControlledFragmentHandler to control the polling progress and position reporting from within the handler.
+* Simplified API for Image availability notification.
+* Added position tracking accessors to the Publication.
+* Improved error messages related to insufficient buffer sizes related to sockets.
+* Minor performance improvements for consistency.
+* Update to Gradle 2.10.
+* Update to Checkstyle 2.14.1.
+* Update to HdrHistogam 2.1.8.
+* Update to Agrona 0.4.9.
+
 ### 0.2.2 (26 Nov 2015)
 * Add ADMIN_ACTION as return from publication.
 * Migrate client liveness timeout to CNC file.
