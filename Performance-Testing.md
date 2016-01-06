@@ -7,6 +7,7 @@ A number of tests are provided in the samples module to test both latency and th
 ### System Preparation
 
 Adjust Linux socket limits:
+
     $ sudo sysctl net.core.rmem_max=2097152
     $ sudo sysctl net.core.wmem_max=2097152
 
