@@ -20,6 +20,7 @@ Explanation of configuration options:
  * **-Daeron.rcv.initial.window.length=2097152**: Set the initial window for flow control to account for BDP.
  * **-Dagrona.disable.bounds.checks=true**: Disable bound checking to reduce instruction path on private secure networks.
  * **-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=300000**: To reduce the frequency of the JVM bringing all threads to a safepoint.
+
 ### Execution
 
 Run the media driver:
