@@ -1,3 +1,13 @@
+### 0.9 (18 Jan 2016)
+* Added Checkstyle for indentation and fixed violations.
+* Align C++ and Java on feature set for client API.
+* Rework flyweights to use less memory and avoid one layer of indirection.
+* Simplify the event logging code to be more efficient.
+* Modified network publication to always send an initial SETUP upon first send() duty cycle. Adding tracking of last sent SETUP to effectively handle SM with SETUP implosion. Fixed sending of SETUP when triggered by SM with SETUP flag when position has not been advanced at all yet.
+* Correct bug with incorrect minimum on producer position for unblocking a dead publication.
+* Reduce memory footprint on quite a few data structures and reduced code path for setting up connections to speed startup time.
+* Update to Agrona 0.4.10.
+
 ### 0.2.3 (06 Jan 2016)
 * Improved unblocking code to deal with more cases of clients dying.
 * Reworked publication algorithm to be more robust on machines with limited CPU resource.
