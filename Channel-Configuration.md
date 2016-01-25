@@ -12,16 +12,39 @@ The Aeron URI has has the following format:
 
 The Aeron URI uses a media value of 'udp' to determine that messages will be sent via the UDP protocol.  To distinguish between Unicast and Multicast, the UdpChannel will look at the specific parameters supplied and infer the appropriate choice.
 
+Many of the values options are network addresses, in this case they can take for the form of a host name, IPv4 or IPv6 address enclosed in square brackets.
+
 ### Unicast Configuration
 
-TBD, still debating parameter names.
+The current configuration for unicast is not completely set in stone.  The names of the current configuration keys is not ideal and we still debating the appropriate names to use.  However the options below will work and will continue to be supported even if new key names are added - or will go through a period of deprecation.  There are two configuration options for unicast.
+
+* **remote** (required) The socket address where messages will be received.  For a publication this will be the address where messages will be sent, for a subscription it will be the host/port that it will listen to for messages. 
+* **local** (optional) The socket address that publication will bind to when sending messages to the 'remote' address.  If not specified, it will use `0.0.0.0` for IPv4 and `::` for IPv6 and will use an ephemeral port.
+
+Examples.
+
+Specify both local and remote hosts:
+
+    aeron:udp?local=127.0.0.1|remote=192.168.0.1:40456
+
+Default to any local address:
+
+    aeron:udp?remote=192.168.0.1:40456
+
+Use host names instead of addresses:
+
+    aeron:udp?local=localhost|remote=localhost:40456
+
+Or use IPv6:
+
+    aeron:udp?local=[::1]|remote=[::1]:12345********
 
 ### Multicast Configuration
 
-UDP Multicast has to configuration options:
+UDP Multicast has two configuration options:
 
-* 'group' (required) The socket address of the [multicast group](http://en.wikipedia.org/wiki/Multicast_address) used by peers to communicate.  This needs to be a host name, IPv4, or IPv6 address followed by a port number.
-* 'interface' (optional) The local network interface used to send and receive multicast messages.  If this is not specified, then the a search will be performed for an appropriate network interface.  This is will be the first non-loopback interface that supports multicast or the loopback interface if none can be found.  The interface address can be followed by a subnet mask that will allow Aeron to search for an interface, based on the specified criteria.
+* **group** (required) The socket address of the [multicast group](http://en.wikipedia.org/wiki/Multicast_address) used by peers to communicate.  This needs to be a host name, IPv4, or IPv6 address followed by a port number.
+* **interface** (optional) The local network interface used to send and receive multicast messages.  If this is not specified, then the a search will be performed for an appropriate network interface.  This is will be the first non-loopback interface that supports multicast or the loopback interface if none can be found.  The interface address can be followed by a subnet mask that will allow Aeron to search for an interface, based on the specified criteria.
 
 Examples:
 
