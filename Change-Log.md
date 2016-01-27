@@ -1,3 +1,8 @@
+### 0.9.1 (27 Jan 2016)
+* Iterate SelectedKeys taking account of size when transport count greater than ITERATION_THRESHOLD.
+* Don't keep attempting to log an exception when event buffer is full.
+* Return ADMIN_ACTION rather than BACK_PRESSURED from publication offer when another thread is rotating the log so that the publisher knows to retry.
+
 ### 0.9 (18 Jan 2016)
 * Added Checkstyle for indentation and fixed violations.
 * Align C++ and Java on feature set for client API.
