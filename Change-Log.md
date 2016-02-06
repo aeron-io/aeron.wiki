@@ -1,3 +1,11 @@
+### 0.9.2 (06 Feb 2016)
+* Add tracking of last status message (SM) to publications for knowing if they are no longer connected to a receiver.
+* Removal of unused configuration parameters.
+* Fix event reader output for unavailable image reporting.
+* Fix control protocol flyweights to use native rather than little endian byte ordering.
+* Configurable supplier support for channel endpoints for introducing channel specific behaviour such as debugging, monitoring, loss introduction, etc.
+* Update to Agrona 0.4.11.
+
 ### 0.9.1 (27 Jan 2016)
 * Iterate SelectedKeys taking account of size when transport count greater than ITERATION_THRESHOLD.
 * Don't keep attempting to log an exception when event buffer is full.
