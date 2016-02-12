@@ -29,7 +29,7 @@ a Channel. For different transmission media, the channel is defined differently.
 * __Physical Receiver__: Receiver of a Session.
 * __Stream__: A Session carries sub-sessions within it. Streams are these sub-sessions.
 * __Stream ID__: A unique identifier for a Stream. A value of 0 is reserved.
-* __Term__: A section of data within a Stream. Each Term is associated with a Media Driver send and receive buffer. The length of a Term must be a factor of
+* __Term__: A section of data within a Stream. Each Term is associated with a Media Driver send and receive buffer. The length of a Term must be a power of
 two and must be the same length on both ends.
 * __Term ID__: A unique identifier for a Term within a Stream. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value.
 * __Term Offset__: Identifier of a single byte within the Term. Always start at 0. This is the number of the byte within a given term starting from the beginning.
