@@ -12,49 +12,44 @@ The Aeron URI has has the following format:
 
 The Aeron URI uses a media value of 'udp' to determine that messages will be sent via the UDP protocol.  To distinguish between Unicast and Multicast, the UdpChannel will look at the specific parameters supplied and infer the appropriate choice.
 
-Many of the values options are network addresses, in this case they can take for the form of a host name, IPv4 or IPv6 address enclosed in square brackets.
+Many of the values options are network addresses, in this case they can take for the form of a host name, IPv4, or IPv6 address enclosed in square brackets.
 
-### Unicast Configuration
+### Configuration Properties
 
-The current configuration for unicast is not completely set in stone.  The names of the current configuration keys is not ideal and we still debating the appropriate names to use.  However the options below will work and will continue to be supported even if new key names are added - or will go through a period of deprecation.  There are two configuration options for unicast.
+Both Unicast and Multicast channel configuration uses the same set of properties.  Distinguishing between unicast and multicast is done by examining the endpoint address of the channel.  The important configuration options are:
 
-* **remote** (required) The socket address where messages will be received.  For a publication this will be the address where messages will be sent, for a subscription it will be the host/port that it will listen to for messages. 
-* **local** (optional) The socket address that publication will bind to when sending messages to the 'remote' address.  If not specified, it will use `0.0.0.0` for IPv4 and `::` for IPv6 and will use an ephemeral port.
+* **endpoint** (required) The socket address to which publications will send messages and from which subscriptions will receive messages.  This takes the `<host>:<port>` format, where both the `host` and `port` are required.
+* **interface** (optional) The socket address that identifies that local interface that will be used for receiving messages (and sending messages in the multicast case).  The value can take the form `<host>[:<port>][/<subnet mask>]`.  When specified the system will scan the local interfaces for one that matches the specified pattern.  The default value for this field is `0.0.0.0:0\0` (or `[::]:0/0` for IPv6).  With a unicast configuration this will simply map to any local address and will listen for messages from all local network interfaces.  This setting only impact the behaviour of subscriptions for unicast, unicast publications will effectively ignore this value.  With a multicast configuration this will scan all of the local network interfaces and will use the first non-loopback network interface that supports multicast, falling back to the local loopback if none are found.
 
-Examples.
+### Examples.
 
-Specify both local and remote hosts:
+Simple Unicast, with any local address used for binding subscriptions:
 
-    aeron:udp?local=127.0.0.1|remote=192.168.0.1:40456
+    aeron:udp?endpoint=192.168.0.1:40456
 
-Default to any local address:
+Unicast with a specific address to receive messages:
 
-    aeron:udp?remote=192.168.0.1:40456
+    aeron:udp?endpoint=192.168.0.1:40456|interface=192.168.0.3
+
+Unicast with a search pattern to identify an address to receive messages.  This is especially useful if you have a large number of machines on the same network and want to reuse the same configuration string across all of them.
+
+    aeron:udp?endpoint=192.168.0.1:40456|interface=192.168.0.0/24
 
 Use host names instead of addresses:
 
-    aeron:udp?local=localhost|remote=localhost:40456
+    aeron:udp?endpoint=localhost:40456
 
 Or use IPv6:
 
-    aeron:udp?local=[::1]|remote=[::1]:12345********
+    aeron:udp?endpoint=[::1]:1234|interface=[::1]
 
-### Multicast Configuration
+Simple multicast:
 
-UDP Multicast has two configuration options:
+    aeron:udp?endpoint=224.0.1.1:40456
 
-* **group** (required) The socket address of the [multicast group](http://en.wikipedia.org/wiki/Multicast_address) used by peers to communicate.  This needs to be a host name, IPv4, or IPv6 address followed by a port number.
-* **interface** (optional) The local network interface used to send and receive multicast messages.  If this is not specified, then the a search will be performed for an appropriate network interface.  This is will be the first non-loopback interface that supports multicast or the loopback interface if none can be found.  The interface address can be followed by a subnet mask that will allow Aeron to search for an interface, based on the specified criteria.
+It is also possible to specify an IPv6 address, but the IPv6 address portion needs to placed inside square brackets `[]`:
 
-Examples:
-
-Specify multicast group and use default interface search.  This is the simplest possible multicast configuration.
-
-    aeron:udp?group=224.0.1.1:40456
-
-It is also possible to specify an IPv6 address, but the IPv6 address portion needs to placed inside square brackets `[]`.
-
-    aeron:udp?group=[ff02::1]:40456
+    aeron:udp?endpoint=[ff02::1]:40456
 
 To specify which interface to use, add the interface parameter.  It will find the interface with that matches whose bound address matches the one specified.  For an interface config, such as the following:
 
@@ -68,20 +63,24 @@ To specify which interface to use, add the interface parameter.  It will find th
 
 Then the following configuration will ensure that the 'en0' interface is used.
 
-    aeron:udp?group=224.0.1.1:40456|interface=192.168.1.4
+    aeron:udp?endpoint=224.0.1.1:40456|interface=192.168.1.4
 
 Or similarly for IPv6.
 
-    aeron:udp?group=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3:c8c0]
+    aeron:udp?endpoint=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3:c8c0]
 
 However, having to specify a full ip for the interface can be difficult.  Especially if you want to share the configuration throughout a number of machines in the same network.  Therefore with the interface specification you specify a subnet mask to allow Aeron to search for an appropriate interface.  The following will find an interface on the 192.168.1.x network.  If there are multiple interfaces that match the criteria, the result will be undefined.  The first interface returned from `NetworkInterface.getNetworkInterfaces()` that matches the ip address pattern and supports multicast will be used.  
 
-    aeron:udp?group=224.0.1.1:40456|interface=192.168.1.0/24
+    aeron:udp?endpoint=224.0.1.1:40456|interface=192.168.1.0/24
 
 Specifically the `/24` means that the first 24 bits of the IP address will be used when comparing against the IP addresses on the interface.  Similarly for IPv6.
 
-    aeron:udp?group=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3]/88
+    aeron:udp?endpoint=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3]/88
 
 Hostnames can be used instead of ip addresses for both the group and interface parameters.
 
-    aeron:udp?group=all-systems.mcast.net:40456|interface=localhost
+    aeron:udp?endpoint=all-systems.mcast.net:40456|interface=localhost
+
+### Compatibility
+
+Given the recent change to the new `endpoint/interface` keys for URIs, the previous formats are also supported.  This is done by having `group` and `remote` serve as aliases for `endpoint` and `local` as an alias for `interface`.  These aliases should be considered deprecated and may be removed in a later version.
