@@ -14,7 +14,9 @@ The Aeron URI uses a media value of 'udp' to determine that messages will be sen
 
 Many of the values options are network addresses, in this case they can take for the form of a host name, IPv4, or IPv6 address enclosed in square brackets.
 
-### Configuration Properties
+### Configuration Properties - version 0.9.3 or later
+
+(For versions prior to 0.9.2, use the keys 'group'/'interface' for multicast and 'remote'/'local' for unicast.  Use the source for your version as a reference for example configurations).
 
 Both Unicast and Multicast channel configuration uses the same set of properties.  Distinguishing between unicast and multicast is done by examining the endpoint address of the channel.  The important configuration options are:
 
