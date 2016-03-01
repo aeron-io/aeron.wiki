@@ -1,3 +1,20 @@
+### 0.9.3 (01 Mar 2016)
+* Fix bug with negative sessionIds that can be generated with higher numbers of streams.
+* A number of changes the enable faster creation of Publications and Subscriptions to support 100s of streams.
+* Add new DistinctErrorLog to CnC buffer so errors don't go to the event log. This error log can be read with ErrorStat.
+* Remove the need for the template file allowing for faster driver startup less space usage in /dev/shm.
+* Add Publication.initialTermId() accessor.
+* Call onUnavailableImage() for all Images contained in a Subscription when it is closed.
+* Support new channel syntax for endpoints.
+* Added the ability to load multiple configuration files and merge them.
+* Allow the creation of term buffers in a log to be sparse for faster connection setup.
+* Add Publication.isConnected() method to check if a publication is currently connected to a subscriber.
+* Return NOT_CONNECTED from Publication when offer fails and no recent status messages have been seen.
+* Linger client Java Publications to help avoid segfaults when used after being closed.
+* Update to Agrona 0.4.12.
+* Update to Checkstyle 6.15.
+* Update to Gradle 2.11.
+
 ### 0.9.2 (06 Feb 2016)
 * Add tracking of last status message (SM) to publications for knowing if they are no longer connected to a receiver.
 * Removal of unused configuration parameters.
