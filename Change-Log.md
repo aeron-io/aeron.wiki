@@ -2,7 +2,7 @@
 * Fix bug with negative sessionIds that can be generated with higher numbers of streams.
 * A number of changes the enable faster creation of Publications and Subscriptions to support 100s of streams.
 * Add new DistinctErrorLog to CnC buffer so errors don't go to the event log. This error log can be read with ErrorStat.
-* Remove the need for the template file allowing for faster driver startup less space usage in /dev/shm.
+* Remove the need for the template file allowing for faster driver startup and save space in /dev/shm.
 * Add Publication.initialTermId() accessor.
 * Call onUnavailableImage() for all Images contained in a Subscription when it is closed.
 * Support new channel syntax for endpoints.
