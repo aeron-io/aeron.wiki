@@ -1,3 +1,8 @@
+### 0.9.4 (03 Mar 2016)
+* Bug fix for NPE due to errorLog not being setup correctly.
+* Save errors from existing CnC file on MediaDriver restart.
+* Extract loss generation to be cleanly separated for use in debug channel endpoints.
+
 ### 0.9.3 (01 Mar 2016)
 * Fix bug with negative sessionIds that can be generated with higher numbers of streams.
 * A number of changes the enable faster creation of Publications and Subscriptions to support 100s of streams.
