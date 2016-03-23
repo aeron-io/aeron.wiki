@@ -151,6 +151,8 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
     +---------------------------------------------------------------+
     |                              MTU                              |
     +---------------------------------------------------------------+
+    |                              TTL                              |
+    +---------------------------------------------------------------+
 
 ```
 
@@ -165,6 +167,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 * __Active Term ID__: (32) Term ID of latest Term within the Stream that has been sent.
 * __Term Length__: (32) Length of Term. Must be positive power of 2.
 * __MTU__: (32) Sender MTU length in bytes.
+* __TTL__: (32) Sender Multicast TTL.
 
 ### Data Frame
 
