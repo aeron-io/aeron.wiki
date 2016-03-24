@@ -33,14 +33,14 @@ Run the media driver:
         -Daeron.socket.so_rcvbuf=2097152 \
         -Daeron.rcv.initial.window.length=2097152 \
         -Dagrona.disable.bounds.checks=true \
-        uk.co.real_logic.aeron.samples.LowLatencyMediaDriver
+        io.aeron.samples.LowLatencyMediaDriver
 
 Run the Subscriber:
 
     $ java -cp aeron-samples/build/libs/samples.jar \
         -Dagrona.disable.bounds.checks=true \
         -Daeron.sample.frameCountLimit=256 \
-        uk.co.real_logic.aeron.samples.RateSubscriber
+        io.aeron.samples.RateSubscriber
 
 Run the Publisher:
 
@@ -48,14 +48,14 @@ Run the Publisher:
         -Daeron.sample.messageLength=40 \
         -Daeron.sample.messages=500000000 \
         -Dagrona.disable.bounds.checks=true \
-        uk.co.real_logic.aeron.samples.StreamingPublisher
+        io.aeron.samples.StreamingPublisher
 
 IPC throughput via Shared Memory that bypasses the network:
 
     $ java -cp aeron-samples/build/libs/samples.jar \
         -Dagrona.disable.bounds.checks=true \
         -Daeron.sample.messageLength=40 \
-        uk.co.real_logic.aeron.samples.EmbeddedIpcThroughput
+        io.aeron.samples.EmbeddedIpcThroughput
 
 
 ## Latency Testing
@@ -74,7 +74,7 @@ Run the media driver:
         -XX:GuaranteedSafepointInterval=300000 \
         -XX:BiasedLockingStartupDelay=0 \
         -Dagrona.disable.bounds.checks=true \
-        uk.co.real_logic.aeron.samples.LowLatencyMediaDriver
+        io.aeron.samples.LowLatencyMediaDriver
 
 Run the Subscriber:
 
@@ -92,7 +92,7 @@ Run the Publisher:
         -Daeron.sample.messages=100000 \
         -Daeron.sample.messageLength=40 \
         -Dagrona.disable.bounds.checks=true \
-        uk.co.real_logic.aeron.samples.Ping
+        io.aeron.samples.Ping
 
 
 ## Profiling
