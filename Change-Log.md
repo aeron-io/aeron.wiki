@@ -1,16 +1,16 @@
 ### 0.9.5 (24 Mar 2016)
-* Migrate package layout from uk.co.real_logic.aeron -> io.aeron packaging (Breaking for existing code).
+* Migrate package layout from `uk.co.real_logic.aeron` -> `io.aeron` packaging (Breaking for existing code).
 * Allow flow control flexibility to vary by distinct streams.
 * Change event logging to be Java agent based using byte code weaving.
 * Ability to globally set TTL for multicast by system property or by channel via uri param.
-* Expand AeronStat to allow filtering based on counters metadata.
+* Expand `AeronStat` to allow filtering based on counters metadata.
 * Update to Agrona 0.4.13.
 * Update to Checkstyle 6.16.1.
 * Update to Gradle 2.12.
 
 ### 0.9.4 (03 Mar 2016)
 * Bug fix for NPE due to errorLog not being setup correctly.
-* Save errors from existing CnC file on MediaDriver restart.
+* Save errors from existing CnC file on `MediaDriver` restart.
 * Extract loss generation to be cleanly separated for use in debug channel endpoints.
 
 ### 0.9.3 (01 Mar 2016)
@@ -18,13 +18,13 @@
 * A number of changes the enable faster creation of Publications and Subscriptions to support 100s of streams.
 * Add new DistinctErrorLog to CnC buffer so errors don't go to the event log. This error log can be read with ErrorStat.
 * Remove the need for the template file allowing for faster driver startup and save space in /dev/shm.
-* Add Publication.initialTermId() accessor.
-* Call onUnavailableImage() for all Images contained in a Subscription when it is closed.
+* Add `Publication.initialTermId()` accessor.
+* Call `onUnavailableImage()` for all Images contained in a Subscription when it is closed.
 * Support new channel syntax for endpoints.
 * Added the ability to load multiple configuration files and merge them.
 * Allow the creation of term buffers in a log to be sparse for faster connection setup.
-* Add Publication.isConnected() method to check if a publication is currently connected to a subscriber.
-* Return NOT_CONNECTED from Publication when offer fails and no recent status messages have been seen.
+* Add `Publication.isConnected()` method to check if a publication is currently connected to a subscriber.
+* Return `NOT_CONNECTED` from Publication when offer fails and no recent status messages have been seen.
 * Linger client Java Publications to help avoid segfaults when used after being closed.
 * Update to Agrona 0.4.12.
 * Update to Checkstyle 6.15.
@@ -39,9 +39,9 @@
 * Update to Agrona 0.4.11.
 
 ### 0.9.1 (27 Jan 2016)
-* Iterate SelectedKeys taking account of size when transport count greater than ITERATION_THRESHOLD.
+* Iterate SelectedKeys taking account of size when transport count greater than `ITERATION_THRESHOLD`.
 * Don't keep attempting to log an exception when event buffer is full.
-* Return ADMIN_ACTION rather than BACK_PRESSURED from publication offer when another thread is rotating the log so that the publisher knows to retry.
+* Return `ADMIN_ACTION` rather than `BACK_PRESSURED` from publication offer when another thread is rotating the log so that the publisher knows to retry.
 
 ### 0.9 (18 Jan 2016)
 * Added Checkstyle for indentation and fixed violations.
