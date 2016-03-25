@@ -1,5 +1,5 @@
 ### 0.9.5 (24 Mar 2016)
-* Migrate package layout from `uk.co.real_logic.aeron` -> `io.aeron` packaging (Breaking for existing code).
+* Migrate package layout from `uk.co.real_logic.aeron` -> `io.aeron` (Breaking for existing code).
 * Allow flow control flexibility to vary by distinct streams.
 * Change event logging to be Java agent based using byte code weaving.
 * Ability to globally set TTL for multicast by system property or by channel via uri param.
