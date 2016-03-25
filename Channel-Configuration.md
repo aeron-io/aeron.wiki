@@ -22,6 +22,7 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **endpoint** (required) The socket address to which publications will send messages and from which subscriptions will receive messages.  This takes the `<host>:<port>` format, where both the `host` and `port` are required.
 * **interface** (optional) The socket address that identifies that local interface that will be used for receiving messages (and sending messages in the multicast case).  The value can take the form `<host>[:<port>][/<subnet mask>]`.  When specified the system will scan the local interfaces for one that matches the specified pattern.  The default value for this field is `0.0.0.0:0\0` (or `[::]:0/0` for IPv6).  With a unicast configuration this will simply map to any local address and will listen for messages from all local network interfaces.  This setting only impact the behaviour of subscriptions for unicast, unicast publications will effectively ignore this value.  With a multicast configuration this will scan all of the local network interfaces and will use the first non-loopback network interface that supports multicast, falling back to the local loopback if none are found.
+* **ttl** (optional) The TTL used for multicast traffic. Only used when the endpoint specified is a multicast address. This value is passed directly as the `IP_MULTICAST_TTL` and should be within the range `0 <= ttl <= 255`. A value outside this range will generate an exception set as the socket option.
 
 ### Examples.
 
@@ -82,6 +83,10 @@ Specifically the `/24` means that the first 24 bits of the IP address will be us
 Hostnames can be used instead of ip addresses for both the group and interface parameters.
 
     aeron:udp?endpoint=all-systems.mcast.net:40456|interface=localhost
+
+Simple multicast with specified TTL of 16.
+
+    aeron:udp?endpoint=224.0.1.1:40456|ttl=16
 
 ### Compatibility
 
