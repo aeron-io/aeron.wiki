@@ -2,7 +2,7 @@
 * Migrate package layout from `uk.co.real_logic.aeron` -> `io.aeron` (Breaking for existing code).
 * Allow flow control flexibility to vary by distinct streams.
 * Change event logging to be Java agent based using byte code weaving.
-* Ability to globally set TTL for multicast by system property or on the channel by a uri param.
+* Ability to globally set TTL for multicast by system property or channel specific by uri param.
 * Expand `AeronStat` to allow filtering based on counters metadata.
 * Update to Agrona 0.4.13.
 * Update to Checkstyle 6.16.1.
