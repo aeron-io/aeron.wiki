@@ -11,7 +11,7 @@ Flow and congestion control in Aeron are operational on a per Stream basis. One 
 For background, please see [here](Protocol-Specification) for basic Aeron terminology. In addition, there are some terminology used
 for flow and congestion control.
 
-* __Consumption Point__: The byte offset within a stream that has been delivered to a consuming entity, such as a driver publication or client application Subscription.
+* __Consumption Point__: The byte offset within a stream that has been delivered to a consuming entity, such as a driver publication or client application Subscription. Delivery to the application DOES NOT imply successful or complete processing by the application.
 * __Status Message (SM)__: A special Aeron frame sent from subscriptions back to publication to inform publication of consumption state and reception window.
 * __Receiver Window__: The window of viable data advertised by a Receiver in Status Messages.
 * __Flow Control Strategy__: The strategy that a driver publication employs in terms of how it treats SMs from multiple subscriptions.
