@@ -67,7 +67,7 @@ Congestion control is not mandatory for Aeron implementations and may or may not
 
 __NOTE__: Congestion control is not implemented nor planned to be implemented. So, the information below should be considered research.
 
-Congestion Control in Aeron is accomplished by manipulating the Receiver Window. To mimic TCP operation, the receiver window may be adjusted as a normal TCP sender would manipulate its own congestion window. Unlike TCP, Aeron flow control can deal with window lengths varying and changing. Specifically, when a window shrinks without ACKing data. To mimic TCP Reno, the following could be employed.
+Congestion Control in Aeron is accomplished by manipulating the Receiver Window. To mimic TCP operation, the receiver window may be adjusted as a normal TCP sender would manipulate its own congestion window. Unlike TCP, Aeron flow control can deal with window lengths varying and changing. Specifically, when a window shrinks without ACKing data. To mimic [TCP Reno](https://en.wikipedia.org/wiki/TCP_congestion-avoidance_algorithm#TCP_Tahoe_and_Reno), the following could be employed.
 
 1. Receiver Window is configured with a maximum value based on Term Window Length.
 1. Slow Start (Exponential Increase):
