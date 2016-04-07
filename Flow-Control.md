@@ -95,3 +95,7 @@ For more information on concerns with congestion control and TCP, please see the
 * [__TCP-friend Rate Control__](http://tools.ietf.org/html/rfc5348)
 * [__Multipath TCP Congestion Control__](http://tools.ietf.org/html/rfc6356)
 * [__BIC and CUBIC__](http://research.csc.ncsu.edu/netsrv/?q=content/bic-and-cubic)
+
+## IPC Operation
+
+IPC operation does not use SMs. Instead the media driver periodically updates the limit that a publication can send based on the state of the Subscriptions. First the minimum of the Subscription consumption points is determined then a window is added and the limit updated for the Publication(s). This window is controlled by a single property, `aeron.ipc.publication.term.window.length`. This acts as the window that the Publication can directly use before it is back pressured. When not set, this value is 1/2 the IP term window length.
