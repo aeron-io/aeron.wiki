@@ -17,6 +17,10 @@ for flow and congestion control.
 * __Flow Control Strategy__: The strategy that a driver publication employs in terms of how it treats SMs from multiple subscriptions.
 * __Publication Term Window Length__: The amount of window the client application publication(s) has/have to exceed the driver publication. In other words, how much additional buffering space the client application can be ahead of the driver when sending data.
 
+## Design Methodology
+
+Low latency applications typically should not leave data in buffers for very long. Hence, the design of Aeron's flow control is to serve as a means to buffer bursts of activity in a safe manner for very high throughput rates and to provide back pressure when that buffering is at or near exhaustion. To this end, the buffering in use by Aeron is much larger than is typical for some transports that assume file transfer like semantics. However, this is customizable.
+
 ## Unicast Operation
 
 There are three places of flow control in an Aeron stream.
