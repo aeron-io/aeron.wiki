@@ -1,6 +1,6 @@
 # Flow Control
 
-Aeron uses flow control to keep publishers from sending too fast so that subscribers cannot keep up. To this end, if a publisher attempts to send data that is too far ahead of where subscribers are consuming data, that publisher's `offer()` will not be allowed to succeed. This is a temporary condition and the publisher should attempt the offer again.
+Aeron uses flow control to keep publishers from sending too fast so that subscribers cannot keep up. To this end, if a publisher attempts to send data that is too far ahead of where subscribers are consuming data, that publisher's `offer()` or `tryClaim()` will not be allowed to succeed. This is a temporary condition and the publisher should attempt the offer again.
 
 From a users perspective, flow control is based on subscribers rate of consumption and publishers rate of publication. But internally, flow control is more complex. In this section, we will try to discuss the intricacies of flow and congestion control.
 
@@ -11,50 +11,44 @@ Flow and congestion control in Aeron are operational on a per Stream basis. One 
 For background, please see [here](Protocol-Specification) for basic Aeron terminology. In addition, there are some terminology used
 for flow and congestion control.
 
-* __Consumption Point__: The byte offset within a stream that has been processed by a consuming entity, such as a Driver Publication, Driver Subscription, or client application Subscription.
-* __Status Message (SM)__: A special Aeron frame sent from subscriptions back to publication to inform publication of consumption state.
-* __Publication Strategy__: The strategy that a driver publication employs in terms of how it treats SMs from multiple subscriptions.
-* __Subscription Strategy__: The strategy that a driver subscription employs in terms of how it treats flow control information from multiple client subscriptions.
-* __Publication Term Window Length__: The amount of window the client application publication has to exceed the driver publication. In other words,
-how much additional buffering space the client application can be ahead of the driver when sending data.
-* __Subscription Term Window Length__: The amount of window the driver subscription has to exceed the client application subscription. In other
-words, how much additional buffering space the driver can be ahead of the client application when receiving data.
+* __Consumption Point__: The byte offset within a stream that has been delivered to a consuming entity, such as a driver publication or client application Subscription.
+* __Status Message (SM)__: A special Aeron frame sent from subscriptions back to publication to inform publication of consumption state and reception window.
+* __Receiver Window__: The window of viable data advertised by a Receiver in Status Messages.
+* __Flow Control Strategy__: The strategy that a driver publication employs in terms of how it treats SMs from multiple subscriptions.
+* __Publication Term Window Length__: The amount of window the client application publication(s) has/have to exceed the driver publication. In other words, how much additional buffering space the client application can be ahead of the driver when sending data.
 
 ## Unicast Operation
 
 There are three places of flow control in an Aeron stream.
 
-1. _From client publisher application Sender_: An application is allowed to succeed a call to `offer` as long as it will not exceed the consumption point of the Driver Publication plus the Publication Term Window Length. The Publication Term Window Length is set by the media driver.
+1. _From client application Publication to Sender_: An application is allowed to succeed a call to `offer` as long as it will not exceed the consumption point of the driver publication plus the Publication Term Window Length. The Publication Term Window Length is set by the media driver and can be controlled via the property, `aeron.publication.term.window.length`. When not set, a default value of 1/2 the term window length is used.
 1. _From Sender to Receiver_: A Sender is allowed to immediately send data frames if doing so will not exceed
-the Completed Term Offset plus Receiver Window set by the Publication Strategy from SM information from the subscriptions.
-1. _From Receiver to client subscriber: A Receiver is allowed to receive data and buffer it if the data
-lies within the Completed Term Offset plus the Subscription Term Window Length. Normally, the Subscription Term Window Length and the Receiver Window Length are equal, but do not have to. The only restriction is that Receiver Window must be less than or equal to Subscription
-Term Window Length.
+the Consumption Term Offset plus Receiver Window set by the Flow Control Strategy from SM information from the subscriptions.
+1. _From Receiver to client application Subscription_: A Receiver is allowed to receive data and buffer it if the data
+lies within the last sent SM Consumption Term Offset plus Receiver Window. The Receiver Window is, by default, 128KB. But may be controlled by the property, `aeron.rcv.initial.window.length`. No matter what it is set to, the Receiver Window is not allowed to be more than the term window length.
 
 From an end-to-end perspective, a publisher in a client application may be ahead of a subscriber by
 
 ```
-Publication Term Window Length + min(Receiver Window, Subscription Term Window Length)
+Publication Term Window Length + Receiver Window
 ```
 
 ## Multicast Operation
 
-Multicast operation subsumes all of unicast operation. In addition, the handling of multiple subscriptions via Driver Publications and Driver Subscriptions is added. These are decoupled via Publication Strategy and Subscription Strategy.
+Multicast operation subsumes all of unicast operation. In addition, the handling of multiple subscriptions by driver publications is added. These are decoupled via a Flow Control Strategy.
 
-### Publication Strategies
+### Flow Control Strategies
 
-Publication Strategy is concerned with how multiple driver subscription feedback via SMs is treated to arrive at a single view of the subscriptions.
+Flow Control Strategy is concerned with how multiple driver subscription feedback via SMs is treated to arrive at a single driver publication view of the subscriptions. By default, Aeron uses a maximum flow control strategy. The highest known consumption point from all receivers is used. A consequence is that if a slow receiver falls behind, it will eventually stop processing data, let the image go unavailable, then start again at the latest point in the stream. 
 
-### Subscription Strategies
-
-Subscription Strategy is concerned with how multiple client application subscriptions are accounted for by a Driver Subscription so that it can send SM information back.
+Using a custom flow control strategy is supported for both unicast and multicast operation. See `FlowControl` and the system properties, `aeron.unicast.FlowControl.supplier` and `aeron.multicast.FlowControl.supplier`.
 
 ## Status Message Generation
 
-SMs are generated by Driver Subscriptions and sent periodically back to Driver Publications. They include the following information:
+SMs are generated by driver subscriptions and sent periodically back to driver publications. They include the following information:
 
-* _Term ID_: The term ID for the highest completed byte in the stream.
-* _Completed Term Offset_: The byte offset within the term of the highest completed byte in the stream.
+* _Term ID_: The term ID for the highest consumed byte in the stream.
+* _Consumption Term Offset_: The byte offset within the term of the highest consumed byte in the stream.
 * _Receiver Window_: The advertised window to the driver publication of how much data the driver subscription is willing to receive.
 
 SMs are generated periodically via the following rules:
@@ -62,6 +56,8 @@ SMs are generated periodically via the following rules:
 * Generate an SM if the Term ID goes up (i.e. rotation of Term buffers)
 * Generate an SM if the difference between the highest seen term offset and the last sent SM Completed Term Offset is greater than 25% of the Receiver Window.
 * Generate an SM if not sent an SM in more than a certain configurable timeout
+
+A media driver that has multiple Subscriptions for the same driver subscription will take the minimum of the consumption points for the Subscriptions for use as the Consumption Term Offset and Term ID in the SM when sent. 
 
 ## Congestion Control
 
@@ -71,9 +67,9 @@ Congestion control is not mandatory for Aeron implementations and may or may not
 
 __NOTE__: Congestion control is not implemented nor planned to be implemented. So, the information below should be considered research.
 
-Congestion Control in Aeron is accomplished by manipulating the Receiver Window. To mimic TCP operation, the receiver window may be adjusted as a normal TCP sender would manipulate its own congestion window. Unlike TCP, Aeron flow control can deal with window lengths varying and changing. Specifically, when a window shrinks without ACKing data.
+Congestion Control in Aeron is accomplished by manipulating the Receiver Window. To mimic TCP operation, the receiver window may be adjusted as a normal TCP sender would manipulate its own congestion window. Unlike TCP, Aeron flow control can deal with window lengths varying and changing. Specifically, when a window shrinks without ACKing data. To mimic TCP Reno, the following could be employed.
 
-1. Receiver Window is configured with a maximum value based on Subscription Term Window Length.
+1. Receiver Window is configured with a maximum value based on Term Window Length.
 1. Slow Start (Exponential Increase):
 	1. Receiver Window starts at 0.
 	1. Receiver Window is incremented by 1 MTU on reception of a data frame _if_ loss is not encountered up to the maximum value. SMs should be
@@ -84,7 +80,9 @@ Congestion Control in Aeron is accomplished by manipulating the Receiver Window.
 	1. Receiver Window is incremented by 1 MTU / RTT Estimate on reception of a data frame _if_ loss is not encountered up to maximum value. SMs should
 	be generated 
 
-Aeron is designed to work with low-latency and high-throughput systems in controlled environments where lower latency is traded off against congestion control for burst situations. In such systems, it is unlikely that congestion control is desired or advisable. And if so, it is probably not TCP-friendly congestion control. As such, other manipulation techniques of the Receiver Window probably make more sense.
+Additionally, [BIC and CUBIC](http://research.csc.ncsu.edu/netsrv/?q=content/bic-and-cubic) are viable window manipulation mechanisms that can give modern TCP-like and TCP-friendly reactivity.
+ 
+Aeron is designed to work with low-latency and high-throughput systems in controlled environments where lower latency is traded off against congestion control for burst situations. In such systems, it is unlikely that congestion control is desired or advisable. And if so, it is probably not TCP-friendly congestion control. As such, other manipulation techniques of the Receiver Window probably make more sense than strict TCP fairness.
 
 ### Background Information
 
@@ -92,3 +90,4 @@ For more information on concerns with congestion control and TCP, please see the
 
 * [__TCP-friend Rate Control__](http://tools.ietf.org/html/rfc5348)
 * [__Multipath TCP Congestion Control__](http://tools.ietf.org/html/rfc6356)
+* [__BIC and CUBIC__](http://research.csc.ncsu.edu/netsrv/?q=content/bic-and-cubic)
