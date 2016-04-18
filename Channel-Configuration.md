@@ -8,6 +8,12 @@ The Aeron URI has has the following format:
     key       = *( "[^=]" )
     value     = *( "[^|]" )
 
+## IPC - Inter Process Commuinications
+
+If shared memory is to be used for communications on the same machine between threads or processes then the IPC media value can be applied.
+
+    aeron:ipc
+
 ## UDP
 
 The Aeron URI uses a media value of 'udp' to determine that messages will be sent via the UDP protocol.  To distinguish between Unicast and Multicast, the UdpChannel will look at the specific parameters supplied and infer the appropriate choice.
