@@ -61,7 +61,9 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 # The counters for a specific stream
 $ java -cp aeron-samples/build/libs/samples.jar \
   io.aeron.samples.AeronStat type=[1-4] \
-  session=123456 stream=10 'channel=aeron:udp?endpoint=localhost:40123'
+  session=123456 stream=10 'channel=aeron:udp\?endpoint=localhost:40123'
 ```
+
+**Note:** Remember to escape special characters in the filter criteria, e.g. the "?" in the channel filter.
 
 ## Debugging
