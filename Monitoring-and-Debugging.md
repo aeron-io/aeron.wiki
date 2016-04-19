@@ -41,7 +41,7 @@ AeronStat will run continuously and output all the counters once per second if n
 
 The filter criteria options are:
 
-1. **type**: This is the typeId of the counter; 0 is system counters; 1-4 are the position counters
+1. **type**: This is the typeId of the counter; 0 is system counters; 1-4 are the position counters.
 1. **identity**: The key which identifies the counter within it type scope. 
 1. **session**: Session id to be used with position counters.
 1. **stream**: Stream id to be used with position counters.
