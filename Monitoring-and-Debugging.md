@@ -26,5 +26,34 @@ Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/r
 Counters can be inspected for a Media Driver with the AeronStat command line tool:
 
 ```
-    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat [filer options]
+    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat [-Daeron.dir=<path to aeron directory>] [filer options]
 ```
+
+AeronStat will run continuously and output all the counters once per second if no filter criteria is provided. To output just the System Counters then run the following with the CnC file in the standard location.
+
+```
+    # All system counters
+    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat type=0
+
+    # For just the count of errors
+    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat type=0 identity=15
+```
+
+The filter criteria options are:
+
+1. **type**: This is the typeId of the counter; 0 is system counters; 1-4 are the position counters
+1. **identity**: The key which identifies the counter within it type scope. 
+1. **session**: Session id to be used with position counters.
+1. **stream**: Stream id to be used with position counters.
+1. **channel**: Channel to be used with position counters.
+
+The filter criteria are regular expressions which can be useful for filtering out a range of streams.
+
+```
+    # All position counters
+    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat type=[1-4]
+
+    # The counters for a specific stream
+    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat type=[1-4] session=123456 stream=7 channel=aeron:udp?endpoint=localhost:40123
+```
+
