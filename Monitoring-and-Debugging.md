@@ -5,7 +5,7 @@ Debugging and monitoring distributed systems can be a challenge. Aeron has been 
 Rather than take the approach of using log files that can fill disks, Aeron records errors to a section of the its CnC (Command and Control) file as distinct errors with a count of observations plus time of first and latest observations. This means that when the same error is experienced many times only the count and latest observation timestamp is updated. The size of this region in the CnC file is full then further errors are sent to STDERR. The amount of space required for distinct errors is typically not very large and can be configured with the following system property to the Media Driver.
 
 ```
-    aeron.error.buffer.length=<default is 1MB>
+aeron.error.buffer.length=<default is 1MB>
 ```
 
 If errors are present in the distinct error log when the driver starts they will be copied to a file of the format `<timestamp>-error.log` in text format.
@@ -13,7 +13,8 @@ If errors are present in the distinct error log when the driver starts they will
 The command line program ErrorStat can be used to read the error log at any time during operation, or even after the media driver has been shutdown but the CnC file is still in existence.
 
 ```
-    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.ErrorStat [-Daeron.dir=<path to aeron directory>]
+$ java -cp aeron-samples/build/libs/samples.jar \
+  io.aeron.samples.ErrorStat [-Daeron.dir=<path to aeron directory>]
 ```
 
 ## System and Position Counters
@@ -26,17 +27,20 @@ Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/r
 Counters can be inspected for a Media Driver with the AeronStat command line tool:
 
 ```
-    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat [-Daeron.dir=<path to aeron directory>] [filer options]
+$ java -cp aeron-samples/build/libs/samples.jar \
+  io.aeron.samples.AeronStat [-Daeron.dir=<path to aeron directory>] [filer options]
 ```
 
 AeronStat will run continuously and output all the counters once per second if no filter criteria is provided. To output just the System Counters then run the following with the CnC file in the standard location.
 
 ```
-    # All system counters
-    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat type=0
+# All system counters
+$ java -cp aeron-samples/build/libs/samples.jar \
+  io.aeron.samples.AeronStat type=0
 
-    # For just the count of errors
-    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat type=0 identity=15
+# For just the count of errors
+$ java -cp aeron-samples/build/libs/samples.jar \
+  io.aeron.samples.AeronStat type=0 identity=15
 ```
 
 The filter criteria options are:
@@ -50,10 +54,12 @@ The filter criteria options are:
 The filter criteria are regular expressions which can be useful for filtering out a range of streams.
 
 ```
-    # All position counters
-    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat type=[1-4]
+# All position counters
+$ java -cp aeron-samples/build/libs/samples.jar \
+  io.aeron.samples.AeronStat type=[1-4]
 
-    # The counters for a specific stream
-    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat type=[1-4] session=123456 stream=7 channel=aeron:udp?endpoint=localhost:40123
+# The counters for a specific stream
+$ java -cp aeron-samples/build/libs/samples.jar \
+  io.aeron.samples.AeronStat type=[1-4] session=123456 stream=7 channel=aeron:udp?endpoint=localhost:40123
 ```
 
