@@ -1,1 +1,11 @@
 Debugging and monitoring distributed systems can be a challenge. Aeron has been designed in an open fashion so that much of its internal state can be observed during operation. By taking an open approach we hope to reduce this challenge. If you have suggestions for improvements then we are always willing to listen and will try to take suggestions on board that do not violate the [Design Principles](https://github.com/real-logic/Aeron/wiki/Design-Principles). Suggestions can be posted to the [Issues](https://github.com/real-logic/Aeron/issues) or discussed in the [![Gitter](https://badges.gitter.im/Join Chat.svg)](https://gitter.im/real-logic/Aeron?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge).
+
+## Errors
+
+Rather than take the approach of using log files that can fill disks, Aeron records errors to a section of the its CnC (Command and Control) file as distinct errors with a count of observations plus time of first and latest observations. This means that when the same error is experienced many times only the count and latest observation timestamp is updated. The size of this region in the CnC file is full then further errors are sent to STDERR. The amount of space required for distinct errors is typically not very large but it can be configured with the following system property to the Media Driver.
+
+```
+    aeron.error.buffer.length=<default is 1MB>
+```
+
+If errors are present in the distinct error log when the driver starts they will be copied to
