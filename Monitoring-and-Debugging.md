@@ -64,3 +64,4 @@ $ java -cp aeron-samples/build/libs/samples.jar \
   session=123456 stream=7 channel=aeron:udp?endpoint=localhost:40123
 ```
 
+## Debugging
