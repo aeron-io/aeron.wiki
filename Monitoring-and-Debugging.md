@@ -64,6 +64,6 @@ $ java -cp aeron-samples/build/libs/samples.jar \
   session=123456 stream=10 'channel=aeron:udp\?endpoint=localhost:40123'
 ```
 
-**Note:** Remember to escape special characters in the filter criteria, e.g. the "?" in the channel filter.
+**Note:** Remember to escape special characters in the filter criteria, e.g. the "?" character in the channel filter.
 
 ## Debugging
