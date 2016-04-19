@@ -2,7 +2,7 @@ Debugging and monitoring distributed systems can be a challenge. Aeron has been 
 
 ## Errors
 
-Rather than take the approach of using log files, which can fill disks due to chronic issues, Aeron records errors to a section of the its CnC (Command and Control) file as distinct errors with a count of observations plus time of first and last observation. This means that when the same error is experienced many times only the count and latest observation timestamp is updated. In the unlikely event of this distinct error log in the CnC file filling then further errors are sent to STDERR. The amount of space required for distinct errors is typically not very large and can be configured with the following system property to the Media Driver. Remember only distinct errors are recorded in full.
+Rather than take the approach of using log files, which can fill disks due to chronic issues, Aeron records errors to a section of the its CnC (Command and Control) file as distinct errors with a count of observations plus time of first and last observation. This means that when the same error is experienced many times only the count and latest observation timestamp is updated. In the unlikely event of this distinct error log in the CnC file filling then further errors are sent to `STDERR`. The amount of space required for distinct errors is typically not very large and can be configured with the following system property to the Media Driver. Remember only distinct errors are recorded in full.
 
 ```
 aeron.error.buffer.length=<default is 1MB>
@@ -10,7 +10,7 @@ aeron.error.buffer.length=<default is 1MB>
 
 If errors are present in the distinct error log when the driver starts then they will be copied to a file of the name `<timestamp>-error.log` in text format. The log is cleared down on each invocation of the Media Driver.
 
-The command line tool ErrorStat can be used to read the error log at any time during Media Driver operation, or even after the Media Driver has been shutdown and the CnC file is still in existence.
+The command line tool `ErrorStat` can be used to read the error log at any time during Media Driver operation, or even after the Media Driver has been shutdown and the CnC file is still in existence.
 
 ```
 $ java -cp aeron-samples/build/libs/samples.jar \
@@ -24,14 +24,14 @@ Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/r
 1. [System Counters](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/status/SystemCounterDescriptor.java): Counters of significant events observed in the system such as errors, counts, rates, and hints that further investigation should be taken.
 1. [Stream Positions](https://github.com/real-logic/Aeron/tree/master/aeron-driver/src/main/java/io/aeron/driver/status/StreamPositionCounter.java): Counters for tracking and limiting progress on byte streams of messages.
 
-Counters can be inspected for any Media Driver with the AeronStat command line tool:
+Counters can be inspected for any Media Driver with the `AeronStat` command line tool:
 
 ```
 $ java -cp aeron-samples/build/libs/samples.jar \
   io.aeron.samples.AeronStat [-Daeron.dir=<path to aeron directory>] [filer options]
 ```
 
-AeronStat will run continuously and output all the counters once per second. The default is to output all counters if no filter criteria is provided.
+`AeronStat` will run continuously and output the counters once per second. The default is to output all counters if no filter criteria is provided.
 
 ```
 # All system counters
