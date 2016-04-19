@@ -2,7 +2,7 @@ Debugging and monitoring distributed systems can be a challenge. Aeron has been 
 
 ## Errors
 
-Rather than take the approach of using log files that can fill disks, Aeron records errors to a section of the its CnC (Command and Control) file as distinct errors with a count of observations plus time of first and latest observations. This means that when the same error is experienced many times only the count and latest observation timestamp is updated. The size of this region in the CnC file is full then further errors are sent to STDERR. The amount of space required for distinct errors is typically not very large but it can be configured with the following system property to the Media Driver.
+Rather than take the approach of using log files that can fill disks, Aeron records errors to a section of the its CnC (Command and Control) file as distinct errors with a count of observations plus time of first and latest observations. This means that when the same error is experienced many times only the count and latest observation timestamp is updated. The size of this region in the CnC file is full then further errors are sent to STDERR. The amount of space required for distinct errors is typically not very large and can be configured with the following system property to the Media Driver.
 
 ```
     aeron.error.buffer.length=<default is 1MB>
@@ -22,3 +22,9 @@ Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/r
 
 1. [System Counters](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/status/SystemCounterDescriptor.java): Counters of significant events observed in the system such as errors, driver wide rates, and hints that further investigation should be taken.
 1. [Stream Positions](https://github.com/real-logic/Aeron/tree/master/aeron-driver/src/main/java/io/aeron/driver/status/StreamPositionCounter.java): Counters for tracking and limiting progress on byte streams of messages.
+
+Counters can be inspected for a Media Driver with the AeronStat command line tool:
+
+```
+    $ java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat [filer options]
+```
