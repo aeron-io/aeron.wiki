@@ -8,7 +8,7 @@ Rather than take the approach of using log files that can fill disks, Aeron reco
 aeron.error.buffer.length=<default is 1MB>
 ```
 
-If errors are present in the distinct error log when the driver starts they will be copied to a file of the format `<timestamp>-error.log` in text format.
+If errors are present in the distinct error log when the driver starts they will be copied to a file of the name `<timestamp>-error.log` in text format.
 
 The command line program ErrorStat can be used to read the error log at any time during operation, or even after the media driver has been shutdown but the CnC file is still in existence.
 
