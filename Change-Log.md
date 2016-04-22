@@ -1,3 +1,10 @@
+### 0.9.6 (22 Apr 2016)
+* Frame alignment changed to 32 bytes. Improving Java IPC byte throughput. (Not backwards compatible).
+* Frame header increased to 32 bytes. Allowing inclusion of a 64-bit user supplied value when sending. (Not backwards compatible).
+* Simplified network publication cleanup.
+* Update to Agrona 0.5.
+* Update to Checkstyle 6.17
+
 ### 0.9.5 (24 Mar 2016)
 * Migrate package layout from `uk.co.real_logic.aeron` -> `io.aeron` (Breaking for existing code).
 * Allow flow control flexibility to vary by distinct streams.
