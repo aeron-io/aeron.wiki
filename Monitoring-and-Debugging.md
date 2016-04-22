@@ -82,13 +82,13 @@ It is possible to inspect the contents of either a publication log buffer on the
 # Dump the contents of a log with up to 200 bytes of each message hex.
 $ java -cp aeron-samples/build/libs/samples.jar \
   io.aeron.samples.LogInspector \
-  /dev/shm/aeron-mjpt777/publications/<file>.logbuffer 200 > dump.txt
+  /dev/shm/aeron-mjpt777/publications/<filename>.logbuffer 200 > dump.txt
 
 # Dump the contents of a log with up to 50 bytes of each message in ASCII.
 $ java -cp aeron-samples/build/libs/samples.jar \
   io.aeron.samples.LogInspector \
   -Daeron.log.inspector.data.format=assci \
-  /dev/shm/aeron-mjpt777/images/<file>.logbuffer 50 > dump.txt
+  /dev/shm/aeron-mjpt777/images/<filename>.logbuffer 50 > dump.txt
 ```
 
 ## Debug Logging
