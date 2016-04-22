@@ -127,7 +127,7 @@ Example of printing the contents of a message as a string along with some metada
 
 #### Polling
 
-Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmentHandler) methods via the `Subscription.poll` or `Image.poll` methods, `Subscription`s delegate polling to the aggregated `Image`s. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of messages to deliver before returning.
+Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmenthandler) methods via the `Subscription.poll` or `Image.poll` methods, `Subscription`s delegate polling to the aggregated `Image`s. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of messages to deliver before returning.
 
 Example of polling for new messages with a per poll limit of 10 messages and an [Idle Strategy](Best-Practices-Guide#idle-strategies):
 ```java
