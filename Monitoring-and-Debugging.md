@@ -76,7 +76,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 It is possible to inspect the contents of either a publication log buffer on the producer side of a connection, or the rebuilt image on the consumer side, with the `LogInspector` command line tool. This tool takes two arguments. First is the filename of the log to be inspected. The second optional argument is a limit in number of bytes to be dumped for the body of each message in the log. Additionally, the following 2 system properties can be provided to customise the output:
 
  1. **aeron.log.inspector.data.format**: configures the output format for the body of each message which defaults to `hex`. The other supported value is `ascii`.
- 1. **aeron.log.inspector.skipDefaultHeader**: is a boolean flag indicating if the default header output should be skipped. Valid values are `true` and `false`.
+ 1. **aeron.log.inspector.skipDefaultHeader**: is a boolean flag indicating if the default header output should be skipped, defaults to false. Valid values are `true` and `false`.
 
 ```
 # Dump the contents of a log with up to 200 bytes of each message hex.
