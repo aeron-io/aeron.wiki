@@ -79,12 +79,12 @@ It is possible to inspect the contents of either a publication log buffer on the
  1. **aeron.log.inspector.skipDefaultHeader**: is a boolean flag indicating if the default header output should be skipped. Valid values are `true` and `false`.
 
 ```
-# Dump the contents of a log buffer to file in hex with up to 200 bytes of each message.
+# Dump the contents of a log with up to 200 bytes of each message hex.
 $ java -cp aeron-samples/build/libs/samples.jar \
   io.aeron.samples.LogInspector \
   /dev/shm/aeron-mjpt777/publications/<file>.logbuffer 200 > dump.txt
 
-# Dump the contents of a log buffer to file in hex with up to 50 bytes of each message in ASCII.
+# Dump the contents of a log with up to 50 bytes of each message in ASCII.
 $ java -cp aeron-samples/build/libs/samples.jar \
   io.aeron.samples.LogInspector \
   -Daeron.log.inspector.data.format=assci \
