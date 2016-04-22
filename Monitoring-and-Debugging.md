@@ -1,5 +1,10 @@
 Debugging and monitoring distributed systems can be a challenge. Aeron has been designed in an open fashion so that much of its internal state can be observed during operation. By taking an open approach we hope to simplify this challenge. If you have suggestions for improvements then would would love to hear them. We try to accommodate suggestions that will benefit the Aeron user community provided they do not violate the [Design Principles](https://github.com/real-logic/Aeron/wiki/Design-Principles). Suggestions can be posted to the [Issues](https://github.com/real-logic/Aeron/issues) or discussed in the [![Gitter](https://badges.gitter.im/Join Chat.svg)](https://gitter.im/real-logic/Aeron?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) room.
 
+1. [Errors](Monitoring-and-Debugging#Errors)
+1. [System and Position Counters](Monitoring-and-Debugging#System-and-Position-Counters)
+1. [Log Inspection](Monitoring-and-Debugging#Log-Inspection)
+1. [Debug Logging](Monitoring-and-Debugging#Debug-Logging)
+
 ## Errors
 
 Rather than take the approach of using log files, which can fill disks due to chronic issues, Aeron records errors to a section of its CnC (Command and Control) file as distinct errors with a count of observations plus time of first and last observation. This means that when the same error is experienced many times only the count and latest observation timestamp is updated. In the unlikely event of this distinct error log in the CnC file filling then further errors are sent to `STDERR`. The amount of space required for distinct errors is typically not very large and can be configured with the following system property to the Media Driver. Remember only distinct errors are recorded in full.
@@ -66,4 +71,10 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 **Note:** Remember to escape special characters in the filter criteria, e.g. the "?" character in the channel filter.
 
-## Debugging
+## Log Inspection
+
+TODO
+
+## Debug Logging
+
+TODO
