@@ -45,7 +45,7 @@ Run the Subscriber:
 Run the Publisher:
 
     $ java -cp aeron-samples/build/libs/samples.jar \
-        -Daeron.sample.messageLength=40 \
+        -Daeron.sample.messageLength=32 \
         -Daeron.sample.messages=500000000 \
         -Dagrona.disable.bounds.checks=true \
         io.aeron.samples.StreamingPublisher
@@ -54,7 +54,7 @@ IPC throughput via Shared Memory that bypasses the network:
 
     $ java -cp aeron-samples/build/libs/samples.jar \
         -Dagrona.disable.bounds.checks=true \
-        -Daeron.sample.messageLength=40 \
+        -Daeron.sample.messageLength=32 \
         io.aeron.samples.EmbeddedIpcThroughput
 
 
@@ -90,7 +90,7 @@ Run the Publisher:
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
         -Daeron.sample.messages=100000 \
-        -Daeron.sample.messageLength=40 \
+        -Daeron.sample.messageLength=32 \
         -Dagrona.disable.bounds.checks=true \
         io.aeron.samples.Ping
 
