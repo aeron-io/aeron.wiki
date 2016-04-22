@@ -7,7 +7,7 @@ Many design principles come to bear on any implementation. Not all design princi
 1. [Lock-free algorithms in the message path](Design-Principles#lock-free-algorithms-in-the-message-path)
 1. [Non-blocking IO in the message path](Design-Principles#Non-blocking-IO-in-the-message-path)
 1. [No exceptional cases in the message path](Design-Principles#no-exceptional-cases-in-the-message-path)
-1. [Apply the Single Writer Principle](Design-Principles#apply-the-Single-Writer-Principle)
+1. [Apply the Single Writer Principle](Design-Principles#apply-the-single-writer-principle)
 1. [Prefer unshared state](Design-Principles#prefer-unshared-state)
 1. [Avoid unnecessary data copies](Design-Principles#avoid-unnecessary-data-copies)
 
