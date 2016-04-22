@@ -191,6 +191,9 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
     +---------------------------------------------------------------+
     |                            Term ID                            |
     +---------------------------------------------------------------+
+    |                        Reserved Value                         |
+    |                                                               |
+    +---------------------------------------------------------------+
     |                             Data                             ...
    ...                                                              |
     +---------------------------------------------------------------+
@@ -207,6 +210,7 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
 * __Session ID__: (32) Session ID.
 * __Stream ID__: (32) Stream that message is for.
 * __Term ID__: (32) Term that message is for within the Stream.
+* __Reserved Value__: (64) Reserved value for application to use.
 * __Data__: (varies) Data Fragment or entire APDU.
 
 __NOTE__: Multiple Senders sending redundant data is supported. Can be as simple as having each use the same Session ID, Stream ID, Term ID, and term offset. Then normal duplicate elimination works. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used for providing multipath support. This means that applications need to be able to set Session ID, Stream ID, Term ID, and send consistently the same term offset and data length.
@@ -215,7 +219,7 @@ __NOTE__: The R-bit for Term Offset is to capture the effect that Term Offset mu
 
 __NOTE__: 0 Length Data Frame headers are Data Frames with 0 data bytes. These are to be used for heartbeat messages as well as for initial channel setup.
 
-__NOTE__: Aeron aligns frames to a given frame boundary, currently 8 bytes. So, an individual frame might have a frame length value less than the given data transmitted on the wire. An example would be a message of length 19 data bytes would seem to be 48 bytes on the wire, but have a frame length of 43 (24 bytes header + 19 data bytes). The inclusion of this alignment padding on the wire is for efficiency of operation and reducing latency.
+__NOTE__: Aeron aligns frames to a given frame boundary, currently 32 bytes. So, an individual frame might have a frame length value less than the given data transmitted on the wire. An example would be a message of length 19 data bytes would seem to be 64 bytes on the wire, but have a frame length of 51 (32 bytes header + 19 data bytes). The inclusion of this alignment padding on the wire is for efficiency of operation and reduced latency.
 
 ### Padding Frames
 
