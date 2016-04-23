@@ -98,11 +98,11 @@ The API and the mediadriver communicate with one another via the control buffer.
 | New Receive Buffer Notification | Session ID, Channel ID, Term ID, Destination String | Notifications of new buffer(s) due to new Sessions/Sources for receiving data |
 | New Sender Buffer Notification | Session ID, Channel ID, Term ID, Destination String | Notifications of new buffer(s) due to new Sessions/Sources for receiving data |
 
-## API/Stack Threading Model
+## Client API/Stack Threading Model
 
-The Core Stack also spins up an admin thread which communicates with the admin thread in the mediadriver via the control protocol.  The Receiver and Sender integrate into the existing application's threading model so don't run on their own threads.  The receiver and sender communicate with the admin thread by sending messages to its command buffer.
+The Core Client Stack also spins up an admin thread which communicates with the admin thread in the mediadriver via the control protocol.  The Receiver and Sender integrate into the existing application's threading model so don't run on their own threads.  The receiver and sender communicate with the admin thread by sending messages to its command buffer.
 
-__Conductor Thread__:
+__Client Conductor Thread__:
  * Receives information about how fast data is being written into channels via the command buffer. It then calculates the rate and remaining time before a term buffer is exhausted. When the term buffer is expected to be exhausted soon the admin thread sends out a message to request a new term buffer across its outgoing control buffer.
  * Receives responses when new term buffers are mapped by the mediadriver. These are then communicated to the receiver and sender.
 
