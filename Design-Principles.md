@@ -5,7 +5,7 @@ Many design principles come to bear on any implementation. Not all design princi
 1. [Garbage free in steady state running](Design-Principles#garbage-free-in-steady-state-running)
 1. [Apply Smart Batching in the message path](Design-Principles#apply-smart-batching-in-the-message-path)
 1. [Lock-free algorithms in the message path](Design-Principles#lock-free-algorithms-in-the-message-path)
-1. [Non-blocking IO in the message path](Design-Principles#Non-blocking-IO-in-the-message-path)
+1. [Non-blocking IO in the message path](Design-Principles#non-blocking-io-in-the-message-path)
 1. [No exceptional cases in the message path](Design-Principles#no-exceptional-cases-in-the-message-path)
 1. [Apply the Single Writer Principle](Design-Principles#apply-the-single-writer-principle)
 1. [Prefer unshared state](Design-Principles#prefer-unshared-state)
