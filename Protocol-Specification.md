@@ -417,10 +417,6 @@ __Example URIs__:
 1. `udp://224.10.9.7:4050`: Receivers join IP multicast address `224.10.9.7` on destination port 4050 for data. And will send SMs and NAKs to IP multicast address `224.10.9.8` destination port 4050.
 Sender joins IP multicast address `224.10.9.8` on destination port 4050 for SMs and NAKs. And will send data to `224.10.9.7` destination port 4050.
 
-## Aeron Over InfiniBand
-
-TBD
-
 ## Aeron Over SHM (Shared Memory)
 
-TBD
+Aeron uses shared memory for passing messages from publisher to the Sender for transfer over the network media to other machines. Messages are passed via the log buffers. This same mechanism is used for exchanging messages between publishers and subscribers on the same machine. The protocol of exchange is by data frames written to the log. There is no need for control messages over SHM media.
