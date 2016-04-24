@@ -15,7 +15,7 @@ You should now have 6 new projects within Eclipse:
 * aeron-client
 * aeron-driver
 * aeron-samples
-* aeron-tools
+* aeron-system-tests
 
 ### Working in IDEA
 
