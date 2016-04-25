@@ -1,3 +1,7 @@
+### 0.9.7 (25 Apr 2016)
+* Change `Header.position()` in Subscription callback to include alignment in calculated resulting position.
+* Added `Subscription.forEachImage()` to allow allocation free iteration over active Images on a Subscription.
+
 ### 0.9.6 (22 Apr 2016)
 * Frame alignment changed to 32 bytes. Improving Java IPC byte throughput. (Not backwards compatible).
 * Frame header increased to 32 bytes. Allowing inclusion of a 64-bit user supplied value when sending. (Not backwards compatible).
