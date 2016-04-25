@@ -65,9 +65,12 @@
     tries to be as efficient as possible and provide the basic functionality that more complex systems can
     be composed with. If desired, the application, or a library, could provide String to Stream ID lookup.
 
-1.  __Q__: When using the built in fragmentation support, is there a maximum limit to the message size?
+1.  __Q__: When using the built in fragmentation support, is there a maximum limit to the message length?
 
-    __A__: Todo
+    __A__: Messages need to be contiguous when stored in the log/term buffers. Therefore message length must be
+    less than the term length. We have chosen a limit of 1/8th the term buffer length for maximum message length.
+    This is a compromise to limit fragmentation under concurrent publication. Messages larger than this should be 
+    chunked before publication to Aeron.
 
 1.  __Q__: Why only support for Java 8?
 
