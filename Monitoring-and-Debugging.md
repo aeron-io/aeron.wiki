@@ -95,7 +95,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 Aeron does not take the common approach of littering a code base with logging statements to aid debugging. Instead logging statements are dynamically woven into a running system via a [Java Agent](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html). This allows for byte code weaving to dynamically add logging statements into the code where required. An example Java for adding logging can be found in the [aeron-agent](https://github.com/real-logic/Aeron/tree/master/aeron-agent/src) module.
 
-The event logging agent can be added to the Media Driver on start up as follows or on this [script](https://github.com/real-logic/Aeron/blob/master/aeron-samples/scripts/logging-media-driver):
+The event logging agent can be added to the Media Driver on start up as follows, or as in this [script](https://github.com/real-logic/Aeron/blob/master/aeron-samples/scripts/logging-media-driver):
 
 ```
 $ java -cp aeron-samples/build/libs/samples.jar \
