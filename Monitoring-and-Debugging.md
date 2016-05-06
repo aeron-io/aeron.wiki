@@ -93,4 +93,15 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ## Debug Logging
 
-TODO
+Aeron does not take the common approach of littering a code base with logging statements to aid debugging. Instead logging statements are dynamically woven into a running system via a [Java Agent](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html). This allows for byte code weaving to dynamically add logging statements into the code where required. An example Java for adding logging can be found in the [aeron-agent](https://github.com/real-logic/Aeron/tree/master/aeron-agent/src) module.
+
+The event logging agent can be added to the Media Driver on start up as follows or on this [script](https://github.com/real-logic/Aeron/blob/master/aeron-samples/scripts/logging-media-driver):
+
+```
+$ java -cp aeron-samples/build/libs/samples.jar \
+  -javaagent:aeron-agent/build/libs/aeron-agent-<version>-all.jar \
+  -Daeron.event.log=admin,FRAME_IN \
+  io.aeron.driver.MediaDriver
+```
+
+The `aeron.event.log` system property can contain a comma separated list of event codes which will be sent to STDOUT. The possible values are defined in the [EventCode](https://github.com/real-logic/Aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/EventCode.java) enum. There are two groups defined as a shorthand. These are `all` for all possible events and `admin` for administration events. An inclusive set is made from the comma separated list.
