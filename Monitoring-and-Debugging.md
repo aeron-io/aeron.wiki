@@ -104,4 +104,4 @@ $ java -cp aeron-samples/build/libs/samples.jar \
   io.aeron.driver.MediaDriver
 ```
 
-The `aeron.event.log` system property can contain a comma separated list of event codes which will be sent to STDOUT. The possible values are defined in the [EventCode](https://github.com/real-logic/Aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/EventCode.java) enum. There are two groups defined as a shorthand. These are `all` for all possible events and `admin` for administration events. An inclusive set is made from the comma separated list.
+The `aeron.event.log` system property can contain a comma separated list of event codes which will be logged to STDOUT. The possible values are defined in the [EventCode](https://github.com/real-logic/Aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/EventCode.java) enum. There are two groups defined as a shorthand. These are `all` for all possible events and `admin` for administration events. An inclusive set is made from the comma separated list. For individual events the enum name or id can be used, e.g. `FRAME_IN` and `1` map to the same event code.
