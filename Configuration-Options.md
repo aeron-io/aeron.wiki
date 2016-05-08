@@ -4,7 +4,7 @@ Aeron provides a number of configuration options to control its behaviour at run
 1. [Context Object Properties](Configuration-Options#context-object-properties): Properties on the context object when creating the [Aeron Client](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) or [MediaDriver](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/MediaDriver.java) programatically.
 1. [System Properties](Configuration-Options#system-properties): Properties defined on the command line or loaded from properties files.
 
-A full listing of [configurations options](Configuration-Options#options-list).
+Here is a full listing of [configurations options](Configuration-Options#options-list).
 
 ## Channel URI Params
 
