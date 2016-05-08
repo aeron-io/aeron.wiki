@@ -10,11 +10,12 @@ A full listing of [configurations options](Configuration-Options#options-list).
 
 When adding Publications or Subscriptions via the client, URI params can be appended to the [channel string](https://github.com/real-logic/Aeron/wiki/Channel-Configuration) which will override system wide configuration options. Over time more options will be available via this mechanism. For now the following are supported.
 
-* `ttl`: Sets the Time To Live on multicast datagrams, e.g. `aeron:udp?endpoint=224.0.1.1:40456|ttl=16`
+* `ttl`: Sets the Time To Live for multicast datagrams,
+   e.g. `aeron:udp?endpoint=224.0.1.1:40456|ttl=16`
 
 ## Context Object Properties
 
-The Aeron client and MediaDriver can be programmatically launched with a context object provided for configuration. If properties are set on the context object before it is conculded then they will take precedence over system properties. The [Aeron Client](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) and [MediaDriver](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/MediaDriver.java) have their own context objects. Properties can be set via a fluent API and then passed in when launching the client or media driver.
+The Aeron client and MediaDriver can be programmatically launched with a context object provided for configuration. If properties are set on the context object before it is concluded then they will take precedence over system properties. The [Aeron Client](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) and [MediaDriver](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/MediaDriver.java) have their own context objects. Properties can be set via a fluent API and then passed in when launching the client or media driver.
 
 Example of configuring a client.
 
