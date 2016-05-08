@@ -14,7 +14,49 @@ When adding Publications or Subscriptions via the client, URI params can be appe
 
 ## Context Object Properties
 
-The Aeron client and MediaDriver can be programatically launched with a context object provided for configuration. If properties are set on the context object before it is conculded then they will take precedence over system properties. The [Aeron Client](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) and [MediaDriver](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/MediaDriver.java) have their own context objects. Properties can be set via a fluent API and then passed in when lauching the client or media driver.
+The Aeron client and MediaDriver can be programmatically launched with a context object provided for configuration. If properties are set on the context object before it is conculded then they will take precedence over system properties. The [Aeron Client](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) and [MediaDriver](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/MediaDriver.java) have their own context objects. Properties can be set via a fluent API and then passed in when launching the client or media driver.
+
+Example of configuring a client.
+
+```
+        final Aeron.Context ctx = new Aeron.Context();
+        if (EMBEDDED_MEDIA_DRIVER)
+        {
+            ctx.aeronDirectoryName(driver.aeronDirectoryName());
+        }
+
+        try (final Aeron aeron = Aeron.connect(ctx);
+             final Publication publication = aeron.addPublication(CHANNEL, STREAM_ID))
+        {
+```
+
+Example of configuring a driver.
+
+```
+/**
+ * Sample setup for a {@link MediaDriver} that is configured for low latency communications.
+ */
+public class LowLatencyMediaDriver
+{
+    public static void main(final String[] args) throws Exception
+    {
+        MediaDriver.loadPropertiesFiles(args);
+
+        final MediaDriver.Context ctx = new MediaDriver.Context()
+            .threadingMode(ThreadingMode.DEDICATED)
+            .conductorIdleStrategy(new BackoffIdleStrategy(1, 1, 1, 1))
+            .receiverIdleStrategy(new BusySpinIdleStrategy())
+            .senderIdleStrategy(new BusySpinIdleStrategy());
+
+        try (final MediaDriver ignored = MediaDriver.launch(ctx))
+        {
+            new SigIntBarrier().await();
+
+            System.out.println("Shutdown Driver...");
+        }
+    }
+}
+```
 
 ## System Properties
 
@@ -28,7 +70,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 It is often more convenient packaging up a set of properties into a properties file. Aeron can load a list of properties files passed in as command line arguments to the MediaDriver. Each will be loaded in turn adding to the set of system properties. Some sample properties files are provided as [resources](https://github.com/real-logic/Aeron/tree/master/aeron-driver/src/main/resources) in the driver module.
 
-The filenames will be treated as a URI and the driver will attempt to load the properties as resources, local files, and remotely via HTTP in that order. The following is an eample of using multiple configuration properties.
+The filenames will be treated as a URI and the driver will attempt to load the properties as resources, local files, and remotely via HTTP in that order. The following is an example of using multiple configuration properties.
 
 ```
 $ java -cp aeron-samples/build/libs/samples.jar \
