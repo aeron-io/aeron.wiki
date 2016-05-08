@@ -6,6 +6,8 @@
 1. [C++11 Programming Guide](Cpp-Programming-Guide)
 1. [Best Practices Guide](Best-Practices-Guide)
 1. [Monitoring and Debugging](Monitoring-and-Debugging)
+1. [Channel Configuration](Channel-Configuration)
+1. [Configuration Options](Configuration-Options)
 
 ## How does Aeron work?
 
@@ -14,8 +16,6 @@
 1. [Design Principles](Design-Principles)
 1. [Flow Control Semantics](Flow-Control)
 1. [Media Driver Operation](Media-Driver-Operation)
-1. [Channel Configuration](Channel-Configuration)
-1. [Configuration Options](Configuration-Options)
 
 ## How do I hack on Aeron?
 
