@@ -18,7 +18,7 @@ The Aeron client and MediaDriver can be programmatically launched with a context
 
 Example of configuring a client.
 
-```
+```java
         final Aeron.Context ctx = new Aeron.Context();
         if (EMBEDDED_MEDIA_DRIVER)
         {
@@ -32,7 +32,7 @@ Example of configuring a client.
 
 Example of configuring a driver.
 
-```
+```java
 /**
  * Sample setup for a {@link MediaDriver} that is configured 
  * for low latency communications.
