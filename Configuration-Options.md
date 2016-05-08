@@ -109,21 +109,22 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 Base directory storing CnC, Publication, and Image log files. Clients and driver need to agree on this location to bootstrap.
         </td>
     </tr>   
+    <tr>
+        <td><b>aeron.dir.delete.on.exit</b></td>
+        <td>false</td>
+        <td>boolean</td>
+        <td>N</td>
+        <td>Y</td>
+        <td>Y</td>
+    </tr>
+    <tr>
+        <td colspan="6">
+If true then Aeron will clean up directories created upon a driver closing.
+        </td>
+    </tr>   
 </table>
 
-### Aeron Base Directory
-|Prop Name | aeron.dir
-|---|---|
-|Type| String
-|Default| `NULL`
-Base directory used for client/driver communication. Uses the value of system property `java.io.tmpdir` by default.
 
-###Aeron Delete Directories on Exit
-|Prop Name | aeron.dir.delete.on.exit
-|---|---|
-|Type| Boolean
-|Default| False
-Aeron will clean up directories created upon a driver closing.
 ##Driver Configuration Options
 
 ###Read Buffer Length
