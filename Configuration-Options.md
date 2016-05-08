@@ -34,7 +34,8 @@ Example of configuring a driver.
 
 ```
 /**
- * Sample setup for a {@link MediaDriver} that is configured for low latency communications.
+ * Sample setup for a {@link MediaDriver} that is configured 
+ * for low latency communications.
  */
 public class LowLatencyMediaDriver
 {
