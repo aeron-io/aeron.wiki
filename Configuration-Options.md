@@ -261,26 +261,26 @@ Provide the random number generator’s seed for the control message loss rate
 |Prop Name | aeron.agent.idle.strategy
 |---|---|
 |Type| String
-|Default| `uk.co.real_logic.agrona.concurrent.BackoffIdleStrategy`
-Specifies the IdleStrategy interface implementation to be used when Aeron is idle to control how often (CPU intensive) the activity check will be. If set to NULL, it will default to `uk.co.real_logic.agrona.concurrent.BackoffIdleStrategy`.
+|Default| `org.agrona.concurrent.BackoffIdleStrategy`
+Specifies the IdleStrategy interface implementation to be used when Aeron is idle to control how often (CPU intensive) the activity check will be. If set to NULL, it will default to `org.agrona.concurrent.BackoffIdleStrategy`.
 
 Supported Values: 
-* `uk.co.real_logic.agrona.concurrent.BackoffIdleStrategy`
-* `uk.co.real_logic.agrona.concurrent.BusySpinIdleStrategy`
-* `uk.co.real_logic.agrona.concurrent.NoOpIdleStrategy`
+* `org.agrona.concurrent.BackoffIdleStrategy`
+* `org.agrona.concurrent.BusySpinIdleStrategy`
+* `org.agrona.concurrent.NoOpIdleStrategy`
 
 ###Sender Unicast Flow Control Strategy
 |Prop Name | aeron.unicast.flow.control.strategy
 |---|---|
 |Type| String
-|Default| `uk.co.real_logic.aeron.driver.UnicastSenderFlowControl`
+|Default| `io.aeron.driver.UnicastSenderFlowControl`
 Specifies the SenderFlowControl interface implementation to be used when determining when the unicast source shall become flow controlled. The default implementation will allow a publisher to continue sending while at least one subscriber has consumed data up to the window length behind the publisher's current position.
 
 ###Sender Multicast Flow Control Strategy
 | Prop Name | aeron.multicast.flow.control.strategy
 |---|---|
 |Type| String
-|Default| `uk.co.real_logic.aeron.driver.UnicastSenderFlowControl`
+|Default| `io.aeron.driver.UnicastSenderFlowControl`
 Specifies the SenderFlowControl interface implementation to be used when determining when the multicast source shall become flow controlled. The default implementation will allow a publisher to continue sending while at least one subscriber has consumed data up to the window length behind the publisher's current position.
 
 ###MTU Length
