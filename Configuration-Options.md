@@ -4,6 +4,8 @@ Aeron provides a number of configuration options to control its behaviour at run
 1. [Context Object Properties](Configuration-Options#context-object-properties): Properties on the context object when creating the [Aeron Client](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) or [MediaDriver](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/MediaDriver.java) programatically.
 1. [System Properties](Configuration-Options#system-properties): Properties defined on the command line or loaded from properties files.
 
+A full listing of [configurations options](Configuration-Options#options-list).
+
 ## Channel URI Params
 
 When adding Publications or Subscriptions via the client, URI params can be appended to the [channel string](https://github.com/real-logic/Aeron/wiki/Channel-Configuration) which will override system wide configuration options. Over time more options will be available via this mechanism. For now the following are supported.
@@ -36,6 +38,8 @@ $ java -cp aeron-samples/build/libs/samples.jar \
     http://config.server.local/aeron-deployment.properties \
     ~/conf/aeron/my-test.properties
 ```
+
+## Options List
 
 ### Aeron Base Directory
 |Prop Name | aeron.dir
