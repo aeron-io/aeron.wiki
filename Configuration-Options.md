@@ -87,9 +87,9 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ## Options List
 
-| Prop Name | Default | Description | Channel param | Context Object | System Property
+| Name | Default | Description | Channel | Context | System 
 |---|---|---|---|---|---
-| **aeron.dir** | java.io.tmpdir | Base directory storing CnC file and Publications/Images.| N | Y | Y 
+| **aeron.dir** | java.io.tmpdir | Base directory storing CnC file and Publications/Images.| | Y | Y 
 
 ### Aeron Base Directory
 |Prop Name | aeron.dir
