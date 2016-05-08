@@ -19,7 +19,9 @@ The Aeron client and MediaDriver can be programatically launched with a context 
 The most common way of configuring Aeron is via systems properties. System properties can be set on the Java command line by prefixing the property with `-D` followed by the property name equals property value as in the following example
 
 ```
-$ java -cp aeron-samples/build/libs/samples.jar -Daeron.mtu.length=16384 io.aeron.driver.MediaDriver
+$ java -cp aeron-samples/build/libs/samples.jar \
+    -Daeron.mtu.length=16384 \
+    io.aeron.driver.MediaDriver
 ```
 
 It is often more convenient packaging up a set of properties into a properties file. Aeron can load a list of properties files passed in as command line arguments to the MediaDriver. Each will be loaded in turn adding to the set of system properties. Some sample properties files are provided as [resources](https://github.com/real-logic/Aeron/tree/master/aeron-driver/src/main/resources) in the driver module.
