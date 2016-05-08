@@ -89,7 +89,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 | Name | Default | Description | Channel | Context | System 
 |---|---|---|---|---|---
-| **aeron.dir** | java.io.tmpdir | Base directory storing CnC file and Publications/Images.| | Y | Y 
+| **aeron.dir** | java.io.tmpdir | Base directory storing CnC, Publication, and Image log files. Clients and driver need to agree on this location to bootstrap. | | Y | Y 
 
 ### Aeron Base Directory
 |Prop Name | aeron.dir
