@@ -19,15 +19,17 @@ The Aeron client and MediaDriver can be programmatically launched with a context
 Example of configuring a client.
 
 ```java
-        final Aeron.Context ctx = new Aeron.Context();
-        if (EMBEDDED_MEDIA_DRIVER)
-        {
-            ctx.aeronDirectoryName(driver.aeronDirectoryName());
-        }
+    final Aeron.Context ctx = new Aeron.Context();
+    if (EMBEDDED_MEDIA_DRIVER)
+    {
+        ctx.aeronDirectoryName(driver.aeronDirectoryName());
+    }
 
-        try (final Aeron aeron = Aeron.connect(ctx);
-             final Publication publication = aeron.addPublication(CHANNEL, STREAM_ID))
-        {
+    try (final Aeron aeron = Aeron.connect(ctx);
+         final Publication publication = aeron.addPublication(CHANNEL, STREAM_ID))
+    {
+        // use publication
+    }
 ```
 
 Example of configuring a driver.
