@@ -10,7 +10,7 @@ A full listing of [configurations options](Configuration-Options#options-list).
 
 When adding Publications or Subscriptions via the client, URI params can be appended to the [channel string](https://github.com/real-logic/Aeron/wiki/Channel-Configuration) which will override system wide configuration options. Over time more options will be available via this mechanism. For now the following are supported.
 
-* `ttl`: Sets the Time To Live for multicast datagrams,
+* **`ttl`**: Sets the Time To Live for multicast datagrams,
    e.g. `aeron:udp?endpoint=224.0.1.1:40456|ttl=16`
 
 ## Context Object Properties
