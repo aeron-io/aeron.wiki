@@ -6,8 +6,8 @@
 1. [C++11 Programming Guide](Cpp-Programming-Guide)
 1. [Best Practices Guide](Best-Practices-Guide)
 1. [Monitoring and Debugging](Monitoring-and-Debugging)
-1. [Channel Configuration](Channel-Configuration)
 1. [Configuration Options](Configuration-Options)
+1. [Channel Specific Configuration](Channel-Configuration)
 
 ## How does Aeron work?
 
