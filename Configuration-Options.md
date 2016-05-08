@@ -1,8 +1,32 @@
-#Configuration Options
+Aeron provides a number of configuration options to control its behaviour at runtime. There are 3 major ways by which configuration options can be applied with the following order of precedence.
 
-##Common Context Options
+1. [Channel URI Params](Configuration-Options#channel-uri-params): Parameters applied to the end of the URI string when adding Publications or Subscriptions. 
+1. [Context Object Properties](Configuration-Options#context-object-properties): Properties on the context object when creating the [Aeron Client](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) or [MediaDriver](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/MediaDriver.java) programatically.
+1. [System Properties](Configuration-Options#system-properties): Properties defined on the command line or loaded from properties files.
 
-###Aeron Base Directory
+## Channel URI Params
+
+When adding Publications or Subscriptions via the client, URI params can be appended to the [channel string](https://github.com/real-logic/Aeron/wiki/Channel-Configuration) which will override system wide configuration options. Over time more options will be available via this mechanism. For now the following are supported.
+
+* `ttl`: Sets the Time To Live on multicast datagrams, e.g. `aeron:udp?endpoint=224.0.1.1:40456|ttl=16`
+
+## Context Object Properties
+
+The Aeron client and MediaDriver can be programatically launched with a context object provided for configuration. If properties are set on the context object before it is conculded then they will take precedence over system properties. The [Aeron Client](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) and [MediaDriver](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/MediaDriver.java) have their own context objects. Properties can be set via a fluent API and then passed in when lauching the client or media driver.
+
+## System Properties
+
+The most common way of configuring Aeron is via systems properties. System properties can be set on the Java command line by prefixing the property with `-D` followed by the property name equals property value as in the following example
+
+```
+$ java -cp aeron-samples/build/libs/samples.jar -Daeron.mtu.length=16384 io.aeron.driver.MediaDriver
+```
+
+It is often more convenient packaging up a set of properties into a properties file. Aeron can load a list of properties files passed in as command line arguments to the MediaDriver. Each will be loaded in turn adding to the set of system properties. Some sample properties files are provided as [resources](https://github.com/real-logic/Aeron/tree/master/aeron-driver/src/main/resources) in the driver module.
+
+The filenames will be treated as a URI and the driver will attempt to load the properties as resources, local files, and remotely via HTTP in that order.
+
+### Aeron Base Directory
 |Prop Name | aeron.dir
 |---|---|
 |Type| String
@@ -186,7 +210,6 @@ Maximum Transmission Unit.  Largest unit of data that will actually be sent befo
 |Type| Enum
 |Default| `DEDICATED`
 Threading model used for the Media Driver
-
 
 Allowed Values: 
 * `DEDICATED` - 3 Threads, one dedicated to each of the agents.
