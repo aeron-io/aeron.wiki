@@ -56,23 +56,16 @@ context.newSubscriptionHandler(
         std::cout << "Subscription: " << channel << " " << correlationId << ":" << streamId << std::endl;
     });
 
-context.availableImageHandler(
-    [](
-    const std::string& channel,
-    std::int32_t streamId,
-    std::int32_t sessionId,
-    std::int64_t joiningPosition,
-    const std::string& sourceIdentity)
+context.availableImageHandler([](Image &image)
     {
-        std::cout << "New Image on " << channel << " streamId=" << streamId << " sessionId=" << sessionId;
-        std::cout << " at position=" << joiningPosition << " from " << sourceIdentity << std::endl;
+        std::cout << "Available image correlationId=" << image.correlationId() << " sessionId=" << image.sessionId();
+        std::cout << " at position=" << image.position() << " from " << image.sourceIdentity() << std::endl;
     });
 
-context.unavailableImageHandler(
-    [](const std::string& channel, std::int32_t streamId, std::int32_t sessionId, std::int64_t position)
+context.unavailableImageHandler([](Image &image)
     {
-        std::cout << "Inactive Image on " << channel << "streamId=" << streamId << " sessionId=" << sessionId;
-        std::cout << " at position=" << position << std::endl;
+        std::cout << "Unavailable image on correlationId=" << image.correlationId() << " sessionId=" << image.sessionId();
+        std::cout << " at position=" << image.position() << " from " << image.sourceIdentity() << std::endl;
     });
 
 std::shared_ptr<Aeron> aeron = Aeron::connect(context);
@@ -83,11 +76,9 @@ std::shared_ptr<Aeron> aeron = Aeron::connect(context);
 Accessing and modifying buffers that Aeron uses for sending and receiving of messages is done via an instance of
 [`AtomicBuffer`](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/cpp/concurrent/AtomicBuffer.h).
 
-The methods should look familiar to anyone you uses Java `ByteBuffer` regularly. However, it can be easily bypassed for those
-more familiar handling pointers to memory directly.
+The methods should look familiar to anyone you uses Java `ByteBuffer` regularly. However, it can be easily bypassed for those more familiar handling pointers to memory directly.
 
-An `AtomicBuffer` wraps a buffer. This can be done in the constructor or via `AtomicBuffer::wrap`. Access to the underlying buffer
-can be accessed via `AtomicBuffer::buffer()`.
+An `AtomicBuffer` wraps a buffer. This can be done in the constructor or via `AtomicBuffer::wrap`. Access to the underlying buffer can be accessed via `AtomicBuffer::buffer()`.
 
 From `BasicPublisher`, putting some bytes into a buffer:
 ```cpp
@@ -102,12 +93,27 @@ srcBuffer.putBytes(0, reinterpret_cast<std::uint8_t *>(message), messageLen);
 ```
 
 For a subscriber, grabbing some bytes from a buffer:
-```java
+```cpp
 (AtomicBuffer& buffer, util::index_t offset, util::index_t length, Header& header)
 {
     ...
     std::cout << "<<" << std::string((char *)buffer.buffer() + offset, (unsigned long)length) << ">>" << std::endl;
 };
+```
+
+Using a struct to overlay a buffer at an offset:
+```cpp
+struct DataLayout
+{
+    std::uint16_t type;
+    std::uint16_t version;
+    // ...
+};
+...
+DataLayout& data = buffer.overlayStruct<DataLayout>(0);
+
+data.type = 5;
+data.version = 1;
 ```
 
 ### Subscription
@@ -164,13 +170,13 @@ to the limit of the number of fragments to deliver before returning.
 Example of polling for new messages with a per poll limit of 10 fragments and an [Idle Strategy](Best-Practices-Guide#idle-strategies):
 ```cpp
 fragment_handler_t handler = printStringMessage();
-Sleepingidlestrategy Idlestrategy(Idle_Sleep_Ms);
+SleepingIdleStrategy idleStrategy(IDLE_SLEEP_MS);
 
-While (Running)
+while (running)
 {
-    Const Int Fragmentsread = Subscription->Poll(Handler, 10);
+    const int fragmentsRead = subscription->poll(handler, 10);
 
-    Idlestrategy.Idle(Fragmentsread);
+    idleStrategy.idle(fragmentsRead);
 }
 ```
 
@@ -239,9 +245,10 @@ const std::int64_t result = publication->offer(srcBuffer, 0, messageLen);
 Aeron has built in back pressure for a publisher. It will not allow a publisher to send data that exceeds proscribed flow control limits.
 
 When calling `Publication::offer` a return value greater than 0 indicates the message was sent. Negative values indicate that the messages has not be enqueued for sending. Constants for negative values are as follows:
- * `NOT_CONNECTED` means no subscriber has yet connected to the publication.
+ * `NOT_CONNECTED` means no subscriber is connected to the publication.
  * `BACK_PRESSURED` indicates the message was not sent due to back pressure from Subscribers, but can be retried if desired.
  * `ADMIN_ACTION` indicates the message was not sent due to an administration action, such as log rotation, but can be retried if desired.
+ * `PUBLICATION_CLOSED` indicates the message was not sent due to the `Publication` being closed. This is a permanent error. 
 
 The ways that an application may handle back pressure are, by necessity, dependent on the application semantics. Here are a few
 options. This is __not__ an exhaustive list.
@@ -264,10 +271,20 @@ parts of an example application that reads this data and prints it periodically.
 MemoryMappedFile::ptr_t cncFile =
     MemoryMappedFile::mapExisting((settings.basePath + "/" + CncFileDescriptor::CNC_FILE).c_str());
 
-AtomicBuffer labelsBuffer = CncFileDescriptor::createCounterLabelsBuffer(cncFile);
+const std::int32_t cncVersion = CncFileDescriptor::cncVersion(cncFile);
+
+if (cncVersion != CncFileDescriptor::CNC_VERSION)
+{
+    std::cerr << "CNC version not supported: file version=" << cncVersion << std::endl;
+    return -1;
+}
+
+const std::int64_t clientLivenessTimeoutNs = CncFileDescriptor::clientLivenessTimeout(cncFile);
+
+AtomicBuffer metadataBuffer = CncFileDescriptor::createCounterMetadataBuffer(cncFile);
 AtomicBuffer valuesBuffer = CncFileDescriptor::createCounterValuesBuffer(cncFile);
 
-CountersManager counters(labelsBuffer, valuesBuffer);
+CountersReader counters(metadataBuffer, valuesBuffer);
 
 while(running)
 {
@@ -279,16 +296,18 @@ while(running)
 
     std::printf("\033[H\033[2J");
 
-    std::printf("%s - Aeron Stat\n", currentTime);
+    std::printf(
+        "%s - Aeron Stat (CnC v%" PRId32 "), client liveness %'" PRId64 " ns\n",
+        currentTime, cncVersion, clientLivenessTimeoutNs);
     std::printf("===========================\n");
 
     ::setlocale(LC_NUMERIC, "");
 
-    counters.forEach([&](int id, const std::string l)
+    counters.forEach([&](std::int32_t counterId, std::int32_t, const AtomicBuffer&, const std::string& l)
     {
-        std::int64_t value = valuesBuffer.getInt64Volatile(counters.counterOffset(id));
+        std::int64_t value = counters.getCounterValue(counterId);
 
-        std::printf("%3d: %'20" PRId64 " - %s\n", id, value, l.c_str());
+        std::printf("%3d: %'20" PRId64 " - %s\n", counterId, value, l.c_str());
     });
 
     std::this_thread::sleep_for(std::chrono::milliseconds(settings.updateIntervalms));
@@ -298,9 +317,8 @@ while(running)
 The `AeronStat` application above does the following:
 
 1. Find the CnC file in the file system
-1. Map the file and return `AtomicBuffer` instances that expose the labels and values
-1. Use an `AtomicBuffer` to read the values
-1. use a CountersManager` to grab context for the values and labels.
+1. Map the file and return `AtomicBuffer` instances that expose the counters metadata and values
+1. Use a `CountersReader` to access the metadata and values.
 1. While running, in a loop do the following:
-    1. Grab the time
-    1. For each counter, grab it's value and print out a line with the timestamp, label, and value.
+    1. Grab the time and print it out along with the version and client liveness value.
+    1. For each counter, print out a line with the counter id, value, and label.
