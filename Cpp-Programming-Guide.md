@@ -39,8 +39,8 @@ equally.
 the `Context` instance used to create the `Aeron` instance.
 
 * `Context::errorHandler` lets the application specify a lambda to call when errors/exceptions occur.
-* `Context::availableImageHandler` specifies a lambda to call when new Images are encountered.
-* `Context::unavailableImageHandler` specifies a lambda to call when an Image becomes inactive.
+* `Context::availableImageHandler` specifies a lambda to call when new Images are encountered. 
+* `Context::unavailableImageHandler` specifies a lambda to call when an Image becomes inactive. An image is the replication of the publication stream on the subscription side.
 * `Context::newPublicationHandler` specifies a lambda to call when the media driver successfully adds a Publication.
 * `Context::newSubscriptionHandler` specifies a lambda to call when the media driver successfully adds a Subscription.
 
