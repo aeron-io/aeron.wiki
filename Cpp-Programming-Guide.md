@@ -265,7 +265,7 @@ The needs of an application, or system, are quite complex. The common use case i
 ### Monitoring
 
 The Aeron Media Driver and the status of various buffers may be monitored outside of the driver via the counter files in use by the driver. Below is the major
-parts of an example application that reads this data and prints it periodically.
+parts of an example application, [AeronStat](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/cpp/AeronStat.cpp) that reads this data and prints it periodically.
 
 ```cpp
 MemoryMappedFile::ptr_t cncFile =
