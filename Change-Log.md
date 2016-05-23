@@ -1,3 +1,15 @@
+### 0.9.8 (23 May 2016)
+* Change low-latency samples to not use sparse files to avoid page faults.
+* Move channel endpoint dispatch logic to the pollers for simplicity. This is breaking for existing channel endpoint extensions that overrode dispatch.
+* Use only one copy of send buffers and flyweights for control messages from `NetworkPublication`s to allow for better scalability of streams.
+* Pull out receive buffers and flyweights from channels into `TransportPoller`s so only one instance of each is used regardless of how many channels are used.
+* Use aligned `ByteBuffer`s for receiving data and control messages.
+* Add Bash and Windows batch file scripts for running samples.
+* Update to ByteBuddy 1.3.19.
+* Update to Agrona 0.5.1.
+* Update to Checkstyle 6.18.
+* Update to Gradle 2.13.
+
 ### 0.9.7 (25 Apr 2016)
 * Change `Header.position()` in Subscription callback to include alignment in calculated resulting position.
 * Added `Subscription.forEachImage()` to allow allocation free iteration over active Images on a Subscription.
