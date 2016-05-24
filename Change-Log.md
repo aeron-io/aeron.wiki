@@ -1,5 +1,6 @@
 ### 0.9.8 (23 May 2016)
 * Change samples to use aligned buffers for better copy performance.
+* Ability to check the status of a channel to see socket connect status. This can be seen in the counters with `AeronStat`.
 * Change low-latency samples to not use sparse files to avoid page faults.
 * Move channel endpoint dispatch logic to the pollers for simplicity. This is breaking for existing channel endpoint extensions that overrode dispatch.
 * Use only one copy of send buffers and flyweights for control messages from `NetworkPublication`s to allow for better scalability of streams.
