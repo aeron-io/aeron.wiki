@@ -96,4 +96,4 @@ Simple multicast with specified TTL of 16.
 
 ### Compatibility
 
-Given the recent change to the new `endpoint/interface` keys for URIs, the previous formats are also supported.  This is done by having `group` and `remote` serve as aliases for `endpoint` and `local` as an alias for `interface`.  These aliases should be considered deprecated and may be removed in a later version.
+Given the recent change to the new `endpoint/interface` keys for URIs, the previous formats are also supported.  This is done by having `group` and `remote` serve as aliases for `endpoint` and `local` as an alias for `interface`.  These aliases should be considered deprecated and will be removed in a later version.
