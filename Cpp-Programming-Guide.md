@@ -249,8 +249,7 @@ When calling `Publication::offer` a return value greater than 0 indicates the me
  * `ADMIN_ACTION` indicates the message was not sent due to an administration action, such as log rotation, but can be retried if desired.
  * `PUBLICATION_CLOSED` indicates the message was not sent due to the `Publication` being closed. This is a permanent error. 
 
-The ways that an application may handle back pressure are, by necessity, dependent on the application semantics. Here are a few
-options. This is __not__ an exhaustive list.
+The ways that an application may handle back pressure are, by necessity, dependent on the application semantics. Here are a few options. This is __not__ an exhaustive list.
 
 * Retry until success. Keep calling `Publication::offer` until it succeeds. This may spin or have some sort
 of idle strategy. Many examples do this.
