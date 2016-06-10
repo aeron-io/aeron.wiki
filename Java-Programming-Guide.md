@@ -92,7 +92,7 @@ For a subscriber, grabbing some bytes from a buffer:
 
 An application that desires to listen to data needs to use a [channel and stream](Protocol-Specification#terminology) to listen on. A `Subscription` aggregates zero or more `Image`s for the same channel and stream id. `Image`s are identified by session id from unique sources that is encoded in the opaque `Image.sourceIdentity()`.
 
-From `BasicSubscriber`, listen on channel `udp://localhost:40123` and stream 10:
+From `BasicSubscriber`, listen on channel `aeron:udp?endpoint=localhost:40123` and stream 10:
 ```java
 final FragmentHandler fragmentHandler = printStringMessage(10);
 final Aeron aeron = Aeron.connect(new Aeron.Context());
