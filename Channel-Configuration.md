@@ -8,7 +8,7 @@ The Aeron URI has has the following format:
     key       = *( "[^=]" )
     value     = *( "[^|]" )
 
-## IPC - Inter Process Commuinications
+## IPC - Inter Process Communications
 
 If shared memory is to be used for communications on the same machine between threads or processes then the IPC media value can be applied.
 
