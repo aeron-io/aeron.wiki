@@ -420,3 +420,5 @@ Sender joins IP multicast address `224.10.9.8` on destination port 4050 for SMs 
 ## Aeron Over SHM (Shared Memory)
 
 Aeron uses shared memory for passing messages from publisher to the Sender for transfer over the network media to other machines. Messages are passed via the log buffers. This same mechanism is used for exchanging messages between publishers and subscribers on the same machine. The protocol of exchange is by data frames written to the log. There is no need for control messages over SHM media.
+
+**TODO:** Detail memory ordering semantics for the writing of messages.
