@@ -96,7 +96,7 @@ From `BasicSubscriber`, listen on channel `udp://localhost:40123` and stream 10:
 ```java
 final FragmentHandler fragmentHandler = printStringMessage(10);
 final Aeron aeron = Aeron.connect(new Aeron.Context());
-final Subscription subscription = aeron.addSubscription("udp://localhost:40123", 10);
+final Subscription subscription = aeron.addSubscription("aeron:udp?endpoint=localhost:40123", 10);
 ```
 
 NOTE: The `Aeron.addSubscription` method will block until the Media Driver acknowledges the request or a timeout occurs.
@@ -148,7 +148,7 @@ these fragments to be reassembled prior to delivery to the `FragmentHandler` can
 
 ```java
 final FragmentHandler fragmentHandler = new FragmentAssembler(printStringMessage(10));
-final Subscription subscription = aeron.addSubscription("udp://localhost:40123", 10);
+final Subscription subscription = aeron.addSubscription("aeron:udp?endpoint=localhost:40123", 10);
 ```
 
 NOTE: Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then limiting message sizes to MTU size is a good practice.
@@ -169,10 +169,10 @@ When handling a fragment with the `ControlledFragmentHandler` the following retu
 
 An application that desires to send data needs to specify a [channel and stream](Protocol-Specification#terminology) to send to.
 
-From `Basicpublisher`, send to channel `udp://localhost:40123` and stream 10:
+From `Basicpublisher`, send to channel `aeron:udp?endpoint=localhost:40123` and stream 10:
 ```java
 final Aeron aeron = Aeron.connect(new Aeron.Context());
-final Publication publication = aeron.addPublication("udp://localhost:40123", 10);
+final Publication publication = aeron.addPublication("aeron:udp?endpoint=localhost:40123", 10);
 ```
 
 NOTE: The `Aeron.addPublication` method will block until the Media Driver acknowledges the request or a timeout occurs.
