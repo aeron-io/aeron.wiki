@@ -120,9 +120,9 @@ data.version = 1;
 
 An application that desires to listen to data needs to use a [channel and stream](Protocol-Specification#terminology) to listen on.
 
-From `BasicSubscriber`, listen on channel `udp://localhost:40123` and stream 10:
+From `BasicSubscriber`, listen on channel `aeron:udp?endpoint=localhost:40123` and stream 10:
 ```cpp
-std::int64_t id = aeron->addSubscription("udp://localhost:40123", 10);
+std::int64_t id = aeron->addSubscription("aeron:udp?endpoint=localhost:40123", 10);
 ```
 
 The `Aeron.addSubscription` method is non-blocking in the C++11 API. The method returns an id, called a `registrationId` that
@@ -198,16 +198,15 @@ while (running)
 }
 ```
 
-NOTE: Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then
-limiting message sizes to MTU size is a good practice.
+NOTE: Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then limiting message sizes to MTU size is a good practice.
 
 ### Publication
 
 An application that desires to send data needs to specify a [channel and stream](Protocol-Specification#terminology) to send to.
 
-From `BasicPublisher`, send to channel `udp://Localhost:40123` and stream 10:
+From `BasicPublisher`, send to channel `aeron:udp?endpoint=localhost:40123` and stream 10:
 ```cpp
-std::int64_t id = aeron->addPublication("udp://Localhost:40123", 10);
+std::int64_t id = aeron->addPublication("aeron:udp?endpoint=localhost:40123", 10);
 ```
 The `Aeron.addPublication` method is non-blocking in the C++11 API. The method returns an id, called a `registrationId` that
 can be used to determine if the Media Driver has acknowledged the add command successfully, a timeout has occurred, or an error has been
