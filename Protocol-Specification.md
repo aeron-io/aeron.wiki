@@ -369,12 +369,12 @@ Heartbeats are sent only in absence of application data to send.
 
 ## Analysis
 
-### Network Utilization
+### Network Utilisation
 
-Assumptions: (1) UDP, and (2) ignore Ethernet. IP = 20 bytes, UDP = 8 bytes, Aeron = 24 bytes (Data Frame)
+Assumptions: (1) UDP, and (2) ignore Ethernet. IP = 20 bytes, UDP = 8 bytes, Aeron = 32 bytes (Data Frame)
 
-* Payload of 256 bytes + 52 bytes overhead = 83.1% efficiency
-* Payload of 1024 bytes + 52 bytes overhead = 95.2% efficiency
+* Payload of 256 bytes + 60 bytes overhead = 81.0% efficiency
+* Payload of 1024 bytes + 60 bytes overhead = 94.6% efficiency
 
 ### Epochs
 
