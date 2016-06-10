@@ -389,7 +389,7 @@ Aeron over UDP may pack more than 1 Frame into a single datagram as it sees fit 
 Channel designation for Aeron over UDP is based on the following URI scheme
 
 ```
-udp://[local-interface[:local-port]] @ subscription-address : subscription-port
+aeron:udp?[interface=local-interface[:local-port]]|endpoint=subscription-address:subscription-port
 ```
 
 Subscription address and port means slightly different things based on unicast vs. multicast operation.
@@ -402,7 +402,7 @@ Aeron Senders send Data Frames to subscription IP address and UDP port. However,
 
 __Example URIs__:
 
-1. `udp://192.168.0.3:4050`: Subscription binds to `192.168.0.3` on port 4050. Publication sends data to `192.168.0.3` port 4050.
+1. `aeron:udp?endpoint=192.168.0.3:4050`: Subscription binds to `192.168.0.3` on port 4050. Publication sends data to `192.168.0.3` port 4050.
 
 ### Multicast Mode of Operation
 
@@ -414,7 +414,7 @@ An example of the relationship between data and control multicast addresses woul
 
 __Example URIs__:
 
-1. `udp://224.10.9.7:4050`: Receivers join IP multicast address `224.10.9.7` on destination port 4050 for data. And will send SMs and NAKs to IP multicast address `224.10.9.8` destination port 4050.
+1. `aeron:udp?endpoint=224.10.9.7:4050`: Receivers join IP multicast address `224.10.9.7` on destination port 4050 for data. And will send SMs and NAKs to IP multicast address `224.10.9.8` destination port 4050.
 Sender joins IP multicast address `224.10.9.8` on destination port 4050 for SMs and NAKs. And will send data to `224.10.9.7` destination port 4050.
 
 ## Aeron Over SHM (Shared Memory)
