@@ -5,8 +5,8 @@ The Aeron URI has has the following format:
     aeron-uri = "aeron:" media [ "?" param *( "|" param ) ]
     media     = *( "[^?:]" )
     param     = key "=" value
-    key       = *( "[^?=]" )
-    value     = *( "[^=|]" )
+    key       = *( "[^=]" )
+    value     = *( "[^|]" )
 
 ## IPC - Inter Process Commuinications
 
