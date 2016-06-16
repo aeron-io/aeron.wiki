@@ -134,6 +134,7 @@ If true then Aeron will clean up directories created upon a driver closing.
 |Units| Bytes
 |Default| 4096
 Internal byte buffer length used for reads.
+
 ###Term Buffer Length
 |Prop Name | aeron.term.buffer.length |
 |---|---|
@@ -141,6 +142,7 @@ Internal byte buffer length used for reads.
 |Units| Bytes
 |Default| 16 \* 1024 \* 1024
 Used to set TERM buffer length on the Publication This buffer is created when a publication connects to a MediaDriver.  Need to configure at producers media driver to take  effect. Once TERM buffer is full, a new TERM buffer is allocated and TERM id is incremented.
+
 ###Term Buffer Max Length
 |Prop Name | aeron.term.buffer.max.length
 |---|---|
@@ -148,6 +150,7 @@ Used to set TERM buffer length on the Publication This buffer is created when a 
 |Units| Bytes
 |Default| 16 \* 1024 \* 1024
 Used to set the maximum length buffer that is created when a subscriber connects to a publication.  The term buffer size is dictated by the publication, but if it exceeds that of the locally set TERM_BUFFER_MAX_LENGTH on subscribers MediaDriver, the subscriber will fail to connect to the publication. (Driver will log and send an error to the receiver app)
+
 ###Conductor Buffer Length
 |Prop Name | aeron.conductor.buffer.length
 |---|---|
@@ -155,6 +158,7 @@ Used to set the maximum length buffer that is created when a subscriber connects
 |Units| Bytes
 |Default| 1024 \* 1024 + RingBufferDescriptor.TRAILER_LENGTH
 Length of the underlying ring buffer used for the conductor (control messages)
+
 ###To Clients Buffer Length
 |Prop Name | aeron.clients.buffer.length
 |---|---|
@@ -162,6 +166,7 @@ Length of the underlying ring buffer used for the conductor (control messages)
 |Units| Bytes
 |Default| 1024 \* 1024 + BroadcastBufferDescriptor.TRAILER_LENGTH
 Length of the underlying ring buffer used for the driver broadcast buffer to the clients (data)
+
 ###Counter Buffer Length
 |Prop Name | aeron.dir.counters.length
 |---|---|
@@ -169,6 +174,7 @@ Length of the underlying ring buffer used for the driver broadcast buffer to the
 |Units| Bytes
 |Default| 64 \* 1024 \* 1024
 Length of the buffer used for the Aeron counters.  This is used for statistics.
+
 ###Initial Window Length
 |Prop Name | aeron.rcv.initial.window.length
 |---|---|
@@ -176,6 +182,7 @@ Length of the buffer used for the Aeron counters.  This is used for statistics.
 |Units| Bytes
 |Default| 1024 * 128
 Default initial window length for flow control sender to receiver purposes. Must be >= MTU. Used in a DriverConnection (off the wire to logbuffer)
+
 ###Status Message Timeout
 |Prop Name | aeron.rcv.status.message.timeout
 |---|---|
@@ -184,6 +191,7 @@ Default initial window length for flow control sender to receiver purposes. Must
 |Default| 200000000 (200 milliseconds)
 Maximum idle time between sending an SM.  Status messages are sent out upon certain events, or if no events occur, a status message will be sent out after this amount of time.
 Events are every quarter term and when the termID changes (rolls over term boundary)
+
 ###Socket RCVBUF Length
 |Prop Name | aeron.socket.so_rcvbuf
 |---|---|
@@ -191,6 +199,7 @@ Events are every quarter term and when the termID changes (rolls over term bound
 |Units| Bytes
 |Default| 128 \* 1024
 Allows you to set the underlying socket receive buffer.  Zero means OS default
+
 ###Socket SNDBUF Length
 |Prop Name | aeron.socket.so_sndbuf
 |---|---|
@@ -198,6 +207,7 @@ Allows you to set the underlying socket receive buffer.  Zero means OS default
 |Units| Bytes
 |Default| 0
 Allows you to set the underlying socket send buffer.  Zero means OS default
+
 ###Publication Linger Timeout
 |Prop Name | aeron.publication.linger.timeout
 |---|---|
@@ -205,6 +215,7 @@ Allows you to set the underlying socket send buffer.  Zero means OS default
 |Units| Nanoseconds
 |Default| 5000000000 (5 seconds)
 Time for publications to linger before cleanup.
+
 ###Publication Term Window Length
 |Prop Name | aeron.publication.term.window.length
 |---|---|
@@ -212,6 +223,7 @@ Time for publications to linger before cleanup.
 |Units| Bytes
 |Default| 0
 Window size in bytes that the publication can be ahead of the current flow control strategy's last consumed message.
+
 ###Subscription Term Window Length
 |Prop Name | aeron.subscription.term.window.length
 |---|---|
@@ -219,6 +231,7 @@ Window size in bytes that the publication can be ahead of the current flow contr
 |Units| Bytes
 |Default| 0
 Window size in bytes that the subscription can be behind the current publications buffer position or the MediaDriver’s receiver buffer position.
+
 ###Client Liveness Timeout
 |Prop Name | aeron.client.liveness.timeout
 |---|---|
@@ -226,6 +239,7 @@ Window size in bytes that the subscription can be behind the current publication
 |Units| Nanoseconds
 |Default| 5000000000 (5 seconds)
 Duration the driver will wait without hearing a keepalive before timing out a locally connected client 
+
 ###Image Liveness Timeout
 |Prop Name | aeron.image.liveness.timeout
 |---|---|
@@ -233,30 +247,7 @@ Duration the driver will wait without hearing a keepalive before timing out a lo
 |Units| Nanoseconds
 |Default| 10000000000 (10 seconds)
 Duration the driver will wait without hearing a keepalive from a remote MediaDriver before timing out the image
-###Data Loss Rate
-|Prop Name | aeron.debug.data.loss.rate
-|---|---|
-|Type| Double
-|Default| 0.0
-The Media Driver will simulate data message loss by discarding incoming data packets at the rate that is specified.  Specifying 1 means 100%, so for 50% it would be .5.
-###Data Loss Rate Seed
-|Prop Name | aeron.debug.data.loss.seed
-|---|---|
-|Type| Long
-|Default| -1
-Provide the random number generator’s seed for the data loss rate
-###Control Loss Rate
-|Prop Name | aeron.debug.control.loss.rate
-|---|---|
-|Type| Double
-|Default| 0.0
-The Media Driver will simulate control message (What constitutes a control message? Its on the Wiki https://github.com/real-logic/Aeron/wiki/Media-Driver-Operation ) loss by discarding incoming data packets at the rate that is specified.  Specifying 1 means 100%, so for 50% it would be .5.
-###Control Loss Rate Seed
-|Prop Name | aeron.debug.control.loss.seed
-|---|---|
-|Type| Long
-|Default| -1
-Provide the random number generator’s seed for the control message loss rate
+
 ###Agent Idle Strategy
 |Prop Name | aeron.agent.idle.strategy
 |---|---|
@@ -290,6 +281,7 @@ Specifies the SenderFlowControl interface implementation to be used when determi
 |Default| 4096
 |Units| Bytes
 Maximum Transmission Unit.  Largest unit of data that will actually be sent before fragmentation logic handles splitting up the data. Can't have `SO_RCVBUF` smaller than the MTU.
+
 ###Driver Threading Mode
 |Prop Name | aeron.threading.mode
 |---|---|
