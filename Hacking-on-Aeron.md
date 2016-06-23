@@ -17,6 +17,10 @@ You should now have 6 new projects within Eclipse:
 * aeron-samples
 * aeron-system-tests
 
+NOTE: in recent Eclipse [at least in Mars.2 Release (4.5.2) Build id: 20160218-0600] by default you get "Access restriction" errors. This is a know issue see: http://stackoverflow.com/questions/25222811/access-restriction-the-type-application-is-not-api-restriction-on-required-l
+
+The solution is to edit the Properties/Java Compiler/Select "enable project specific settings"/Deprecated and restricted API/Forbidden reference (access rules) CHANGE the setting from "Error" to "Warning"
+
 ### Working in IDEA
 
 IDEA imports gradle build files itself.
