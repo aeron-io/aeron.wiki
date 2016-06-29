@@ -1,3 +1,24 @@
+### 0.9.9 (28 Jun 2016)
+* Numerous small improvements for performance and consistent latency.
+* Move signalling of term buffers for cleaning from the client to the driver. This reduces latency on rotation.
+* Enable the `LogInspector` to scan over gaps in the term buffers.
+* Constrain in-flight windows that have been miss-configured to fit within term buffers.
+* Reduce memory footprint and processing for NAKs.
+* Fix for stream sticking when loss occurred on the last frame in a term. https://github.com/real-logic/Aeron/issues/245
+* Removed the need for `aeron.rcv.buffer.length` as a configuration option.
+* The ability to set the reserved value when calling `Publication.offer()` via an overload taking a functional interface. Useful for applying a checksum or timestamp.
+* The ability to spy on an outgoing network stream as an IPC Subscription. https://github.com/real-logic/Aeron/issues/230
+* Warn when old style channel URIs are used and update all samples to use the new format.
+* Ability to set term length as a URI param to the channel when adding a stream. This overrides the defaults for `aeron.term.buffer.length` and `aeron.ipc.term.buffer.length`. https://github.com/real-logic/Aeron/issues/193
+* Target minimum of CMAKE 3.0.2 for c++.
+* Validate MTU lengths are correct multiples and within range.
+* Change `Image.filePoll()` to `Image.rawPoll()` and allow access to the underlying `UnsafeBuffer`. This is useful for adding things like a checksum to reserved value header.
+* Update to Agrona 0.5.2.
+* Update to HdrHistogram 2.1.9.
+* Update to ByteBuddy 1.4.5.
+* Update to Checkstyle 6.19.
+* Update to Gradle 2.14.
+
 ### 0.9.8 (23 May 2016)
 * Change samples to use aligned buffers for better copy performance.
 * Ability to check the status of a channel to see socket connect status. This can be seen in the counters with `AeronStat`.
