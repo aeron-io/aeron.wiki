@@ -1,6 +1,6 @@
 ### 0.9.9 (28 Jun 2016)
 * Numerous small improvements for performance and consistent latency.
-* Default the rebuilt images to be read only when mapped in the Java client.
+* Default the rebuilt images to be read-only when memory-mapped in the Java client.
 * Move signalling of term buffers for cleaning from the client to the driver. This reduces latency on rotation.
 * Enable the `LogInspector` to scan over gaps in the term buffers.
 * Constrain in-flight windows that have been miss-configured to fit within term buffers.
