@@ -6,7 +6,7 @@
 * Reduce memory footprint and processing for NAKs.
 * Fix for stream sticking when loss occurred on the last frame in a term. [Issue #245](https://github.com/real-logic/Aeron/issues/245)
 * Removed the need for `aeron.rcv.buffer.length` as a configuration option.
-* The ability to set the reserved value when calling `Publication.offer()` via an overload taking a functional interface. Useful for applying a checksum or timestamp.
+* The ability to set the reserved value when calling `Publication.offer()` via an overload taking a function. Useful for applying a checksum or timestamp.
 * The ability to spy on an outgoing network stream as an IPC Subscription. [Issue #230](https://github.com/real-logic/Aeron/issues/230)
 * Warn when old style channel URIs are used and update all samples to use the new format.
 * Ability to set term length as a URI param to the channel when adding a stream. This overrides the defaults for `aeron.term.buffer.length` and `aeron.ipc.term.buffer.length`. [Issue #193](https://github.com/real-logic/Aeron/issues/193)
