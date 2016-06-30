@@ -320,7 +320,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 |  | Receive socket buffer length |
 |---|---|
-| **Description** | Length in bytes of the SO_RCVBUF in bytes, 0 means use OS default. This needs to be larger than Receiver Window. |
+| **Description** | Length in bytes for the SO_RCVBUF, 0 means use OS default. This needs to be larger than Receiver Window. |
 | **Type** | int32 |
 | **Default** | 128 * 1024 |
 | **System&nbsp;Property** | `aeron.socket.so_rcvbuf` |
@@ -329,7 +329,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 |  | Sender socket buffer length |
 |---|---|
-| **Description** | Length in bytes of the SO_SNDBUF in bytes, 0 means use OS default. This needs to be larger than Receiver Window. |
+| **Description** | Length in bytes for the SO_SNDBUF, 0 means use OS default. This needs to be larger than Receiver Window. |
 | **Type** | int32 |
 | **Default** | 0 |
 | **System&nbsp;Property** | `aeron.socket.so_sndbuf` |
