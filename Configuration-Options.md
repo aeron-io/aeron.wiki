@@ -308,3 +308,12 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.rcv.initial.window.length` |
 | **Context** | MediaDriver.Context.initialWindowLength() |
 | **URI Param** | N/A |
+
+|  | Receiver Status Message Timeout |
+|---|---|
+| **Description** | Timeout after which a status message will be sent if one has not been triggered by data flow. |
+| **Type** | int64 |
+| **Default** | 200_000_000 (200 milliseconds) |
+| **System&nbsp;Property** | `aeron.rcv.status.message.timeout` |
+| **Context** | MediaDriver.Context.statusMessageTimeout() |
+| **URI Param** | N/A |
