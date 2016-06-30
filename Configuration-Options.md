@@ -87,6 +87,8 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ## Options List
 
+### Common Options
+
 |  | Aeron Directory |
 |---|---|
 | **Description** | Directory under which the driver will store all its files. |
@@ -96,161 +98,115 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **Context** | `CommonContext.aeronDirectoryName()` |
 | **URI Param** | N/A |
 
-###Term Buffer Length
-|Prop Name | aeron.term.buffer.length |
+|  | Driver Timeout |
 |---|---|
-|Type| Integer
-|Units| Bytes
-|Default| 16 \* 1024 \* 1024
-Used to set TERM buffer length on the Publication This buffer is created when a publication connects to a MediaDriver.  Need to configure at producers media driver to take  effect. Once TERM buffer is full, a new TERM buffer is allocated and TERM id is incremented.
+| **Description** | The timeout in milliseconds after which the driver is considered dead if it does not update its C'n'C timestamp. |
+| **Type** | int64 |
+| **Default** | 10000 |
+| **System&nbsp;Property** | N/A |
+| **Context** | `CommonContext.driverTimeoutMs()` |
+| **URI Param** | N/A |
 
-###Term Buffer Max Length
-|Prop Name | aeron.term.buffer.max.length
+### Aeron Client Options
+
+|  | Default Error Handler |
 |---|---|
-|Type| Integer
-|Units| Bytes
-|Default| 16 \* 1024 \* 1024
-Used to set the maximum length buffer that is created when a subscriber connects to a publication.  The term buffer size is dictated by the publication, but if it exceeds that of the locally set TERM_BUFFER_MAX_LENGTH on subscribers MediaDriver, the subscriber will fail to connect to the publication. (Driver will log and send an error to the receiver app)
+| **Description** | The error handler to be called by the client conductor when it detects and issue with the driver. It is recommended that users set their own error handler. |
+| **Type** | org.agrona.ErrorHandler |
+| **Default** | Prints a stack trace to STDERR and then exits. |
+| **System&nbsp;Property** | N/A |
+| **Context** | `Aeron.Context.errorHandler()` |
+| **URI Param** | N/A |
 
-###Conductor Buffer Length
-|Prop Name | aeron.conductor.buffer.length
+|  | Client Keepalive Interval |
 |---|---|
-|Type| Integer
-|Units| Bytes
-|Default| 1024 \* 1024 + RingBufferDescriptor.TRAILER_LENGTH
-Length of the underlying ring buffer used for the conductor (control messages)
+| **Description** | The interval time in nanoseconds for which the client will send a keepalive messages on the control protocol to the driver to indicate it is still here. |
+| **Type** | int64 |
+| **Default** | 500_000_000 (500ms) |
+| **System&nbsp;Property** | N/A |
+| **Context** | `Aeron.Context.keepAliveInterval()` |
+| **URI Param** | N/A |
 
-###To Clients Buffer Length
-|Prop Name | aeron.clients.buffer.length
+|  | Client Interservice Interval |
 |---|---|
-|Type| Integer
-|Units| Bytes
-|Default| 1024 \* 1024 + BroadcastBufferDescriptor.TRAILER_LENGTH
-Length of the underlying ring buffer used for the driver broadcast buffer to the clients (data)
+| **Description** | The interval time in nanoseconds that if exceeded by client conductor duty cycles the client will consider itself a zombie and self suicide by closing publications and images then invoking the error hander. |
+| **Type** | int64 |
+| **Default** | 500_000_000 (500 milliseconds) |
+| **System&nbsp;Property** | N/A |
+| **Context** | `Aeron.Context.keepAliveInterval()` |
+| **URI Param** | N/A |
 
-###Counter Buffer Length
-|Prop Name | aeron.dir.counters.length
+|  | Connected Publication Timeout |
 |---|---|
-|Type| Integer
-|Units| Bytes
-|Default| 64 \* 1024 \* 1024
-Length of the buffer used for the Aeron counters.  This is used for statistics.
+| **Description** | Timeout in nanoseconds since the last status message after which a Publication will be considered not connected. |
+| **Type** | int64 |
+| **Default** | 5_000_000_000 (5 seconds) |
+| **System&nbsp;Property** | N/A |
+| **Context** | `Aeron.Context.publicationConnectionTimeout()` |
+| **URI Param** | N/A |
 
-###Initial Window Length
-|Prop Name | aeron.rcv.initial.window.length
+### Media Driver Options
+
+|  | Term Buffer Length |
 |---|---|
-|Type| Integer
-|Units| Bytes
-|Default| 1024 * 128
-Default initial window length for flow control sender to receiver purposes. Must be >= MTU. Used in a DriverConnection (off the wire to logbuffer)
+| **Description** | The length in bytes of a publication buffer to hold a term of messages. It must be a power of 2 and be in the range of 64KB to 1GB. |
+| **Type** | int32 |
+| **Default** | 16 * 1024 * 1024 |
+| **System&nbsp;Property** | `aeron.term.buffer.length` |
+| **Context** | `MediaDriver.Context.publicationTermBufferLength()` |
+| **URI Param** | term-length |
 
-###Status Message Timeout
-|Prop Name | aeron.rcv.status.message.timeout
+|  | IPC Term Buffer Length |
 |---|---|
-|Type| Long
-|Units| Nanoseconds
-|Default| 200000000 (200 milliseconds)
-Maximum idle time between sending an SM.  Status messages are sent out upon certain events, or if no events occur, a status message will be sent out after this amount of time.
-Events are every quarter term and when the termID changes (rolls over term boundary)
+| **Description** | The length in bytes of a IPC publication buffer to hold a term of messages. It must be a power of 2 and be in the range of 64KB to 1GB. |
+| **Type** | int32 |
+| **Default** | 64 * 1024 * 1024 |
+| **System&nbsp;Property** | `aeron.ipc.term.buffer.length` |
+| **Context** | `MediaDriver.Context.ipcTermBufferLength()` |
+| **URI Param** | term-length |
 
-###Socket RCVBUF Length
-|Prop Name | aeron.socket.so_rcvbuf
+|  | Conductor Idle Strategy |
 |---|---|
-|Type| Integer
-|Units| Bytes
-|Default| 128 \* 1024
-Allows you to set the underlying socket receive buffer.  Zero means OS default
+| **Description** | Idle strategy to be used by the Driver Conductor agent in the media driver when in `ThreadingMode.DEDICATED` or `ThreadingMode.SHARED_NETWORK`. |
+| **Type** | org.agrona.concurrent.IdleStrategy |
+| **Default** | org.agrona.concurrent.BackoffIdleStrategy |
+| **System&nbsp;Property** | `aeron.conductor.idle.strategy` |
+| **Context** | `MediaDriver.Context.conductorIdleStrategy()` |
+| **URI Param** | N/A |
 
-###Socket SNDBUF Length
-|Prop Name | aeron.socket.so_sndbuf
+|  | Sender Idle Strategy |
 |---|---|
-|Type| Integer
-|Units| Bytes
-|Default| 0
-Allows you to set the underlying socket send buffer.  Zero means OS default
+| **Description** | Idle strategy to be used by the Sender agent in the media driver when in `ThreadingMode.DEDICATED`. |
+| **Type** | org.agrona.concurrent.IdleStrategy |
+| **Default** | org.agrona.concurrent.BackoffIdleStrategy |
+| **System&nbsp;Property** | `aeron.sender.idle.strategy` |
+| **Context** | `MediaDriver.Context.senderIdleStrategy()` |
+| **URI Param** | N/A |
 
-###Publication Linger Timeout
-|Prop Name | aeron.publication.linger.timeout
+|  | ReceiverIdle Strategy |
 |---|---|
-|Type| Long
-|Units| Nanoseconds
-|Default| 5000000000 (5 seconds)
-Time for publications to linger before cleanup.
+| **Description** | Idle strategy to be used by the Sender agent in the media driver when in `ThreadingMode.DEDICATED`. |
+| **Type** | org.agrona.concurrent.IdleStrategy |
+| **Default** | org.agrona.concurrent.BackoffIdleStrategy |
+| **System&nbsp;Property** | `aeron.receiver.idle.strategy` |
+| **Context** | `MediaDriver.Context.receiverIdleStrategy()` |
+| **URI Param** | N/A |
 
-###Publication Term Window Length
-|Prop Name | aeron.publication.term.window.length
+|  | Shared Network Idle Strategy |
 |---|---|
-|Type| Integer
-|Units| Bytes
-|Default| 0
-Window size in bytes that the publication can be ahead of the current flow control strategy's last consumed message.
+| **Description** | Idle strategy to be used by the Sender and Receiver agents in the media driver when in `ThreadingMode.SHARED_NETWORK`. |
+| **Type** | org.agrona.concurrent.IdleStrategy |
+| **Default** | org.agrona.concurrent.BackoffIdleStrategy |
+| **System&nbsp;Property** | `aeron.sharednetwork.idle.strategy` |
+| **Context** | `MediaDriver.Context.sharedNetworkIdleStrategy()` |
+| **URI Param** | N/A |
 
-###Subscription Term Window Length
-|Prop Name | aeron.subscription.term.window.length
+|  | Shared Idle Strategy |
 |---|---|
-|Type| Integer
-|Units| Bytes
-|Default| 0
-Window size in bytes that the subscription can be behind the current publications buffer position or the MediaDriver’s receiver buffer position.
+| **Description** | Idle strategy to be used by the all agents in the media driver when in `ThreadingMode.SHARED`. |
+| **Type** | org.agrona.concurrent.IdleStrategy |
+| **Default** | org.agrona.concurrent.BackoffIdleStrategy |
+| **System&nbsp;Property** | `aeron.shared.idle.strategy` |
+| **Context** | `MediaDriver.Context.sharedIdleStrategy()` |
+| **URI Param** | N/A |
 
-###Client Liveness Timeout
-|Prop Name | aeron.client.liveness.timeout
-|---|---|
-|Type| Long
-|Units| Nanoseconds
-|Default| 5000000000 (5 seconds)
-Duration the driver will wait without hearing a keepalive before timing out a locally connected client 
-
-###Image Liveness Timeout
-|Prop Name | aeron.image.liveness.timeout
-|---|---|
-|Type| Long
-|Units| Nanoseconds
-|Default| 10000000000 (10 seconds)
-Duration the driver will wait without hearing a keepalive from a remote MediaDriver before timing out the image
-
-###Agent Idle Strategy
-|Prop Name | aeron.agent.idle.strategy
-|---|---|
-|Type| String
-|Default| `org.agrona.concurrent.BackoffIdleStrategy`
-Specifies the IdleStrategy interface implementation to be used when Aeron is idle to control how often (CPU intensive) the activity check will be. If set to NULL, it will default to `org.agrona.concurrent.BackoffIdleStrategy`.
-
-Supported Values: 
-* `org.agrona.concurrent.BackoffIdleStrategy`
-* `org.agrona.concurrent.BusySpinIdleStrategy`
-* `org.agrona.concurrent.NoOpIdleStrategy`
-
-###Sender Unicast Flow Control Strategy
-|Prop Name | aeron.unicast.flow.control.strategy
-|---|---|
-|Type| String
-|Default| `io.aeron.driver.UnicastSenderFlowControl`
-Specifies the SenderFlowControl interface implementation to be used when determining when the unicast source shall become flow controlled. The default implementation will allow a publisher to continue sending while at least one subscriber has consumed data up to the window length behind the publisher's current position.
-
-###Sender Multicast Flow Control Strategy
-| Prop Name | aeron.multicast.flow.control.strategy
-|---|---|
-|Type| String
-|Default| `io.aeron.driver.UnicastSenderFlowControl`
-Specifies the SenderFlowControl interface implementation to be used when determining when the multicast source shall become flow controlled. The default implementation will allow a publisher to continue sending while at least one subscriber has consumed data up to the window length behind the publisher's current position.
-
-###MTU Length
-| Prop Name | aeron.mtu.length
-|---|---|
-|Type| Integer
-|Default| 4096
-|Units| Bytes
-Maximum Transmission Unit.  Largest unit of data that will actually be sent before fragmentation logic handles splitting up the data. Can't have `SO_RCVBUF` smaller than the MTU.
-
-###Driver Threading Mode
-|Prop Name | aeron.threading.mode
-|---|---|
-|Type| Enum
-|Default| `DEDICATED`
-Threading model used for the Media Driver
-
-Allowed Values: 
-* `DEDICATED` - 3 Threads, one dedicated to each of the agents.
-* `SHARED_NETWORK` - 2 Threads; One thread shared for both the Sender and Receiver agents, and one for the DriverConductor. 
-* `SHARED` - 1 thread shared by all 3 agents.
