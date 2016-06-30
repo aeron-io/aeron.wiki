@@ -299,3 +299,12 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.error.buffer.length` |
 | **Context** | N/A |
 | **URI Param** | N/A |
+
+|  | Initial Receiver Window Length |
+|---|---|
+| **Description** | Window for flow control of in-flight bytes between sender and receiver on a stream. This needs to be sufficient for BDP (Bandwidth Delay Product) and be greater than MTU. |
+| **Type** | int32 |
+| **Default** | 128 * 1024 |
+| **System&nbsp;Property** | `aeron.rcv.initial.window.length` |
+| **Context** | MediaDriver.Context.initialWindowLength() |
+| **URI Param** | N/A |
