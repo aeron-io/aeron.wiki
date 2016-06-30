@@ -4,6 +4,7 @@
 * Move signalling of term buffers for cleaning from the client to the driver. This reduces latency on rotation.
 * Enable the `LogInspector` to scan over gaps in the term buffers.
 * Constrain in-flight windows that have been miss-configured to fit within term buffers.
+* Counters for receiver rebuild position and joining position on streams for subscribers.
 * Reduce memory footprint and processing for NAKs.
 * Fix for stream sticking when loss occurred on the last frame in a term. [Issue #245](https://github.com/real-logic/Aeron/issues/245)
 * Removed the need for `aeron.rcv.buffer.length` as a configuration option.
