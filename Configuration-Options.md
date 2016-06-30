@@ -136,13 +136,40 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **Context** | `Aeron.Context.keepAliveInterval()` |
 | **URI Param** | N/A |
 
-|  | Connected Publication Timeout |
+|  | Publication Connection Timeout |
 |---|---|
 | **Description** | Timeout in nanoseconds since the last status message after which a Publication will be considered not connected. |
 | **Type** | int64 |
 | **Default** | 5_000_000_000 (5 seconds) |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.publicationConnectionTimeout()` |
+| **URI Param** | N/A |
+
+|  | Client Conductor Idle Strategy |
+|---|---|
+| **Description** | Idle strategy to be used by the Client Conductor. |
+| **Type** | org.agrona.concurrent.IdleStrategy |
+| **Default** | org.agrona.concurrent.SleepingIdleStrategy (4 milliseconds) |
+| **System&nbsp;Property** | N/A |
+| **Context** | `Aeron.Context.idleStrategy()` |
+| **URI Param** | N/A |
+
+|  | Available Image Handler |
+|---|---|
+| **Description** | Callback handler to be notified when an Image becomes available. |
+| **Type** | io.aeron.AvailableImageHandler |
+| **Default** | No Op |
+| **System&nbsp;Property** | N/A |
+| **Context** | `Aeron.Context.availableImageHandler()` |
+| **URI Param** | N/A |
+
+|  | Unavailable Image Handler |
+|---|---|
+| **Description** | Callback handler to be notified when an Image becomes unavailable. |
+| **Type** | io.aeron.UnavailableImageHandler |
+| **Default** | No Op |
+| **System&nbsp;Property** | N/A |
+| **Context** | `Aeron.Context.unavailableImageHandler()` |
 | **URI Param** | N/A |
 
 ### Media Driver Options
