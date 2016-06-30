@@ -335,3 +335,12 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.socket.so_sndbuf` |
 | **Context** | N/A |
 | **URI Param** | N/A |
+
+|  | Multicast Time To Live (TTL) |
+|---|---|
+| **Description** | Number of hops multicast will be allowed to propagate, zero means use OS default. |
+| **Type** | int32 |
+| **Default** | 0 |
+| **System&nbsp;Property** | `aeron.socket.multicast.ttl` |
+| **Context** | N/A |
+| **URI Param** | ttl |
