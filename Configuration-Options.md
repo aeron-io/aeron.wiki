@@ -91,7 +91,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 |---|---|
 | **Description** | Directory under which the driver will store all its files. |
 | **Type** | String |
-| **Default** | The users `TMP/TEMP` direction if not Linux otherwise `/dev/shm`, i.e. resulting in `<java.io.tmp>/aeron-<user.name>` when driver launched standalone, and `<java.io.tmp>/aeron-<user.name>-<randomUUID>`. |
+| **Default** | The users `TMP/TEMP` directory if not Linux otherwise `/dev/shm`, i.e. resulting in `<java.io.tmp>/aeron-<user.name>` when driver launched standalone, and `<java.io.tmp>/aeron-<user.name>-<randomUUID>`. |
 | **System&nbsp;Property** | `aeron.dir` |
 | **Context** | `CommonContext.aeronDirectoryName()` |
 | **URI Param** | N/A |
