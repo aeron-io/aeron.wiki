@@ -443,3 +443,21 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.threading.mode` |
 | **Context** | MediaDriver.Context.threadingMode() |
 | **URI Param** | N/A |
+
+|  | Send Channel Endpoint Supplier |
+|---|---|
+| **Description** | Supplier of custom behaviour for SendChanneEndpoints to override interaction with the network.  |
+| **Type** | io.aeron.driver.SendChannelEndpointSupplier |
+| **Default** | io.aeron.driver.DefaultSendChannelEndpointSupplier |
+| **System&nbsp;Property** | `aeron.SendChannelEndpoint.supplier` |
+| **Context** | MediaDriver.Context.sendChannelEndpointSupplier() |
+| **URI Param** | N/A |
+
+|  | Receive Channel Endpoint Supplier |
+|---|---|
+| **Description** | Supplier of custom behaviour for ReceiveChanneEndpoints to override interaction with the network.  |
+| **Type** | io.aeron.driver.ReceiveChannelEndpointSupplier |
+| **Default** | io.aeron.driver.DefaultReceiveChannelEndpointSupplier |
+| **System&nbsp;Property** | `aeron.ReceiveChannelEndpoint.supplier` |
+| **Context** | MediaDriver.Context.receiveChannelEndpointSupplier() |
+| **URI Param** | N/A |
