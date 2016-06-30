@@ -390,11 +390,38 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **Context** | MediaDriver.Context.imageLivenessTimeoutNs() |
 | **URI Param** | N/A |
 
-|  | Publication Unblock Timeout |
+|  | Unicast Flow Control Strategy |
 |---|---|
-| **Description** | Timeout in nanoseconds for a partially written message after which it will be unblocked so other publishers can progress. |
-| **Type** | int64 |
-| **Default** | 10_000_000_000 (10 seconds) |
-| **System&nbsp;Property** | `aeron.publication.unblock.timeout` |
-| **Context** | MediaDriver.Context.publicationUnblockTimeoutNs() |
+| **Description** | Strategy to be employed for flow control on UDP unicast streams which is loaded by the default supplier. |
+| **Type** | io.aeron.driver.FlowControl |
+| **Default** | io.aeron.driver.UnicastFlowControl |
+| **System&nbsp;Property** | `aeron.unicast.flow.control.strategy` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Unicast Flow Control Strategy Supplier |
+|---|---|
+| **Description** | Supplier of UDP unicast flow control strategies. |
+| **Type** | io.aeron.driver.FlowControlSupplier |
+| **Default** | io.aeron.driver.DefaultUnicastFlowControlSupplier |
+| **System&nbsp;Property** | `aeron.unicast.FlowControl.supplier` |
+| **Context** | MediaDriver.Context.unicastFlowControlSupplier() |
+| **URI Param** | N/A |
+
+|  | Multicast Flow Control Strategy |
+|---|---|
+| **Description** | Strategy to be employed for flow control on UDP multicast streams which is loaded by the default supplier. |
+| **Type** | io.aeron.driver.FlowControl |
+| **Default** | io.aeron.driver.MaxMulticastFlowControl |
+| **System&nbsp;Property** | `aeron.multicast.flow.control.strategy` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Multicast Flow Control Strategy Supplier |
+|---|---|
+| **Description** | Supplier of UDP multicast flow control strategies. |
+| **Type** | io.aeron.driver.FlowControlSupplier |
+| **Default** | io.aeron.driver.DefaultMulticastFlowControlSupplier|
+| **System&nbsp;Property** | `aeron.multicast.FlowControl.supplier` |
+| **Context** | MediaDriver.Context.multicastFlowControlSupplier() |
 | **URI Param** | N/A |
