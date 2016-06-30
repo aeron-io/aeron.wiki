@@ -19,7 +19,8 @@ The command line tool `ErrorStat` can be used to read the error log at any time 
 
 ```
 $ java -cp aeron-samples/build/libs/samples.jar \
-  io.aeron.samples.ErrorStat [-Daeron.dir=<path to aeron directory>]
+  [-Daeron.dir=<path to aeron directory>] \
+  io.aeron.samples.ErrorStat
 ```
 
 ## System and Position Counters
