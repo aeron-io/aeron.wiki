@@ -79,6 +79,7 @@ It is possible to inspect the contents of either a publication log buffer on the
 
  1. **aeron.log.inspector.data.format**: configures the output format for the body of each message which defaults to `hex`. The other supported value is `ascii` which can be useful when you know the message contents are strings.
  1. **aeron.log.inspector.skipDefaultHeader**: is a boolean flag indicating if the default header output should be skipped, defaults to false. Valid values are `true` and `false`.
+ 1. **aeron.log.inspector.scanOverZeroes**: should the inspector skip of zeros in the file, defaults to false. Useful for scanning a log that joined late or experienced loss.
 
 ```
 # Dump the contents of a log with up to 200 bytes of each message hex.
