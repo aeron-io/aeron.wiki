@@ -434,3 +434,12 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.mtu.length` |
 | **Context** | MediaDriver.Context.mtuLength() |
 | **URI Param** | N/A |
+
+|  | Threading Mode for the Driver |
+|---|---|
+| **Description** | DEDICATED is a thread for each of the Conductor, Sender, and Receiver Agents. SHARED is one thread for all three Agents. SHARED_NETWORK is one thread for the conductor and one shared for the Sender and Receiver Agents.  |
+| **Type** | ThreadingMode |
+| **Default** | DEDICATED |
+| **System&nbsp;Property** | `aeron.threading.mode` |
+| **Context** | MediaDriver.Context.threadingMode() |
+| **URI Param** | N/A |
