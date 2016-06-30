@@ -109,7 +109,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ### Aeron Client Options
 
-|  | Default Error Handler |
+|  | Client Error Handler |
 |---|---|
 | **Description** | The error handler to be called by the client conductor when it detects and issue with the driver. It is recommended that users set their own error handler. |
 | **Type** | org.agrona.ErrorHandler |
@@ -174,6 +174,24 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ### Media Driver Options
 
+|  | Media Driver Error Handler |
+|---|---|
+| **Description** | The error handler to be called when an exception occurs in the driver. |
+| **Type** | org.agrona.ErrorHandler |
+| **Default** | Records to the [DistinctErrorLog](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#errors). |
+| **System&nbsp;Property** | N/A |
+| **Context** | `Aeron.Context.errorHandler()` |
+| **URI Param** | N/A |
+
+|  | Term Buffer Max Length |
+|---|---|
+| **Description** | Maximum length in bytes of a publication buffer to hold a term of messages. It must be a power of 2 and be in the range of 64KB to 1GB. |
+| **Type** | int32 |
+| **Default** | 1024 * 1024 * 1024 (1GB) |
+| **System&nbsp;Property** | `aeron.term.buffer.max.length` |
+| **Context** | `MediaDriver.Context.maxTermBufferLength()` |
+| **URI Param** | N/A |
+
 |  | Term Buffer Length |
 |---|---|
 | **Description** | The length in bytes of a publication buffer to hold a term of messages. It must be a power of 2 and be in the range of 64KB to 1GB. |
@@ -237,3 +255,11 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **Context** | `MediaDriver.Context.sharedIdleStrategy()` |
 | **URI Param** | N/A |
 
+|  | Use spare files for term buffers |
+|---|---|
+| **Description** | Should term buffers be created as sparse files.If a platform supports spare files then log buffer creation is faster with pages being allocated as needed. This can help for large numbers of channels/streams but can result in latency pauses. |
+| **Type** | Boolean |
+| **Default** | false |
+| **System&nbsp;Property** | `aeron.term.buffer.sparse.file` |
+| **Context** | `MediaDriver.Context.termBufferSparseFile()` |
+| **URI Param** | N/A |
