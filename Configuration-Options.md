@@ -336,6 +336,24 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **Context** | N/A |
 | **URI Param** | N/A |
 
+|  | Publication Term Window Length |
+|---|---|
+| **Description** | Length of the flow control window between Publishers and the Sender. If zero then defaults to half a term length. If set to larger than half of a term length then it will be reduced to half a term length. |
+| **Type** | int32 |
+| **Default** | 0 |
+| **System&nbsp;Property** | `aeron.publication.term.window.length` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | IPC Publication Term Window Length |
+|---|---|
+| **Description** | Length of the flow control window between Publishers and the Subscribers. If zero then defaults to a full term length. If set to larger than a full term length then it will be reduced a term length. |
+| **Type** | int32 |
+| **Default** | 0 |
+| **System&nbsp;Property** | `aeron.ipc.publication.term.window.length` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
 |  | Multicast Time To Live (TTL) |
 |---|---|
 | **Description** | Number of hops multicast will be allowed to propagate, zero means use OS default. |
@@ -371,3 +389,4 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.image.liveness.timeout` |
 | **Context** | MediaDriver.Context.imageLivenessTimeoutNs() |
 | **URI Param** | N/A |
+
