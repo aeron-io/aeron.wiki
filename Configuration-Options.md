@@ -317,3 +317,21 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.rcv.status.message.timeout` |
 | **Context** | MediaDriver.Context.statusMessageTimeout() |
 | **URI Param** | N/A |
+
+|  | Receive socket buffer length |
+|---|---|
+| **Description** | Length in bytes of the SO_RCVBUF in bytes, 0 means use OS default. This needs to be larger than Receiver Window. |
+| **Type** | int32 |
+| **Default** | 128 * 1024 |
+| **System&nbsp;Property** | `aeron.socket.so_rcvbuf` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Sender socket buffer length |
+|---|---|
+| **Description** | Length in bytes of the SO_SNDBUF in bytes, 0 means use OS default. This needs to be larger than Receiver Window. |
+| **Type** | int32 |
+| **Default** | 0 |
+| **System&nbsp;Property** | `aeron.socket.so_sndbuf` |
+| **Context** | N/A |
+| **URI Param** | N/A |
