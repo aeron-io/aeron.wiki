@@ -353,3 +353,21 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.publication.linger.timeout` |
 | **Context** | N/A |
 | **URI Param** | N/A |
+
+|  | Client liveness timeout |
+|---|---|
+| **Description** | Timeout in nanoseconds after which a driver has not had keepalive messages from a client before it considers the client dead. |
+| **Type** | int64 |
+| **Default** | 5_000_000_000 (5 seconds) |
+| **System&nbsp;Property** | `aeron.client.liveness.timeout` |
+| **Context** | MediaDriver.Context.clientLivenessTimeoutNs() |
+| **URI Param** | N/A |
+
+|  | Image liveness timeout |
+|---|---|
+| **Description** | Timeout in nanoseconds for each the INACTIVE and LINGER stages an image will be retained for when it is no longer referenced. |
+| **Type** | int64 |
+| **Default** | 10_000_000_000 (10 seconds) |
+| **System&nbsp;Property** | `aeron.image.liveness.timeout` |
+| **Context** | MediaDriver.Context.imageLivenessTimeoutNs() |
+| **URI Param** | N/A |
