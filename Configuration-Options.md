@@ -17,7 +17,7 @@ When adding Publications or Subscriptions via the client, URI params can be appe
 
 The Aeron client and MediaDriver can be programmatically launched with a context object provided for configuration. If properties are set on the context object before it is concluded then they will take precedence over system properties. The [Aeron Client](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) and [MediaDriver](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/MediaDriver.java) have their own context objects. Properties can be set via a fluent API and then passed in when launching the client or media driver.
 
-Example of configuring a client.
+Configuring a client example.
 
 ```java
     final Aeron.Context ctx = new Aeron.Context();
@@ -33,7 +33,7 @@ Example of configuring a client.
     }
 ```
 
-Example of configuring a driver.
+Configuring a driver example.
 
 ```java
 /**
