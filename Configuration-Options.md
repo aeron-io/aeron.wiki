@@ -127,13 +127,13 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **Context** | `Aeron.Context.keepAliveInterval()` |
 | **URI Param** | N/A |
 
-|  | Client Interservice Interval |
+|  | Client Interservice Timeout|
 |---|---|
-| **Description** | The interval time in nanoseconds that if exceeded by client conductor duty cycles the client will consider itself a zombie and self suicide by closing publications and images then invoking the error hander. |
+| **Description** | The timeout in nanoseconds that if exceeded by client conductor duty cycles the client will consider itself a zombie and self suicide by closing publications and images then invoking the error handler. |
 | **Type** | int64 |
 | **Default** | 500_000_000 (500 milliseconds) |
 | **System&nbsp;Property** | N/A |
-| **Context** | `Aeron.Context.keepAliveInterval()` |
+| **Context** | `Aeron.Context.interServiceTimeout()` |
 | **URI Param** | N/A |
 
 |  | Publication Connection Timeout |
