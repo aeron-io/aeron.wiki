@@ -263,3 +263,39 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.term.buffer.sparse.file` |
 | **Context** | `MediaDriver.Context.termBufferSparseFile()` |
 | **URI Param** | N/A |
+
+|  | Conductor command buffer length |
+|---|---|
+| **Description** | Length in bytes for the clients to driver conductor command buffer. |
+| **Type** | int32 |
+| **Default** | (1024 * 1024) + RingBufferDescriptor.TRAILER_LENGTH |
+| **System&nbsp;Property** | `aeron.conductor.buffer.length` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | To clients broadcast buffer length |
+|---|---|
+| **Description** | Length in bytes for broadcasting events from the driver to clients. |
+| **Type** | int32 |
+| **Default** | (1024 * 1024) + BroadcastBufferDescriptor.TRAILER_LENGTH |
+| **System&nbsp;Property** | `aeron.clients.buffer.length` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Counters buffer length |
+|---|---|
+| **Description** | Length in bytes for the buffer containing counters. May need to increase for large numbers of streams or subscriptions. Each counter requires 128 bytes to avoid false sharing. |
+| **Type** | int32 |
+| **Default** | 1024 * 1024 |
+| **System&nbsp;Property** | `aeron.counters.buffer.length` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Error buffer length |
+|---|---|
+| **Description** | Length in bytes for the buffer containing recorded errors. May need to increase if many different distinct exception traces are observed. |
+| **Type** | int32 |
+| **Default** | 1024 * 1024 |
+| **System&nbsp;Property** | `aeron.error.buffer.length` |
+| **Context** | N/A |
+| **URI Param** | N/A |
