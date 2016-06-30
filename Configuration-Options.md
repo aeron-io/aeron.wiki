@@ -87,45 +87,15 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ## Options List
 
-<table>
-    <tr>
-        <th>Name</th>
-        <th>Default</th>
-        <th>Type</th>
-        <th>Channel</th>
-        <th>Context</th>
-        <th>System</th>
-    </tr>
-    <tr>
-        <td><b>aeron.dir</b></td>
-        <td>java.io.tmp</td>
-        <td>String</td>
-        <td>N</td>
-        <td>Y</td>
-        <td>Y</td>
-    </tr>
-    <tr>
-        <td colspan="6">
-Base directory storing CnC, Publication, and Image log files. Clients and driver need to agree on this location to bootstrap.
-        </td>
-    </tr>   
-    <tr>
-        <td><b>aeron.dir.delete.on.exit</b></td>
-        <td>false</td>
-        <td>boolean</td>
-        <td>N</td>
-        <td>Y</td>
-        <td>Y</td>
-    </tr>
-    <tr>
-        <td colspan="6">
-If true then Aeron will clean up directories created upon a driver closing.
-        </td>
-    </tr>   
-</table>
+### Aeron Directory
 
+Directory under which the driver will store all its files.
 
-##Driver Configuration Options
+**Type**: String
+**Default**: The users `TMP/TEMP` direction if not Linux otherwise `/dev/shm`, i.e. resulting in `<java.io.tmp>/aeron-<user.name>` when driver launched standalone, and `<java.io.tmp>/aeron-<user.name>-<randomUUID>`.
+**System Property**: `aeron.dir`
+**Context**: `CommonContext.aeronDirectoryName()`
+**URI Param**: N/A
 
 ###Read Buffer Length
 |Prop Name| aeron.rcv.buffer.length |
