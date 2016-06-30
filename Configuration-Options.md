@@ -344,3 +344,12 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.socket.multicast.ttl` |
 | **Context** | N/A |
 | **URI Param** | ttl |
+
+|  | Publication linger timeout |
+|---|---|
+| **Description** | Timeout in nanoseconds for a publication to linger after it is closed so it can respond to NAKs. |
+| **Type** | int64 |
+| **Default** | 5_000_000_000 (5 seconds) |
+| **System&nbsp;Property** | `aeron.publication.linger.timeout` |
+| **Context** | N/A |
+| **URI Param** | N/A |
