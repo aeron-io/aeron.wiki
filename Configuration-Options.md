@@ -425,3 +425,12 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.multicast.FlowControl.supplier` |
 | **Context** | MediaDriver.Context.multicastFlowControlSupplier() |
 | **URI Param** | N/A |
+
+|  | MTU (Maximum Transmission Unit) Length |
+|---|---|
+| **Description** | Maximum length of a message fragment including Aeron data frame header for transmission in a network packet. This can be a larger than an Ethernet MTU provided it is smaller than the maximum UDP payload length. Larger lengths enable batching and reducing syscalls at the expense of more likely loss. |
+| **Type** | int32 |
+| **Default** | 4096 |
+| **System&nbsp;Property** | `aeron.mtu.length` |
+| **Context** | MediaDriver.Context.mtuLength() |
+| **URI Param** | N/A |
