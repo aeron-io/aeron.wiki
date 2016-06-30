@@ -228,7 +228,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **Context** | `MediaDriver.Context.senderIdleStrategy()` |
 | **URI Param** | N/A |
 
-|  | ReceiverIdle Strategy |
+|  | Receiver Idle Strategy |
 |---|---|
 | **Description** | Idle strategy to be used by the Sender agent in the media driver when in `ThreadingMode.DEDICATED`. |
 | **Type** | org.agrona.concurrent.IdleStrategy |
