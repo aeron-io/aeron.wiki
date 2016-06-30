@@ -96,14 +96,6 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **Context** | `CommonContext.aeronDirectoryName()` |
 | **URI Param** | N/A |
 
-###Read Buffer Length
-|Prop Name| aeron.rcv.buffer.length |
-|---|---|
-|Type| Integer
-|Units| Bytes
-|Default| 4096
-Internal byte buffer length used for reads.
-
 ###Term Buffer Length
 |Prop Name | aeron.term.buffer.length |
 |---|---|
