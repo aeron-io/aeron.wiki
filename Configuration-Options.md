@@ -87,6 +87,11 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ## Options List
 
+1. [Common Options](Configuration-Options#common-options)
+1. [Aeron Client Options](Configuration-Options#aeron-client-options)
+1. [Media Driver Options](Configuration-Options#media-driver-options)
+1. [Channel Endpoint Extension Options](Configuration-Options#channel-endpoint-extension-options)
+
 ### Common Options
 
 |  | Aeron Directory |
@@ -464,7 +469,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **Context** | N/A |
 | **URI Param** | N/A |
 
-### Channel Endpoint Extensions
+### Channel Endpoint Extension Options
 
 |  | Send Channel Endpoint Supplier |
 |---|---|
