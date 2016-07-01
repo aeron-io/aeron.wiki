@@ -461,3 +461,23 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **System&nbsp;Property** | `aeron.ReceiveChannelEndpoint.supplier` |
 | **Context** | MediaDriver.Context.receiveChannelEndpointSupplier() |
 | **URI Param** | N/A |
+
+### Event Logging Options
+
+|  | Event Buffer Length |
+|---|---|
+| **Description** | Length of the buffer into which event are captured for hand off to the logger.  |
+| **Type** | uint32 |
+| **Default** | 65536 |
+| **System&nbsp;Property** | `aeron.event.buffer.length` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Enabled Event Codes |
+|---|---|
+| **Description** | Comma separated list of event codes that should be logged from the EventCode enum.  |
+| **Type** | String |
+| **Default** | null |
+| **System&nbsp;Property** | `aeron.event.log` |
+| **Context** | N/A |
+| **URI Param** | N/A |
