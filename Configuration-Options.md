@@ -489,4 +489,74 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **Context** | MediaDriver.Context.receiveChannelEndpointSupplier() |
 | **URI Param** | N/A |
 
+|  | Send Data Loss Rate |
+|---|---|
+| **Description** | Factor for the rate at which data packets should be discarded to simulate loss on send end of channel.  |
+| **Type** | double |
+| **Default** | 0.0 |
+| **System&nbsp;Property** | `aeron.debug.send.data.loss.rate` |
+| **Context** | N/A |
+| **URI Param** | N/A |
 
+|  | Send Data Loss Seed |
+|---|---|
+| **Description** | Seed for the random number generator for data packet loss.  |
+| **Type** | uint64 |
+| **Default** | 0.0 |
+| **System&nbsp;Property** | `aeron.debug.send.data.loss.seed` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Send Control Loss Rate |
+|---|---|
+| **Description** | Factor for the rate at which control packets should be discarded to simulate loss on send end of channel.  |
+| **Type** | double |
+| **Default** | 0.0 |
+| **System&nbsp;Property** | `aeron.debug.send.control.loss.rate` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Send Control Loss Seed |
+|---|---|
+| **Description** | Seed for the random number generator for control packet loss.  |
+| **Type** | uint64 |
+| **Default** | 0.0 |
+| **System&nbsp;Property** | `aeron.debug.send.control.loss.seed` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Receive Data Loss Rate |
+|---|---|
+| **Description** | Factor for the rate at which data packets should be discarded to simulate loss on receive end of channel.  |
+| **Type** | double |
+| **Default** | 0.0 |
+| **System&nbsp;Property** | `aeron.debug.receive.data.loss.rate` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Receive Data Loss Seed |
+|---|---|
+| **Description** | Seed for the random number generator for data packet loss.  |
+| **Type** | uint64 |
+| **Default** | 0.0 |
+| **System&nbsp;Property** | `aeron.debug.receive.data.loss.seed` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Receive Control Loss Rate |
+|---|---|
+| **Description** | Factor for the rate at which control packets should be discarded to simulate loss on receive end of channel.  |
+| **Type** | double |
+| **Default** | 0.0 |
+| **System&nbsp;Property** | `aeron.debug.receive.control.loss.rate` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Receive Control Loss Seed |
+|---|---|
+| **Description** | Seed for the random number generator for control packet loss.  |
+| **Type** | uint64 |
+| **Default** | 0.0 |
+| **System&nbsp;Property** | `aeron.debug.receive.control.loss.seed` |
+| **Context** | N/A |
+| **URI Param** | N/A |
