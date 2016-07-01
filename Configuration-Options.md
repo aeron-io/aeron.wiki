@@ -94,6 +94,8 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ### Common Options
 
+Common options are those used both by the Aeron client and the Media Driver.
+
 |  | Aeron Directory |
 |---|---|
 | **Description** | Directory under which the driver will store all its files. |
@@ -113,6 +115,8 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **URI Param** | N/A |
 
 ### Aeron Client Options
+
+Within the client process there are a small number of available options. The goal is to keep this list to a minimum with instruction taken from the Media Driver.
 
 |  | Client Error Handler |
 |---|---|
@@ -179,9 +183,11 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ### Media Driver Options
 
+The bulk of configuration is for the Media Driver. Most options have defaults which the end user should not need to change. Socket buffers and flow control windows are the exception when throughput performance is directly influenced by Bandwidth Delay Product (BDP) which needs to be considered. Idle and threading strategies are useful to trading CPU usage for throughput and latency.
+
 |  | Media Driver Error Handler |
 |---|---|
-| **Description** | The error handler to be called when an exception occurs in the driver. |
+| **Description** | The error handler to be called when an exception occurs in the driver. Only override this with a specific usecase in mind. |
 | **Type** | org.agrona.ErrorHandler |
 | **Default** | Records to the [DistinctErrorLog](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#errors). |
 | **System&nbsp;Property** | N/A |
@@ -451,6 +457,8 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ### Event Logging Options
 
+[Debug Logging](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#debug-logging) can be enabled in the driver via a Java agent which performs bytecode weaving. Aeron pays zero penalty for logging when it is not enabled.
+
 |  | Event Buffer Length |
 |---|---|
 | **Description** | Length of the buffer into which event are captured for hand off to the logger.  |
@@ -470,6 +478,8 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 | **URI Param** | N/A |
 
 ### Channel Endpoint Extension Options
+
+Aeron is designed for extension. One good example is how the interaction with the network media layer can be extended for interaction on the sender or receiver side. Channel endpoints can sub-classed by configured suppliers. Examples are provided for testing and debugging that introduce packet loss.
 
 |  | Send Channel Endpoint Supplier |
 |---|---|
