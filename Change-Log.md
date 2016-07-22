@@ -1,3 +1,18 @@
+### 1.0 (22 Jul 2016)
+* Expose maxPayloadLength Publications.
+* Added setting clientId to remove messages from clients.
+* Simplified Java version of DriverProxy.
+* Driver is more conservative about sending available images for new Subscriptions with images in LINGER.
+* NAKs must be within a single term length of the sender to cause a retransmission.
+* Incremental cleaning of log buffers to smooth out pauses by the driver conductor.
+* Java client API will yield the current thread when spinning waiting for response from the driver.
+* Java and C++ APIs will attempt to make sure driver is completed startup before using CnC file.
+* Per term metadata moved into the log metadata section of the logbuffer.
+* C++ API term appending now safer for unblock operation.
+* Simplification and reorg of Javadoc and Configuration.
+* Upgrade to Checkstyle 7.0.
+* Upgrade to ByteBuddy 1.4.9.
+
 ### 0.9.9 (28 Jun 2016)
 * Numerous small improvements for performance and consistent latency.
 * Default the rebuilt images to be read-only when memory-mapped in the Java client.
