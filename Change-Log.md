@@ -10,8 +10,9 @@
 * Per term metadata moved into the log metadata section of the logbuffer.
 * C++ API term appending now safer for unblock operation.
 * Simplification and reorg of Javadoc and Configuration.
-* Upgrade to Checkstyle 7.0.
-* Upgrade to ByteBuddy 1.4.9.
+* Update to Agrona 0.5.3
+* Update to Checkstyle 7.0.
+* Update to ByteBuddy 1.4.9.
 
 ### 0.9.9 (28 Jun 2016)
 * Numerous small improvements for performance and consistent latency.
