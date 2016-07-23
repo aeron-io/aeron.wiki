@@ -266,9 +266,9 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.sharedIdleStrategy()` |
 | **URI Param** | N/A |
 
-|  | Use spare files for term buffers |
+|  | Use sparse files for term buffers |
 |---|---|
-| **Description** | Should term buffers be created as sparse files.If a platform supports spare files then log buffer creation is faster with pages being allocated as needed. This can help for large numbers of channels/streams but can result in latency pauses. |
+| **Description** | Should term buffers be created as sparse files. If a platform supports sparse files then log buffer creation is faster with pages being allocated as needed. This can help for large numbers of channels/streams but can result in latency pauses. |
 | **Type** | Boolean |
 | **Default** | false |
 | **System&nbsp;Property** | `aeron.term.buffer.sparse.file` |
