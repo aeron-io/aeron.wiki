@@ -48,7 +48,7 @@ public class LowLatencyMediaDriver
 
         final MediaDriver.Context ctx = new MediaDriver.Context()
             .threadingMode(ThreadingMode.DEDICATED)
-            .conductorIdleStrategy(new BackoffIdleStrategy(1, 1, 1, 1))
+            .conductorIdleStrategy(new BusySpinIdleStrategy())
             .receiverIdleStrategy(new BusySpinIdleStrategy())
             .senderIdleStrategy(new BusySpinIdleStrategy());
 
@@ -461,9 +461,9 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 
 |  | Event Buffer Length |
 |---|---|
-| **Description** | Length of the buffer into which event are captured for hand off to the logger.  |
+| **Description** | Length of the ring buffer into which events are captured for hand off to the logger.  |
 | **Type** | uint32 |
-| **Default** | 65536 |
+| **Default** | 2 * 1024 * 1024 |
 | **System&nbsp;Property** | `aeron.event.buffer.length` |
 | **Context** | N/A |
 | **URI Param** | N/A |
