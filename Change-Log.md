@@ -1,6 +1,7 @@
 ### 1.0 (22 Jul 2016)
 * Expose maxPayloadLength Publications.
 * Added setting clientId to remove messages from clients.
+* Reduce the number of data dependent loads and indirections for reduced cache missing and memory footprint.
 * Simplified Java version of DriverProxy.
 * Driver is more conservative about sending available images for new Subscriptions with images in LINGER.
 * NAKs must be within a single term length of the sender to cause a retransmission.
