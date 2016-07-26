@@ -10,6 +10,9 @@ below. Note the the C++ implementation is client only, the Java Media Driver pro
 
 NOTE: The Doxygen doc is the definitive source of documentation. Please consider this guide as only a starting point.
 
+NOTE: The C++ media driver is currently experimental and incomplete. The C++ code in `aeron-driver` should be considered
+a work in progress.
+
 ### Aeron
 
 Aeron client applications need to coordinate operation with a running Media Driver. This interaction handles creating `Publication`s and `Subscription`s and housekeeping. The interaction point for the application is the `Aeron` class.
