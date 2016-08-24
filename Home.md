@@ -78,7 +78,7 @@
 
 1.  __Q__: How does release numbering work?
 
-    __A__: Aeron will follow a <Major>.<Minor>.<Point> release numbering starting at 1.0.0.
-    Major Release: Major API change that can possibly be breaking.
-    Minor Release: Significant new features that are API extending and preserving.
-    Point Release: Bugfixes and feature refinement. 
+    __A__: Aeron will follow a <Major>.<Minor>.<Point> release numbering starting at 1.0.0.  
+    **Major Release**: Major API change that can possibly be breaking.  
+    **Minor Release**: Significant new features that are API extending and preserving.  
+    **Point Release**: Bugfixes and feature refinement.  
