@@ -75,3 +75,10 @@
 1.  __Q__: Why only support for Java 8?
 
     __A__: Some of the core algorithms for the log and broadcast buffers require access to the Fences API and the   new Unsafe intrinsics for `getAndAdd()` that are implemented at LOCK XADD on x86.
+
+1.  __Q__: How does release numbering work?
+
+    __A__: Aeron will follow a <Major>.<Minor>.<Point> release numbering starting at 1.0.0.
+    Major Release: Major API change that can possibly be breaking.
+    Minor Release: Significant new features that are API extending and preserving.
+    Point Release: Bugfixes and feature refinement. 
