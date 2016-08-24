@@ -1,4 +1,13 @@
-### 1.0 (22 Jul 2016)
+### 1.0.1 (24 Aug 2016)
+* Adjust incremental cleaning to avoid overwrite of cleaned log in loss scenarios to address Issue #271.
+* Correctly initialise cleaning position for late joining a stream. Issue #268.
+* Make clientLivenessTimeout configurable from Context.
+* Shadow samples into aeron-all JAR.
+* Support creating Agent threads via `ThreadFactory` to enable pinning.
+* Update to Agrona 0.5.4.
+* Update to ByteBuddy 1.4.20.
+
+### 1.0.0 (22 Jul 2016)
 * Expose maxPayloadLength Publications.
 * Added setting clientId to remove messages from clients.
 * Reduce the number of data dependent loads and indirections for reduced cache missing and memory footprint.
