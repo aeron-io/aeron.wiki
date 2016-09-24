@@ -94,6 +94,12 @@ Simple multicast with specified TTL of 16.
 
     aeron:udp?endpoint=224.0.1.1:40456|ttl=16
 
+### Outgoing Channel Spy
+
+If you wish to subscribe to a local Publication without receiving the packets back in the interface they are being sent out then this is possible by spying on a network publication as an optimisation. A spying Subscription will receive the messages over IPC.
+
+    aeron-spy:aeron:udp?endpoint=224.20.30.39:54326
+
 ### Compatibility
 
 Given the recent change to the new `endpoint/interface` keys for URIs, the previous formats are also supported.  This is done by having `group` and `remote` serve as aliases for `endpoint` and `local` as an alias for `interface`.  These aliases should be considered deprecated and will be removed in a later version.
