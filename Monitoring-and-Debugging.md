@@ -35,7 +35,7 @@ Counters can be inspected for any Media Driver with the `AeronStat` command line
 ```
 $ java -cp aeron-samples/build/libs/samples.jar \
   [-Daeron.dir=<path to aeron directory>] \
-  io.aeron.samples.AeronStat [filer options]
+  io.aeron.samples.AeronStat [filter options]
 ```
 
 `AeronStat` will run continuously and output the counters once per second. The default is to output all counters if no filter criteria is provided.
