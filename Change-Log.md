@@ -1,5 +1,6 @@
 ### 1.0.2 (15 Oct 2016)
 * Bugfix for double free of counters that resulted in issues [#269](https://github.com/real-logic/Aeron/issues/269) and [#281](https://github.com/real-logic/Aeron/issues/281).
+* Enable high resolution timer on Windows for more regular polling.
 * Add sender limit as a counter for extra telemetry.
 * Avoid false sharing on `Sender` and `Subscription` round robin counters.
 * Make rebuilding of `PublicationImage`s a pure monotonic function to avoid unlikely but possible regression in state.
