@@ -185,6 +185,15 @@ Within the client process there are a small number of available options. The goa
 
 The bulk of configuration is for the Media Driver. Most options have defaults which the end user should not need to change. Socket buffers and flow control windows are the exception when throughput performance is directly influenced by Bandwidth Delay Product (BDP) which needs to be considered. Idle and threading strategies are useful to trading CPU usage for throughput and latency.
 
+|  | Low File Store Warning Threshold |
+|---|---|
+| **Description** | Threshold below which driver will warn to STDERR that files space is running low. |
+| **Type** | long bytes |
+| **Default** | 4 times the aeron.term.buffer.length |
+| **System&nbsp;Property** | aeron.low.file.store.warning.threshold |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
 |  | Media Driver Error Handler |
 |---|---|
 | **Description** | The error handler to be called when an exception occurs in the driver. Only override this with a specific usecase in mind. |
