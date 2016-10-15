@@ -1,3 +1,17 @@
+### 1.0.2 (15 Oct 2016)
+* Bugfix for double free of counters that resulted in issues [#269](https://github.com/real-logic/Aeron/issues/269) and [#281](https://github.com/real-logic/Aeron/issues/281).
+* Add sender limit as a counter for extra telemetry.
+* Avoid false sharing on `Sender` and `Subscription` round robin counters.
+* Make rebuilding of `PublicationImage`s a pure monotonic function to avoid unlikely but possible regression in state.
+* Validate flow control window before accepting a heartbeat message.
+* Poll for control messages as a ratio to data packets sent, default to 4, to allow for scaling to larger numbers of connections.
+* Allow multi-digit version numbering with C++ build.
+* Inline logging code when activated rather than delegating for better performance.
+* Low file space warnings and error checks for sufficient space in volume holding log files.
+* Update to ByteBuddy 1.4.32.
+* Update to Gradle 3.1.
+* Update to Agrona 0.5.5.
+
 ### 1.0.1 (24 Aug 2016)
 * Adjust incremental cleaning to avoid overwrite of cleaned log in loss scenarios to address Issue #271.
 * Correctly initialise cleaning position for late joining a stream. Issue #268.
