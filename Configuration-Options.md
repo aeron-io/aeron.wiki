@@ -26,8 +26,8 @@ Configuring a client example.
         ctx.aeronDirectoryName(driver.aeronDirectoryName());
     }
 
-    try (final Aeron aeron = Aeron.connect(ctx);
-         final Publication publication = aeron.addPublication(CHANNEL, STREAM_ID))
+    try (Aeron aeron = Aeron.connect(ctx);
+         Publication publication = aeron.addPublication(CHANNEL, STREAM_ID))
     {
         // use publication
     }
@@ -52,7 +52,7 @@ public class LowLatencyMediaDriver
             .receiverIdleStrategy(new BusySpinIdleStrategy())
             .senderIdleStrategy(new BusySpinIdleStrategy());
 
-        try (final MediaDriver ignored = MediaDriver.launch(ctx))
+        try (MediaDriver ignored = MediaDriver.launch(ctx))
         {
             new SigIntBarrier().await();
 
