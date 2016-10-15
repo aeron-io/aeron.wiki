@@ -275,10 +275,9 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.termBufferSparseFile()` |
 | **URI Param** | N/A |
 
-
 |  | Low File Store Warning Threshold |
 |---|---|
-| **Description** | Threshold in bytes below which driver will warn to STDERR that files space is running low. |
+| **Description** | Threshold in bytes below which driver will warn to STDERR that file space is running low. |
 | **Type** | int64 |
 | **Default** | 4 times the aeron.term.buffer.length |
 | **System&nbsp;Property** | aeron.low.file.store.warning.threshold |
@@ -463,6 +462,15 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | DEDICATED |
 | **System&nbsp;Property** | `aeron.threading.mode` |
 | **Context** | MediaDriver.Context.threadingMode() |
+| **URI Param** | N/A |
+
+|  | Send to Status Poll Ratio |
+|---|---|
+| **Description** | Ratio of maximum packets sent per publication to poll actions for control messages. |
+| **Type** | int32 |
+| **Default** | 4 |
+| **System&nbsp;Property** | aeron.send.to.status.poll.ratio |
+| **Context** | N/A |
 | **URI Param** | N/A |
 
 ### Event Logging Options
