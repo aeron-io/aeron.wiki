@@ -279,7 +279,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Threshold in bytes below which driver will warn to STDERR that file space is running low. |
 | **Type** | int64 |
-| **Default** | 4 times the aeron.term.buffer.length |
+| **Default** | 10 times the aeron.term.buffer.length |
 | **System&nbsp;Property** | aeron.low.file.store.warning.threshold |
 | **Context** | N/A |
 | **URI Param** | N/A |
