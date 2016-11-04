@@ -1,3 +1,14 @@
+### 1.0.3 (03 Nov 2016)
+* Linger client resources before informing driver to remove reference to avoid race when client is suffering resource starvation.
+* Sleep for less than a millisecond between polls for completed admin actions to make setup more responsive.
+* Remove subscription spies before cleaning up `NetworkPublication`s to avoid potential SIGEV.
+* Use project based file reference to allow for composable Gradle builds.
+* Increase default low file space warning to 10 times term length.
+* Upgrade to Mockito 2.2.9.
+* Upgrade to Checkstyle 7.0.
+* Upgrade to ByteBuddy 1.5.0.
+* Upgrade to Agrona 0.5.6.
+
 ### 1.0.2 (15 Oct 2016)
 * Bugfix for double free of counters that resulted in issues [#269](https://github.com/real-logic/Aeron/issues/269) and [#281](https://github.com/real-logic/Aeron/issues/281).
 * Enable high resolution timer on Windows for more regular polling.
