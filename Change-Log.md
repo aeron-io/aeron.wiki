@@ -1,3 +1,14 @@
+### 1.0.4 (17 Nov 2016)
+* Detect Aeron Client use after close operations and improve locking strategy.
+* Park the client conductor when waiting on the driver response.
+* Fix concurrency issues in system tests.
+* Added OSGi Gradle plugin.
+* Upgrade to Mockito 2.2.16.
+* Upgrade to sevntu-checks 1.21.1.
+* Upgrade to ByteBuddy 1.5.5.
+* Upgrade to Agrona 0.9.0.
+* Upgrade to Gradle 3.2.
+
 ### 1.0.3 (03 Nov 2016)
 * Linger client resources before informing driver to remove reference to avoid race when client is suffering resource starvation.
 * Sleep for less than a millisecond between polls for completed admin actions to make setup more responsive.
@@ -5,7 +16,7 @@
 * Use project based file reference to allow for composable Gradle builds.
 * Increase default low file space warning to 10 times term length.
 * Upgrade to Mockito 2.2.9.
-* Upgrade to Checkstyle 7.0.
+* Upgrade to Checkstyle 7.2.
 * Upgrade to ByteBuddy 1.5.0.
 * Upgrade to Agrona 0.5.6.
 
