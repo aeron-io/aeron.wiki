@@ -8,6 +8,7 @@
 1. [Monitoring and Debugging](Monitoring-and-Debugging)
 1. [Configuration Options](Configuration-Options)
 1. [Channel Specific Configuration](Channel-Configuration)
+1. [Client Concurrency Model](Client-Concurrency-Model)
 
 ## How does Aeron work?
 
