@@ -101,6 +101,7 @@ Aeron Frames begin with a header. The specifics of the header change based on op
 | __HDR_TYPE_SM__    | 0x0003 | __Status Messages__: Feedback from subscription on window and buffer status. |
 | __HDR_TYPE_ERR__   | 0x0004 | __Error__: Error. |
 | __HDR_TYPE_SETUP__ | 0x0005 | __Setup__: Setup. |
+| __HDR_TYPE_RTTM__  | 0x0006 | __RTT Measurement__: Measuring RTT. |
 | __HDR_TYPE_EXT__   | 0xFFFF | __Extension Header__: Used to extend more options as well as extensions (TBD). |
 
 ### Stream Setup
@@ -326,6 +327,72 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
 * __Application Specific Feedback__: (Varies) Application feedback piggybacked with response. Not interpreted by Aeron. MAY not be supported by implementation.
 
 __WARNING__: Applications may piggyback feedback to sources on SMs for application rate controls or other means. This data is unreliable. It will not be retransmitted if lost. This capability is implementation dependent and may not be supported.
+
+### RTT Measurement
+
+Some transmission media, such as UDP, can have significant transmission delay as well as queuing delay. This delay may change rapidly during operation. Applications as well as some hanlding of congestion control may desire to measure RTT during operation and adjust behavior based on how RTT changes. A special frame is used for measuring RTT during operation.
+
+#### RTT Measurement Header
+
+```
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |R|               Frame Length (=header length)                 |
+    +---------------+-+-------------+-------------------------------+
+    |   Version     |R|    Flags    |          Type (=0x06)         |
+    +---------------+-+-------------+-------------------------------+
+    |                          Session ID                           |
+    +---------------------------------------------------------------+
+    |                           Stream ID                           |
+    +---------------------------------------------------------------+
+    |R|                      Echo Timestamp                         |
+    |                                                               |
+    +---------------------------------------------------------------+
+    |R|                     Reception Delta                         |
+    |                                                               |
+    +---------------------------------------------------------------+
+    |                          Receiver ID                          |
+    |                                                               |
+    +---------------------------------------------------------------+
+```
+
+* __Frame Length__: (32) Value is 40
+* __Version__: (8) Current version is 0.
+* __Flags__: (8) Reserved.
+    * __(R)eply__: Generate reply Flag
+* __Type__: (16) __HDR_TYPE_RTTM__
+* __Session ID__: (32) Session that RTT Measurement pertains to.
+* __Stream ID__: (32) Stream that RTT Measurement pertains to.
+* __Echo Timestamp__: (64) Timestamp to echo in a reply or the timestamp in the original RTT Measurement.
+* __Reception Delta__: (64) Time in nanoseconds between receiving original RTT Measurement and sending Reply RTT Measurement.
+* __Receiver ID__: (64) ID for this Receiver. Should be as unique as possible across media drivers (UUID). A media driver may use a single ID.
+
+#### Measuring RTT From Sender to Receiver
+
+A Sender may measure RTT to a specific Receiver by sending an RTT Measurement frame to the Receiver via the Data channel with the R flag set and
+the Receiver ID set to the receiver to reply. The echo timestamp in the RTT Measurement should be the time of sending the RTT Measurement in nanoseconds
+from a useful epoch.
+
+A Receiver upon receiving an RTT Measurement with the R flag set with a valid session Id, stream Id, and receiver Id, should send an RTT Measurement
+frame without the R flag set that echoes the Echo Timestamp field and Receiver ID field. The Reception Delta field should hold the time (in nanoseconds)
+between original RTT Measurement frame reception and generation and sending of reply RTT Measurement frame or 0 to indicate no significant time has
+elapsed
+
+#### Measuring RTT from Receiver to Sender
+
+A Receiver may measure RTT to a Sender by sending an RTT Measurement frame to the Sender via the Control channel with the R flag set and
+the Receiver ID set to the receiver to reply to. The echo timestamp in the RTT Measurement should be the time of sending the RTT Measurement in nanoseconds
+from a useful epoch.
+
+A Sender upon receiving an RTT Measurement with the R flag set with a valid session Id, and stream Id, should send an RTT Measurement
+frame without the R flag set that echoes the Echo Timestamp field and Receiver ID field. The Reception Delta field should hold the time (in nanoseconds)
+between original RTT Measurement frame reception and generation and sending of reply RTT Measurement frame or 0 to indicate no significant time has
+elapsed.
+
+#### Rate Limiting RTT Measurement
+
+To avoid possible reflection attacks, RTT Measurements with the R flag set should be ignored for a short time after being processed by a Sender or Receiver.
 
 ### Error Header
 
