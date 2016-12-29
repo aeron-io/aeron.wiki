@@ -366,7 +366,7 @@ Some transmission media, such as UDP, can have significant transmission delay as
 * __Stream ID__: (32) Stream that RTT Measurement pertains to.
 * __Echo Timestamp__: (64) Timestamp to echo in a reply or the timestamp in the original RTT Measurement.
 * __Reception Delta__: (64) Time in nanoseconds between receiving original RTT Measurement and sending Reply RTT Measurement.
-* __Receiver ID__: (64) ID for this Receiver. Should be as unique as possible across media drivers (UUID). A media driver may use a single ID.
+* __Receiver ID__: (64) ID for this Receiver. Should be as unique as possible across media drivers (UUID). A media driver may use a single ID. May be 0 to signify all receivers.
 
 #### Measuring RTT From Sender to Receiver
 
@@ -393,6 +393,10 @@ elapsed.
 #### Rate Limiting RTT Measurement
 
 To avoid possible reflection attacks, RTT Measurements with the R flag set should be ignored for a short time after being processed by a Sender or Receiver.
+
+#### One Way Latency Measurement
+
+The RTT Measurement Header above may be used for measuring one way latency. In this case, the Sender bursts out a set of RTT Measurement frames with a new measure in each one. The Receiver ID field is set to 0. A Receiver receiving this set can then estimate the clock drift of the Sender. After this burst, a periodic frame can be sent for measuring one way latency. In all cases, the use of Receiver ID 0 signifies the use of one way latency measurement.
 
 ### Error Header
 
