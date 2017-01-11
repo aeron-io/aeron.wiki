@@ -15,12 +15,12 @@ Aeron is influenced by several other modern protocols. Such as, but not limited 
 ## Terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, shared memory, etc.
-* __Media Driver__: Driver for read/writing to/from transmission media for Aeron.
-* __Publisher__: This is the client application which emits messages.
+* __Media Driver__: Driver for reading/writing from/to transmission media for Aeron.
+* __Publisher__: The client application which sends messages.
+* __Subscriber__: The client application which receives messages.
 * __Sender__: The media driver which sends the messages produced by the client publisher.
-* __Receiver__: The media driver which receives messages send by the Sender.
-* __Subscriber__: The client application which is receiving messages.
-* __Driver Subscription__: The media driver in charge of message receipt. These messages are passed on to client Subscription applications.
+* __Receiver__: The media driver which receives messages sent by the Sender.
+* __Driver Subscription__: The media driver in charge of message receipt. These messages are passed on to client Subscriber applications.
 * __Session__: A unique invocation of Aeron that identifies a single Publication and all Subscriptions for that Publication.
 * __Session ID__: A unique identifier for a Session.
 * __Channel__: A transmission media needs to have a means of identifying a flow of data and the addressing model of the media. For Aeron, this is called
@@ -34,8 +34,8 @@ two and must be the same length on both ends.
 * __Term ID__: A unique identifier for a Term within a Stream. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value.
 * __Term Offset__: Identifier of a single byte within the Term. Always start at 0. This is the number of the byte within a given term starting from the beginning.
 * __Frame__: The unit of data for Aeron. Measured in bytes. The transmission media may include multiple Frames into a single packet of data for batching.
-* __Message__ (aka __APDU__): The unit of data for the application. APDU means APplication Data Unit. A single Message may be fragmented over multiple Frames.
-Alternatively, a single Message may fit into a single Frame. A message, all of its fragments, must fit into a single Term.
+* __Message__ : The unit of data for the application(hence aka __APDU__ Application Data Unit). A single Message may be fragmented over multiple Frames.
+Alternatively, a single Message may fit into a single Frame. A Message (all of its Fragments) must fit into a single Term.
 * __Fragment__: The unit of data for a fragmented Message that fits into a single Frame.
 
 ## Design Assumptions
@@ -108,18 +108,19 @@ Aeron Frames begin with a header. The specifics of the header change based on op
 
 Data flow in Aeron is uni-directional. Bi-directional communication is accomplished by establishing sessions in both directions separately.
 
-The stream setup sequence varies by unicast vs. multicast transmission media and is intimately tied to [Status Messages](Protocol-Specification#status-messages).
+The stream setup sequence varies by unicast vs. multicast transmission media and is intimately tied to [Status Messages](Protocol-Specification#status-messages) (SM).
 
 * For unicast
     1. Receiver listens on a given unicast channel.
     1. Sender sends a SETUP Frame to the Receiver. And waits for a Status Message to be sent back. If no response, the Sender then can retransmit the SETUP Frame until it gets a Status Message back.
-    1. Receiver sees a SETUP Frame and sends unicast directly back to Sender with initial buffer status and reception window.
+    1. Receiver sees a SETUP Frame and sends unicast Status directly back to Sender with initial buffer status and reception window.
     1. Sender sees a Status Message and can commence streaming data and honouring reception window.
     1. __NOTES__: NAKs and SMs are always sent unicast back to Publications.
+
 * For multicast, there is an endpoint for data and an endpoint for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Protocol-Specification#multicast-mode-of-operation) for how these endpoints map onto UDP multicast addresses.
     1. Receivers listen on a given multicast endpoint for data and MAY listen on another for control.
-    1. Senders listens on a given multicast endpoint for control and sends periodic Data Frames to the data endpoint. A Publication MUST not send Data Frames until it knows of at least one Subscription for the Stream ID via a Status Message.
-    1. Receivers that see Data Frames for Stream IDs of interest to it, send back Status Messages on the control endpoint with the SETUP flag set to elicit a SETUP Frame from the sender. Receivers MUST not send a Status Message with the SETUP flag set more than a few times a second.
+    1. Senders listens on a given multicast endpoint for control and sends periodic Data Frames to the data endpoint. A Publication MUST NOT send Data Frames until it knows of at least one Subscription for the Stream ID via a Status Message.
+    1. Receivers that see Data Frames for Stream IDs of interest to it, send back Status Messages on the control endpoint with the SETUP flag set to elicit a SETUP Frame from the sender. Receivers MUST NOT send a Status Message with the SETUP flag set more than a few times a second.
     1. Senders that receive a Status Message with the SETUP flag set should respond by sending a SETUP Frame to the control endpoint.
     1. Receiver sees a SETUP Frame and sends unicast directly back to Sender with initial buffer status and reception window.
     1. __NOTES__:
@@ -414,7 +415,7 @@ The sending of Error Headers is implementation dependent.
     +---------------+---------------+-------------------------------+
     |   Version     |   Error Code  |         Type (=0x04)          |
     +---------------+---------------+-------------------------------+
-    |R|             Frame Length of Offending Header (varies)       | 
+    |R|             Frame Length of Offending Header (varies)       |
     +---------------------------------------------------------------+
     |                      Offending Header                        ...
     +---------------------------------------------------------------+
@@ -438,7 +439,34 @@ Length - Frame Length of Offending Header - Error Header length.
 
 ### Lifetime & Heartbeats
 
-Streams must be reclaimed after a period of inactivity. Heartbeats are Frames sent with no data, but the highest sent Term ID and Term Offset. They keep the Stream alive, but do not contain new data and can leverage the existing duplicate detection logic.
+Streams must be reclaimed after a period of inactivity. Heartbeats are Frames sent with no data, but the highest sent Term ID and Term Offset. They keep the Stream alive, but do not contain new data and can leverage the existing duplicate detection logic. Heartbeat message:
+
+```
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |0|                    Frame Length (=0)                        |
+    +---------------+-+-+-----------+-------------------------------+
+    |    Version    |1|1| Flags(=0) |        Type (=0x01)           |
+    +---------------+-+-+-----------+-------------------------------+
+    |R|                        Term Offset                          |
+    +---------------------------------------------------------------+
+    |                          Session ID                           |
+    +---------------------------------------------------------------+
+    |                           Stream ID                           |
+    +---------------------------------------------------------------+
+    |                            Term ID                            |
+    +---------------------------------------------------------------+
+
+```
+* __Frame Length__: (32) Special value of 0.
+* __Version__: (8) Current version is 0.
+* __Flags__: (8) B=1,E=1, no other flags -> 0x11000000 = 192.
+* __Type__: (16) __HDR_TYPE_DATA__
+* __Term Offset__: (31) Offset of the first byte of the frame header within the Term.
+* __Session ID__: (32) Session ID.
+* __Stream ID__: (32) Stream that message is for.
+* __Term ID__: (32) Term that message is for within the Stream.
 
 Heartbeats also inform subscriptions of the highest sent Term ID and Term Offset for determining missing data and thus initiating loss handling.
 
