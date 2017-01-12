@@ -311,13 +311,22 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | N/A |
 | **URI Param** | N/A |
 
-|  | Error buffer length |
+|  | Error Buffer Length |
 |---|---|
 | **Description** | Length in bytes for the buffer containing recorded errors. May need to increase if many different distinct exception traces are observed. |
 | **Type** | int32 |
 | **Default** | 1024 * 1024 |
 | **System&nbsp;Property** | `aeron.error.buffer.length` |
 | **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Loss Report Buffer Length |
+|---|---|
+| **Description** | Length in bytes for the buffer containing recorded loss entries. Once full no more loss will be recorded. Disable by setting the value to zero. |
+| **Type** | int32 |
+| **Default** | 1024 * 1024 |
+| **System&nbsp;Property** | `aeron.loss.report.buffer.length` |
+| **Context** | MediaDriver.Conext.lossReport() |
 | **URI Param** | N/A |
 
 |  | Initial Receiver Window Length |
