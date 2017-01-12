@@ -4,6 +4,7 @@ Debugging and monitoring distributed systems can be a challenge. Aeron has been 
 1. [System and Position Counters](Monitoring-and-Debugging#system-and-position-counters)
 1. [Log Inspection](Monitoring-and-Debugging#log-inspection)
 1. [Debug Logging](Monitoring-and-Debugging#debug-logging)
+1. [Loss Reporting](Monitoring-and-Debugging#loss-reporting)
 
 ## Errors
 
@@ -108,3 +109,12 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 ```
 
 The `aeron.event.log` system property can contain a comma separated list of event codes which will be logged to STDOUT. The possible values are defined in the [EventCode](https://github.com/real-logic/Aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/EventCode.java) enum. There are two groups defined as a shorthand. These are `all` for all possible events and `admin` for administration events. An inclusive set is made from the comma separated list. For individual events the enum name or id can be used, e.g. `FRAME_IN` and `1` map to the same event code.
+
+## Loss Reporting
+
+When loss is detected at the receiver side it is logged to the Loss Report (loss-report.dat) in the Aeron driver directory. The log contains an aggregate entry reporting the loss by stream for the number of times loss was observed, total bytes lost, time of first observation, time of last observation, and the details for the stream. This report can be read with the LossStat tools or by parsing the file as the format is published. The `LossStat` tool will output to STDOUT in a CSV format for storage and later analysis.
+
+```
+$ java -cp aeron-samples/build/libs/samples.jar \
+  io.aeron.samples.LossStat
+```
