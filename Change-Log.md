@@ -1,3 +1,19 @@
+### 1.1.0 (23 Jan 2017)
+* Numerous small performance improvements.
+* Fix bug with publications going NOT_CONNECTED because nano time was used rather than the epoch clock.
+* Ability to subscribe to a stream as `reliable=false` which enable gaps being filled without invoking the [reliable recovery](https://github.com/real-logic/Aeron/wiki/Message-Delivery-Assurances) process.
+* [Loss Reporting](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#loss-reporting) by stream for monitoring.
+* OSI layer 4 congestion control/avoidance service which can optionally be enabled on networks which can potentially be congested.
+* Support for running 32-bit C++ clients on ARM.
+* Rework of loss detection to make it more efficient.
+* Ability to measure RTT added to the network protocol.
+* Upgrade to Mockito 2.6.8.
+* Upgrade to Checkstyle 7.4.
+* Upgrade to sevntu-checks 1.23.0.
+* Upgrade to ByteBuddy 1.6.5.
+* Upgrade to Agrona 0.9.2.
+* Upgrade to Gradle 3.3.
+
 ### 1.0.5 (20 Dec 2016)
 * Use `BusySpinIdleStrategy` for the conductor in the `LowLatencyMediaDriver` to reduce some latency outliers at the expense of more CPU usage.
 * Fix some cases of false sharing on key data structures.
