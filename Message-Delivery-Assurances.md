@@ -1,0 +1,29 @@
+Aeron is described as a reliable messaging transport. You may ask, "what assurances does Aeron provide about the delivery of a message from the publisher to the subscriber?" Many messaging systems claim to guarantee that they will delivery a message once and only once which is misleading at best and a downright lie at worst. First up it is important to make the distinction between guaranteed delivery and guaranteed processing of a message. Consider a message delivered to a subscriber and then just after the subscriber consumes the message from the messaging system the subscriber crashes. To be clear the only way to have guaranteed delivery and processing is to have application awareness and collaboration. The will generally mean the subscriber can idempotently process a message and know up to which point it has processed. In conjunction it requires an application level protocol to reliably acknowledge processing back to the publisher.
+
+For the purpose of this documentation we will be referring to the reliable transport of messages between Aeron media drivers and the hand off from driver to subscriber is out of scope.
+
+The following modes are mutually exclusive on the same stream (channel and stream id pair) for the same media driver. If a later subscription conflicts with an preexisting active subscription then a error will be raised with the new subscription is added.
+
+It is possible to get a report on observed loss via the [System Counters](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#system-and-position-counters) and [Loss Reporting](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#loss-reporting) tool.
+
+## Reliable Transport Subscription
+
+Aeron's default mode is to reliably transport messages between media drivers. The assurances are similar to that of TCP in that messages will be transported in order between the sender and receiver with loss detected and then NAK'ed for recovery. Also like TCP, Aeron transport sessions are valid for active temporal connections between publishers and subscribers. The reliable sessions do not exist when both ends are not active, i.e. Aeron is not providing store and forward semantics when the subscriber is not connected.
+
+When loss is detected on a reliable transport Aeron will NAK for the gap in the message stream to request a re-transmission. This NAK'ing will continue until the gap is re-transmitted provided the sender is considered active.
+
+A stream can be explicitly requested as reliable when subscribing by adding a URI parameter of `reliable=true` to the channel URI. This is not required for a reliable subscription as this is the default.
+
+```
+    e.g. channel URI = "aeron:udp?endpoint=localhost:54325|reliable=true"
+```
+
+## Un-reliable Transport Subscription
+
+For some subscribers, especially on multicast, it is preferable to accept some loss and have the stream gap filled rather than take the latency hit on recovering the loss. Aeron supports a mode of operation whereby a subscriber can indicate a stream is OK to be unreliable and that when loss is detected by the media driver then the gap is filled by skipping over it without waiting for the recovery NAK protocol to take effect. 
+
+A stream can be requested as unreliable when subscribing by adding a URI parameter of `reliable=false` to the channel URI.
+
+```
+    e.g. channel URI = "aeron:udp?endpoint=localhost:54325|reliable=false"
+```
