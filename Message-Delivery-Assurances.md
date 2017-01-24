@@ -20,7 +20,7 @@ A stream can be explicitly requested as reliable when subscribing by adding a UR
 
 ## Un-reliable Transport Subscription
 
-For some subscribers, especially on multicast, it is preferable to accept some loss and have the stream gap filled rather than take the latency hit on recovering the loss. Aeron supports a mode of operation whereby a subscriber can indicate a stream is OK to be unreliable and that when loss is detected by the media driver then the gap is filled by skipping over it without waiting for the recovery NAK protocol to take effect. 
+For some subscribers, especially on multicast, it is preferable to accept some loss and have the stream gap filled rather than take the latency hit on recovering the loss. Aeron supports a mode of operation whereby a subscriber can indicate a stream is OK to be unreliable and that when loss is detected the media driver will fill the gap with padding which is automatically skipped over by the Subscription without waiting for the recovery NAK protocol to take effect. 
 
 A stream can be requested as unreliable when subscribing by adding a URI parameter of `reliable=false` to the channel URI.
 
