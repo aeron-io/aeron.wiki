@@ -462,7 +462,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | 4096 |
 | **System&nbsp;Property** | `aeron.mtu.length` |
 | **Context** | MediaDriver.Context.mtuLength() |
-| **URI Param** | N/A |
+| **URI Param** | mtu |
 
 |  | Threading Mode for the Driver |
 |---|---|
