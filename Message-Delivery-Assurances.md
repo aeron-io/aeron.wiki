@@ -27,3 +27,7 @@ A stream can be requested as unreliable when subscribing by adding a URI paramet
 ```
     e.g. channel URI = "aeron:udp?endpoint=localhost:54325|reliable=false"
 ```
+
+## IPC (Inter Process Communication) with shared memory (SHM)
+
+For IPC communication on the same machine the delivery is always reliable. This also applies to spy subscriptions.
