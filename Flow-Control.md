@@ -55,8 +55,12 @@ The suppliers are designed so that it is possible to assign different strategies
 common strategies that can be applied to all instances.
 
 1. `MinMulticastFlowControlSupplier`: Track flow control to minimum of all receivers. Slowest receiver sets the pace.
-1. `MaxMulticastFlowControlSupplier`: Track flow control to maximum Of all receivers. Fastest receiver sets the pace.
+1. `MaxMulticastFlowControlSupplier`: Track flow control to maximum of all receivers. Fastest receiver sets the pace.
 1. `PreferredMulticastFlowControlSupplier`: Track flow control To maximum of _preferred_ receivers. Slowest preferred receiver sets the pace.
+
+Beyond the suppliers, it is possible to customize a given `FlowControl` strategy as befits the application semantics desired. Simply implement the `FlowControl` interface.
+
+For more information, see the relevant classes and/or interfaces documentation.
 
 ## Status Message Generation
 
@@ -76,33 +80,36 @@ A media driver that has multiple Subscriptions for the same driver subscription 
 
 ## Congestion Control
 
-Flow control is concerned with avoiding a publisher from overrunning subscriber. Congestion control tries to slow a publication down so that it does not overrun the network.
+Flow control is concerned with avoiding a publisher from overrunning a subscriber. Congestion control tries to slow a publication down so that it does not overrun the network.
 
-Congestion control is not mandatory for Aeron implementations and may or may not be used depending on use case. Congestion control is enforced on a per stream basis and is totally controlled by the driver subscription as it is the one sending the Receiver Window to the driver publication.
+Congestion control is not mandatory for Aeron implementations and may or may not be used depending on use case. 
 
-__NOTE__: Congestion control is not implemented nor planned to be implemented. So, the information below should be considered research.
+Congestion control is enforced on a per stream basis and is totally controlled by the driver Receiver as it is the one sending the Receiver Window to the driver publication.
 
-Congestion Control in Aeron is accomplished by manipulating the Receiver Window. To mimic TCP operation, the receiver window may be adjusted as a normal TCP sender would manipulate its own congestion window. Unlike TCP, Aeron flow control can deal with window lengths varying and changing. Specifically, when a window shrinks without ACKing data. To mimic [TCP Reno](https://en.wikipedia.org/wiki/TCP_congestion-avoidance_algorithm#TCP_Tahoe_and_Reno), the following could be employed.
-
-1. Receiver Window is configured with a maximum value based on Term Window Length.
-1. Slow Start (Exponential Increase):
-	1. Receiver Window starts at 0.
-	1. Receiver Window is incremented by 1 MTU on reception of a data frame _if_ loss is not encountered up to the maximum value. SMs should be
-	generated more frequently during Slow Start.
-1. Multiplicative Decrease:
-	1. On loss, the Receiver Window is set to half its current value. With a minimum of 1 MTU. SMs should be generated immediately on loss.
-1. Congestion Avoidance (Linear Increase):
-	1. Receiver Window is incremented by 1 MTU / RTT Estimate on reception of a data frame _if_ loss is not encountered up to maximum value. SMs should
-	be generated 
-
-Additionally, [BIC and CUBIC](http://research.csc.ncsu.edu/netsrv/?q=content/bic-and-cubic) are viable window manipulation mechanisms that can give modern TCP-like and TCP-friendly reactivity.
+Congestion Control in Aeron is accomplished by manipulating the Receiver Window. To mimic TCP operation, the receiver window may be adjusted as a normal TCP sender would manipulate its own congestion window. Unlike TCP, however, Aeron flow control can deal with window lengths varying and changing. Specifically, when a window shrinks without ACKing data.
  
 Aeron is designed to work with low-latency and high-throughput systems in controlled environments where lower latency is traded off against congestion control for burst situations. In such systems, it is unlikely that congestion control is desired or advisable. And if so, it is probably not TCP-friendly congestion control. As such, other manipulation techniques of the Receiver Window probably make more sense than strict TCP fairness.
+
+### Custom Congestion Control Strategies
+
+The driver can be configured to provide various congestion control strategies via the property `aeron.CongestionControl.supplier`. A congestion control strategy is assigned per Image and can be highly customized for specific channel, stream Id, session Id, term length, etc.
+
+The default congestion control supplier uses a static window, `StaticWindowCongestionControl`, which effectively disables congesion control.
+
+The following are the provided congestion control suppliers and strategies.
+
+1. `StaticWindowCongestionControl`: A static window that effectively disables congestion control.
+1. `CubicCongestionControl` and `CubicCongestionControlSupplier`: A CUBIC implementation of receiver window modification with and without TCP Mode support.
+
+Beyond the suppliers, it is possible to customize a given `CongestionControl` strategy as befits the application semantics desired. Simply implement the `CongestionControl` interface.
+
+For more information, see the relevant classes and/or interfaces documentation.
 
 ### Background Information
 
 For more information on concerns with congestion control and TCP, please see the following.
 
+* [__TCP Reno__](https://en.wikipedia.org/wiki/TCP_congestion-avoidance_algorithm#TCP_Tahoe_and_Reno)
 * [__TCP-friend Rate Control__](http://tools.ietf.org/html/rfc5348)
 * [__Multipath TCP Congestion Control__](http://tools.ietf.org/html/rfc6356)
 * [__BIC and CUBIC__](http://research.csc.ncsu.edu/netsrv/?q=content/bic-and-cubic)
