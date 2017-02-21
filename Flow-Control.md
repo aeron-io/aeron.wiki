@@ -29,7 +29,7 @@ There are three places of flow control in an Aeron stream.
 1. _From Sender to Receiver_: A Sender is allowed to immediately send data frames if doing so will not exceed
 the Consumption Term Offset plus Receiver Window set by the Flow Control Strategy from SM information from the subscriptions.
 1. _From Receiver to client application Subscription_: A Receiver is allowed to receive data and buffer it if the data
-lies within the last sent SM Consumption Term Offset plus Receiver Window. The Receiver Window is, by default, 128KB. But may be controlled by the property, `aeron.rcv.initial.window.length`. No matter what it is set to, the Receiver Window is not allowed to be more than the term window length.
+lies within the last sent SM Consumption Term Offset plus Receiver Window. The Receiver Window is, by default, 128KB. But may be controlled by the property, `aeron.rcv.initial.window.length` or by the congestion control strategy. No matter what it is set to, the Receiver Window is not allowed to be more than 1/2 the term window length.
 
 From an end-to-end perspective, a publisher in a client application may be ahead of a subscriber by
 
@@ -37,7 +37,7 @@ From an end-to-end perspective, a publisher in a client application may be ahead
 Publication Term Window Length + Receiver Window
 ```
 
-## Multicast Operation
+## Multicast and Multi-Destination Operation
 
 Multicast operation subsumes all of unicast operation. In addition, the handling of multiple subscriptions by driver publications is added. These are decoupled via a Flow Control Strategy.
 
@@ -45,7 +45,18 @@ Multicast operation subsumes all of unicast operation. In addition, the handling
 
 Flow Control Strategy is concerned with how multiple driver subscription feedback via SMs is treated to arrive at a single driver publication view of the subscriptions. By default, Aeron uses a maximum flow control strategy. The highest known consumption point from all receivers is used. A consequence is that if a slow receiver falls behind, it will eventually stop processing data, let the image go unavailable, then start again at the latest point in the stream. 
 
-Using a custom flow control strategy is supported for both unicast and multicast operation. See `FlowControl` and the system properties, `aeron.unicast.FlowControl.supplier` and `aeron.multicast.FlowControl.supplier`.
+Using a custom flow control strategy is supported for both unicast and multicast operation.
+
+#### Custom Flow Control Strategies
+
+The flow control strategy used by the driver Sender is set via the system properties, `aeron.unicast.FlowControl.supplier` and `aeron.multicast.FlowControl.supplier` for unicast and multicast/multi-destination channels respectively.
+
+The suppliers are designed so that it is possible to assign different strategies based on channel and/or stream Id. However, convenient suppliers are provided for
+common strategies that can be applied to all instances.
+
+1. `MinMulticastFlowControlSupplier`: Track flow control to minimum of all receivers. Slowest receiver sets the pace.
+1. `MaxMulticastFlowControlSupplier`: Track flow control to maximum Of all receivers. Fastest receiver sets the pace.
+1. `PreferredMulticastFlowControlSupplier`: Track flow control To maximum of _preferred_ receivers. Slowest preferred receiver sets the pace.
 
 ## Status Message Generation
 
