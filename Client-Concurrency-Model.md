@@ -13,3 +13,5 @@ Aeron publications are thread safe within and across processes. A Publication ob
 ## Subscriptions
 
 Subscriptions are not thread safe. Each subscribing thread must create its own Subscription and poll for updates. Received messages will be delivered to all subscribers in a similar fashion to how multicast packets are received. Subscriptions to the same channel and stream id in different processes will all receive the same messages from the media driver they are connected to. Subscribers all receive the messages in parallel without additional copies.
+
+When subscriptions join a stream they will receive messages starting from the position reached by an existing stream when they joined. They do not receive messages which have been received by other subscribers previous to the position at which they joined. If a Subscription is closed and then reopen, it will be rejoining the stream and will miss the messages contain in the stream between the old subscription closing and the new one being added.
