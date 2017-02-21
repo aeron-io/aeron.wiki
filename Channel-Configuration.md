@@ -94,6 +94,18 @@ Simple multicast with specified TTL of 16.
 
     aeron:udp?endpoint=224.0.1.1:40456|ttl=16
 
+Multi-Destination-Cast dynamic publication using control port of 40456.
+
+    aeron:udp?control=localhost:40456
+
+Multi-Destination-Cast dynamic subscription using local endpoint port of 40457 and control port at 192.168.0.1 and port 40456
+
+    aeron:udp?endpoint=localhost:40457|control=192.168.0.1:40456
+
+Multi-Destination-Cast manual publication using control port of 40456.
+
+    aeron:udp?control=localhost:40456|control-mode=manual
+
 ### Outgoing Channel Spy
 
 If you wish to subscribe to a local Publication without receiving the packets back in the interface they are being sent out then this is possible by spying on a network publication as an optimisation. A spying Subscription will receive the messages over IPC.
