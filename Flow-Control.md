@@ -113,6 +113,7 @@ For more information on concerns with congestion control and TCP, please see the
 * [__TCP-friend Rate Control__](http://tools.ietf.org/html/rfc5348)
 * [__Multipath TCP Congestion Control__](http://tools.ietf.org/html/rfc6356)
 * [__BIC and CUBIC__](http://research.csc.ncsu.edu/netsrv/?q=content/bic-and-cubic)
+* [__BBR: Congestion-based Congestion Control__](http://queue.acm.org/detail.cfm?id=3022184)
 
 ## IPC Operation
 
