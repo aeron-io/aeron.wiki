@@ -475,7 +475,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 
 |  | Send to Status Poll Ratio |
 |---|---|
-| **Description** | Ratio of maximum packets sent per publication to poll actions for control messages. |
+| **Description** | Ratio of maximum number of data packets sent per publication to poll actions for control messages. |
 | **Type** | int32 |
 | **Default** | 4 |
 | **System&nbsp;Property** | aeron.send.to.status.poll.ratio |
