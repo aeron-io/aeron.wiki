@@ -32,7 +32,7 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 * **mtu** (optional) The MTU is the Maximum Transmission Unit which sets the length limit for a UDP datagram payload on this stream. This overrides the `aeron.mtu.length` property for the driver when adding a new Publication.
 * **reliable** (optional) The reliable property when applied to a Subscription disables the NAK'ing of lost packets on the stream. The lost packets are gap filled so the stream can progress.
 
-### Examples.
+### Examples
 
 Simple Unicast, with any local address used for binding subscriptions:
 
