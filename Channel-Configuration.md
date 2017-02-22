@@ -8,13 +8,19 @@ The Aeron URI has has the following format:
     key       = *( "[^=]" )
     value     = *( "[^|]" )
 
-## IPC - Inter Process Communications
+## All Media Transports
+
+The following parameters are available on all media transports:
+
+* **term-length** The term length to be applied to the log when adding a Publication. This parameter overrides the `aeron.term.buffer.length` or `aeron.ipc.term.buffer.length` system properties.
+
+## IPC Media - Inter Process Communications
 
 If shared memory is to be used for communications on the same machine between threads or processes then the IPC media value can be applied.
 
     aeron:ipc
 
-## UDP
+## UDP Media
 
 The Aeron URI uses a media value of 'udp' to determine that messages will be sent via the UDP protocol.  To distinguish between Unicast and Multicast, the UdpChannel will look at the specific parameters supplied and infer the appropriate choice.
 
@@ -111,7 +117,3 @@ Multi-Destination-Cast manual publication using control port of 40456.
 If you wish to subscribe to a local Publication without receiving the packets back in the interface they are being sent out then this is possible by spying on a network publication as an optimisation. A spying Subscription will receive the messages over IPC.
 
     aeron-spy:aeron:udp?endpoint=224.20.30.39:54326
-
-### Compatibility
-
-Given the recent change to the new `endpoint/interface` keys for URIs, the previous formats are also supported.  This is done by having `group` and `remote` serve as aliases for `endpoint` and `local` as an alias for `interface`.  These aliases should be considered deprecated and will be removed in a later version.
