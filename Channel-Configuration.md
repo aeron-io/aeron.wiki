@@ -16,7 +16,7 @@ The following parameters are available on all media transports:
 
 ## IPC Media - Inter Process Communication
 
-If shared memory is to be used for communications on the same machine between threads or processes then the IPC media value can be applied.
+If shared memory is to be used for communications on the same machine between threads or processes then the IPC media value can be applied. This is the highest throughput and lowest latency means of communicating between two process or threads on the same machine.
 
     aeron:ipc
 
