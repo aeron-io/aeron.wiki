@@ -2,7 +2,7 @@
 
 The Aeron URI has has the following format:
 
-    aeron-uri = "aeron:" media [ "?" param *( "|" param ) ]
+    aeron-uri = ["aeron-spy:"]"aeron:" media [ "?" param *( "|" param ) ]
     media     = *( "[^?:]" )
     param     = key "=" value
     key       = *( "[^=]" )
