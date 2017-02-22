@@ -14,7 +14,7 @@ The following parameters are available on all media transports:
 
 * **term-length** - (optional) The term length to be applied to the log when adding a Publication. This parameter overrides the `aeron.term.buffer.length` or `aeron.ipc.term.buffer.length` system properties.
 
-## IPC Media - Inter Process Communications
+## IPC Media - Inter Process Communication
 
 If shared memory is to be used for communications on the same machine between threads or processes then the IPC media value can be applied.
 
