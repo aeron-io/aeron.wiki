@@ -20,15 +20,13 @@ The Aeron URI uses a media value of 'udp' to determine that messages will be sen
 
 Many of the values options are network addresses, in this case they can take for the form of a host name, IPv4, or IPv6 address enclosed in square brackets.
 
-### Configuration Properties - version 0.9.3 or later
-
-(For versions 0.9.2 and earlier, use the keys 'group'/'interface' for multicast and 'remote'/'local' for unicast.  Use the source for your version as a reference for example configurations).
+### Configuration Properties
 
 Both Unicast and Multicast channel configuration uses the same set of properties.  Distinguishing between unicast and multicast is done by examining the endpoint address of the channel.  The important configuration options are:
 
 * **endpoint** (required) The socket address to which publications will send messages and from which subscriptions will receive messages.  This takes the `<host>:<port>` format, where both the `host` and `port` are required.
 * **interface** (optional) The socket address that identifies that local interface that will be used for receiving messages (and sending messages in the multicast case).  The value can take the form `<host>[:<port>][/<subnet mask>]`.  When specified the system will scan the local interfaces for one that matches the specified pattern.  The default value for this field is `0.0.0.0:0\0` (or `[::]:0/0` for IPv6).  With a unicast configuration this will simply map to any local address and will listen for messages from all local network interfaces.  This setting only impact the behaviour of subscriptions for unicast, unicast publications will effectively ignore this value.  With a multicast configuration this will scan all of the local network interfaces and will use the first non-loopback network interface that supports multicast, falling back to the local loopback if none are found.
-* **ttl** (optional) The TTL used for multicast traffic. Only used when the endpoint specified is a multicast address. This value is passed directly as the `IP_MULTICAST_TTL` and should be within the range `0 <= ttl <= 255`. A value outside this range will generate an exception set as the socket option. _Only available with version 0.9.5 and later_.
+* **ttl** (optional) The TTL used for multicast traffic. Only used when the endpoint specified is a multicast address. This value is passed directly as the `IP_MULTICAST_TTL` and should be within the range `0 <= ttl <= 255`. A value outside this range will generate an exception set as the socket option.
 * **mtu** (optional) The MTU is the Maximum Transmission Unit which sets the length limit for a UDP datagram payload on this stream. This overrides the `aeron.mtu.length` property for the driver when adding a new Publication.
 * **reliable** (optional) The reliable property when applied to a Subscription disables the NAK'ing of lost packets on the stream. The lost packets are gap filled so the stream can progress.
 
