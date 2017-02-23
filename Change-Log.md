@@ -3,7 +3,7 @@
 * Fix bug with publications going NOT_CONNECTED because nano time was used rather than the epoch clock.
 * Ability to subscribe to a stream as `reliable=false` which enables gaps being filled without invoking the [reliable recovery](https://github.com/real-logic/Aeron/wiki/Message-Delivery-Assurances) process.
 * [Loss Reporting](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#loss-reporting) by stream for monitoring.
-* OSI layer 4 congestion control/avoidance service which can optionally be enabled on networks congested networks.
+* OSI layer 4 [congestion control/avoidance](https://github.com/real-logic/Aeron/wiki/Flow-and-Congestion-Control) service which can optionally be enabled on networks congested networks.
 * Support for running 32-bit C++ clients on ARM.
 * Rework of loss detection to make it more efficient.
 * Ability to measure RTT added to the network protocol.
