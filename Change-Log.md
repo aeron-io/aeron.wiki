@@ -1,9 +1,9 @@
 ### 1.2.0 (22 Feb 2017)
+* [Multi-Destination-Cast](https://github.com/real-logic/Aeron/wiki/Channel-Configuration) for multicast like semantics over multiple UDP unicast streams.
 * Linger networked `Publication`s that have spies until the spies have caught up with the sender position.
 * Manage `Image` availability and `Subscription`s for IPC in the same way as for network streams.
 * Performance improvements from fixing a few false sharing issues.
 * Fix network frame logging with debugging agent.
-* [Multi-Destination-Cast](https://github.com/real-logic/Aeron/wiki/Channel-Configuration) for multicast like semantics over multiple UDP unicast streams.
 * Fix intermittent system tests on Windows.
 * Make the Java client more robust to misuse.
 * Windows C++ compilation fixes.
