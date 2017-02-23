@@ -1,3 +1,19 @@
+### 1.2.0 (22 Feb 2017)
+* Linger networked `Publication`s that have spies until the spies have caught up with the sender position.
+* Manage `Image` availability and `Subscription`s for IPC in the same way as for network streams.
+* Performance improvements from fixing a few false sharing issues.
+* Fix network frame logging with debugging agent.
+* [Multi-Destination-Cast](https://github.com/real-logic/Aeron/wiki/Channel-Configuration) for multicast like semantics over multiple UDP unicast streams.
+* Fix intermittent system tests on Windows.
+* Make the Java client more robust to misuse.
+* Windows C++ compilation fixes.
+* Be more strict with validating client parameters before mutating state.
+* Ability to set the MTU length on individual UDP streams.
+* Upgrade to Checkstyle 7.5.1.
+* Upgrade to Byte Buddy 1.6.9.
+* Upgrade to Mockito 2.7.9.
+* Upgrade to Agrona 0.9.3.
+
 ### 1.1.0 (23 Jan 2017)
 * Numerous small performance improvements.
 * Fix bug with publications going NOT_CONNECTED because nano time was used rather than the epoch clock.
