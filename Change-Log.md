@@ -1,3 +1,9 @@
+### 1.2.1 (28 Feb 2017)
+* Fix bug with IPC `Publication`s going `NOT_CONNECTED` with very slow subscribers that are still connected.
+* Grow fragment assembly buffer using the golden ratio rather than doubling on a `Subscription`.
+* Improve Javadoc for Multi-Destination-Cast params.
+* Upgrade to SBE 1.6.0.
+
 ### 1.2.0 (22 Feb 2017)
 * [Multi-Destination-Cast](https://github.com/real-logic/Aeron/wiki/Channel-Configuration) for multicast like semantics over multiple UDP unicast streams.
 * Linger networked `Publication`s that have spies until the spies have caught up with the sender position.
