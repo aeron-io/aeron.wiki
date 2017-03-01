@@ -1,3 +1,7 @@
+### 1.2.2 (01 Mar 2017)
+* Fix bug with IPC `Subscription`s being linked multiple times when `Publication` added from different clients that match.
+* Transition IPC `Publication`s to inactive as soon as the Publication reference count reaches zero.
+
 ### 1.2.1 (28 Feb 2017)
 * Fix bug with IPC `Publication`s going `NOT_CONNECTED` with very slow subscribers that are still connected.
 * Grow fragment assembly buffer using the golden ratio rather than doubling on a `Subscription`.
