@@ -1,3 +1,7 @@
+### 1.2.3 (02 Mar 2017)
+* Fix bug with managing the lifetime of `Subscription`s to IPC `Publication`s when a publication is added and removed multiple times in without break on the same stream id.
+* Improvements to C++ client for building on Windows.
+
 ### 1.2.2 (01 Mar 2017)
 * Fix bug with IPC `Subscription`s being linked multiple times when `Publication` added from different clients that match.
 * Transition IPC `Publication`s to inactive as soon as the Publication reference count reaches zero.
