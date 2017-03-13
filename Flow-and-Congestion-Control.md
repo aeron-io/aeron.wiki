@@ -4,7 +4,7 @@ Aeron uses flow control to keep publishers from sending too fast so that subscri
 
 From a users perspective, flow control is based on the subscribers rate of consumption and the publishers rate of publication. However, internally, flow control is more complex. In this section, we will try to discuss the intricacies of flow and congestion control/avoidance.
 
-Flow and congestion control in Aeron are operational on a per Stream basis. The operation of one stream SHOULD not effect the operation of another.
+Flow and congestion control in Aeron are operational on a per Stream basis. The operation of one stream SHOULD NOT effect the operation of another.
 
 ## Terminology
 
