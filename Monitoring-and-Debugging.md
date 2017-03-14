@@ -112,7 +112,7 @@ The `aeron.event.log` system property can contain a comma separated list of even
 
 ## Loss Reporting
 
-When loss is detected at the receiver side it is logged to the Loss Report (loss-report.dat) in the Aeron driver directory. The log contains an aggregate entry reporting the loss by stream for the number of times loss was observed, total bytes lost, time of first observation, time of last observation, and the details for the stream. This report can be read with the LossStat tools or by parsing the file as the format is published. The `LossStat` tool will output to STDOUT in a CSV format for storage and later analysis.
+When loss is detected at the receiver side it is logged to the Loss Report (loss-report.dat) in the Aeron driver directory. The log contains an aggregate entry reporting the loss by stream for the number of times loss was observed, total bytes lost, time of first observation, time of last observation, and the details for the stream. This report can be read with the `LossStat` tool or by parsing the file as the format is published. The `LossStat` tool will output to `STDOUT` in a CSV format for storage and later analysis.
 
 ```
 $ java -cp aeron-samples/build/libs/samples.jar \
