@@ -524,7 +524,7 @@ Sender joins IP multicast address `224.10.9.8` on destination port 4050 for SMs 
 
 ### Multi-Destination-Cast Mode of Operation
 
-In Multi-Destination-Cast (MDC) mode, a sender sends eplxicitly to a list of destinations and manages them as it would a multicast group, but uses unicast UDP instead of multicast addressing. This list of destinations may be manually controlled by the publication adding and removing destinations. Or it could be dynamic where destinations can add themselves and have themselves removed due to inactivity.
+In Multi-Destination-Cast (MDC) mode, a sender sends explicitly to a list of destinations and manages them as it would a multicast group, but uses unicast UDP instead of multicast addressing. This list of destinations may be manually controlled by the publication adding and removing destinations. Or it could be dynamic where destinations can add themselves and have themselves removed due to inactivity.
 
 #### Manual Mode
 
