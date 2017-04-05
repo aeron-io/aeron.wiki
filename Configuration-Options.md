@@ -15,6 +15,8 @@ When adding Publications or Subscriptions via the client, URI params can be appe
 * **`mtu`**: Sets the Maximum Transmission Unit for the length of a multicast datagram,
    e.g. `aeron:udp?endpoint=224.0.1.1:40456|mtu=4096`
 
+For complete listing of the channel URI params please go [here](https://github.com/real-logic/Aeron/wiki/Channel-Configuration).
+
 ## Context Object Properties
 
 The Aeron client and MediaDriver can be programmatically launched with a context object provided for configuration. If properties are set on the context object before it is concluded then they will take precedence over system properties. The [Aeron Client](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) and [MediaDriver](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/MediaDriver.java) have their own context objects. Properties can be set via a fluent API and then passed in when launching the client or media driver.
