@@ -90,11 +90,15 @@ MTU length also has implications for socket buffer sizing. Please see [below](#o
 
 Bounds checks are done by the buffer primitives by default in Aeron. These do take up some CPU cycles, but normally are predicted out. However, they can be disabled by setting `aeron.disable.bounds.checks` to false.
 
-The length of term buffers is controlled by `aeron.term.buffer.length` and `aeron.term.buffer.max.length` properties. The max is the max length that any senders term buffers may be. If larger than this, an exception will be generated and shown on the Media Driver console. Setting the term buffer length is mostly a concern for how far ahead a Publisher might be over Subscribers. As a quick and dirty measure, a single term buffer is the measure. For more details see [Flow Control](Flow-Control).
+The length of term buffers is controlled by `aeron.term.buffer.length` and `aeron.term.buffer.max.length` properties. The max is the max length that any senders term buffers may be. If larger than this, an exception will be generated and shown on the Media Driver console. Setting the term buffer length is mostly a concern for how far ahead a Publisher might be over Subscribers. As a quick and dirty measure, a single term buffer is the measure. For more details see [Flow Control](https://github.com/real-logic/Aeron/wiki/Flow-and-Congestion-Control).
+
+### Congested Networks and Loss
+
+When running Aeron over a network that is possibly congested and thus could experience significant loss then consider running with [Congestion Control](https://github.com/real-logic/Aeron/wiki/Flow-and-Congestion-Control) enabled. Loss can be detected by NAK counters increasing which can be observed with the [AeronStat](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#counters) and investigated in detail with the [LossReport](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#loss-reporting) tool.
 
 ### Monitoring Considerations
 
-Monitoring of various aspects of operation can be done by using the `AeronStat` utility to display the value of the various counters of the Media Driver and clients. In addition, reading these counters [programmatically](Java-Programming-Guide#monitoring) is quite simple.
+Monitoring of various aspects of operation can be done by using the `AeronStat` utility to display the value of the various counters of the Media Driver and clients. In addition, reading these [counters](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#counters) programmatically is relatively simple.
 
 ### Flow Control Considerations
 
