@@ -122,6 +122,6 @@ Multi-Destination-Cast manual publication using control port of 40456.
 
 ### Outgoing Channel Spy
 
-If you wish to subscribe to a local Publication without receiving the packets back in the interface they are being sent out then this is possible by spying on a network publication as an optimisation. A spying Subscription will receive the messages over IPC.
+If you wish to subscribe to a local Publication without receiving the packets back in the network interface, for which they are being sent out, then this is possible by spying on a network publication as an optimisation. A spy Subscription will receive the messages over IPC without a copy.
 
     aeron-spy:aeron:udp?endpoint=224.20.30.39:54326
