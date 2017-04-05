@@ -10,6 +10,12 @@ Within a process the Aeron client is thread safe and can be shared between threa
 
 Aeron publications are thread safe within and across processes. A Publication object can be used concurrently from many threads. When separate processes add the same Publication (channel and stream id) then they will map to the same underlying memory-mapped file and can be safely used concurrently. Messages offered to the same publication will be serialised. Publications with a different channel and stream id are completely independent from each other and operate in parallel.
 
+## Exclusive Publications
+
+Publications can be created for exclusive use by a single thread, they are not thread safe. These exclusive publications can co-exist with other publications of the same channel and stream identifiers but get another session id. Exclusive publications enjoy the benefits of the single writer principle and can benefit from greater throughput, especially in burst scenarios for small messages.
+
+Exclusive publications can additionally provide control of the header when used with the [ExclusiveBufferClaim](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/logbuffer/ExclusiveBufferClaim.java). It is also possible to set the channel URI params for `init-term-id`, `term-id`, and `term-offset` which can be useful in replay scenarios. These params combined with `mtu` and `term-length` provide for replay control.
+
 ## Subscriptions
 
 Subscriptions are not thread safe. Each subscribing thread must create its own Subscription and poll for updates. Received messages will be delivered to all subscribers in a similar fashion to how multicast packets are received. Subscriptions to the same channel and stream id in different processes will all receive the same messages from the media driver they are connected to. Subscribers all receive the messages in parallel without additional copies.
