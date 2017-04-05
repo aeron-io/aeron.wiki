@@ -2,7 +2,7 @@ When clients interact with Aeron it is worth being aware of the concurrency mode
 
 ## Aeron Client
 
-[Aeron](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) clients communicate with media driver via the command and control (C'n'C) file which is memory mapped. The media driver can run in or out of process as required. An out of process driver is isolated and can be shared by many clients. Each media driver can have many clients which can concurrently interact. Clients send commands to the driver and the driver will broadcast back events. A bi-directional heart beating protocol is used between the driver and clients to track each others presence.
+[Aeron](https://github.com/real-logic/Aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) clients communicate with media driver via the command and control (C'n'C) file which is memory mapped. The media driver can run in or out of process as required. An out of process driver is isolated and can be shared by many clients. Each media driver can have many clients which can concurrently interact. Clients send commands to the driver and the driver will broadcast back events. A bi-directional heart-beating protocol is used between the driver and clients to track each others presence.
 
 Within a process the Aeron client is thread safe and can be shared between threads to manage the life-cycles of publications and subscriptions. It is good practice to have one Aeron client per process but this is not a hard requirement.
 
