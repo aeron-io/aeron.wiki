@@ -26,7 +26,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ## System and Position Counters
 
-Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/real-logic/Agrona/blob/master/src/main/java/org/agrona/concurrent/status/AtomicCounter.java)s in a memory mapped file. This file can be read by any external process with no significant impact on performance. These counters are divided into two groups.
+Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/real-logic/Agrona/blob/master/agrona/src/main/java/org/agrona/concurrent/status/AtomicCounter.java)s in a memory mapped file. This file can be read by any external process with no significant impact on performance. These counters are divided into two groups.
 
 1. [System Counters](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/status/SystemCounterDescriptor.java): Counters of significant events observed in the system such as errors, counts, rates, and hints that further investigation should be taken.
 1. [Stream Positions](https://github.com/real-logic/Aeron/tree/master/aeron-driver/src/main/java/io/aeron/driver/status/StreamPositionCounter.java): Counters for tracking and limiting progress on byte streams of messages.
