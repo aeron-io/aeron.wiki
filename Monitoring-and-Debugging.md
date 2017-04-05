@@ -1,7 +1,7 @@
 Debugging and monitoring distributed systems can be a challenge. Aeron has been designed in an open fashion so that much of its internal state can be observed during operation. By taking an open approach we hope to simplify this challenge. If you have suggestions for improvements then would would love to hear them. We try to accommodate suggestions that will benefit the Aeron user community provided they do not violate the [Design Principles](https://github.com/real-logic/Aeron/wiki/Design-Principles). Suggestions can be posted to the [Issues](https://github.com/real-logic/Aeron/issues) or discussed in the [![Gitter](https://badges.gitter.im/Join Chat.svg)](https://gitter.im/real-logic/Aeron?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) room. Some of the tools described below can be found in the samples module. These tools tend to be quite simple and can be easily customised.
 
 1. [Errors](Monitoring-and-Debugging#errors)
-1. [System and Position Counters](Monitoring-and-Debugging#system-and-position-counters)
+1. [System and Position Counters](Monitoring-and-Debugging#System-and-position-counters)
 1. [Log Inspection](Monitoring-and-Debugging#log-inspection)
 1. [Debug Logging](Monitoring-and-Debugging#debug-logging)
 1. [Loss Reporting](Monitoring-and-Debugging#loss-reporting)
