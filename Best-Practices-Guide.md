@@ -94,7 +94,7 @@ The length of term buffers is controlled by `aeron.term.buffer.length` and `aero
 
 ### Congested Networks and Loss
 
-When running Aeron over a network that is possibly congested and thus could experience significant loss then consider running with [Congestion Control](https://github.com/real-logic/Aeron/wiki/Flow-and-Congestion-Control) enabled. Loss can be detected by NAK counters increasing which can be observed with the [AeronStat](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#counters) and investigated in detail with the [LossReport](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#loss-reporting) tool.
+When running Aeron over a network that is possibly congested and thus could experience significant loss then consider running with [Congestion Control](https://github.com/real-logic/Aeron/wiki/Flow-and-Congestion-Control#congestion-control) enabled. Loss can be detected by NAK counters increasing which can be observed with the [AeronStat](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#counters) and investigated in detail with the [LossReport](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#loss-reporting) tool.
 
 ### Monitoring Considerations
 
