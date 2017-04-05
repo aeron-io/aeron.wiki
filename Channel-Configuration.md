@@ -10,9 +10,15 @@ The Aeron URI has has the following format:
 
 ## All Media Transports
 
-The following parameters are available on all media transports:
+The following parameters are available on all media transports when applied to a Publication:
 
 * **term-length** - (optional) The term length to be applied to the log when adding a Publication. This parameter overrides the `aeron.term.buffer.length` or `aeron.ipc.term.buffer.length` system properties.
+
+The following 3 parameters can be applied as a group to an Exclusive Publication for replay purposes:
+
+* **init-term-id** - (optional) The initial term id which can be applied to an Exclusive Publication.
+* **term-id** - (optional) The current term id which can be applied to an Exclusive Publication.
+* **term-offset** - (optional) The current term id which can be applied to an Exclusive Publication.
 
 ## IPC Media - Inter Process Communication
 
