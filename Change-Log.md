@@ -8,7 +8,7 @@
 * Make media driver conductor more efficient so it can deal with a higher number of connected streams.
 * Add the ability to create an `ExclusivePublication` with initial state set so it can replay existing archived data.
 * Add `ExclusivePublication` for higher throughput single threaded publisher.
-* Allow for the Aeron client to start before the media driver when an existing CnC file is present.
+* Allow the Aeron client to start before the media driver when an existing CnC file is present.
 * Clean up `Aeron.Context` if an error occurs when trying to establish a connection with the media driver.
 * Add `Aeron.nextCorrelationId()`.
 * Avoid a recursive close in the Aeron Java client when a timeout occurs.
