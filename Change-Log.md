@@ -1,6 +1,6 @@
 ### 1.2.4 (06 Apr 2017)
 * Update CnC file to accommodate counters with labels up to 380 bytes. This bumps the CNC_VERSION so all clients and the driver on the same machine need to be upgraded at the same time.
-* Truncate the log buffers when a stream is closed so space can be reclaimed as soon as possible.
+* Truncate log buffers when a stream is closed so space can be reclaimed as soon as possible.
 * Add `Image.controlledPeek` to peek ahead into a stream without advancing the subscriber position.
 * Improve the efficiency of Aeron startup and shutdown.
 * Back pressure a Publication as soon as its timeout is triggered due to not receiving status messages so that low throughput connections signal NOT_CONNECTED sooner. Also applies to IPC when all Subscriptions are closed.
