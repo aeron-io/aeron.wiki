@@ -193,7 +193,7 @@ final long resultingPosition = publication.offer(BUFFER, 0, message.getBytes().l
 
 Aeron has built in back pressure for a publisher. It will not allow a publisher to send data that exceeds proscribed flow control limits.
 
-When calling `Publication.offer` a return value greater than 0 indicates the message was sent. Negative values indicate that the messages has not be enqueued for sending. Constants for negative values are as follows:
+When calling `Publication.offer` a return value greater than 0 indicates the message was sent. Negative values indicate that the message has not been enqueued for sending. Constants for negative values are as follows:
  * `NOT_CONNECTED` means no subscriber has yet connected to the publication.
  * `BACK_PRESSURED` indicates the message was not sent due to back pressure from Subscribers, but can be retried if desired.
  * `ADMIN_ACTION` indicates the message was not sent due to an administration action, such as log rotation, but can be retried if desired.
