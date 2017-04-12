@@ -1,3 +1,13 @@
+### 1.2.5 (12 Apr 2017)
+* Make `ExclusiveBufferClaim.flags()` consistent with `Header.flags()`.
+* Move responsibility for closing channel endpoints on shutdown from the driver to sender and receiver as appropriate.
+* Don't wait for Receiver to close a channel endpoint within the driver conductor. Issue [#338](https://github.com/real-logic/Aeron/issues/338).
+* Remove use of `RandomAccessFile` so that only `FileChannel`s are used to reference files.
+* Improve efficiency of startup.
+* Upgrade to Agrona 0.9.5.
+* Upgrade to Mockito 2.7.22.
+* Upgrade to Gradle 3.5.
+
 ### 1.2.4 (06 Apr 2017)
 * Update CnC file to accommodate counters with labels up to 380 bytes. This bumps the CNC_VERSION so all clients and the driver on the same machine need to be upgraded at the same time.
 * Truncate log buffers when a stream is closed so space can be reclaimed as soon as possible.
