@@ -1,6 +1,6 @@
 ### 1.2.5 (12 Apr 2017)
 * Make `ExclusiveBufferClaim.flags()` consistent with `Header.flags()`.
-* Move responsibility for closing channel endpoints on shutdown from the driver to sender and receiver as appropriate.
+* Move responsibility for closing channel endpoints on shutdown from the driver-conductor to sender and receiver as appropriate.
 * Don't wait for Receiver to close a channel endpoint within the driver conductor. Issue [#338](https://github.com/real-logic/Aeron/issues/338).
 * Remove use of `RandomAccessFile` so that only `FileChannel`s are used to reference files.
 * Improve efficiency of startup.
