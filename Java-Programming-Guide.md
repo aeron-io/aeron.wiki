@@ -44,7 +44,7 @@ Settings for the instance may be changed via an `Aeron.Context` instance that is
 
 * `Aeron.Context.errorHandler` lets the application specify a lambda to call when errors/exceptions occur.
 * `Aeron.Context.availableImageHandler` specifies a lambda to call when images are available. An image is the replication of the publication stream on the subscription side.
-* `Aeron.Context.unavailableImageHandler` specifies a lambda to call when a image becomes unavailable.
+* `Aeron.Context.unavailableImageHandler` specifies a lambda to call when an image becomes unavailable.
 
 These handlers are called from the `ClientConductor` thread.
 
