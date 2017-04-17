@@ -82,11 +82,9 @@ MTU length also has implications for socket buffer sizing. Please see [below](#o
 
 ### Buffering Considerations
 
-`Aeron` instances in application, commonly referred to as "clients", communicate with Media Drivers via a set of buffers. The location of these buffers is normally in the OS file system. By default, the `java.io.tmpdir` is used to hold these files. However, it can be advantageous to move them to other places. The following properties control the directories that Media Drivers and `Aeron` instances use:
+`Aeron` instances in application, commonly referred to as "clients", communicate with Media Drivers via a set of buffers. The location of these buffers is normally in the OS file system. By default, the `java.io.tmpdir` is used to hold these files. However, it can be advantageous to move them to other places. The following property controls the directory that Media Drivers and `Aeron` instances use:
 
-* `aeron.dir.conductor` is the location of buffers associated with housekeeping and requests/responses to/from Media Driver
-* `aeron.dir.data` is the location of buffers associated with data to/from the Media Driver
-* `aeron.dir.counters` is the location of buffers associated with monitoring variables, flow control counters, etc.
+* `aeron.dir` is the location directory containing the Aeron files.
 
 Bounds checks are done by the buffer primitives by default in Aeron. These do take up some CPU cycles, but normally are predicted out. However, they can be disabled by setting `aeron.disable.bounds.checks` to false.
 
