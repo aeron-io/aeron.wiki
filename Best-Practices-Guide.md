@@ -81,7 +81,7 @@ MTU length also has implications for socket buffer sizing. Please see [below](#o
 
 ### Buffering Considerations
 
-`Aeron` instances in application, commonly referred to as "clients", communicate with Media Drivers via a set of buffers. The location of these buffers is normally in the OS file system. By default, the `java.io.tmpdir` is used to hold these files. However, it can be advantageous to move them to other places. The following property controls the directory that Media Drivers and `Aeron` instances use:
+`Aeron` instances in application, commonly referred to as "clients", communicate with Media Drivers via a set of buffers. The location of these buffers is normally in the OS file system. By default, the `java.io.tmpdir` or `/dev/shm/` is used to hold these files. However, it can be advantageous to move them to other places. The following property controls the directory that Media Drivers and `Aeron` instances use:
 
 * `aeron.dir` is the location directory containing the Aeron files.
 
