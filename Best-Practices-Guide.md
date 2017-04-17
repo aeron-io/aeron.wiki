@@ -99,7 +99,7 @@ Monitoring of various aspects of operation can be done by using the `AeronStat` 
 
 ### Flow Control Considerations
 
-Flow control is [discussed](Flow Control) in terms of how it functions. However, the implications for usage may not be obvious.
+Flow control is [discussed](https://github.com/real-logic/Aeron/wiki/Flow-and-Congestion-Control#flow-control) in terms of how it functions. However, the implications for usage may not be obvious.
 
 The Receiver Window is how much data a Sender can send immediately to a Receiver. This window length has a lot to do with the maximum throughput of a stream. The larger the window, the more throughput. The default window length allows for decent rates while limiting the amount of outstanding data before a publisher is flow controlled. Increasing the length of the window to 2MB or more should be plenty in most situations to allow high throughput rates.
 
