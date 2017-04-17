@@ -114,9 +114,9 @@ Operating system socket buffers have an impact on some of the settings within Ae
 
 #### Linux
 
-As was mentioned [above](#buffering-considerations), changing the location of the buffers for Aeron can be a good thing. For Linux, this means that `/dev/shm` should be the location of the buffers. There is even a provided static method, `SampleUtils.useSharedMemoryOnLinux`, that may be used to set these settings conveniently.
+As was mentioned [above](#buffering-considerations), changing the location of the buffers for Aeron can be a good thing. For Linux, this means that `/dev/shm` will be the location of the buffers if present.
 
-Linux normally requires some settings of sysctl values. One is `net.core.rmem_max` to allow larger `SO_RCVBUF` values to be set.
+Linux normally requires some settings of sysctl values. One is `net.core.rmem_max` to allow larger `SO_RCVBUF` and `net.core.wmem_max` to allow larger `SO_SNDBUF` values to be set.
 
 #### Windows
 
