@@ -75,8 +75,7 @@ The Aeron MTU value impacts a lot of things. The default MTU is set to a value t
 
 An MTU value over the interface MTU will cause IP to fragment the datagram. This may increase the likelihood of loss under several circumstances. If increasing the MTU over the interface MTU, consider various ways to increase the interface MTU first in preparation.
 
-The MTU value indicates the largest message that Aeron will send as a single data frame. For this reason, the receiver in the Media Driver checks during connection setup to verify that the sender MTU is too big for the temporary buffer it will use for reception. If too small, it will not complete connection setup and will throw an exception that will print to the console of the Media Driver. If this message is seen, then please adjust
-the `aeron.rcv.buffer.length` value to be the value of the MTU in use or larger.
+The MTU value indicates the largest message that Aeron will send as a single data frame.
 
 MTU length also has implications for socket buffer sizing. Please see [below](#os-related-considerations).
 
