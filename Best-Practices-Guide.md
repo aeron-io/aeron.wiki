@@ -88,7 +88,7 @@ MTU length also has implications for socket buffer sizing. Please see [below](#o
 
 Bounds checks are done by the buffer primitives by default in Aeron. These do take up some CPU cycles, but normally are predicted out. However, they can be disabled by setting `aeron.disable.bounds.checks` to false.
 
-The length of term buffers is controlled by `aeron.term.buffer.length` and `aeron.term.buffer.max.length` properties. The max is the max length that any senders term buffers may be. If larger than this, an exception will be generated and shown on the Media Driver console. Setting the term buffer length is mostly a concern for how far ahead a Publisher might be over Subscribers. As a quick and dirty measure, a single term buffer is the measure. For more details see [Flow Control](https://github.com/real-logic/Aeron/wiki/Flow-and-Congestion-Control).
+The length of term buffers is controlled by `aeron.term.buffer.length` and 'aeron.ipc.term.buffer.length` and `aeron.term.buffer.max.length` properties. The max is the max length that any senders term buffers may be. If larger than this, an exception will be generated and shown on the Media Driver console. Setting the term buffer length is mostly a concern for how far ahead a Publisher might be over Subscribers. As a quick and dirty measure, a single term buffer is the measure. For more details see [Flow Control](https://github.com/real-logic/Aeron/wiki/Flow-and-Congestion-Control).
 
 ### Congested Networks and Loss
 
