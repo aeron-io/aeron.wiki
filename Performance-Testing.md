@@ -2,6 +2,8 @@ Aeron is designed to provide high-throughput and low-latency message transport f
 
 A number of tests are provided in the samples module to test both latency and throughput.
 
+Comparisons of Aeron with other algorithms for RTT IPC latency can be found [here](https://github.com/real-logic/benchmarks).
+
 ## Throughput Testing
 
 ### System Preparation
