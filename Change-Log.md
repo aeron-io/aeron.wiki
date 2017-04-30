@@ -29,7 +29,7 @@
 * Upgrade to Agrona 0.9.4.
 
 ### 1.2.3 (02 Mar 2017)
-* Fix bug with managing the lifetime of `Subscription`s to IPC `Publication`s when a publication is added and removed multiple times in without break on the same stream id.
+* Fix bug with managing the lifetime of `Subscription`s to IPC `Publication`s when a publication is added and removed multiple times in quick succession without break on the same stream id.
 * Improvements to C++ client for building on Windows.
 
 ### 1.2.2 (01 Mar 2017)
