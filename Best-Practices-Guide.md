@@ -4,7 +4,7 @@ Just like any non-trivial system, Aeron has a set of best current practices asso
 
 ### System Design
 
-Systems utilizing Aeron as a transport should consider the number of Channels and Streams as well as the number of Publishers and Subscribers on each channel and stream. A stream, while only being a number, requires a fixed amount of resources. This includes buffering between the Media Driver and the client applications. Aeron has been designed so that the normal number of streams in use will be 10s or 100s. Maybe
+Systems utilising Aeron as a transport should consider the number of Channels and Streams as well as the number of Publishers and Subscribers on each channel and stream. A stream, while only being a number, requires a fixed amount of resources. This includes buffering between the Media Driver and the client applications. Aeron has been designed so that the normal number of streams in use will be 10s or 100s. Maybe
 1000s, but very very unlikely.
 
 By the fact that streams are within a channel, the number of channels is assumed to be small in number as well.
@@ -13,7 +13,7 @@ Systems that need large numbers of streams for separation should consider a fram
 
 ### Settings
 
-Aeron has many settings that can be used to tweak various aspects of operation. However, it should only be necessary to adjust these settings to get the most out of the system. In most cases, the defaults should operate just fine and provide, if not optimal, at least a decent starting point for further optimizations via resource tradeoffs.
+Aeron has many settings that can be used to tweak various aspects of operation. However, it should only be necessary to adjust these settings to get the most out of the system. In most cases, the defaults should operate just fine and provide, if not optimal, at least a decent starting point for further optimisations via resource trade-offs.
 
 Scattered throughout the topics below, you will see some settings mentioned. This is not an exhaustive list of settings. For that, please see the source or feel free to ask questions.
 
@@ -28,16 +28,17 @@ A Media Driver, whether being run embedded or not, needs 1-3 threads to perform 
 There are three main Agents in the driver:
 
 1. __Conductor__: Responsible for reacting to client requests and house keeping duties as well as detecting loss, sending NAKs, rotating buffers, etc.
-1. __Sender__: Responsible for shoveling messages from publishers to the network.
-1. __Receiver__: Responsible for shoveling messages from the network to subscribers.
+1. __Sender__: Responsible for shovelling messages from publishers to the network.
+1. __Receiver__: Responsible for shovelling messages from the network to subscribers.
 
 The value of `aeron.threading.mode` can be one of:
 
-* `DEDICATED` is the default and dedicates one thread per Agent. 3 threads in total.
-* `SHARED_NETWORK` Sender and Receiver shares a thread, conductor has its own thread. 2 threads in total.
-* `SHARED` all Agents share a single thread. 1 thread in total.
+* `INVOKER`: No threads. The client is responsible for using the `MediaDriver.Context.driverAgentInvoker()` to invoke the duty cycle directly.
+* `SHARED`: All Agents share a single thread. 1 thread in total.
+* `SHARED_NETWORK`: Sender and Receiver shares a thread, conductor has its own thread. 2 threads in total.
+* `DEDICATED`: The default and dedicates one thread per Agent. 3 threads in total.
 
-For performance, it is recommended to use `DEDICATED` as long as the number of busy threads is less than or equal to the number of spare cores on the machine. If there are not enough cores to dedicate, then it is recommended to consider sharing some with `SHARED_NETWORK` or `SHARED`.
+For performance, it is recommended to use `DEDICATED` as long as the number of busy threads is less than or equal to the number of spare cores on the machine. If there are not enough cores to dedicate, then it is recommended to consider sharing some with `SHARED_NETWORK` or `SHARED`. `INVOKER` can be used for low resource environments while the application using Aeron can invoke the media driver to carry out its duty cycle on a regular interval.
 
 #### Idle Strategies
 
@@ -69,7 +70,7 @@ Subscribers must routinely call `Subscription.poll` to check for and deliver mes
 
 ### MTU Considerations
 
-The Aeron MTU value impacts a lot of things. The default MTU is set to a value that is a good tradeoff. However, it is suboptimal for some use cases involving very large (> 4KB) messages and for maximizing throughput above everything else. Various checks during publication and subscription/connection setup are done to verify a decent relationship with MTU. However, it is good to understand these relationships.
+The Aeron MTU value impacts a lot of things. The default MTU is set to a value that is a good trade-off. However, it is suboptimal for some use cases involving very large (> 4KB) messages and for maximizing throughput above everything else. Various checks during publication and subscription/connection setup are done to verify a decent relationship with MTU. However, it is good to understand these relationships.
 
 `aeron.mtu.length` on the Media Driver controls the length of the MTU of data frames. This value is communicated to the Aeron clients during registration. So, applications do not have to concern themselves with the MTU value used by the Media Driver and use the same value.
 
