@@ -1,17 +1,17 @@
 ### 1.3.0 (14 Apr 2017)
-* Fix bug with a Subscription being closed and rapidly reopened on the same streamId and channel.
-* Add `ThreadingMode.INVOKER` to the driver so no threads are started and the media driver can be invoked by the client for its duty cycle.
+* Fixed issue with a Subscription being closed and rapidly reopened on the same streamId and channel.
+* Add `ThreadingMode.INVOKER` to the driver so no threads are started and the media driver can be invoked by the client for its duty cycle. Example in the Archiver.
 * Added system property that allows TCP_MODE to be enabled on CUBIC congestion control.
 * Throughput and latency improvements on the receiver side when interacting with NIO `DatagramChannel`s.
 * Add `Header.context()` member which contains the `Image` for use in subscriber callbacks.
-* Allow for client thread and lock to be elided when use in a low resource environment where the client will invoke the client duty cycle. Example can be found in the Archiver.
-* Notify that a new Image is available before it is added to the Subscription so setup actions can be taken.
-* Fix Ping samples for messages larger than MTU.
+* Allow for client thread and lock to be elided when used in a low resource environment where the client will invoke the client duty cycle. Example can be found in the Archiver.
+* Notify that a new Image is available before it is added to the `Subscription` so setup actions can be taken.
+* Fix `Ping` samples for messages larger than `MTU`.
 * Numerous improvements to the performance and GC overhead of creating and releasing connections.
 * Add `Image.joiningPosition()`.
 * Avoid use of `std::function` for performance in C++.
 * Add `ExclusivePublication` support to C++.
-* Close file description after mapping an existing file in C++. Issue [#339](https://github.com/real-logic/Aeron/issues/339)
+* Close file descriptor after mapping an existing file in C++. Issue [#339](https://github.com/real-logic/Aeron/issues/339)
 * Upgrade to Checkstyle 7.7.
 * Upgrade to Agrona 0.9.6.
 
