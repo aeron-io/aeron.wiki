@@ -9,6 +9,7 @@
 1. [Configuration Options](Configuration-Options)
 1. [Channel Specific Configuration](Channel-Configuration)
 1. [Client Concurrency Model](Client-Concurrency-Model)
+1. [Thread Utilisation](Thread-Utilisation)
 1. [Message Delivery Assurances](Message-Delivery-Assurances)
 
 ## How does Aeron work?
