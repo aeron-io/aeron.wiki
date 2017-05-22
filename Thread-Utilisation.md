@@ -11,6 +11,10 @@ The media driver has 3 agents - Sender, Receiver, and Conductor. The creation an
 
 If running in `INVOKER` mode then the service that has Aeron contained within it needs to regularly invoke the the `AgentInvoker` which can be obtained from the `MediaDriver.Context.driverAgentInvoker()` property after the driver is launched. This mode can be suitable for a service running on a system with limited CPU resource.
 
+For maximum throughput and the lowest latency then running in `DEDICATED` mode is the best option if the server has sufficient available cores to run all the threads. Reducing the number of threads does not significantly reduce throughput especially for relatively low numbers of streams. For higher numbers of streams (high 10s or above) then dedicated threads provide greater throughput. 
+
+Dedicated threads provide the lowest possible latency when CPU cores are available to run those threads. This allows the threads to react as soon as possible without having to wait for alternative tasks to complete. Alternative tasks that can pollute CPU caches which further increases latency.
+
 ## Aeron Client
 
 The Aeron client contains a conductor agent which runs every few milliseconds (16 default) to check of new images are available for a subscription and to check timeout and heartbeat to the driver for indicating the client is alive. This agent can be invoked directly like the driver to avoid having another thread by enabling the `Aeron.Context.useConductorAgentInvoker(boolean) property` before connecting the client. After the client has been connected the AgentInvoker can be obtained from the `Aeron.Context.conductorAgentInvoker()` property. This should be regularly invoked to keep the client alive. When this mode is enabled it is possible for further optimise the client by eliding the client lock if used from a single thread by setting the following property:
