@@ -1,4 +1,4 @@
-_Aeron can tradeoff CPU usage for throughput + latency by different thread configurations_
+_Aeron can tradeoff CPU utilisation for throughput + latency by different thread configurations_
 
 Aeron is an agent based design and is configurable how it creates threads and assigns them to agents in the media driver and the client. For some applications the default settings are desirable whereas other applications are better suited to invoking the Aeron agents directly by delegation from their own duty cycles. The Aeron agents many be composed into a service which is agent based itself, e.g. the Aeron Archiver operates this way.
 
