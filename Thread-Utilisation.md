@@ -1,4 +1,4 @@
-_Aeron can configure its tradeoff between CPU usage and throughput + latency through different thread configuration_
+_Aeron can tradeoff CPU usage for throughput + latency by different thread configurations_
 
 Aeron is an agent based design and is configurable how it creates threads and assigns them to agents in the media driver and the client. For some applications the default settings are desirable whereas other applications are better suited to invoking the Aeron agents directly by delegation from their own duty cycles. The Aeron agents many be composed into a service which is agent based itself, e.g. the Aeron Archiver operates this way.
 
@@ -17,7 +17,7 @@ For maximum throughput and the lowest latency then running in `DEDICATED` mode i
 
 Dedicated threads provide the lowest possible latency when CPU cores are available to run those threads. This allows the threads to react as soon as possible without having to wait for alternative tasks to complete. Alternative tasks that can pollute CPU caches which further increases latency.
 
-If you are altering the thread configuration you should think carefully about how this interacts with the IdleStrategy options that can also be configured on a per thread basis.
+If you are altering the thread configuration you should think carefully about how this interacts with the `IdleStrategy` options that can also be configured on a per thread basis.
 
 ## Aeron Client
 
