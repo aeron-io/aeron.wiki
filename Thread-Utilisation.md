@@ -1,3 +1,5 @@
+_Aeron can be configured to either use more CPU or optimise throughput and latency through thread configuration_
+
 Aeron is an agent based design and is configurable how it creates threads and assigns them to agents in the media driver and the client. For some applications the default settings are desirable whereas other applications are better suited to invoking the Aeron agents directly by delegation from their own duty cycles. The Aeron agents many be composed into a service which is agent based itself, e.g. the Aeron Archiver operates this way.
 
 ## Media Driver
@@ -14,6 +16,8 @@ If running in `INVOKER` mode then the service that has Aeron contained within it
 For maximum throughput and the lowest latency then running in `DEDICATED` mode is the best option if the server has sufficient available cores to run all the threads. Reducing the number of threads does not significantly reduce throughput especially for relatively low numbers of streams. For higher numbers of streams (high 10s or above) then dedicated threads provide greater throughput. 
 
 Dedicated threads provide the lowest possible latency when CPU cores are available to run those threads. This allows the threads to react as soon as possible without having to wait for alternative tasks to complete. Alternative tasks that can pollute CPU caches which further increases latency.
+
+If you are altering the thread configuration you should think carefully about how this interacts with the IdleStrategy options that can also be configured on a per thread basis.
 
 ## Aeron Client
 
