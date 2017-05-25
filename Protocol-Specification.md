@@ -182,9 +182,9 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
     |R|                    Frame Length (=data + header)            |
-    +---------------+-+-+-----------+-------------------------------+
-    |    Version    |B|E|    Flags  |        Type (=0x01)           |
-    +---------------+-+-+-----------+-------------------------------+
+    +---------------+-+-+-+---------+-------------------------------+
+    |    Version    |B|E|S|  Flags  |        Type (=0x01)           |
+    +---------------+-+-+-+---------+-------------------------------+
     |R|                        Term Offset                          |
     +---------------------------------------------------------------+
     |                          Session ID                           |
@@ -207,6 +207,7 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
 * __Flags__: (8) Depend on Type.
      * __(B)egin Message__: Fragment begins an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
+     * __(S)End of Stream__: Fragment ends current stream.
 * __Type__: (16) __HDR_TYPE_DATA__
 * __Term Offset__: (31) Offset of the first byte of the frame header within the Term.
 * __Session ID__: (32) Session ID.
@@ -222,6 +223,8 @@ __NOTE__: The R-bit for Term Offset is to capture the effect that Term Offset mu
 __NOTE__: 0 Length Data Frame headers are Data Frames with 0 data bytes. These are to be used for heartbeat messages as well as for initial channel setup.
 
 __NOTE__: Aeron aligns frames to a given frame boundary, currently 32 bytes. So, an individual frame might have a frame length value less than the given data transmitted on the wire. An example would be a message of length 19 data bytes would seem to be 64 bytes on the wire, but have a frame length of 51 (32 bytes header + 19 data bytes). The inclusion of this alignment padding on the wire is for efficiency of operation and reduced latency.
+
+__NOTE__: The S bit is used to signal the end of a stream and should only be sent in Heartbeat messages.
 
 ### Padding Frames
 
