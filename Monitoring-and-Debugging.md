@@ -91,7 +91,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 # Dump the contents of a log with up to 50 bytes of each message in ASCII.
 $ java -cp aeron-samples/build/libs/samples.jar \
   io.aeron.samples.LogInspector \
-  -Daeron.log.inspector.data.format=assci \
+  -Daeron.log.inspector.data.format=ascii \
   /dev/shm/aeron-mjpt777/images/<filename>.logbuffer 50 > dump.txt
 ```
 
