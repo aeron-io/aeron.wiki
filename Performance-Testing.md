@@ -17,7 +17,7 @@ Linux
 
 FreeBSD / Darwin 
 
-    $ sysctl -w kern.ipc.maxsockbuf=2097152
+    $ sudo sysctl -w kern.ipc.maxsockbuf=2097152
 
 Explanation of configuration options:
  * **-XX:BiasedLockingStartupDelay=0**: The driver has no contended locks so can benefit from avoiding the CAS operations to take a lock.
