@@ -8,10 +8,16 @@ Comparisons of Aeron with other algorithms for RTT IPC latency can be found [her
 
 ### System Preparation
 
-Adjust Linux socket limits:
+Adjust socket limits:
+
+Linux
 
     $ sudo sysctl net.core.rmem_max=2097152
     $ sudo sysctl net.core.wmem_max=2097152
+
+FreeBSD / Darwin 
+
+    $ sysctl -w kern.ipc.maxsockbuf=2097152
 
 Explanation of configuration options:
  * **-XX:BiasedLockingStartupDelay=0**: The driver has no contended locks so can benefit from avoiding the CAS operations to take a lock.
