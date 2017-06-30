@@ -11,14 +11,14 @@
 * Add `Image.joiningPosition()`.
 * Avoid use of `std::function` for performance in C++.
 * Add `ExclusivePublication` support to C++.
-* Close file descriptor after mapping an existing file in C++. Issue [#339](https://github.com/real-logic/Aeron/issues/339)
+* Close file descriptor after mapping an existing file in C++. Issue [#339](https://github.com/real-logic/aeron/issues/339)
 * Upgrade to Checkstyle 7.7.
 * Upgrade to Agrona 0.9.6.
 
 ### 1.2.5 (12 Apr 2017)
 * Make `ExclusiveBufferClaim.flags()` consistent with `Header.flags()`.
 * Move responsibility for closing channel endpoints on shutdown from the driver-conductor to sender and receiver as appropriate.
-* Don't wait for Receiver to close a channel endpoint within the driver conductor. Issue [#338](https://github.com/real-logic/Aeron/issues/338).
+* Don't wait for Receiver to close a channel endpoint within the driver conductor. Issue [#338](https://github.com/real-logic/aeron/issues/338).
 * Remove use of `RandomAccessFile` so that only `FileChannel`s are used to reference files.
 * Improve efficiency of startup.
 * Upgrade to Agrona 0.9.5.
@@ -80,7 +80,7 @@
 * Fix bug with publications going NOT_CONNECTED because nano time was used rather than the epoch clock.
 * Ability to subscribe to a stream as `reliable=false` which enables gaps being filled without invoking the [reliable recovery](https://github.com/real-logic/Aeron/wiki/Message-Delivery-Assurances) process.
 * [Loss Reporting](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#loss-reporting) by stream for monitoring.
-* OSI layer 4 [congestion control/avoidance](https://github.com/real-logic/Aeron/wiki/Flow-and-Congestion-Control) service which can optionally be enabled on congested networks.
+* OSI layer 4 [congestion control/avoidance](https://github.com/real-logic/aeron/wiki/Flow-and-Congestion-Control) service which can optionally be enabled on congested networks.
 * Support for running 32-bit C++ clients on ARM.
 * Rework of loss detection to make it more efficient.
 * Ability to measure RTT added to the network protocol.
@@ -132,7 +132,7 @@
 * Upgrade to Agrona 0.5.6.
 
 ### 1.0.2 (15 Oct 2016)
-* Bugfix for double free of counters that resulted in issues [#269](https://github.com/real-logic/Aeron/issues/269) and [#281](https://github.com/real-logic/Aeron/issues/281).
+* Bugfix for double free of counters that resulted in issues [#269](https://github.com/real-logic/aeron/issues/269) and [#281](https://github.com/real-logic/aeron/issues/281).
 * Enable high resolution timer on Windows for more regular polling.
 * Add sender limit as a counter for extra telemetry.
 * Avoid false sharing on `Sender` and `Subscription` round robin counters.
@@ -180,12 +180,12 @@
 * Constrain in-flight windows that have been miss-configured to fit within term buffers.
 * Counters for receiver rebuild position and joining position on streams for subscribers.
 * Reduce memory footprint and processing for NAKs.
-* Fix for stream sticking when loss occurred on the last frame in a term. [Issue #245](https://github.com/real-logic/Aeron/issues/245)
+* Fix for stream sticking when loss occurred on the last frame in a term. [Issue #245](https://github.com/real-logic/aeron/issues/245)
 * Removed the need for `aeron.rcv.buffer.length` as a configuration option.
 * The ability to set the reserved value field in the header when calling a overloaded `Publication.offer()` taking a function that returns the value. Useful for applying a checksum or timestamp.
-* The ability to spy on an outgoing network stream as an IPC Subscription. Useful for archiving. [Issue #230](https://github.com/real-logic/Aeron/issues/230)
+* The ability to spy on an outgoing network stream as an IPC Subscription. Useful for archiving. [Issue #230](https://github.com/real-logic/aeron/issues/230)
 * Warn when old style channel URIs are used and update all samples to use the new format.
-* Ability to set term length as a URI param to the channel when adding a stream. This overrides the defaults for `aeron.term.buffer.length` and `aeron.ipc.term.buffer.length`. [Issue #193](https://github.com/real-logic/Aeron/issues/193)
+* Ability to set term length as a URI param to the channel when adding a stream. This overrides the defaults for `aeron.term.buffer.length` and `aeron.ipc.term.buffer.length`. [Issue #193](https://github.com/real-logic/aeron/issues/193)
 * Target minimum of CMAKE 3.0.2 for c++.
 * Validate MTU lengths are correct multiples and within range.
 * Change `Image.filePoll()` to `Image.rawPoll()` and allow access to the underlying `UnsafeBuffer`. This is useful for adding things like a checksum to header reserved value field.
