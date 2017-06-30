@@ -4,9 +4,9 @@ The Aeron API is designed to be as simple as possible and no simpler. In this gu
 set of applications demonstrating specific points as we do. The entire applications can be found in the locations
 below.
 
-* [BasicPublisher](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/java/io/aeron/samples/BasicPublisher.java)
-* [BasicSubscriber](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/java/io/aeron/samples/BasicSubscriber.java)
-* [AeronStat](https://github.com/real-logic/Aeron/blob/master/aeron-samples/src/main/java/io/aeron/samples/AeronStat.java)
+* [BasicPublisher](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/java/io/aeron/samples/BasicPublisher.java)
+* [BasicSubscriber](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/java/io/aeron/samples/BasicSubscriber.java)
+* [AeronStat](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/java/io/aeron/samples/AeronStat.java)
 
 NOTE: The javadoc is the definitive source of documentation. Please consider this guide as only a starting point.
 
@@ -60,12 +60,12 @@ final Aeron.Context ctx = new Aeron.Context()
 Accessing and modifying buffers that Aeron uses for sending and receiving of messages is done via a set of
 interfaces.
 
-* [`DirectBuffer`](https://github.com/real-logic/Agrona/blob/master/agrona/src/main/java/org/agrona/DirectBuffer.java)
-* [`MutableDirectBuffer`](https://github.com/real-logic/Agrona/blob/master/agrona/src/main/java/org/agrona/MutableDirectBuffer.java)
+* [`DirectBuffer`](https://github.com/real-logic/agrona/blob/master/agrona/src/main/java/org/agrona/DirectBuffer.java)
+* [`MutableDirectBuffer`](https://github.com/real-logic/agrona/blob/master/agrona/src/main/java/org/agrona/MutableDirectBuffer.java)
 
 The methods should look familiar to anyone you uses `ByteBuffer` regularly. However, it extends and provides a more appropriate implementation for efficient handling of data layout.
 
-In many cases, the use of [`UnsafeBuffer`](https://github.com/real-logic/Agrona/blob/master/agrona/src/main/java/org/agrona/concurrent/UnsafeBuffer.java)
+In many cases, the use of [`UnsafeBuffer`](https://github.com/real-logic/agrona/blob/master/agrona/src/main/java/org/agrona/concurrent/UnsafeBuffer.java)
 will allow for the most efficient operation. To be useful, a `ByteBuffer`, `byte[]`, etc. must be wrapped. Once wrapped, then mutation or access of the underlying data can be done.
 
 From `BasicPublisher`, putting some bytes into a buffer:
