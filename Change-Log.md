@@ -1,4 +1,4 @@
-### 1.3.0 (14 Apr 2017)
+### 1.3.0 (14 May 2017)
 * Fixed issue with a Subscription being closed and rapidly reopened on the same streamId and channel.
 * Add `ThreadingMode.INVOKER` to the driver so no threads are started and the media driver can be invoked by the client for its duty cycle. Example in the Archiver.
 * Added system property that allows TCP_MODE to be enabled on CUBIC congestion control.
