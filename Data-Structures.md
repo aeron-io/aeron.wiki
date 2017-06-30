@@ -50,10 +50,9 @@ A sender thread observes the publication and repeatedly performs the following a
 
 ### State Trailer
 
-The state trailer contains the meta data describing the current state of the log bufferfor the communications term. Variables are stored with consideration for false sharing issues when concurrent access is required.
+The state trailer contains the meta data describing the current state of the log buffer for the communications term. Variables are stored with consideration for false sharing issues when concurrent access is required.
 
 - **tail**: buffer offset at which the next message can be added. An atomic get-and-increment operation is used to advance the tail for claiming capacity in the buffer.
-- **status**: Used to indicate if the term buffer needs cleaning before reuse.
 
 ## Publication Image Log Buffer
 
