@@ -1,4 +1,4 @@
-Debugging and monitoring distributed systems can be a challenge. Aeron has been designed in an open fashion so that much of its internal state can be observed during operation. By taking an open approach we hope to simplify this challenge. If you have suggestions for improvements then would would love to hear them. We try to accommodate suggestions that will benefit the Aeron user community provided they do not violate the [Design Principles](https://github.com/real-logic/Aeron/wiki/Design-Principles). Suggestions can be posted to the [Issues](https://github.com/real-logic/Aeron/issues) or discussed in the [![Gitter](https://img.shields.io/gitter/room/gitterHQ/gitter.svg)](https://gitter.im/real-logic/Aeron?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) room. Some of the tools described below can be found in the samples module. These tools tend to be quite simple and can be easily customised.
+Debugging and monitoring distributed systems can be a challenge. Aeron has been designed in an open fashion so that much of its internal state can be observed during operation. By taking an open approach we hope to simplify this challenge. If you have suggestions for improvements then would would love to hear them. We try to accommodate suggestions that will benefit the Aeron user community provided they do not violate the [Design Principles](https://github.com/real-logic/aeron/wiki/Design-Principles). Suggestions can be posted to the [Issues](https://github.com/real-logic/aeron/issues) or discussed in the [![Gitter](https://img.shields.io/gitter/room/gitterHQ/gitter.svg)](https://gitter.im/real-logic/aeron?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) room. Some of the tools described below can be found in the samples module. These tools tend to be quite simple and can be easily customised.
 
 1. [Errors](Monitoring-and-Debugging#errors)
 1. [System and Position Counters](Monitoring-and-Debugging#counters)
@@ -26,10 +26,10 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ## Counters
 
-Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/real-logic/Agrona/blob/master/agrona/src/main/java/org/agrona/concurrent/status/AtomicCounter.java)s in a memory mapped file. This file can be read by any external process with no significant impact on performance. These counters are divided into two groups.
+Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/real-logic/agrona/blob/master/agrona/src/main/java/org/agrona/concurrent/status/AtomicCounter.java)s in a memory mapped file. This file can be read by any external process with no significant impact on performance. These counters are divided into two groups.
 
-1. [System Counters](https://github.com/real-logic/Aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/status/SystemCounterDescriptor.java): Counters of significant events observed in the system such as errors, counts, rates, and hints that further investigation should be taken.
-1. [Stream Positions](https://github.com/real-logic/Aeron/tree/master/aeron-driver/src/main/java/io/aeron/driver/status/StreamPositionCounter.java): Counters for tracking and limiting progress on byte streams of messages.
+1. [System Counters](https://github.com/real-logic/aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/status/SystemCounterDescriptor.java): Counters of significant events observed in the system such as errors, counts, rates, and hints that further investigation should be taken.
+1. [Stream Positions](https://github.com/real-logic/aeron/tree/master/aeron-driver/src/main/java/io/aeron/driver/status/StreamPositionCounter.java): Counters for tracking and limiting progress on byte streams of messages.
 
 Counters can be inspected for any Media Driver with the `AeronStat` command line tool:
 
@@ -97,9 +97,9 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ## Debug Logging
 
-Aeron does not take the common approach of littering a code base with logging statements to aid debugging. Instead logging statements are dynamically woven into a running system via a [Java Agent](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html). This allows for byte code weaving to dynamically add logging statements into the code where required. An example Java for adding logging can be found in the [aeron-agent](https://github.com/real-logic/Aeron/tree/master/aeron-agent/src) module.
+Aeron does not take the common approach of littering a code base with logging statements to aid debugging. Instead logging statements are dynamically woven into a running system via a [Java Agent](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html). This allows for byte code weaving to dynamically add logging statements into the code where required. An example Java for adding logging can be found in the [aeron-agent](https://github.com/real-logic/aeron/tree/master/aeron-agent/src) module.
 
-The event logging agent can be added to the Media Driver on start up as follows, or as in this [script](https://github.com/real-logic/Aeron/blob/master/aeron-samples/scripts/logging-media-driver):
+The event logging agent can be added to the Media Driver on start up as follows, or as in this [script](https://github.com/real-logic/aeron/blob/master/aeron-samples/scripts/logging-media-driver):
 
 ```
 $ java -cp aeron-samples/build/libs/samples.jar \
@@ -108,7 +108,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
   io.aeron.driver.MediaDriver
 ```
 
-The `aeron.event.log` system property can contain a comma separated list of event codes which will be logged to STDOUT. The possible values are defined in the [EventCode](https://github.com/real-logic/Aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/EventCode.java) enum. There are two groups defined as a shorthand. These are `all` for all possible events and `admin` for administration events. An inclusive set is made from the comma separated list. For individual events the enum name or id can be used, e.g. `FRAME_IN` and `1` map to the same event code.
+The `aeron.event.log` system property can contain a comma separated list of event codes which will be logged to STDOUT. The possible values are defined in the [EventCode](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/EventCode.java) enum. There are two groups defined as a shorthand. These are `all` for all possible events and `admin` for administration events. An inclusive set is made from the comma separated list. For individual events the enum name or id can be used, e.g. `FRAME_IN` and `1` map to the same event code.
 
 ## Loss Reporting
 
