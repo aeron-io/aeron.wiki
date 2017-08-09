@@ -265,7 +265,7 @@ The `AeronStat` application above does the following:
 1. Find labels and values files in the file system
 1. Map the files into `MappedByteBuffer` instances
 1. Use an `UnsafeBuffer` to read the values
-1. Use a CountersManager` to grab context for the values and labels.
+1. Use a `CountersManager` to grab context for the values and labels.
 1. Set up a `SigInt` to handle control-C out of the application
 1. While running, in a loop do the following:
     1. Grab the time
