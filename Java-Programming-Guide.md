@@ -234,7 +234,7 @@ public class AeronStat
 
         final AtomicBuffer labelsBuffer = CncFileDescriptor.createCounterLabelsBuffer(cncByteBuffer, metaDataBuffer);
         final AtomicBuffer valuesBuffer = CncFileDescriptor.createCounterValuesBuffer(cncByteBuffer, metaDataBuffer);
-        final CountersManager countersManager = new CountersManager(labelsBuffer, valuesBuffer);
+        final CountersReader countersReader = new CountersReader(labelsBuffer, valuesBuffer, StandardCharsets.US_ASCII);
 
         // Setup the SIGINT handler for graceful shutdown
         final AtomicBoolean running = new AtomicBoolean(true);
@@ -247,10 +247,10 @@ public class AeronStat
             System.out.format(" (CnC v%d), client liveness %,d ns\n", cncVersion, clientLiveness);
             System.out.println("=========================");
 
-            countersManager.forEach(
+            countersReader.forEach(
                 (id, label) ->
                 {
-                    final long value = countersManager.getCounterValue(id);
+                    final long value = countersReader.getCounterValue(id);
                     System.out.format("%3d: %,20d - %s\n", id, value, label);
                 });
 
