@@ -1,15 +1,15 @@
 ### 1.4.0 (21 Aug 2017)
 * Native media driver written in C for greater throughput on Linux. Get started [here...](https://github.com/real-logic/aeron/wiki/C-Media-Driver-Operation).
 * Archive service in Java to support the recording and replay of message streams. Get started [here...](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts/archive).
-* Improve `AeronStat` for running in a Windows console and add a `delay` param for controlling the update cycle in seconds.
-* Handle race condition on driver start and check if it is active yet. [Issue #385](https://github.com/real-logic/aeron/issues/385).
+* Improved `AeronStat` for running in a Windows console and added `delay` param for controlling the update cycle in seconds.
+* Handle race condition on driver start when checking if it is active yet. [Issue #385](https://github.com/real-logic/aeron/issues/385).
 * Update `FlowControl` API to support a `shouldLinger` method and EOS parameters to allow for faster clean up of resources.
 * Encapsulate buffer and length into a struct for atomic update of images under a subscription in C++. [Issue #383](https://github.com/real-logic/aeron/issues/383).
 * Add `Subscription::controlPoll` to C++ client.
 * C++ client was not going round robin on the images under a subscription. [Issue #381](https://github.com/real-logic/aeron/issues/381).
 * Added `AgentInvoker` to C++ client for removing the need for the client conductor thread.
 * Fix issues with publications being unblocked when clients are closing and creating new subscriptions. [Issue #377](https://github.com/real-logic/aeron/issues/377).
-* Add `Publication.MAX_POSITION_EXCEEDED` return from offer for when `termId` can wrap due to using small term buffer lengths.
+* Add `Publication.MAX_POSITION_EXCEEDED` return code from offer for when `termId` can wrap due to using small term buffer lengths.
 * Add `shared_ptr` for LogBuffer saved in `Publication` and `ExclusivePublication` to keep mapping around while in scope.  [Issue #371](https://github.com/real-logic/aeron/issues/371).
 * Rework Java client to better support timeouts and closing from other threads to help avoid segfaults. [Issue #371](https://github.com/real-logic/aeron/issues/371).
 * Publications store `registrationId` and `correlationId` with the ability to call `Publication.isOriginal()` to determine if this is the first publication added for a given channel and streamId on a driver.
