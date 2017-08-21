@@ -1,3 +1,35 @@
+### 1.4.0 (21 Aug 2017)
+* Native media driver written in C for greater throughput on Linux. Get started [here...](https://github.com/real-logic/aeron/wiki/C-Media-Driver-Operation).
+* Archive service in Java to support the recording and replay of message streams. Get started [here...](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts/archive).
+* Improve `AeronStat` for running in a Windows console and add a `delay` param for controlling the update cycle in seconds.
+* Handle race condition on driver start and check if it is active yet. [Issue #385](https://github.com/real-logic/aeron/issues/385).
+* Update `FlowControl` API to support a `shouldLinger` method and EOS parameters to allow for faster clean up of resources.
+* Encapsulate buffer and length into a struct for atomic update of images under a subscription in C++. [Issue #383](https://github.com/real-logic/aeron/issues/383).
+* Add `Subscription::controlPoll` to C++ client.
+* C++ client was not going round robin on the images under a subscription. [Issue #381](https://github.com/real-logic/aeron/issues/381).
+* Added `AgentInvoker` to C++ client for removing the need for the client conductor thread.
+* Fix issues with publications being unblocked when clients are closing and creating new subscriptions. [Issue #377](https://github.com/real-logic/aeron/issues/377).
+* Add `Publication.MAX_POSITION_EXCEEDED` return from offer for when `termId` can wrap due to using small term buffer lengths.
+* Add `shared_ptr` for LogBuffer saved in `Publication` and `ExclusivePublication` to keep mapping around while in scope.  [Issue #371](https://github.com/real-logic/aeron/issues/371).
+* Rework Java client to better support timeouts and closing from other threads to help avoid segfaults. [Issue #371](https://github.com/real-logic/aeron/issues/371).
+* Publications store `registrationId` and `correlationId` with the ability to call `Publication.isOriginal()` to determine if this is the first publication added for a given channel and streamId on a driver.
+* Move access to the `AgentInvoker` from `Aeron.Context` to `Aeron` on the client and `MediaDriver.Context` to `MediaDriver`.
+* Fix alignment types in native buffers for supporting processors which require alignment. [Issue #359](https://github.com/real-logic/aeron/issues/359).
+* Counters now have labels in US_ASCII rather than UTF-8 to be more efficient as they are restricted to US_ASCII anyway.
+* `Image.joiningPosition()` has been renamed to `Image.joinPosition()`.
+* `ByteBuffer`s in `Subscription` and `Image` polling callbacks now have offsets the same as termBuffer offsets so the `ByteBuffer` can be used directly.
+* Stricter validation of channel URI parameters and new classes for client usage in `ChannelUri` and `ChannelUriStringBuilder`.
+* Reduce object allocations when cycling streams in Java media driver.
+* Add `Image.isEndOfStream()` for fast detection of stream end.
+* Add direct `ByteBuffer` support to `FragmentAssembler`s to avoid the need for copying of received messages before sending on the an NIO channel.
+* Upgrade to Agrona 0.9.7.
+* Upgrade to SBE 1.7.1.
+* Upgrade to Mockito 2.8.47.
+* Upgrade to Byte Buddy 1.6.14.
+* Upgrade to Checkstyle 8.1.
+* Upgrade to sevntu-checks:1.24.1.
+* Upgrade to Gradle 4.1.
+
 ### 1.3.0 (14 May 2017)
 * Fixed issue with a Subscription being closed and rapidly reopened on the same streamId and channel.
 * Add `ThreadingMode.INVOKER` to the driver so no threads are started and the media driver can be invoked by the client for its duty cycle. Example in the Archiver.
