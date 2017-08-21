@@ -19,6 +19,7 @@
 1. [Design Principles](Design-Principles)
 1. [Flow and Congestion Control](Flow-And-Congestion-Control)
 1. [Media Driver Operation](Media-Driver-Operation)
+1. [C Media Driver Operation](C-Media-Driver-Operation)
 
 ## How do I hack on Aeron?
 
