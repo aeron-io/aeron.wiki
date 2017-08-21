@@ -1,6 +1,6 @@
 
 This section assumes familiarity with [Aeron Terminology](https://github.com/real-logic/aeron/wiki/Protocol-Specification#wiki-terminology) and
-[Media Driver Operation](Media-Driver-Operation.md).
+[Media Driver Operation](Media-Driver-Operation).
 
 THe C media driver behaves almost exactly how the Java media driver operates. The threading models are the same, except where noted here. And the architecture
 is directly analogous.
@@ -21,7 +21,7 @@ The driver can be started simply by executing `aeronmd`.
 
     $ aeronmd
 
-The driver can be stopped gracefully via Control-C or SIGINT just like the Java media driver.
+The driver can be stopped gracefully via `Control-C` or `SIGINT` just like the Java media driver.
 
 ## Embedding the Driver
 
