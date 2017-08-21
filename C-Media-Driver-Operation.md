@@ -2,7 +2,7 @@
 This section assumes familiarity with [Aeron Terminology](https://github.com/real-logic/aeron/wiki/Protocol-Specification#wiki-terminology) and
 [Media Driver Operation](Media-Driver-Operation).
 
-THe C media driver behaves almost exactly how the Java media driver operates. The threading models are the same, except where noted here. And the architecture
+The C media driver behaves almost exactly how the Java media driver operates. The threading models are the same, except where noted here. And the architecture
 is directly analogous.
 
 ## Threading Model
