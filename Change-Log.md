@@ -1,4 +1,5 @@
 ### 1.4.1 (25 Aug 2017)
+* Update the aeron-archive module to Maven Central as part of the build.
 * Improve C driver build when OS features are not available so it degrades more gracefully.
 * Tidy up of media driver configuration and added Javadoc.
 * Add configuration option so that high resolution timers can be enabled on Windows.
