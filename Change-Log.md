@@ -1,3 +1,9 @@
+### 1.4.1 (25 Aug 2017)
+* Improve C driver build when OS features are not available so it degrades more gracefully.
+* Tidy up of media driver configuration and added Javadoc.
+* Add configuration option so that high resolution timers can be enabled on Windows.
+* Fix issue with term buffer length of 1GB. [Issue #](https://github.com/real-logic/aeron/issues/388).
+
 ### 1.4.0 (21 Aug 2017)
 * Native media driver written in C for greater throughput on Linux. Get started [here...](https://github.com/real-logic/aeron/wiki/C-Media-Driver-Operation).
 * Archive service in Java to support the recording and replay of message streams. Get started [here...](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts/archive).
