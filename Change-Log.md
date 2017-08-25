@@ -1,7 +1,7 @@
 ### 1.4.1 (25 Aug 2017)
 * Update the aeron-archive module to Maven Central as part of the build.
 * Improve C driver build when OS features are not available so it degrades more gracefully.
-* Tidy up of media driver configuration and added Javadoc.
+* Tidy up of media driver configuration and added Javadoc. Note that if you used `Context.dirsDeleteOnStart(boolean)` for testing that it has been renamed to `Context.dirDeleteOnStart(boolean)`.
 * Add configuration option so that high resolution timers can be enabled on Windows.
 * Fix issue with term buffer length of 1GB. [Issue #](https://github.com/real-logic/aeron/issues/388).
 
