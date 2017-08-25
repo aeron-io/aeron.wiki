@@ -56,9 +56,9 @@ public class LowLatencyMediaDriver
             .receiverIdleStrategy(new BusySpinIdleStrategy())
             .senderIdleStrategy(new BusySpinIdleStrategy());
 
-        try (MediaDriver ignored = MediaDriver.launch(ctx))
+        try (MediaDriver ignore = MediaDriver.launch(ctx))
         {
-            new SigIntBarrier().await();
+            new ShutdownSignalBarrier().await();
 
             System.out.println("Shutdown Driver...");
         }
@@ -151,9 +151,9 @@ Within the client process there are a small number of available options. The goa
 
 |  | Publication Connection Timeout |
 |---|---|
-| **Description** | Timeout in nanoseconds since the last status message after which a Publication will be considered not connected. |
+| **Description** | Timeout in milliseconds since the last status message after which a Publication will be considered not connected. |
 | **Type** | int64 |
-| **Default** | 5_000_000_000 (5 seconds) |
+| **Default** | 5_000 (5 seconds) |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.publicationConnectionTimeout()` |
 | **URI Param** | N/A |
@@ -162,7 +162,7 @@ Within the client process there are a small number of available options. The goa
 |---|---|
 | **Description** | Idle strategy to be used by the Client Conductor. |
 | **Type** | org.agrona.concurrent.IdleStrategy |
-| **Default** | org.agrona.concurrent.SleepingIdleStrategy (4 milliseconds) |
+| **Default** | org.agrona.concurrent.SleepingMillisIdleStrategy (16 milliseconds) |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.idleStrategy()` |
 | **URI Param** | N/A |
@@ -348,7 +348,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Type** | int64 |
 | **Default** | 200_000_000 (200 milliseconds) |
 | **System&nbsp;Property** | `aeron.rcv.status.message.timeout` |
-| **Context** | MediaDriver.Context.statusMessageTimeout() |
+| **Context** | MediaDriver.Context.statusMessageTimeoutNs() |
 | **URI Param** | N/A |
 
 |  | Receive socket buffer length |
@@ -466,6 +466,15 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | 4096 |
 | **System&nbsp;Property** | `aeron.mtu.length` |
 | **Context** | MediaDriver.Context.mtuLength() |
+| **URI Param** | mtu |
+
+|  | IPC MTU (Maximum Transmission Unit) Length |
+|---|---|
+| **Description** | Maximum length of a message fragment including Aeron data frame header for transmission over IPC. This cannot be greater than an network MTU as the stream can be recorded locally and replayed remote.  |
+| **Type** | int32 |
+| **Default** | 4096 |
+| **System&nbsp;Property** | `aeron.ipc.mtu.length` |
+| **Context** | MediaDriver.Context.ipcMtuLength() |
 | **URI Param** | mtu |
 
 |  | Threading Mode for the Driver |
