@@ -17,6 +17,13 @@ A stream can be explicitly requested as reliable when subscribing by adding a UR
 ```
     e.g. channel URI = "aeron:udp?endpoint=localhost:54325|reliable=true"
 ```
+## Recorded Streams
+
+By using the Aeron Archive streams of messages can be recorded to stable storage and replayed later. The Archive can be instructed to record a Publication and the status of a recording can be monitored by subscribing to the recording events stream.
+
+Recordings can be replayed by requesting a replay from the Archive. This can be for a stream that has stopped recording or it can be a live replay of a stream currently being recorded where the replay will track the latest recorded position.
+
+Recordings can be written to storage using regular writes and the writes can be optionally synch'ed for just data or data and metadata as required.
 
 ## Un-reliable Transport Subscription
 
