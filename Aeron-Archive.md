@@ -1,0 +1,76 @@
+The Aeron Archive service can record and replay messages streams. The service is designed to be high performance and test show that its major limitation is the performance of the storage for the archive or recorded streams. With sufficiently fast storage the archive can record or replay a stream of message at full 10GigE line rate.
+
+Samples can be found [here](https://github.com/real-logic/aeron/blob/master/aeron-samples/scripts/archive/README.md).
+
+## Archive Service
+
+To start the Archive service you launch the [ArchivingMediaDriver](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/ArchivingMediaDriver.java) which includes the media driver by composition. This can run standalone or be embedded in another service. The configuration options can be found in the [Archive](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/Archive.java).
+
+The service offers three main features:
+
+- **Record:** service can record a particular subscription, described
+by `<channel, streamId>`. Each resulting image for the subscription
+will be recorded under a new `recordingId`. Only local Publications
+are recorded, and so only IPC or spy subscriptions are supported, at
+this time (this may change in near term future).
+
+- **Replay:** service can replay a recorded `recordingId` from
+a particular `termId + termOffset`, and for a particular length.
+
+- **Query:** service provides a rudimentary query interface which
+allows `recordingId` discovery and description. Currently this
+supports a query for all descriptors or filtered by `<channel, streamId>`.
+
+## Archive Client
+
+The [Archive Client](https://github.com/real-logic/aeron/tree/master/aeron-archive/src/main/java/io/aeron/archive/client) can communicate with an Archive using the [control protocol](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/resources/aeron-archive-codecs.xml) and receive events on the progress of recording via the recording events stream.
+
+Samples using an archive can be found [here](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts/archive).
+
+## Recording Streams
+
+An archive can be instructed to record streams, i.e. `<channel, streamId>` pairs. These streams are recorded with the file sync level the archive has been launched with. Progress is reported on the recording events stream.
+
+- `aeron.archive.file.sync.level=0`: for normal writes to the OS page cache for background writing to disk.
+- `aeron.archive.file.sync.level=1`: for forcing the dirty data pages to disk. 
+- `aeron.archive.file.sync.level=2`: for forcing the dirty data pages and file metadata to disk.
+
+Recordings will be assigned a `recordingId` and a full description of the stream is captured in the Archive Catalog. The Catalog chronicles the contents of an archive as `RecordingDescriptor`s which can be queried.
+
+## Querying the Archive Catalog
+
+The contents for Archive can be queried by listing the `RecordingDescriptor`s. This can be a simple paging through all descriptors in the catalog, or the query can be filtered by `<channel, streamId>` to reduce the result set.
+
+The SBE message format for the descriptors is as follows:
+
+```xml
+    <sbe:message name="RecordingDescriptor"
+                 id="11"
+                 description="Describes a recording in the catalog">
+        <field name="controlSessionId"   id="1"  type="int64"/>
+        <field name="correlationId"      id="2"  type="int64"/>
+        <field name="recordingId"        id="3"  type="int64"/>
+        <field name="startTimestamp"     id="4"  type="time_t"/>
+        <field name="stopTimestamp"      id="5"  type="time_t"/>
+        <field name="startPosition"      id="6"  type="int64"/>
+        <field name="stopPosition"       id="7"  type="int64"/>
+        <field name="initialTermId"      id="8"  type="int32"/>
+        <field name="segmentFileLength"  id="9"  type="int32"/>
+        <field name="termBufferLength"   id="10" type="int32"/>
+        <field name="mtuLength"          id="11" type="int32"/>
+        <field name="sessionId"          id="12" type="int32"/>
+        <field name="streamId"           id="13" type="int32"/>
+        <data  name="strippedChannel"    id="14" type="varAsciiEncoding"/>
+        <data  name="originalChannel"    id="15" type="varAsciiEncoding"/>
+        <data  name="sourceIdentity"     id="16" type="varAsciiEncoding"/>
+    </sbe:message>
+```
+
+## Replaying Streams
+
+A replay of a recorded stream can be requested by `recordingId`. It is possible to replay a recording that has stopped or one that is currently in progress. Replays are request from a position and for a length.
+
+If the requested replay is for a recording that is currently in progress and the length goes beyond the current recorded position then replay will track the live recording. This can be useful for a subscriber that wants to track a live stream but does not want to participate in flow control of the transient stream if it make slow the others down.
+
+Replays of live streams should sent to a different `<channel, streamId>` pairing to avoid congestion.
+
