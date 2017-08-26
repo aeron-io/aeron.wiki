@@ -37,6 +37,8 @@ An archive can be instructed to record streams, i.e. `<channel, streamId>` pairs
 
 Recordings will be assigned a `recordingId` and a full description of the stream is captured in the Archive Catalog. The Catalog chronicles the contents of an archive as `RecordingDescriptor`s which can be queried.
 
+The progress of active recordings can be tracked using `AeronStat` to view the `rec-pos` counter for each stream.
+
 ## Querying the Archive Catalog
 
 The contents for Archive can be queried by listing the `RecordingDescriptor`s. This can be a simple paging through all descriptors in the catalog, or the query can be filtered by `<channel, streamId>` to reduce the result set.
