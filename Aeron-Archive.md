@@ -21,6 +21,14 @@ a particular `termId + termOffset`, and for a particular length.
 allows `recordingId` discovery and description. Currently this
 supports a query for all descriptors or filtered by `<channel, streamId>`.
 
+The Archive service can be run in one of three threading modes:
+
+- **ArchiveThreadingMode.DEDICATED:** 3 threads are used. One for each of the conductor responding to control signals and queries, one for recording streams, and one for replaying streams.
+- **ArchiveThreadingMode.SHARED:** 1 thread is used for all the control, recording, and replay.
+- **ArchiveThreadingMode.INVOKER:** No threads are used in the archive and the duty cycle is driven externally by calling the `AgentInvoker.invoke()` method on the `Archive.invoker()` object. Each call to invoke with perform one duty cycle of the Archive.
+
+The overall threading usage of the Archive is a combination for the `ArchviveThreadingMode` and the `ThreadingMode` for the composed `MediaDriver`.
+
 ## Archive Client
 
 The [Archive Client](https://github.com/real-logic/aeron/tree/master/aeron-archive/src/main/java/io/aeron/archive/client) can communicate with an Archive using the [control protocol](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/resources/aeron-archive-codecs.xml) and receive events on the progress of recording via the recording events stream. To support dynamic subscribers for the recording events stream then its channel can be multicast or MDC (Multi-Destination-Cast).
