@@ -126,7 +126,7 @@ Within the client process there are a small number of available options. The goa
 |---|---|
 | **Description** | The error handler to be called by the client conductor when it detects and issue with the driver. It is recommended that users set their own error handler. |
 | **Type** | org.agrona.ErrorHandler |
-| **Default** | Prints a stack trace to STDERR and then exits. |
+| **Default** | Prints a stack trace to STDERR and then exits the process if exception is an instance of `DriverTimeoutException`. |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.errorHandler()` |
 | **URI Param** | N/A |
