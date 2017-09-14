@@ -140,11 +140,11 @@ Within the client process there are a small number of available options. The goa
 | **Context** | `Aeron.Context.keepAliveInterval()` |
 | **URI Param** | N/A |
 
-|  | Client Interservice Timeout|
+|  | Client Interservice Timeout |
 |---|---|
 | **Description** | The timeout in nanoseconds that if exceeded by client conductor duty cycles the client will consider itself a zombie and self suicide by closing publications and images then invoking the error handler. |
 | **Type** | int64 |
-| **Default** | 10_000_000_000 (10 seconds) and set by the initialised from the `MediaDriver.Context.interServiceTimeout()` via the CnC file. |
+| **Default** | 10_000_000_000 (10 seconds) and set as default from the `MediaDriver.Context.interServiceTimeout()` via the CnC file. |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.interServiceTimeout()` |
 | **URI Param** | N/A |
