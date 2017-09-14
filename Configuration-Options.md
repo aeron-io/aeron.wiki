@@ -189,6 +189,24 @@ Within the client process there are a small number of available options. The goa
 
 The bulk of configuration is for the Media Driver. Most options have defaults which the end user should not need to change. Socket buffers and flow control windows are the exception when throughput performance is directly influenced by Bandwidth Delay Product (BDP) which needs to be considered. Idle and threading strategies are useful to trading CPU usage for throughput and latency.
 
+|  | Media Driver Delete Directory on Start Up |
+|---|---|
+| **Description** | Should the media driver delete the Aeron directory on startup even if the timestamp is current. This is useful for testing of forced restart. |
+| **Type** | boolean |
+| **Default** | false. |
+| **System&nbsp;Property** | aeron.dir.delete.on.start |
+| **Context** | `MediaDriver.Context.dirDeleteOnStart()` |
+| **URI Param** | N/A |
+
+|  | Use High Resolution Timer on Windows |
+|---|---|
+| **Description** | Attempt to use the high resolution timer on Windows so parking is reduced from 15ms to 1ms. |
+| **Type** | boolean |
+| **Default** | false. |
+| **System&nbsp;Property** | aeron.use.windows.high.res.timer |
+| **Context** | `MediaDriver.Context.useWindowsHighResTimer()` |
+| **URI Param** | N/A |
+
 |  | Media Driver Error Handler |
 |---|---|
 | **Description** | The error handler to be called when an exception occurs in the driver. Only override this with a specific usecase in mind. |
