@@ -193,7 +193,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Should the media driver delete the Aeron directory on startup even if the timestamp is current. This is useful for testing of forced restart. |
 | **Type** | boolean |
-| **Default** | false. |
+| **Default** | false |
 | **System&nbsp;Property** | aeron.dir.delete.on.start |
 | **Context** | `MediaDriver.Context.dirDeleteOnStart()` |
 | **URI Param** | N/A |
@@ -202,7 +202,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Attempt to use the high resolution timer on Windows so parking is reduced from 15ms to 1ms. |
 | **Type** | boolean |
-| **Default** | false. |
+| **Default** | false |
 | **System&nbsp;Property** | aeron.use.windows.high.res.timer |
 | **Context** | `MediaDriver.Context.useWindowsHighResTimer()` |
 | **URI Param** | N/A |
