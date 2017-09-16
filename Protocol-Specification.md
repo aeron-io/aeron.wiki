@@ -40,15 +40,13 @@ Alternatively, a single Message may fit into a single Frame. A Message (all of i
 
 ## Design Assumptions
 
-The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP,
-TCP, Raw IP, HTTP, WebSocket, BLE, etc. This means that the following assumptions are made:
+The Aeron protocol is designed to be run directly over many different types of transmission media, including shared memory/IPC, InfiniBand/RDMA, UDP, TCP, Raw IP, HTTP, WebSocket, BLE, etc. This means that the following assumptions are made:
 
 * Transmission Media may be a stream media, such as TCP or RDMA without inherent frame boundaries.
 * Transmission Media may have only unicast modes of operation.
-* Byte ordering of fields of length 16-bits and larger use Little [Endian](http://en.wikipedia.org/wiki/Endianness). This is for pure efficiency
-on performance sensitive platforms. Sub-byte ordering is not a concern as the byte is treated as the atomic unit.
+* Byte ordering of fields of length 16-bits and larger use Little [Endian](http://en.wikipedia.org/wiki/Endianness). This is for pure efficiency on performance sensitive platforms. Sub-byte ordering is not a concern as the byte is treated as the atomic unit.
 
-Aeron is a transport protocol and may operate over unreliable media to provide a reliable connection orientated stream as an OSI Transport Layer. For this reason, some additional assumptions must be embraced, which Aeron will detect and correct, such as:
+Aeron is a transport protocol and may operate over unreliable media to provide a reliable connection orientated stream as an [OSI Transport Layer](https://en.wikipedia.org/wiki/Transport_layer). For this reason, some additional assumptions must be embraced, which Aeron will detect and correct, such as:
 
 * Duplication of packets may occur
 * Packets may be lost
