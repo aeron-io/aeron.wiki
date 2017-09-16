@@ -48,7 +48,7 @@ TCP, Raw IP, HTTP, WebSocket, BLE, etc. This means that the following assumption
 * Byte ordering of fields of length 16-bits and larger use Little [Endian](http://en.wikipedia.org/wiki/Endianness). This is for pure efficiency
 on performance sensitive platforms. Sub-byte ordering is not a concern as the byte is treated as the atomic unit.
 
-Aeron is a transport protocol and may operate over unreliable media. For this reason, some additional assumptions must be embraced, which Aeron will detect and correct, such as:
+Aeron is a transport protocol and may operate over unreliable media to provide a reliable connection orientated stream as an OSI Transport Layer. For this reason, some additional assumptions must be embraced, which Aeron will detect and correct, such as:
 
 * Duplication of packets may occur
 * Packets may be lost
@@ -56,12 +56,9 @@ Aeron is a transport protocol and may operate over unreliable media. For this re
 
 Aeron assumes some operational conditions, such as:
 
-* Low number of Streams. As each Term is a buffer for the Media Driver, and a Stream has a number of terms, the number of assumed Streams is assumed to be less than
-1000 or even less than 100.
+* Low number of Streams. As each Term is a buffer for the Media Driver, and a Stream has a number of terms, the number of assumed Streams is assumed to be less than 1000 or even less than 100.
 
-Aeron is designed to work hand-in-hand with the underlying concurrent data structures it is founded upon. In this regard, the header layout
-has a dual purpose in that it is also the data structure framing layout. This leads to a symbiotic relationship between the data structure
-and the base protocol operation, framing, etc.
+Aeron is designed to work hand-in-hand with the underlying concurrent data structures it is founded upon. In this regard, the header layout has a dual purpose in that it is also the data structure framing layout. This leads to a symbiotic relationship between the data structure and the base protocol operation, framing, etc.
 
 ### Session ID and Term ID Generation
 
