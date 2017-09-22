@@ -19,12 +19,6 @@ The sender needs to be able to support the efficient retransmission of messages.
 +----------------------------+
 |           Term 2           |
 +----------------------------+
-|      Term Meta Data 0      |
-+----------------------------+
-|      Term Meta Data 1      |
-+----------------------------+
-|      Term Meta Data 2      |
-+----------------------------+
 |        Log Meta Data       |
 +----------------------------+
 </pre>
@@ -48,11 +42,12 @@ A sender thread observes the publication and repeatedly performs the following a
 1. Scan forward for new frames
 1. Send message on underlying network layer
 
-### State Trailer
+### Log Metadata
 
-The state trailer contains the meta data describing the current state of the log buffer for the communications term. Variables are stored with consideration for false sharing issues when concurrent access is required.
+The log metadata describes the current state of the log buffer for the communications term. Variables are stored with consideration for false sharing issues when concurrent access is required.
 
-- **tail**: buffer offset at which the next message can be added. An atomic get-and-increment operation is used to advance the tail for claiming capacity in the buffer.
+- **active index**: index of the current active term.
+- **tail counter**: buffer offset at which the next message can be added. An atomic get-and-increment operation is used to advance the tail for claiming capacity in the buffer.
 
 ## Publication Image Log Buffer
 
