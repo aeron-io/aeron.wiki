@@ -5,7 +5,7 @@
 * Allow spy subscriptions to simulate a network connection so a network publication can progress when no receivers are present. Issue [#393](https://github.com/real-logic/aeron/issues/393).
 * Add configuration for page size so the files can be on storage using huge pages to reduce TLB misses. Issue [#387](https://github.com/real-logic/aeron/issues/387)
 * Limit maximum message length to be 16MB to encourage better design and streaming in chunks.
-* Change concurrent publication algorithm to better handle the case of thread starvation with publisher and allow other publishers to help rotate a log if another publication is interrupted or dies while it is rotating the log. Issue [#377](https://github.com/real-logic/aeron/issues/377).
+* Change concurrent publication algorithm to better handle the case of thread starvation with publishers and allow other publishers to help rotate a log if another publication is interrupted or dies while it is rotating the log. Issue [#377](https://github.com/real-logic/aeron/issues/377).
 * Add `Subscription.isConnected()`.
 * Add event logging for events which result in an exception.
 * Add the ability to set JVM_OPTS from an environment variable in command line scripts.
