@@ -1,3 +1,24 @@
+### 1.5.0 (11 Oct 2017)
+* Separate `sendmmsg` and `recvmmsg` detection in C driver to support older kernels. Issue [#412](https://github.com/real-logic/aeron/issues/412).
+* Better support the cycling of connections so they consume less resources when lingering.
+* Provide more immediate detection of an unconnected IPC stream.
+* Allow spy subscriptions to simulate a network connection so a network publication can progress when no receivers are present. Issue [#393](https://github.com/real-logic/aeron/issues/393).
+* Add configuration for page size so the files can be on storage using huge pages to reduce TLB misses. Issue [#387](https://github.com/real-logic/aeron/issues/387)
+* Limit maximum message length to be 16MB to encourage better design and streaming in chunks.
+* Change concurrent publication algorithm to better handle the case of thread starvation with publisher and allow other publishers to help rotate a log if another publication is interrupted or dies while it is rotating the log. Issue [#377](https://github.com/real-logic/aeron/issues/377).
+* Add `Subscription.isConnected()`.
+* Add event logging for events which result in an exception.
+* Add the ability to set JVM_OPTS from an environment variable in command line scripts.
+* Pass through command line arguments and system properties in sample scripts.
+* Allow for mapped buffers to be ref counted and shared across publications and subscriptions within a client. Issue [#365](https://github.com/real-logic/aeron/issues/365).
+* Add vectored IO for publishing a number of buffers which make up a message as a single operation. Issues [#401](https://github.com/real-logic/aeron/pull/401), [#394](https://github.com/real-logic/aeron/issues/394).
+* Reduce copying, interface scanning, and object allocation for channel setup in Java.
+* Upgrade to SBE 1.7.2.
+* Upgrade to Agrona 0.9.8.
+* Upgrade to Checkstyle 8.3.
+* Upgrade to Mockito 2.10.0.
+* Upgrade to Byte Buddy 1.7.4.
+
 ### 1.4.1 (25 Aug 2017)
 * Update the aeron-archive module to Maven Central as part of the build.
 * Improve C driver build when OS features are not available so it degrades more gracefully.
