@@ -1,3 +1,12 @@
+### 1.5.1 (16 Oct 2017)
+* Fix bug with segment filename generation for the Archive. [#414](https://github.com/real-logic/aeron/issues/414).
+* Further validation of publication parameters to the C media driver.
+* Duplication ByteBuffers for terms in client so independent subscriptions can operate in a threadsafe manner if they require access to the underlying ByteBuffer for onwards IO.
+* Remove `aeron.term.buffer.max.length` as it is not need given current usage.
+* Fix socket options and bind address for multicast in C driver. 
+* Upgrade to SBE 1.7.3.
+* Upgrade to Agrona 0.9.9.
+
 ### 1.5.0 (11 Oct 2017)
 * Separate `sendmmsg` and `recvmmsg` detection in C driver to support older kernels. Issue [#412](https://github.com/real-logic/aeron/issues/412).
 * Better support the cycling of connections so they consume less resources when lingering.
