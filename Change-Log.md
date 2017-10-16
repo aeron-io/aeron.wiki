@@ -1,7 +1,7 @@
 ### 1.5.1 (16 Oct 2017)
 * Fix bug with segment filename generation for the Archive. [#414](https://github.com/real-logic/aeron/issues/414).
 * Further validation of publication parameters to the C media driver.
-* Duplication ByteBuffers for terms in client so independent subscriptions can operate in a threadsafe manner if they require access to the underlying ByteBuffers for onwards IO.
+* Duplicate ByteBuffers for terms in client so independent subscriptions can operate in a threadsafe manner if they require access to the underlying ByteBuffers for onwards IO.
 * Remove `aeron.term.buffer.max.length` property as it is not needed given current usage.
 * Fix socket options and bind address for multicast in C driver. 
 * Upgrade to SBE 1.7.3.
