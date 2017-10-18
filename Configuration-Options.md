@@ -189,7 +189,7 @@ Within the client process there are a small number of available options. The goa
 
 The bulk of configuration is for the Media Driver. Most options have defaults which the end user should not need to change. Socket buffers and flow control windows are the exception when throughput performance is directly influenced by Bandwidth Delay Product (BDP) which needs to be considered. Idle and threading strategies are useful to trading CPU usage for throughput and latency.
 
-|  | Media Driver Delete Directory on Start Up |
+|  | Delete Aeron Directory on Start Up |
 |---|---|
 | **Description** | Should the media driver delete the Aeron directory on startup even if the timestamp is current. This is useful for testing of forced restart. |
 | **Type** | boolean |
@@ -288,7 +288,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.sharedIdleStrategy()` |
 | **URI Param** | N/A |
 
-|  | Use sparse files for term buffers |
+|  | Use Sparse Files For Term Buffers |
 |---|---|
 | **Description** | Should term buffers be created as sparse files. If a platform supports sparse files then log buffer creation is faster with pages being allocated as needed. This can help for large numbers of channels/streams but can result in latency pauses. |
 | **Type** | Boolean |
@@ -315,7 +315,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | N/A |
 | **URI Param** | N/A |
 
-|  | Conductor command buffer length |
+|  | Conductor Command Buffer Length |
 |---|---|
 | **Description** | Length in bytes for the clients to driver conductor command buffer. |
 | **Type** | int32 |
@@ -324,7 +324,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | N/A |
 | **URI Param** | N/A |
 
-|  | To clients broadcast buffer length |
+|  | To Clients Broadcast Buffer Length |
 |---|---|
 | **Description** | Length in bytes for broadcasting events from the driver to clients. |
 | **Type** | int32 |
@@ -333,7 +333,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | N/A |
 | **URI Param** | N/A |
 
-|  | Counters buffer length |
+|  | Counters Buffer Length |
 |---|---|
 | **Description** | Length in bytes for the buffer containing counters. May need to increase for large numbers of streams or subscriptions. Each counter requires 128 bytes to avoid false sharing. |
 | **Type** | int32 |
@@ -378,7 +378,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | MediaDriver.Context.statusMessageTimeoutNs() |
 | **URI Param** | N/A |
 
-|  | Receive socket buffer length |
+|  | Receive Socket Buffer Length |
 |---|---|
 | **Description** | Length in bytes for the SO_RCVBUF, 0 means use OS default. This needs to be larger than Receiver Window. |
 | **Type** | int32 |
@@ -387,7 +387,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | N/A |
 | **URI Param** | N/A |
 
-|  | Sender socket buffer length |
+|  | Sender Socket Buffer Length |
 |---|---|
 | **Description** | Length in bytes for the SO_SNDBUF, 0 means use OS default. This needs to be larger than Receiver Window. |
 | **Type** | int32 |
@@ -423,7 +423,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | N/A |
 | **URI Param** | ttl |
 
-|  | Publication linger timeout |
+|  | Publication Linger Timeout |
 |---|---|
 | **Description** | Timeout in nanoseconds for a publication to linger after it is closed so it can respond to NAKs. |
 | **Type** | int64 |
@@ -432,16 +432,16 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | N/A |
 | **URI Param** | N/A |
 
-|  | Client liveness timeout |
+|  | Client Liveness Timeout |
 |---|---|
-| **Description** | Timeout in nanoseconds after which a driver has not had keepalive messages from a client before it considers the client dead. |
+| **Description** | Timeout in nanoseconds after which a driver will consider a client dead if it has not received an keepalive. |
 | **Type** | int64 |
 | **Default** | 5_000_000_000 (5 seconds) |
 | **System&nbsp;Property** | `aeron.client.liveness.timeout` |
 | **Context** | MediaDriver.Context.clientLivenessTimeoutNs() |
 | **URI Param** | N/A |
 
-|  | Image liveness timeout |
+|  | Image Liveness Timeout |
 |---|---|
 | **Description** | Timeout in nanoseconds for each the INACTIVE and LINGER stages an image will be retained for when it is no longer referenced. |
 | **Type** | int64 |
