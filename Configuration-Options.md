@@ -216,6 +216,15 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `Aeron.Context.errorHandler()` |
 | **URI Param** | N/A |
 
+|  | File Page Size |
+|---|---|
+| **Description** | File page size for storage which can be adjusted to support huge pages. Files will be aligned and rounded up to this size. |
+| **Type** | int32 |
+| **Default** | 4 * 1024 |
+| **System&nbsp;Property** | `aeron.file.page.size` |
+| **Context** | `MediaDriver.Context.filePageSize()` |
+| **URI Param** | N/A |
+
 |  | Term Buffer Length |
 |---|---|
 | **Description** | The length in bytes of a publication buffer to hold a term of messages. It must be a power of 2 and be in the range of 64KB to 1GB. |
