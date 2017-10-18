@@ -1,6 +1,6 @@
 # Aeron URI
 
-The Aeron URI has has the following format:
+The Aeron URI, which is the channel description provided when adding a publication or subscription, has the following format:
 
     aeron-uri = ["aeron-spy:"] "aeron:" media [ "?" param *( "|" param ) ]
     media     = *( "[^?:]" )
