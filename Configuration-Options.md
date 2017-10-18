@@ -216,15 +216,6 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `Aeron.Context.errorHandler()` |
 | **URI Param** | N/A |
 
-|  | Term Buffer Max Length |
-|---|---|
-| **Description** | Maximum length in bytes of a publication buffer to hold a term of messages. It must be a power of 2 and be in the range of 64KB to 1GB. |
-| **Type** | int32 |
-| **Default** | 1024 * 1024 * 1024 (1GB) |
-| **System&nbsp;Property** | `aeron.term.buffer.max.length` |
-| **Context** | `MediaDriver.Context.maxTermBufferLength()` |
-| **URI Param** | N/A |
-
 |  | Term Buffer Length |
 |---|---|
 | **Description** | The length in bytes of a publication buffer to hold a term of messages. It must be a power of 2 and be in the range of 64KB to 1GB. |
@@ -295,6 +286,15 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | false |
 | **System&nbsp;Property** | `aeron.term.buffer.sparse.file` |
 | **Context** | `MediaDriver.Context.termBufferSparseFile()` |
+| **URI Param** | N/A |
+
+|  | Perform Storage Checks |
+|---|---|
+| **Description** | Should checks be performed on storage to ensure sufficient space for log buffers. |
+| **Type** | boolean|
+| **Default** | true |
+| **System&nbsp;Property** | `aeron.perform.storage.checks` |
+| **Context** | `MediaDriver.Context.performStorageChecks()` |
 | **URI Param** | N/A |
 
 |  | Low File Store Warning Threshold |
