@@ -8,13 +8,10 @@ To start the Archive service you launch the [ArchivingMediaDriver](https://githu
 
 The service offers three main features:
 
-- **Record:** service can record a particular subscription, described
-by `<channel, streamId>`. Each resulting image for the subscription
-will be recorded under a new `recordingId`. Local network publications are
-recorded using the spy feature for efficiency.
+- **Record:** service can record a particular subscription, described by `<channel, streamId>`. Each resulting image for the subscription will be recorded under a new `recordingId`. Local network publications are recorded using the spy feature for efficiency. If no subscribers are active then the recording can advance the stream by setting the `aeron.spies.simulate.connection` property to true.
 
 - **Replay:** service can replay a recorded `recordingId` from
-a particular `termId + termOffset`, and for a particular length.
+a particular `position` in stream for a particular length. If the value provided for the length is `Long.MAX_VALUE` this this effectively is infinite replay and can follow an active recording.
 
 - **Query:** service provides a rudimentary query interface which
 allows `recordingId` discovery and description. Currently this
