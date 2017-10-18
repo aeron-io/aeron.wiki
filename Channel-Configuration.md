@@ -128,5 +128,5 @@ If you wish to subscribe to a local Publication without receiving the packets ba
 
 Note: 
  * Spy subscriptions are not applicable to IPC media.
- * Spy subscriptions do not affect the Publication connected status by default. The can simulate a connected publication if the `aeron.spies.simulate.connection` property is set, in which case the publication can progress if it only has spies.
+ * Spy subscriptions do not affect the Publication connected status by default. They can simulate a connected publication if the `aeron.spies.simulate.connection` property is set, in which case the publication can progress if it only has spies.
  * Spy subscriptions apply back-pressure like normal Subscriptions.
