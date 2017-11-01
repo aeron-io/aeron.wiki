@@ -21,10 +21,10 @@ FreeBSD / Darwin
 
 Explanation of configuration options:
  * **-XX:BiasedLockingStartupDelay=0**: The driver has no contended locks so can benefit from avoiding the CAS operations to take a lock.
- * **-Daeron.mtu.length=16384**: Increase the size of the maximum transmission unit to reduce system calls in a throughput scenario.
- * **-Daeron.socket.so_sndbuf=2097152**: Increase the size of OS socket send buffer (SO_SNDBUF) to account for Bandwidth Delay Product (BDP) on a high bandwidth network.
- * **-Daeron.socket.so_rcvbuf=2097152**: Increase the size of OS socket receive buffer (SO_RCVBUF) to account for Bandwidth Delay Product (BDP) on a high bandwidth network. 
- * **-Daeron.rcv.initial.window.length=2097152**: Set the initial window for flow control to account for BDP.
+ * **-Daeron.mtu.length=16k**: Increase the size of the maximum transmission unit to reduce system calls in a throughput scenario.
+ * **-Daeron.socket.so_sndbuf=2m**: Increase the size of OS socket send buffer (SO_SNDBUF) to account for Bandwidth Delay Product (BDP) on a high bandwidth network.
+ * **-Daeron.socket.so_rcvbuf=2m**: Increase the size of OS socket receive buffer (SO_RCVBUF) to account for Bandwidth Delay Product (BDP) on a high bandwidth network. 
+ * **-Daeron.rcv.initial.window.length=2m**: Set the initial window for flow control to account for BDP.
  * **-Daeron.term.buffer.sparse.file=false**: Do not use sparse files for the term buffers to avoid page faults.
  * **-Dagrona.disable.bounds.checks=true**: Disable bound checking to reduce instruction path on private secure networks.
  * **-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=300000**: To reduce the frequency of the JVM bringing all threads to a safepoint.
@@ -35,10 +35,10 @@ Run the media driver:
 
     $ java -cp aeron-samples/build/libs/samples.jar \
         -XX:BiasedLockingStartupDelay=0 \
-        -Daeron.mtu.length=16384 \
-        -Daeron.socket.so_sndbuf=2097152 \
-        -Daeron.socket.so_rcvbuf=2097152 \
-        -Daeron.rcv.initial.window.length=2097152 \
+        -Daeron.mtu.length=16k \
+        -Daeron.socket.so_sndbuf=2m \
+        -Daeron.socket.so_rcvbuf=2m \
+        -Daeron.rcv.initial.window.length=2m \
         -Dagrona.disable.bounds.checks=true \
         -Daeron.term.buffer.sparse.file=false \
         io.aeron.samples.LowLatencyMediaDriver
