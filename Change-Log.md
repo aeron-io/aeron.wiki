@@ -5,7 +5,7 @@
 * Remove use of PAGE_SIZE in C++ client to avoid compilation errors on Android. Issue [#405](https://github.com/real-logic/aeron/issues/405).
 * Have `Publication` and `ExclusivePublication` have a common super class of Publication in Java so they can be interchanged.
 * Add `isConnected()` method to Subscription.
-* Check window length against socket buffer on start up fail fast. Issue #420.
+* Check window length against socket buffer on start up fail fast. Issue [#420](https://github.com/real-logic/aeron/issues/420).
 * Support units (k, m, and g) for size such as `16k` for a 16 KB buffer length, and (s, ms, us, ns) for durations in system properties.
 * Add generated codecs to aeron-archive.jar. Issue [#416](https://github.com/real-logic/aeron/issues/416).
 * Upgrade to Mockito 2.11.0.
