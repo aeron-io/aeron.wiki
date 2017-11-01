@@ -1,13 +1,13 @@
 ### 1.5.2 (01 Nov 2017)
-* Improve failure detection in `AeronArchive` client for when connections drop. Issue #427.
+* Improve failure detection in `AeronArchive` client for when connections drop. Issue [#427](https://github.com/real-logic/aeron/issues/427).
 * Add a lock to `AeronArchive` client so it is threadsafe.
-* Fix issue introduced with unblock logic that would not unblock when term had rotated ahead of blocked position. Issue #424.
-* Remove use of PAGE_SIZE in C++ client to avoid compilation errors on Android. Issue #405.
+* Fix issue introduced with unblock logic that would not unblock when term had rotated ahead of blocked position. Issue [#424](https://github.com/real-logic/aeron/issues/424).
+* Remove use of PAGE_SIZE in C++ client to avoid compilation errors on Android. Issue [#405](https://github.com/real-logic/aeron/issues/405).
 * Have `Publication` and `ExclusivePublication` have a common super class of Publication in Java so they can be interchanged.
 * Add `isConnected()` method to Subscription.
 * Check window length against socket buffer on start up fail fast. Issue #420.
 * Support units (k, m, and g) for size such as `16k` for a 16 KB buffer length, and (s, ms, us, ns) for durations in system properties.
-* Add generated codecs to aeron-archive.jar. Issue #416.
+* Add generated codecs to aeron-archive.jar. Issue [#416](https://github.com/real-logic/aeron/issues/416).
 * Upgrade to Mockito 2.11.0.
 
 ### 1.5.1 (16 Oct 2017)
