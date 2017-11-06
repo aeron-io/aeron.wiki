@@ -60,7 +60,7 @@ There are a couple default Media Driver main functions provided for operation. A
 
 #### Application Threads
 
-Aeron applications have most of the threading requirements controlled by the application. However, there is a per `Aeron` instance background thread, called the __ClientConductor__, that handles housekeeping and interacting with the Media Driver commands. This thread may be controlled by the application via passing in an `Executor` or letting `Aeron` spin up its own `Thread`.
+Aeron applications have most of the threading requirements controlled by the application. However, there is a per `Aeron` instance background thread, called the __ClientConductor__, that handles housekeeping and interacting with the Media Driver commands. This thread may be controlled by the application via setting a `Aeron.Context.threadFactory()` or letting `Aeron` spin up its own `Thread`.
 
 In many cases, this thread has very simple requirements and can be run on a dirty CPU. i.e. it doesn't need to have a dedicated CPU to function well.
 
