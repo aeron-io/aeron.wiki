@@ -1,5 +1,6 @@
 ### 1.6.0 (15 Nov 2017)
 * Change Aeron client ownership in `AeronArchive` so that the archive client will default to not owning the Aeron client unless it creates it.
+* Detection of network channel setup errors, e.g. port already in use, and propagation back to the client public the addition of channel status indications of publications and subscriptions.
 * Reduced use of capturing lambdas to allow for faster warmup and reduced allocation on connection setup.
 * Simplify client command API to allow for easier development of clients in other languages.
 * Provide an API for allocating `Counter`s which are managed by the media driver and can be read with `AeronStat`
