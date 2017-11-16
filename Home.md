@@ -1,4 +1,4 @@
-[Change Log](Change-Log)
+[Change Log](Change-Log) for what has gone into each release.
 
 ## How do I use Aeron?
 
