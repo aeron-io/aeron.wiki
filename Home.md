@@ -88,3 +88,7 @@
     **Major Release**: Major API change that can possibly be breaking.  
     **Minor Release**: Significant new features that are API extending and preserving.  
     **Point Release**: Bugfixes and feature refinement.  
+
+1.  __Q__: My build is failing, what can be wrong?
+
+    __A__: Early versions of Java 8 have bugs that can generate incorrect code. Please use the latest version of Java 8 with an absolute minimum of 1.8.0_65.
