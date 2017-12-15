@@ -1,4 +1,4 @@
-### 1.6.0 (15 Nov 2017)
+### 1.7.0 (15 Dec 2017)
 * Bring the C++ client up to par with the Java client on feature set.
 * Use `fallocate` on Linux with the C driver if supported.
 * Allow `spiesSimulateConnection` to be configured for an `ArchivingMediaDriver`, it was previously hard coded to `true`.
