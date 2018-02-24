@@ -1,3 +1,41 @@
+### 1.8.0 (23 Feb 2018)
+* Fix idle config for C driver from env vars.
+* Add low-latency config to Java sample scripts.
+* Allow all context types to be `Cloneable` in Java for easier config in testing.
+* Add `YeildingIdleStrategy` to C++ client and add a `idle()` method without args to the all strategies.
+* Bring C++ client inline with Java by providing simpler methods for checking channel endpoint status.
+* Add a `MarkFile` so a second archive cannot be started accidentally in the same directory plus provide metadata about the running instance.
+* Improve the `RecordingPos` counter support from tracking the progress of a local recording in the archive.
+* Add the ability to change the linger timeout for a publication to wait around after close in case the receiver needs to recover loss. Issue [#452](https://github.com/real-logic/aeron/issues/452).
+* Support human friendly values such as `term-length=64m` and `mtu=4k` in channel URI params.
+* Improve system tests to be more suitable example code.
+* Improve C++ client performance when built for Windows.
+* Improve the archive client for more robust connection to the archive.
+* Improve the error reporting from the driver when network errors are experienced.
+* Add the ability to extend an existing archive recording as a continuous immutable log. This requires the new publication to have the existing session id which can be provided via the channel URI.
+* Performance improvements to manual multi-destination-cast from Java driver.
+* Improve error reporting from the archive to the control sessions on invalid requests.
+* Numerous small archive performance improvements.
+* Add the ability to the archive to record specific publication sessions and update client API to support this.
+* Reduce the cost of querying the archive for recordings. The listing of a recording descriptor by recording id is now allocation free.
+* Reduce allocation when setting up new connections so connections can be cycled more efficiently.
+* Add a second local subscription to the archive in listening for control sessions. This can be over IPC for greater efficiency.
+* Add the ability to subscribed to a specific `session-id` by adding it as a channel URI param. Useful to isolating a single session rather than wild-carding on channel and stream id.
+* Add the ability to choose a publication `session-id` by setting it as a channel URI param. A default range from low to high value can be configured for the driver to not use in automatic assignment.
+* Add cooldown option on counters so they are not reused for a timeout which defaults to 0.
+* Change congestion control to more accurately measure RTT before feeding into calculations.
+* Reduce default MTU to 1408 to avoid loss on Google Cloud and inter-region AWS. This will reduce throughput on local un-contended networks and a larger value can be configured.
+* Cache clock values during duty cycle to save on system calls in Java driver.
+* Adjust idle constants so backoff will sleep and thus reduce CPU usage. Newer kernels spin on `LockSupport.parkNanos()` with a low value.
+* Handle unaligned strings used in commands to the C driver.
+* Reduce Hamcrest dependency from all to library.
+* Upgrade to Mockito 2.15.0.
+* Upgrade to Gradle 4.5.1.
+* Upgrade to JShadow 2.0.2.
+* Upgrade to Checkstyle 8.8.
+* Upgrade to SBE 1.7.7.
+* Upgrade to Agrona 0.9.13.
+
 ### 1.7.0 (15 Dec 2017)
 * Bring the C++ client up to par with the Java client on feature set.
 * Use `fallocate` on Linux with the C driver if supported.
