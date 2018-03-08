@@ -1,8 +1,8 @@
 # Flow Control
 
-Aeron uses flow control to keep publishers from sending too fast so that subscribers do no get overrun. To this end, if a publisher attempts to send data that is too far ahead of where subscribers are consuming data, that publisher's `offer()` or `tryClaim()` operation will not be allowed to succeed, thus providing back pressure. This is a temporary condition and the publisher should attempt the offer again.
+Aeron uses flow control to keep publishers from sending too fast, ensuring that subscribers do not get overrun. To this end, if a publisher attempts to send data that is too far ahead of where subscribers are consuming data, that publisher's `offer()` or `tryClaim()` operation will not be allowed to succeed, thus providing back pressure. This is a temporary condition and the publisher should attempt the offer again.
 
-From a users perspective, flow control is based on the subscribers rate of consumption and the publishers rate of publication. However, internally, flow control is more complex. In this section, we will try to discuss the intricacies of flow and congestion control/avoidance.
+From a user's perspective, flow control is based on the subscriber's rate of consumption and the publisher's rate of publication. However, internally, flow control is more complex. In this section, we will try to discuss the intricacies of flow and congestion control/avoidance.
 
 Flow and congestion control in Aeron are operational on a per Stream basis. The operation of one stream SHOULD NOT effect the operation of another.
 
@@ -41,7 +41,7 @@ Multicast operation subsumes all of unicast operation. In addition, the handling
 
 ### Flow Control Strategies
 
-Flow Control Strategy is concerned with how multiple driver subscription feedback, via SMs, is treated to consolidate a single driver publication view of the subscriptions. By default, Aeron uses a maximum flow control strategy, i.e. the highest known consumption point from all receivers is used. A consequence this default strategy is that if a slow receiver falls behind, it will eventually stop processing data, let the image go unavailable, then start again at the latest point in the stream. 
+Flow Control Strategy is concerned with how multiple driver subscription feedback, via SMs, is treated to consolidate a single driver publication view of the subscriptions. By default, Aeron uses a maximum flow control strategy, i.e. the highest known consumption point from all receivers is used. A consequence of this default strategy is that if a slow receiver falls behind, it will eventually stop processing data, let the image go unavailable, then start again at the latest point in the stream. 
 
 Custom flow control strategies are supported for both unicast and multicast operation.
 
