@@ -52,7 +52,7 @@
     in a number of ways. First, the driver only communicates via shared memory with clients.
     Secondly, the driver uses dedicated threads on lock-free & wait-free data structures for sending and
     receiving. Third, the use case primarily is one of those threads being pinned to dedicated CPUs to avoid
-    cache polution and scheduling jitter. And Fourth, the driver can be embedded into an application
+    cache pollution and scheduling jitter. And Fourth, the driver can be embedded into an application
     if desired. Fundamentally, the difference is that whether isolated by threads or processes, the
     application is separated from the protocol driver logic via core-to-core communication over lock-free
     & wait-free data structures.
@@ -80,7 +80,7 @@
 
 1.  __Q__: Why only support for Java 8?
 
-    __A__: Some of the core algorithms for the log and broadcast buffers require access to the Fences API and the   new Unsafe intrinsics for `getAndAdd()` that are implemented at LOCK XADD on x86.
+    __A__: Some of the core algorithms for the log and broadcast buffers require access to the Fences API and the   new Unsafe intrinsics for `getAndAdd()` that are implemented as LOCK XADD on x86.
 
 1.  __Q__: How does release numbering work?
 
