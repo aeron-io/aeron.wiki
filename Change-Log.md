@@ -1,3 +1,12 @@
+### 1.8.2 (09 Mar 2018)
+* Fix vectored offer of large messages with offsets that do not start at zero. PR [#475](https://github.com/real-logic/aeron/pull/475).
+* Replace hot switch statements in the Java driver so the JIT can make better optimisation decisions.
+* Fix race issue with archive replaying an active recording and the existing recording stopping mid replay.
+* Add support for large pages to C driver.
+* Improve error reporting in C driver startup.
+* Upgrade to SBE 1.7.9.
+* Upgrade to Agrona 0.9.15.
+
 ### 1.8.1 (28 Feb 2018)
 * Guard against a counter being added with no key in C++ client. 
 * Change move to copy semantics for C++ client to avoid concurrency issues while iterating images under a subscription. Issue [#472](https://github.com/real-logic/aeron/issues/472).
