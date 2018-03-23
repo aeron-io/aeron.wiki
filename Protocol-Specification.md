@@ -160,7 +160,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 * __Term Offset__: (31) Offset of the first byte of the stream to start reception on.
 * __Session ID__: (32) Session ID.
 * __Stream ID__: (32) Stream ID.
-* __initial Term ID__: (32) Term ID of first Term within the Stream that has been sent.
+* __Initial Term ID__: (32) Term ID of first Term within the Stream that has been sent.
 * __Active Term ID__: (32) Term ID of latest Term within the Stream that has been sent.
 * __Term Length__: (32) Length of Term. Must be positive power of 2.
 * __MTU__: (32) Sender MTU length in bytes.
@@ -168,7 +168,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 
 ### Data Frame
 
-Aeron uses the Data Header to hold all data. The data may represent a single APDU or a fragment.
+Aeron uses the Data Frame to hold all data. The data may represent a single APDU or a fragment.
 
 Fragmentation & reassembly information is carried in each fragment via the B & E flags and the term offset. The B bit indicates this fragment begins an application APDU (or Message). The E bit indicates this fragment ends an APDU. For a self-contained APDU, the B and E bits will always be set together.
 
@@ -199,7 +199,7 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
 
 * __Frame Length__: (32) Value is length of data + length of Data Frame Header.
 * __Version__: (8) Current version is 0.
-* __Flags__: (8) Depend on Type.
+* __Flags__: (8)
      * __(B)egin Message__: Fragment begins an APDU.
      * __(E)nd Message__: Fragment ends an APDU.
      * __(S)End of Stream__: Fragment ends current stream.
@@ -376,7 +376,7 @@ from a useful epoch.
 A Receiver upon receiving an RTT Measurement with the R flag set with a valid session Id, stream Id, and receiver Id, should send an RTT Measurement
 frame without the R flag set that echoes the Echo Timestamp field and Receiver ID field. The Reception Delta field should hold the time (in nanoseconds)
 between original RTT Measurement frame reception and generation and sending of reply RTT Measurement frame or 0 to indicate no significant time has
-elapsed
+elapsed.
 
 #### Measuring RTT from Receiver to Sender
 
@@ -492,7 +492,7 @@ Aeron over UDP may pack more than 1 Frame into a single datagram as it sees fit 
 Channel designation for Aeron over UDP is based on the following URI scheme
 
 ```
-aeron:udp?[interface=local-interface[:local-port]]|endpoint=subscription-address:subscription-port[|control=explicit-control-address:control-port]
+aeron:udp?[interface=local-interface[:local-port]|]endpoint=subscription-address:subscription-port[|control=explicit-control-address:control-port]
 ```
 
 Subscription address and port means slightly different things based on unicast vs. multicast operation.
