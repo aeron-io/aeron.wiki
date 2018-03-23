@@ -114,7 +114,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 
 * For multicast, there is an endpoint for data and an endpoint for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Protocol-Specification#multicast-mode-of-operation) for how these endpoints map onto UDP multicast addresses.
     1. Receivers listen on a given multicast endpoint for data and MAY listen on another for control.
-    1. Senders listens on a given multicast endpoint for control and sends periodic Data Frames to the data endpoint. A Publication MUST NOT send Data Frames until it knows of at least one Subscription for the Stream ID via a Status Message.
+    1. Senders listens on a given multicast endpoint for control and sends periodic Data Frames to the data endpoint. A Publication MUST NOT send Data Frames until it receives a Status Message from at least one Subscription for the Stream ID.
     1. Receivers that see Data Frames for Stream IDs of interest to it, send back Status Messages on the control endpoint with the SETUP flag set to elicit a SETUP Frame from the sender. Receivers MUST NOT send a Status Message with the SETUP flag set more than a few times a second.
     1. Senders that receive a Status Message with the SETUP flag set should respond by sending a SETUP Frame to the control endpoint.
     1. Receiver sees a SETUP Frame and sends unicast directly back to Sender with initial buffer status and reception window.
@@ -223,7 +223,7 @@ __NOTE__: The S bit is used to signal the end of a stream and should only be sen
 
 ### Padding Frames
 
-At the end of a term, there may be a padding frame. A padding frame is always the length of a Data Frame without any data. However, the frame length field value will be the length of the padding. A padding frame may exist at the end of a set of frames within a single transmission media packet or it might be at the front.
+Padding frames are used to pad out the end of a term or to gap fill an unblocked message. A padding frame is the length of a normal data frame header. However, the frame length field value will be the length of the padding to be applied to the log so that only the Data Frame header need be transmitted over the media. A padding frame when transmitted will be the last, or only, frame in a packet.
 
 ### Data Recovery via Retransmit Request
 
@@ -281,7 +281,7 @@ For more information on flow control, please see [here](Flow-Control).
 
 Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of bytes that a subscription is willing to immediately receive. A value of 0 means no data. A value of 1000 means 1000 bytes. This number does _NOT_ count any retransmissions. This window is essentially the same flow control window used in TCP and can be managed in a similar manner.
 
-On Aeron stream setup, Receivers send initial SMs to set initial window length. A suggested initial window length is limited to no more than 1/4th the Term length in bytes. Enough that fits into a single Data Frame. A media driver _MAY_ be configured to set the initial window to 0 to prevent a publication from sending immediately.
+On Aeron stream setup, Receivers send initial SMs to set initial window length. A suggested initial window length is limited to no more than 1/4th the Term length in bytes or at least a single MTU. A media driver _MAY_ be configured to set the initial window to 0 to prevent a publication from sending immediately.
 
 #### Status Message Header
 
