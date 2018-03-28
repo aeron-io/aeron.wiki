@@ -227,7 +227,7 @@ Padding frames are used to pad out the end of a term or to gap fill an unblocked
 
 ### Data Recovery via Retransmit Request
 
-Data recovery in Aeron is negative acknowledgement (NAK) based. It is the media driver's responsibility to request retransmission of missed data.
+Data recovery in Aeron is negative acknowledgement (NAK) based. It is the Media Driver's responsibility to request retransmission of missed data.
 
 __NOTE__: For background on NAK processing dynamics, please see [IETF RFC 5401 - Multicast Negative-Acknowledgement (NACK) Building Blocks](http://tools.ietf.org/html/rfc5401). Aeron has adopted and adapted many of these aspects.
 
