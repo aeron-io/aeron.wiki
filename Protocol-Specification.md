@@ -10,7 +10,7 @@ Aeron tries to address the following:
 * easy monitoring of buffering on a per stream basis
 * flow control tied to message processing (as opposed to just delivery for processing later)
 
-Aeron is influenced by several other modern protocols. Such as, but not limited to, SPDY, HTTP/2, IPv6, WebSocket.
+Aeron is influenced by several other modern protocols. Such as, but not limited to, SPDY, HTTP/2, IPv6, and WebSocket.
 
 ## Terminology
 
@@ -227,9 +227,9 @@ Padding frames are used to pad out the end of a term or to gap fill an unblocked
 
 ### Data Recovery via Retransmit Request
 
-Data recovery in Aeron is negative acknowledgement (NAK) based. It is the subscriptions responsibility to request retransmission of missed data.
+Data recovery in Aeron is negative acknowledgement (NAK) based. It is the media driver's responsibility to request retransmission of missed data.
 
-__NOTE__: For background on NAK processing dynamics, please see [IETF RFC 5401 - Multicast Negative-Acknowledgment (NACK) Building Blocks](http://tools.ietf.org/html/rfc5401). Aeron has adopted and adapted many of these aspects.
+__NOTE__: For background on NAK processing dynamics, please see [IETF RFC 5401 - Multicast Negative-Acknowledgement (NACK) Building Blocks](http://tools.ietf.org/html/rfc5401). Aeron has adopted and adapted many of these aspects.
 
 Aeron places very little requirements on NAK processing, but the following are general guidelines for how Aeron publications and subscriptions implementations should behave.
 
