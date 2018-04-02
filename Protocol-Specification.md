@@ -16,10 +16,10 @@ Aeron is influenced by several other modern protocols. Such as, but not limited 
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, shared memory, etc.
 * __Media Driver__: Driver for reading/writing from/to transmission media for Aeron.
-* __Publisher__: The client application which sends messages.
-* __Subscriber__: The client application which receives messages.
-* __Sender__: The media driver which sends the messages produced by the client publisher.
-* __Receiver__: The media driver which receives messages sent by the Sender.
+* __Publisher__: The client application which produces messages.
+* __Subscriber__: The client application which consumes messages.
+* __Sender__: The media driver endpoint which sends the messages produced by the client publisher.
+* __Receiver__: The media driver endpoint which receives messages sent by the Sender.
 * __Driver Subscription__: The media driver in charge of message receipt. These messages are passed on to client Subscriber applications.
 * __Session__: A unique invocation of Aeron that identifies a single Publication and all Subscriptions for that Publication.
 * __Session ID__: A unique identifier for a Session.
@@ -29,8 +29,7 @@ a Channel. For different transmission media, the channel is defined differently.
 * __Physical Receiver__: Receiver of a Session.
 * __Stream__: A Session carries sub-sessions within it. Streams are these sub-sessions.
 * __Stream ID__: A unique identifier for a Stream. A value of 0 is reserved.
-* __Term__: A section of data within a Stream. Each Term is associated with a Media Driver send and receive buffer. The length of a Term must be a power of
-two and must be the same length on both ends.
+* __Term__: A section of data within a Stream. Each Term is associated with a Media Driver send and receive buffer. The length of a Term must be a power of two and must be the same length on both ends.
 * __Term ID__: A unique identifier for a Term within a Stream. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value.
 * __Term Offset__: Identifier of a single byte within the Term. Always start at 0. This is the number of the byte within a given term starting from the beginning.
 * __Frame__: The unit of data for Aeron. Measured in bytes. The transmission media may include multiple Frames into a single packet of data for batching.
@@ -60,8 +59,7 @@ Aeron is designed to work hand-in-hand with the underlying concurrent data struc
 
 ### Session ID and Term ID Generation
 
-Session IDs and initial Term IDs need to be generated in a pseudo-random manner. Term IDs will progress monotonically after generation, but need to start out randomly.
-Applications may set Session IDs to a specific value. However, it is up to the application to use a temporally unique Session ID in such cases.
+Session IDs and initial Term IDs need to be generated in a pseudo-random manner. Term IDs will progress monotonically after generation, but need to start out randomly. Applications may set Session IDs to a specific value. However, it is up to the application to use a temporally unique Session ID in such cases.
 
 ## Operation
 
@@ -114,7 +112,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 
 * For multicast, there is an endpoint for data and an endpoint for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Protocol-Specification#multicast-mode-of-operation) for how these endpoints map onto UDP multicast addresses.
     1. Receivers listen on a given multicast endpoint for data and MAY listen on another for control.
-    1. Senders listens on a given multicast endpoint for control and sends periodic Data Frames to the data endpoint. A Publication MUST NOT send Data Frames until it receives a Status Message from at least one Subscription for the Stream ID.
+    1. Senders listens on a given multicast endpoint for control and sends periodic Data Frames to the data endpoint. A Sender MUST NOT send Data Frames until it receives a Status Message from at least one Receiver for the Stream ID.
     1. Receivers that see Data Frames for Stream IDs of interest to it, send back Status Messages on the control endpoint with the SETUP flag set to elicit a SETUP Frame from the sender. Receivers MUST NOT send a Status Message with the SETUP flag set more than a few times a second.
     1. Senders that receive a Status Message with the SETUP flag set should respond by sending a SETUP Frame to the control endpoint.
     1. Receiver sees a SETUP Frame and sends unicast directly back to Sender with initial buffer status and reception window.
@@ -269,17 +267,17 @@ Aeron places very little requirements on NAK processing, but the following are g
 
 ### Status Messages
 
-Aeron's Status Messages are used for both flow and congestion control. These are used to control feedback from subscriptions to publications as well as monitoring and status indicators. Users can utilize different strategies to how subscriptions send SMs and how the Receiver Window is managed.
+Aeron's Status Messages are used for both flow and congestion control. These are used to control feedback from subscriptions to publications as well as monitoring and status indicators. Users can utilise different strategies to how Senders send SMs and how the Receiver Window is managed.
 
 Flow control in Aeron is Stream specific. When used over UDP or non-rate controlled media, each Stream has, in effect, a different QoS.
 
-Aeron publications are dumb in that they only send as much as the subscriptions will allow on each Stream at any one time.
+Aeron senders are dumb in that they only send as much as the receivers will allow on each Stream at any one time.
 
 For more information on flow control, please see [here](Flow-Control).
 
 #### Receiver Window
 
-Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of bytes that a subscription is willing to immediately receive. A value of 0 means no data. A value of 1000 means 1000 bytes. This number does _NOT_ count any retransmissions. This window is essentially the same flow control window used in TCP and can be managed in a similar manner.
+Central to the design of Aeron's flow and congestion control is the receiver message window. This is the number of bytes that a receiver is willing to immediately receive. A value of 0 means no data. A value of 1000 means 1000 bytes. This number does _NOT_ count any retransmissions. This window is essentially the same flow control window used in TCP and can be managed in a similar manner.
 
 On Aeron stream setup, Receivers send initial SMs to set initial window length. A suggested initial window length is limited to no more than 1/4th the Term length in bytes or at least a single MTU. A media driver _MAY_ be configured to set the initial window to 0 to prevent a publication from sending immediately.
 
@@ -369,31 +367,22 @@ Some transmission media, such as UDP, can have significant transmission delay as
 
 #### Measuring RTT From Sender to Receiver
 
-A Sender may measure RTT to a specific Receiver by sending an RTT Measurement frame to the Receiver via the Data channel with the R flag set and
-the Receiver ID set to the receiver to reply. The echo timestamp in the RTT Measurement should be the time of sending the RTT Measurement in nanoseconds
-from a useful epoch.
+A Sender may measure RTT to a specific Receiver by sending an RTT Measurement frame to the Receiver via the Data channel with the R flag set and the Receiver ID set to the receiver to reply. The echo timestamp in the RTT Measurement should be the time of sending the RTT Measurement in nanoseconds from a useful epoch.
 
-A Receiver upon receiving an RTT Measurement with the R flag set with a valid session Id, stream Id, and receiver Id, should send an RTT Measurement
-frame without the R flag set that echoes the Echo Timestamp field and Receiver ID field. The Reception Delta field should hold the time (in nanoseconds)
-between original RTT Measurement frame reception and generation and sending of reply RTT Measurement frame or 0 to indicate no significant time has
+A Receiver upon receiving an RTT Measurement with the R flag set with a valid session Id, stream Id, and receiver Id, should send an RTT Measurement frame without the R flag set that echoes the Echo Timestamp field and Receiver ID field. The Reception Delta field should hold the time (in nanoseconds) between original RTT Measurement frame reception and generation and sending of reply RTT Measurement frame or 0 to indicate no significant time has
 elapsed.
 
 #### Measuring RTT from Receiver to Sender
 
-A Receiver may measure RTT to a Sender by sending an RTT Measurement frame to the Sender via the Control channel with the R flag set and
-the Receiver ID set to the receiver to reply to. The echo timestamp in the RTT Measurement should be the time of sending the RTT Measurement in nanoseconds
-from a useful epoch.
+A Receiver may measure RTT to a Sender by sending an RTT Measurement frame to the Sender via the Control channel with the R flag set and the Receiver ID set to the receiver to reply to. The echo timestamp in the RTT Measurement should be the time of sending the RTT Measurement in nanoseconds from a useful epoch.
 
-A Sender upon receiving an RTT Measurement with the R flag set with a valid session Id, and stream Id, should send an RTT Measurement
-frame without the R flag set that echoes the Echo Timestamp field and Receiver ID field. The Reception Delta field should hold the time (in nanoseconds)
-between original RTT Measurement frame reception and generation and sending of reply RTT Measurement frame or 0 to indicate no significant time has
-elapsed.
+A Sender upon receiving an RTT Measurement with the R flag set with a valid session Id, and stream Id, should send an RTT Measurement frame without the R flag set that echoes the Echo Timestamp field and Receiver ID field. The Reception Delta field should hold the time (in nanoseconds) between original RTT Measurement frame reception and generation and sending of reply RTT Measurement frame or 0 to indicate no significant time has elapsed.
 
 #### Rate Limiting RTT Measurement
 
 To avoid possible reflection attacks, RTT Measurements with the R flag set should be ignored for a short time after being processed by a Sender or Receiver.
 
-#### One Way Latency Measurement
+#### One-Way Latency Measurement
 
 The RTT Measurement Header above may be used for measuring one way latency. In this case, the Sender bursts out a set of RTT Measurement frames with a new measure in each one. The Receiver ID field is set to 0. A Receiver receiving this set can then estimate the clock drift of the Sender. After this burst, a periodic frame can be sent for measuring one way latency. In all cases, the use of Receiver ID 0 signifies the use of one way latency measurement.
 
@@ -466,7 +455,7 @@ Streams must be reclaimed after a period of inactivity. Heartbeats are Frames se
 * __Stream ID__: (32) Stream that message is for.
 * __Term ID__: (32) Term that message is for within the Stream.
 
-Heartbeats also inform subscriptions of the highest sent Term ID and Term Offset for determining missing data and thus initiating loss handling.
+Heartbeats also inform receivers of the highest sent Term ID and Term Offset for determining missing data and thus initiating loss handling.
 
 Heartbeats are sent only in absence of application data to send.
 
@@ -489,29 +478,29 @@ Aeron functions over UDP in one of three modes. The first is Unicast (or point-t
 
 Aeron over UDP may pack more than 1 Frame into a single datagram as it sees fit and the Frame will fit.
 
-Channel designation for Aeron over UDP is based on the following URI scheme
+Channel designation for Aeron over UDP is based on the following URI scheme:
 
 ```
-aeron:udp?[interface=local-interface[:local-port]|]endpoint=subscription-address:subscription-port[|control=explicit-control-address:control-port]
+aeron:udp?[interface=local-interface[:local-port]|]endpoint=receiver-address:receiver-port[|control=explicit-control-address:control-port]
 ```
 
-Subscription address and port means slightly different things based on unicast vs. multicast operation.
+Receiver address and port means slightly different things based on unicast vs. multicast operation.
 
 ### Unicast Mode of Operation
 
-Aeron Receivers listen on specific interface (IP address) and UDP port for Data Frames. Subscriptions send SMs and NAKs unicast back to the publication. Aeron Receivers must send SMs and NAKs back to the IP address of source of the Data Frames.
+Aeron Receivers listen on specific interface (IP address) and UDP port for Data Frames. Receivers send SMs and NAKs unicast back to the publication. Aeron Receivers must send SMs and NAKs back to the IP address of source of the Data Frames.
 
 Aeron Senders send Data Frames to subscription IP address and UDP port. However, Senders may listen for SMs and NAKs on any port, including an ephemeral port.
 
 __Example URIs__:
 
-1. `aeron:udp?endpoint=192.168.0.3:4050`: Subscription binds to `192.168.0.3` on port 4050. Publication sends data to `192.168.0.3` port 4050.
+1. `aeron:udp?endpoint=192.168.0.3:4050`: Receiver binds to `192.168.0.3` on port 4050. Sender sends data to `192.168.0.3` port 4050.
 
 ### Multicast Mode of Operation
 
 Aeron senders and receivers send to and listen on specific interface (IP address), specific IP multicast address/group, and destination UDP port for the data endpoint. Traffic on this endpoint is Data Frames. The IP multicast address must be odd.
 
-Aeron senders and receivers sent to and listen on specific interface (IP address), specific IP multicast address/group, and destination UDP port for the control endpoint. Traffic on this endpoint is Status Messages and NAKs. The IP multicast address must be the next even address bigger than the data endpoint multicast address.
+Aeron senders and receivers send to and listen on specific interface (IP address), specific IP multicast address/group, and destination UDP port for the control endpoint. Traffic on this endpoint is Status Messages and NAKs. The IP multicast address must be the next even address bigger than the data endpoint multicast address.
 
 An example of the relationship between data and control multicast addresses would be, data on `224.10.9.7` and control on `224.10.9.8`.
 
@@ -526,21 +515,21 @@ In Multi-Destination-Cast (MDC) mode, a sender sends explicitly to a list of des
 
 #### Manual Mode
 
-Aeron Receivers listen on specific interface (IP address) and UDP port for Data Frames. Subscriptions send SMs and NAKs unicast back to the publication explicit control port. Aeron Receivers must send SMs and NAKs back to the IP address of the source of the Data Frames.
+Aeron Receivers listen on specific interface (IP address) and UDP port for Data Frames. Receivers send SMs and NAKs unicast back to the publication explicit control port. Aeron Receivers must send SMs and NAKs back to the IP address of the source of the Data Frames.
 
 Aeron Senders send Data Frames to specific added destination IP address and UDP port. However, Senders may listen for SMs and NAKs on the explicit control port.
 
 __Example URIs__:
 
-1. `aeron:udp?control=192.168.0.3:4050|control-mode=manual`: Publication binds to `192.168.0.3` on port 4050 for control frames (SMs and NAKs).
-1. `aeron:udp?endpoint=192.168.0.4:4051`: Subscription binds to `192.168.0.4` on port 4051.
-1. `aeron:udp?endpoint=192.168.0.5:4052`: Subscription binds to `192.168.0.5` on port 4052.
-1. Publication API adds `aeron:udp?endpoint=192.168.0.4:4051`: Publication sends data to 192.168.0.4 port 4051.
-1. Publication API adds `aeron:udp?endpoint=192.168.0.5:4052`: Publication sends data to 192.168.0.4 port 4051 as well as 192.168.0.5 port 4052.
+1. `aeron:udp?control=192.168.0.3:4050|control-mode=manual`: Sender binds to `192.168.0.3` on port 4050 for control frames (SMs and NAKs).
+1. `aeron:udp?endpoint=192.168.0.4:4051`: Receiver binds to `192.168.0.4` on port 4051.
+1. `aeron:udp?endpoint=192.168.0.5:4052`: Receiver binds to `192.168.0.5` on port 4052.
+1. Publication API adds `aeron:udp?endpoint=192.168.0.4:4051`: Sender sends data to 192.168.0.4 port 4051.
+1. Publication API adds `aeron:udp?endpoint=192.168.0.5:4052`: Sender sends data to 192.168.0.4 port 4051 as well as 192.168.0.5 port 4052.
 
 #### Dynamic Mode
 
-Aeron Receivers listen on specific interface (IP address) and UDP port for Data Frames. Subscriptions send SMs and NAKs unicast back to the publication explicit control port. Aeron Receivers must send SMs and NAKs back to the IP address of the publication explicit control. 
+Aeron Receivers listen on specific interface (IP address) and UDP port for Data Frames. Receivers send SMs and NAKs unicast back to the sender explicit control port. Aeron Receivers must send SMs and NAKs back to the IP address of the publication explicit control. 
 
 Aeron Receivers MUST periodically send specially crafted SMs to the control IP and port of the publication in the absence of SMs being generated by data traffic. These specific SMs MUST have session Id value of 0, stream Id value of 0, and the Elicit SETUP flag set.
 
@@ -548,9 +537,9 @@ Aeron Senders send Data Frames to IP address and UDP ports that send SMs eliciti
 
 __Example URIs__:
 
-1. `aeron:udp?control=192.168.0.3:4050`: Publication binds to `192.168.0.3` on port 4050 for control frames (SMs and NAKs).
-1. `aeron:udp?endpoint=192.168.0.4:4051|control=192.168.0.3:4050`: Subscription binds to `192.168.0.4` on port 4051. Publication sends data to `192.168.0.4` port 4051
-1. `aeron:udp?endpoint=192.168.0.5:4052|control=192.168.0.3:4050`: Subscription binds to `192.168.0.5` on port 4052. Publication sends data to `192.168.0.5` port 4052
+1. `aeron:udp?control=192.168.0.3:4050`: Sender binds to `192.168.0.3` on port 4050 for control frames (SMs and NAKs).
+1. `aeron:udp?endpoint=192.168.0.4:4051|control=192.168.0.3:4050`: Receiver binds to `192.168.0.4` on port 4051. Publication sends data to `192.168.0.4` port 4051
+1. `aeron:udp?endpoint=192.168.0.5:4052|control=192.168.0.3:4050`: Receiver binds to `192.168.0.5` on port 4052. Publication sends data to `192.168.0.5` port 4052
 
 ## Aeron Over SHM (Shared Memory)
 
