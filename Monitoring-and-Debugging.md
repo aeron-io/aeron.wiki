@@ -76,6 +76,14 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 **Note:** Remember to escape special characters in the filter criteria, e.g. the "?" character in the channel filter.
 
+To get a rolled up view of streams with associated counters all on one line then you can use the `StreamStat` tool:
+
+```
+$ java -cp aeron-samples/build/libs/samples.jar \
+  [-Daeron.dir=<path to aeron directory>] \
+  io.aeron.samples.StreamStat
+```
+
 ## Log Inspection
 
 It is possible to inspect the contents of either a publication log buffer on the producer side of a connection, or the rebuilt image on the consumer side, with the `LogInspector` command line tool. This tool takes two arguments. First is the filename of the log to be inspected. The second optional argument is a limit in number of bytes to be dumped for the body of each message in the log. Additionally, the following system properties can be provided to customise the output:
