@@ -11,7 +11,7 @@
 1. [Client Concurrency Model](Client-Concurrency-Model)
 1. [Thread Utilisation](Thread-Utilisation)
 1. [Message Delivery Assurances](Message-Delivery-Assurances)
-1. [Aeron Archive](Aeron-Archive)
+1. [Aeron Archive (Persistent Streams)](Aeron-Archive)
 
 ## How does Aeron work?
 
