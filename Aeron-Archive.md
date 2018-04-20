@@ -1,4 +1,4 @@
-The Aeron Archive service can record and replay messages streams. The service is designed to be high performance and test show that its major limitation is the performance of the storage for the archive or recorded streams. With sufficiently fast storage the archive can record or replay a stream of message at full 10GigE line rate.
+The Aeron Archive service can record and replay messages streams to persistent storage. The service is designed to be high performance and test show that its major limitation is the performance of the storage for the archive or recorded streams. With sufficiently fast storage the archive can record or replay a stream of message at full 10GigE line rate.
 
 Samples can be found [here](https://github.com/real-logic/aeron/blob/master/aeron-samples/scripts/archive/README.md).
 
