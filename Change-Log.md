@@ -1,19 +1,19 @@
 ### 1.9.0 (23 Apr 2018)
 * Add a new exclusive publication handler for the C++ client. [Issue #500](https://github.com/real-logic/aeron/issues/500).
 * Add a `StreamStat` tool for give a summary of all counters grouped by stream for monitoring.
-* Provide a publication position counter that is updated once per second for tracking the producers for monitoring.
+* Provide a publication position counter that is updated once per second for tracking the publishers for monitoring.
 * Provide monitoring counters for each Aeron client with their heartbeat timestamp.
 * Support the compressing or deletion of archive recordings by external scripts by giving a warning that the files are not available rather than giving an error.
 * Refinements to the Catalog tool.
 * Provide a limit on the range which can be reserved for session ids. [Issue #498](https://github.com/real-logic/aeron/issues/498).
 * Fix race with an Aeron client mapping a CnC file which has not been set the the correct length yet by the driver. [Issue #499](https://github.com/real-logic/aeron/issues/499).
-* Add the ability to truncate a recording in the archive with truncating to the stop position effectively deleting the recording.
+* Add the ability to truncate a recording in the archive whereby truncating to the stop position effectively deleting the recording.
 * Add the ability to query the current recorded position of an stream from a remote archive.
 * Add support for async connect to an archive.
 * Make archive catalog file length configurable and use a smaller default.
 * Fix write of data frame header for 32 bit machines, e.g. Raspberry Pi.
 * Faster and less garbage version for parsing URI endpoints. [Issue #491](https://github.com/real-logic/aeron/pull/491).
-* Sample for doing large file transfer with Aeron. [Issue #237](https://github.com/real-logic/aeron/issues/237).
+* Sample code for doing large file transfer with Aeron. [Issue #237](https://github.com/real-logic/aeron/issues/237).
 * Add startup timestamp and PID to CnC file for monitoring. [Issue #480](https://github.com/real-logic/aeron/issues/480).
 * Fix Javadoc generation so the index page references all classes.
 * Upgrade to Shadow 2.0.3.
@@ -21,7 +21,7 @@
 * Upgrade to Gradle 4.6.
 * Upgrade to Checkstyle 8.9.
 * Upgrade to SBE 1.7.10.
-* Upgrade to Agrona 0.9.15.
+* Upgrade to Agrona 0.9.16.
 
 ### 1.8.2 (09 Mar 2018)
 * Fix vectored offer of large messages with offsets that do not start at zero. PR [#475](https://github.com/real-logic/aeron/pull/475).
