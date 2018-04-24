@@ -2,7 +2,7 @@
 * Add a new exclusive publication handler for the C++ client. [Issue #500](https://github.com/real-logic/aeron/issues/500).
 * Add a `StreamStat` tool for give a summary of all counters grouped by stream for monitoring.
 * Provide a publication position counter that is updated once per second for tracking the producers for monitoring.
-* Providing monitoring counters for each Aeron client with their heartbeat timestamp.
+* Provide monitoring counters for each Aeron client with their heartbeat timestamp.
 * Support the compressing or deletion of archive recordings by external scripts by giving a warning that the files are not available rather than giving an error.
 * Refinements to the Catalog tool.
 * Provide a limit on the range which can be reserved for session ids. [Issue #498](https://github.com/real-logic/aeron/issues/498).
