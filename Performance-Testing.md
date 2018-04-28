@@ -31,6 +31,8 @@ Explanation of configuration options:
 
 ### Execution
 
+Sample [scripts](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts) are available to make the following more convenient in the [aeron-samples](https://github.com/real-logic/aeron/tree/master/aeron-samples) module.
+
 Run the media driver:
 
     $ java -cp aeron-samples/build/libs/samples.jar \
@@ -65,6 +67,12 @@ IPC throughput via Shared Memory that bypasses the network:
         -Daeron.sample.messageLength=32 \
         io.aeron.samples.EmbeddedIpcThroughput
 
+IPC throughput via Shared Memory that bypasses the network and uses exclusive publications:
+
+    $ java -cp aeron-samples/build/libs/samples.jar \
+        -Dagrona.disable.bounds.checks=true \
+        -Daeron.sample.messageLength=32 \
+        io.aeron.samples.EmbeddedExclusiveIpcThroughput
 
 ## Latency Testing
 
