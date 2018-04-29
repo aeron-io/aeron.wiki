@@ -1,3 +1,11 @@
+### 1.9.1 (29 Apr 2018)
+* Set HTML 5 version in javadoc if building under Java 10 to avoid warning.
+* Use `Constructor` to avoid Java 10 deprecation warning when dynamically creating new object instances from a class.
+* Fix catalog refresh for Archive on restart for recordings that did not finish gracefully. [PR #502](https://github.com/real-logic/aeron/pull/502).
+* Upgrade to Gradle 4.7.
+* Upgrade to SBE 1.8.0.
+* Upgrade to Agrona 0.9.17.
+
 ### 1.9.0 (23 Apr 2018)
 * Add a new exclusive publication handler for the C++ client. [Issue #500](https://github.com/real-logic/aeron/issues/500).
 * Add a `StreamStat` tool for give a summary of all counters grouped by stream for monitoring.
