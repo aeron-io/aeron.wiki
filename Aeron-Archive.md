@@ -71,6 +71,7 @@ The SBE message format for the descriptors is as follows:
         <data  name="sourceIdentity"     id="16" type="varAsciiEncoding"/>
     </sbe:message>
 ```
+**Note:** A `stopPosition` of `-1` means a live recording is in progress.
 
 ## Replaying Streams
 
