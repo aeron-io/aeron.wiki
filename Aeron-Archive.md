@@ -75,7 +75,7 @@ The SBE message format for the descriptors is as follows:
 
 ## Replaying Streams
 
-A replay of a recorded stream can be requested by `recordingId`. It is possible to replay a recording that has stopped or one that is currently in progress. Replays are request from a position and for a length.
+A replay of a recorded stream can be requested by `recordingId`. It is possible to replay a recording that has stopped or one that is currently in progress. Replays are request from a position and for a length. The `sessionId` returned from the replay request will be the `sessionId` of the replayed Aeron stream.
 
 If the requested replay is for a recording that is currently in progress and the length goes beyond the current recorded position then replay will track the live recording. This can be useful for a subscriber that wants to track a live stream but does not want to participate in flow control of the transient stream if it make slow the others down.
 
