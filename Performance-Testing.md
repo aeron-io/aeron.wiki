@@ -110,6 +110,9 @@ Run the Publisher:
         -Dagrona.disable.bounds.checks=true \
         io.aeron.samples.Ping
 
+## Archive Performance
+
+Aeron supports the recording and replay of live streams from persistent storage. [Samples](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts/archive) to test performance can give a good feel for what your hardware is capable of. Further details of the [Aeron Archive](https://github.com/real-logic/aeron/wiki/Aeron-Archive) can be found on wiki.
 
 ## Profiling
 
