@@ -51,7 +51,7 @@ The SBE message format for the descriptors is as follows:
 
 ```xml
     <sbe:message name="RecordingDescriptor"
-                 id="11"
+                 id="22"
                  description="Describes a recording in the catalog">
         <field name="controlSessionId"   id="1"  type="int64"/>
         <field name="correlationId"      id="2"  type="int64"/>
