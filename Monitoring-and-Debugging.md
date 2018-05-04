@@ -105,6 +105,16 @@ $ java -cp aeron-samples/build/libs/samples.jar \
   /dev/shm/aeron-mjpt777/images/<filename>.logbuffer 50 > dump.txt
 ```
 
+This also works for archive segment files:
+
+```
+# Dump the contents of a segment file with up to 50 bytes of each message in ASCII.
+$ java -cp aeron-samples/build/libs/samples.jar \
+  io.aeron.samples.archive.SegmentInspector \
+  -Daeron.log.inspector.data.format=ascii \
+  <segment-filename>.rec 50 > dump.txt
+```
+
 ## Debug Logging
 
 Aeron does not take the common approach of littering a code base with logging statements to aid debugging. Instead logging statements are dynamically woven into a running system via a [Java Agent](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html). This allows for byte code weaving to dynamically add logging statements into the code where required. An example Java for adding logging can be found in the [aeron-agent](https://github.com/real-logic/aeron/tree/master/aeron-agent/src) module.
