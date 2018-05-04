@@ -1,3 +1,15 @@
+### 1.9.1 (04 May 2018)
+* Add `SegmentInspector` tool for debugging archive segment files.
+* Fix calculation for replaying a recording when the start is not the beginning of the stream and the position is greater than the start.
+* Address race condition between `File.length()` and `FileChannel.size()` when starting Aeron client before Media Driver.
+* Fix extend recording so offset calculation is correct after the first term.
+* Initialise archive recording before first data so that a replay can start before data is transmitted.
+* Fix `CatalogTool` to correctly deal with filenames.
+* Upgrade to Checkstyle 8.10.
+* Upgrade to Shadow 2.0.4.
+* Upgrade to SBE 1.8.1.
+* Upgrade to Agrona 0.9.18
+
 ### 1.9.1 (29 Apr 2018)
 * Set HTML 5 version in javadoc if building under Java 10 to avoid warning.
 * Use `Constructor` to avoid Java 10 deprecation warning when dynamically creating new object instances from a class.
