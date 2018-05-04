@@ -1,4 +1,4 @@
-### 1.9.1 (04 May 2018)
+### 1.9.2 (04 May 2018)
 * Add `SegmentInspector` tool for debugging archive segment files.
 * Fix calculation for replaying a recording when the start is not the beginning of the stream and the position is greater than the start.
 * Address race condition between `File.length()` and `FileChannel.size()` when starting Aeron client before Media Driver.
