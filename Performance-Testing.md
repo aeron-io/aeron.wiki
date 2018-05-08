@@ -8,6 +8,8 @@ Comparisons of Aeron with other algorithms for RTT IPC latency can be found [her
 
 ### System Preparation
 
+For some context here is some of Todd's previous work in this [paper](https://www.informatica.com/downloads/1568_high_perf_messaging_wp/Topics-in-High-Performance-Messaging.htm).
+
 Adjust socket limits:
 
 Linux
