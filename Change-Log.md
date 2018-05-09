@@ -1,3 +1,6 @@
+### 1.9.3 (09 May 2018)
+* Fix for overflow in calculation on `Image.boundedControlledPoll()` that can result in not progressing past the end of a term.
+
 ### 1.9.2 (04 May 2018)
 * Add `SegmentInspector` tool for debugging archive segment files.
 * Fix calculation for replaying a recording when the start is not the beginning of the stream and the position is greater than the start.
