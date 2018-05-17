@@ -273,7 +273,7 @@ Flow control in Aeron is Stream specific. When used over UDP or non-rate control
 
 Aeron senders are dumb in that they only send as much as the receivers will allow on each Stream at any one time.
 
-For more information on flow control, please see [here](../Flow-and-Congestion-Control).
+For more information on flow control, please see [here](Flow-and-Congestion-Control).
 
 #### Receiver Window
 
