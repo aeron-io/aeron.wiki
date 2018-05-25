@@ -43,6 +43,15 @@ Recordings will be assigned a `recordingId` and a full description of the stream
 
 The progress of active recordings can be tracked using `AeronStat` to view the `rec-pos` counter for each stream.
 
+### Recording when no subscribers are present
+
+It is possible to record a stream, over a UDP based channel, when no subscribers have connected by enabling the property that _spies subscriptions can simulate a connection_ on the media driver via either of:
+
+ - `aeron.spies.simulate.connection` system property to `true`.
+ - `MediaDriver.Context.spiesSimulateConnection(boolean)` to `true`.
+
+Spy subscriptions are very efficient whene used to record a local outbound network publication without requiring a local subscription to receive the outbound data stream on a inbound connection. IPC based channels will be connected when the archive starts to record regardless of if this property is set or not.
+
 ## Querying the Archive Catalog
 
 The contents for Archive can be queried by listing the `RecordingDescriptor`s. This can be a simple paging through all descriptors in the catalog, or the query can be filtered by `<channel, streamId>` to reduce the result set.
