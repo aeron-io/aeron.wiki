@@ -45,7 +45,7 @@ The progress of active recordings can be tracked using `AeronStat` to view the `
 
 ### Recording When No Subscribers Are Connected
 
-It is possible to record a stream, over a UDP based channel, when no subscribers have connected by enabling the property that _spies subscriptions can simulate a connection_ on the media driver via either of:
+It is possible to record a stream, over a UDP based channel, when no subscribers have connected by enabling a property so that _spy subscriptions can simulate a connection_ on the media driver via either of:
 
  - `aeron.spies.simulate.connection` system property to `true`.
  - `MediaDriver.Context.spiesSimulateConnection(boolean)` to `true`.
