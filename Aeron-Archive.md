@@ -43,7 +43,7 @@ Recordings will be assigned a `recordingId` and a full description of the stream
 
 The progress of active recordings can be tracked using `AeronStat` to view the `rec-pos` counter for each stream.
 
-### Recording when no subscribers are present
+### Recording When No Subscribers Are Connected
 
 It is possible to record a stream, over a UDP based channel, when no subscribers have connected by enabling the property that _spies subscriptions can simulate a connection_ on the media driver via either of:
 
