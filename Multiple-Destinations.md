@@ -33,3 +33,39 @@ The destination channel used with `Publication.addDestination` and `Publication.
     Publication.addDestination("aeron:udp?endpoint=localhost:30567")
 
 ## Multi-Destination Subscriptions
+
+A Subscription may be initialized without an endpoint so that multiple endpoints may be added or removed later. For this to occur. A Subscription needs to use a `control-mode=manual` parameter.
+
+    aeron:udp?control-mode=manual
+
+In order for another Subscription to share the same driver Subscription, [Tags](Multiple-Destinaions#tags) may be used.
+
+Once a Subscription has been created that allows manual control of destinations, the API methods `Subscription.addDestination` and `Subscription.removeDestination` may be used to add and remove specific destination endpoints for the Subscription to listen to. These endpoints follow the normal channel rules for operation. It is possible for a Subscription to mix, UDP unicast, UDP multicast, and dynamic/manual MDC endpoints as desired.
+
+UDP unicast destination with endpoint of localhost and port 54325.
+
+    Subscription.addDestination("aeron:udp?endpoint=localhost:54325")
+
+UDP multicast destination with endpoint of `224.20.30.39`, port 54326, and interface on localhost.
+
+    Subscription.addDestination("aeron:udp?endpoint=224.20.30.39:54326|interface=localhost")
+
+Dynamic MDC Publication using the following specification.
+
+    aeron:udp?control=localhost:54325|control-mode=dynamic
+
+Subscription can listen to this Publication on endpoint localhost and port 54326.
+
+    Subscription.addDestination("aeron:udp?endpoint=localhost:54326|control=localhost:54325")
+
+### Tags
+
+Channels, Publications, and Subscriptions may be tagged with numbers and referenced later. A tag is specified by the parameter `tags`. The value may be of two forms. A single value indicates the channel tag. e.g. `tags=1001` refers to tag 1001 for a channel. A double value separated by a comma indicates the channel tag and the Subscription (or Publication) tag. e.g. `tags=1001,105` refers to tag 1001 for channel and tag 105 for Publication (or Subscription).
+
+Subscription using endpoint of localhost and port 4000 and set a tag of 1001 for the channel.
+
+    aeron:udp?endpoint=localhost:4000|tags=1001
+
+The channel may be referenced by tag of 1001 without needing to specify the endpoint.
+
+    aeron:udp?tags=1001
