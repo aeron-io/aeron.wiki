@@ -38,7 +38,7 @@ A Subscription may be initialized without an endpoint so that multiple endpoints
 
     aeron:udp?control-mode=manual
 
-In order for another Subscription to share the same driver Subscription, [Tags](Multiple-Destinations#tags) may be used.
+In order for another Subscription to share the same driver Subscription, [Tags](Multiple-Destinations#tags) may be used. If multiple Subscription share the same driver Subscriptions. Any adding or removing of destinations is shared by all instances.
 
 Once a Subscription has been created that allows manual control of destinations, the API methods `Subscription.addDestination` and `Subscription.removeDestination` may be used to add and remove specific destination endpoints for the Subscription to listen to. These endpoints follow the normal channel rules for operation. It is possible for a Subscription to mix, UDP unicast, UDP multicast, and dynamic/manual MDC endpoints as desired.
 
@@ -69,3 +69,11 @@ Subscription using endpoint of localhost and port 4000 and set a tag of 1001 for
 The channel may be referenced by tag of 1001 without needing to specify the endpoint.
 
     aeron:udp?tags=1001
+
+Subscription using multi-destination control
+
+    aeron:udp?control-mode=manual|tags=3,4
+
+The channel and Subscription may be referenced by tags of `3,4` by another Subscription.
+
+    aeron:udp?tags=3,4
