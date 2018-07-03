@@ -12,6 +12,7 @@ See the [Change Log](Change-Log) for what has gone into each release.
 1. [Thread Utilisation](Thread-Utilisation)
 1. [Message Delivery Assurances](Message-Delivery-Assurances)
 1. [Aeron Archive (Persistent Streams)](Aeron-Archive)
+1. [Multiple Destination Publications & Subscriptions](Multiple-Destinations)
 
 ## How does Aeron work?
 
