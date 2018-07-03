@@ -5,7 +5,7 @@
 * Add error codes to Archive exceptions so that they can be programatically handled.
 * Provide Aeron specific exceptions where relevant.
 * Add the ability to add and remove endpoint destinations to subscriptions so they can receive from multiple sources to the same `Subscription`. Details of usage can be found on the [Wiki](https://github.com/real-logic/aeron/wiki/Multiple-Destinations).
-* Add support for tagging subscriptions and publications so they can be referred to.
+* Add support for tagging subscriptions and publications so they can be referrenced.
 * Expand `ChannelUri` and `ChannelUriStringBuilder` to reflect new channel configuration params.
 * Simplify local function call with compile time polymorphic semantics for C++. [PR #514](https://github.com/real-logic/aeron/pull/514).
 * CMake improvements for native build. [PR #507](https://github.com/real-logic/aeron/pull/507).
