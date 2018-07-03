@@ -1,3 +1,23 @@
+### 1.10.0 (03 Jul 2018)
+* Preparing for beta release of Aeron Cluster.
+* Add the ability to query the `Image.sourceIdentity()` from a `RecordingPos` counter.
+* Support the extending of an existing recording with a different `session-id`.
+* Add error codes to Archive exceptions so that they can be programatically handled.
+* Provide Aeron specific exceptions where relevant.
+* Add the ability to add and remove endpoint destinations to subscriptions so they can receive from multiple sources to the same `Subscription`. Details of usage can be found on the [Wiki](https://github.com/real-logic/aeron/wiki/Multiple-Destinations).
+* Add support for tagging subscriptions and publications so they can be referred to.
+* Expand `ChannelUri` and `ChannelUriStringBuilder` to reflect new channel configuration params.
+* Simplify local function call with compile time polymorphic semantics for C++. [PR #514](https://github.com/real-logic/aeron/pull/514).
+* CMake improvements for native build. [PR #507](https://github.com/real-logic/aeron/pull/507).
+* Reset Thread interrupted flag in Aeron client after catching an `InterruptedException`.
+* Allow the setting of the thread name on C++ `AgentRunner`. [PR #509](https://github.com/real-logic/aeron/pull/509).
+* Upgrade Google Benchmark to 1.4.0.
+* Upgrade to Checkstyle 8.10.1.
+* Upgrade to Byte Buddy 1.8.10.
+* Upgrade to Mockito 2.19.0.
+* Upgrade to SBE 1.8.2.
+* Upgrade to Agrona 0.9.19.
+
 ### 1.9.3 (09 May 2018)
 * Fix for overflow in calculation on `Image.boundedControlledPoll()` that can result in not progressing past the end of a term.
 
