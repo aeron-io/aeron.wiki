@@ -28,6 +28,8 @@ In `control-mode=manual` operation. The application calls `Publication.addDestin
 
 Subscriptions do not need to specify control address and port with manual mode. Normal `endpoint` specification is adequate.
 
-The destination channel used with `Publication.addDestination` and `Publication.removeDestination` should only include `endpoint` specification. All else will be ignored.
+The destination channel used with `Publication.addDestination` and `Publication.removeDestination` should only include `endpoint` specification. All else will be ignored. Adding a subscription endpoint at localhost and port 30567.
+
+    Publication.addDestination("aeron:udp?endpoint=localhost:30567")
 
 ## Multi-Destination Subscriptions
