@@ -1,3 +1,13 @@
+### 1.10.1 (07 Jul 2018)
+* Change default send to status message poll ratio from 4 to 6 for more efficient message sending.
+* Check send and receive channel endpoint UDP datagram channels are open and connected to avoid exception allocation.
+* Move authentication interfaces from the cluster module to aeron client module under the security package.
+* Fix issue with missing passing of relevant id for error codes in response from the archive. [Issue #523](https://github.com/real-logic/aeron/issues/523).
+* Upgrade to Checkstyle 8.11.
+* Upgrade to Gradle 4.8.1.
+* Upgrade to SBE 1.8.3.
+* Upgrade to Agrona 0.9.20.
+
 ### 1.10.0 (03 Jul 2018)
 * Preparing for beta release of Aeron Cluster.
 * Add the ability to query the `Image.sourceIdentity()` from a `RecordingPos` counter.
