@@ -2,7 +2,7 @@
 * Reduce allocation when setting up new connections.
 * Allow multiple replays for the same session in the archive if using tag references.
 * Change response publication from concurrent to exclusive so that a connect response is not missed due to another connection on the same channel and stream id. [Issue #525](https://github.com/real-logic/aeron/issues/525).
-* Ensure the Aeron client is not used in a re-entrant fashion from a image or counter callback. [Issue #524](https://github.com/real-logic/aeron/issues/524).
+* Guard against the Aeron client being used in a re-entrant fashion from a image or counter callback. [Issue #524](https://github.com/real-logic/aeron/issues/524).
 * Enqueue new image events in the archive to avoid race when sending a control action. [Issue #524](https://github.com/real-logic/aeron/issues/524).
 * Return subscription id when starting an archive recording so it can be stopped by id as an alternative to channel and stream id.
 * Upgrade to Byte Buddy 1.8.13.
