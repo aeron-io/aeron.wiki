@@ -1,3 +1,7 @@
+### 1.10.3 (19 Jul 2018)
+* Fix bug with printing contents of `DistinctErrorLog` on start-up with existing errors.
+* Upgrade to SBE 1.8.5.
+
 ### 1.10.2 (16 Jul 2018)
 * Reduce allocation when setting up new connections.
 * Allow multiple replays for the same session in the archive if using tag references.
