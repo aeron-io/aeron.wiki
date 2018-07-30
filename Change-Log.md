@@ -1,3 +1,15 @@
+### 1.10.4 (30 Jul 2018)
+* Small improvement to startup time for Java Media Driver.
+* Fix C++ compile for Visual Studio on Windows. [PR #528](https://github.com/real-logic/aeron/pull/528).
+* Fix issue causing a seg fault on Windows when connections are closed but clients are holding subscriptions.
+* Set control channel to be sparse for faster connections with the archive.
+* Allow setting of log buffers to be sparse on a per connection basis by using `sparse=true` as a channel URI param.
+* Cluster refinements in preparation for beta.
+* Upgrade to SBE 1.8.6.
+* Upgrade to Agrona 0.9.22.
+* Upgrade to Mockito 2.20.1.
+* Upgrade to Gradle 4.9.
+
 ### 1.10.3 (19 Jul 2018)
 * Fix bug with printing contents of `DistinctErrorLog` on start-up with existing errors.
 * Upgrade to SBE 1.8.5.
