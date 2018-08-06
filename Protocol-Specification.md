@@ -16,12 +16,12 @@ Aeron is influenced by several other modern protocols. Such as, but not limited 
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, shared memory, etc.
 * __Media Driver__: Driver for reading/writing from/to transmission media for Aeron.
-* __Publisher__: The client application which produces messages.
-* __Subscriber__: The client application which consumes messages.
+* __Publisher__: The client application which produces messages by offering them into a Publication.
+* __Subscriber__: The client application which consumes messages from Publication Images captured by a Subscription.
 * __Sender__: The media driver endpoint which sends the messages produced by the client publisher.
 * __Receiver__: The media driver endpoint which receives messages sent by the Sender.
 * __Driver Subscription__: The media driver in charge of message receipt. These messages are passed on to client Subscriber applications.
-* __Session__: A unique invocation of Aeron that identifies a single Publication and all Subscriptions for that Publication.
+* __Session__: A unique invocation of Aeron that identifies a single Publication as source and all Subscriptions for that Publication which can be span many receivers in the case of Multicast or Multi-Destination-Cast.
 * __Session ID__: A unique identifier for a Session.
 * __Channel__: A transmission media needs to have a means of identifying a flow of data and the addressing model of the media. For Aeron, this is called
 a Channel. For different transmission media, the channel is defined differently. In general, a URI is used for specifying a channel.
@@ -29,7 +29,7 @@ a Channel. For different transmission media, the channel is defined differently.
 * __Physical Receiver__: Receiver of a Session.
 * __Stream__: A Session carries sub-sessions within it. Streams are these sub-sessions.
 * __Stream ID__: A unique identifier for a Stream. A value of 0 is reserved.
-* __Term__: A section of data within a Stream. Each Term is associated with a Media Driver send and receive buffer. The length of a Term must be a power of two and must be the same length on both ends.
+* __Term__: A section of data within a Stream. Each Term is associated with a Media Driver send and receive log buffer. The length of a Term must be a power of two and must be the same length on both ends.
 * __Term ID__: A unique identifier for a Term within a Stream. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value.
 * __Term Offset__: Identifier of a single byte within the Term. Always start at 0. This is the number of the byte within a given term starting from the beginning.
 * __Frame__: The unit of data for Aeron. Measured in bytes. The transmission media may include multiple Frames into a single packet of data for batching.
