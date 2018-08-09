@@ -1,6 +1,6 @@
 ## Introduction
 
-Aeron tries to address the following:
+Aeron attempts to address the following:
 * high-throughput and low-latency communication for unicast and multicast
 * reliable multicast operation for modest receiver set size (< 100 receivers)
 * multiple transmission media support (UDP, InfiniBand, Shared Memory, etc.)
