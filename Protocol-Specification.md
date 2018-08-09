@@ -18,7 +18,7 @@ Aeron is influenced by several other modern protocols. Such as, but not limited 
 * __Media Driver__: Driver for reading/writing from/to transmission media for Aeron.
 * __Publisher__: The client application which produces messages by offering them into a Publication.
 * __Publication__: The source of a message stream identified by channel, stream id, and session id.
-* __Publication_Image__: Rebuilt image of a Publication by a Receiver and associated with a Subscription.
+* __Publication Image__: Rebuilt image of a Publication by a Receiver and associated with a Subscription.
 * __Subscriber__: The client application which consumes messages from Publication Images captured by a Subscription.
 * __Sender__: The media driver endpoint which sends the messages produced by the client publisher.
 * __Receiver__: The media driver endpoint which receives messages sent by the Sender.
@@ -32,8 +32,8 @@ a Channel. For different transmission media, the channel is defined differently.
 * __Stream__: A Session carries sub-sessions within it. Streams are these sub-sessions.
 * __Stream ID__: A unique identifier for a Stream multiplexed within a channel. The value of 0 is reserved.
 * __Term__: A section of data within a Stream. Each Term is associated with a Media Driver send and receive log buffer. The length of a Term must be a power of two and must be the same length on both ends.
-* __Term ID__: A unique identifier for a Term within a Stream. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value.
-* __Term Offset__: Identifier of a single byte within the Term. Always start at 0. This is the number of the byte within a given term starting from the beginning.
+* __Term ID__: A unique identifier for a Term within a Stream. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value thus having a maximum position of term length times the range of term ids.
+* __Term Offset__: Identifier of a single byte within the Term. Always starts at 0. This is the index of the byte within a given term starting from the beginning.
 * __Frame__: The unit of data for Aeron. Measured in bytes. The transmission media may include multiple Frames into a single packet of data for batching.
 * __Message__ : The unit of data for the application(hence aka __APDU__ Application Data Unit). A single Message may be fragmented over multiple Frames.
 Alternatively, a single Message may fit into a single Frame. A Message (all of its Fragments) must fit into a single Term.
@@ -55,7 +55,7 @@ Aeron is a transport protocol and may operate over unreliable media to provide a
 
 Aeron assumes some operational conditions, such as:
 
-* Low number of Streams. As each Term is a buffer for the Media Driver, and a Stream has a number of terms, the number of assumed Streams is assumed to be less than 1000 or even less than 100.
+* Low number of Streams. As each Term is a buffer for the Media Driver, and a Stream has a number of terms, the number of active Streams is assumed to be less than 1000 or even less than 100.
 
 Aeron is designed to work hand-in-hand with the underlying concurrent data structures it is founded upon. In this regard, the header layout has a dual purpose in that it is also the data structure framing layout. This leads to a symbiotic relationship between the data structure and the base protocol operation, framing, etc.
 
