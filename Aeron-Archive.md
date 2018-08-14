@@ -50,7 +50,7 @@ It is possible to record a stream, over a UDP based channel, when no subscribers
  - `aeron.spies.simulate.connection` system property to `true`.
  - `MediaDriver.Context.spiesSimulateConnection(boolean)` to `true`.
 
-Spy subscriptions are very efficient whene used to record a local outbound network publication without requiring a local subscription to receive the outbound data stream on a inbound connection. IPC based channels will be connected when the archive starts to record regardless of if this property is set or not.
+Spy subscriptions are very efficient when used to record a local outbound network publication without requiring a local subscription to receive the outbound data stream on a inbound connection. IPC based channels will be connected when the archive starts to record regardless of if this property is set or not.
 
 ## Querying the Archive Catalog
 
