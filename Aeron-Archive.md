@@ -10,12 +10,14 @@ The service offers three main features:
 
 - **Record:** service can record a particular subscription, described by `<channel, streamId>`. Each resulting image for the subscription will be recorded under a new `recordingId`. Local network publications are recorded using the spy feature for efficiency. If no subscribers are active then the recording can advance the stream by setting the `aeron.spies.simulate.connection` property to true.
 
-- **Replay:** service can replay a recorded `recordingId` from
-a particular `position` in stream for a particular length. If the value provided for the length is `Long.MAX_VALUE` then this is effectively an infinite replay and can follow an active recording.
+- **Extend:** service can extend an existing recording by appending.
 
-- **Query:** service provides a rudimentary query interface which
-allows `recordingId` discovery and description. Currently this
-supports a query for all descriptors or filtered by `<channel, streamId>`.
+- **Replay:** service can replay a recorded `recordingId` from a particular `position` in stream for a particular length. If the value provided for the length is `Long.MAX_VALUE` then this is effectively an infinite replay and can follow an active recording.
+
+- **Query:** service provides a rudimentary query interface which allows `recordingId` discovery and description. Currently this supports a query for all descriptors or filtered by `<channel, streamId>`.
+
+- **Truncate:** allows a stopped recording to have its length truncated, and if truncated to the start position then it
+is effectively deleted.
 
 The Archive service can be run in one of three threading modes:
 
