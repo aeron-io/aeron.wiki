@@ -132,7 +132,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
     |R|                    Frame Length (= header length)           |
     +---------------+---------------+-------------------------------+
-    |    Version    |    Flags      |        Type (=0x05)           |
+    |    Version    |     Flags     |        Type (=0x05)           |
     +---------------+---------------+-------------------------------+
     |R|                        Term Offset                          |
     +---------------------------------------------------------------+
