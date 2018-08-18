@@ -1,5 +1,5 @@
 ### 1.10.5 (18 Aug 2018)
-* Fix issue with running Aeron on Sparc CPUs due to endianess.
+* Fix issue with running Java version of Aeron on Sparc CPUs due to endianess.
 * Improve efficiency and significantly reduce allocation when performing agent logging in Java driver.
 * Fix regression to agent logging for Java driver due to broken pointcut.
 * Make resource linger configurable in the Java client.
