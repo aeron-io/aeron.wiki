@@ -16,7 +16,7 @@ Aeron [Publication](https://github.com/real-logic/aeron/blob/master/aeron-client
 
 Exclusive publications can additionally provide control of the header when used with the [ExclusiveBufferClaim](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/logbuffer/ExclusiveBufferClaim.java). It is also possible to set the channel URI params for `init-term-id`, `term-id`, and `term-offset` which can be useful in replay scenarios. These params combined with `mtu` and `term-length` provide for replay control.
 
-## Subscriptions
+## Subscriptions & Images
 
 [Subscription](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/Subscription.java)s are not thread safe. A Subscription is a aggregate over a set of [Image](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/Image.java)s from different sources for the same channel and stream identifier. Each subscribing thread must create its own Subscription and poll for updates. Received messages will be delivered to all subscribers in a similar fashion to how multicast packets are received. Subscriptions to the same channel and stream id in different processes will all receive the same messages from the media driver they are connected to. Subscribers all receive the messages in parallel without additional copies.
 
