@@ -41,6 +41,7 @@ Many of the values options are network addresses, in this case they can take for
 Both Unicast and Multicast channel configuration uses the same set of properties.  Distinguishing between unicast and multicast is done by examining the endpoint address of the channel.  The important configuration options are:
 
 * **endpoint** - (required unless MDC) The socket address to which publications will send messages and from which subscriptions will receive messages.  This takes the `<host>:<port>` format, where both the `host` and `port` are required.
+
 * **interface** - (optional) The socket address that identifies that local interface that will be used for receiving messages (and sending messages in the multicast case).  The value can take the form `<host>[:<port>][/<subnet mask>]`.  When specified the system will scan the local interfaces for one that matches the specified pattern.  The default value for this field is `0.0.0.0:0\0` (or `[::]:0/0` for IPv6).  With a unicast configuration this will simply map to any local address and will listen for messages from all local network interfaces.  This setting will only impact the behaviour of subscriptions for multicast, unicast publications will effectively ignore this value.  With a multicast configuration this will scan all of the local network interfaces and will use the first non-loopback network interface that supports multicast, falling back to the local loopback if none are found.
 
 * **control** - (optional) Multi-Destination-Cast (MDC) control address to be used for dynamically allocating new destination streams. The value will be an IP address and port, e.g. `192.168.0.1:40456`.
@@ -53,6 +54,8 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 * **reliable** - (optional) The reliable property when applied to a Subscription disables the NAK'ing of lost packets on the stream. The lost packets are gap filled so the stream can progress. Valid values are `true` and `false` with the default being `true`.
 
 * **linger** - (optional) Timeout in nanoseconds a network publication should linger around to service NAKs. This parameter overrides the `aeron.publication.linger.timeout` system property.
+
+* **tags** - (optional) Identity and references for associating channels in simplifying configuration. See [tags](https://github.com/real-logic/aeron/wiki/Multiple-Destinations#tags) for more details.
 
 ### Examples
 
