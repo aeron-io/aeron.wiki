@@ -15,3 +15,5 @@ So how does Aeron implement its [Protocol](Protocol-Specification)? This diagram
 1. The Client API/Stack sits in process. After configuration, the client stack is abstract of the Media Driver. This presents an API to the client code to send or receive messages.
 
 1. Multiple client threads can be reading from or write to the channel at given moment in time.
+
+1. The Log Buffers are the per stream storage for messages published by the client and sent by the driver to the media for replication. These Log Buffers are received by another media driver and rebuilt before being consumed by the client subscribers. A connection is made when publications and subscriptions are paired to replicate a stream of messages. The log buffers are used in a circular fashion keeping a window for replay and divided into terms for management.
