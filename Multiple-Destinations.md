@@ -60,9 +60,9 @@ Subscription can listen to this Publication on endpoint localhost and port 54326
 
 ### Tags
 
-Channels, Publications, and Subscriptions may be tagged with numbers and referenced later. A tag is specified by the parameter `tags`. The value may be of two forms. A single value indicates the channel tag. e.g. `tags=1001` refers to tag 1001 for a channel. A double value separated by a comma indicates the channel tag and the Subscription (or Publication) tag. e.g. `tags=1001,105` refers to tag 1001 for channel and tag 105 for Publication (or Subscription).
+Channels, Publications, and Subscriptions may be tagged with integers and referenced later. A tag is specified by the parameter `tags`. The value may be of two forms. A single value indicates the channel identifier tag, e.g. `tags=1001` refers to tag 1001 for a channel. A double value separated by a comma indicates the channel tag and the Subscription, or Publication, tag. e.g. `tags=1001,105` refers to tag 1001 for channel and a tag 105 for identifying a Publication or Subscription.
 
-Subscription using endpoint of localhost and port 4000 and set a tag of 1001 for the channel.
+Subscription using endpoint of localhost and port 4000 and set a tag of 1001 for the channel, this is the original for identity.
 
     aeron:udp?endpoint=localhost:4000|tags=1001
 
@@ -70,10 +70,10 @@ The channel may be referenced by tag of 1001 without needing to specify the endp
 
     aeron:udp?tags=1001
 
-Subscription using multi-destination control
+Subscription using multi-destination control for identity.
 
     aeron:udp?control-mode=manual|tags=3,4
 
-The channel and Subscription may be referenced by tags of `3,4` by another Subscription.
+The channel and Subscription may be referenced by tags of `3,4` by another Subscription so that config of the original can be referenced and reused.
 
     aeron:udp?tags=3,4
