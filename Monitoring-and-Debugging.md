@@ -127,6 +127,10 @@ $ java -cp aeron-samples/build/libs/samples.jar \
   -Daeron.event.log=admin,FRAME_IN \
   io.aeron.driver.MediaDriver
 ```
+* **aeron.event.log.filename**: System property for the file to which the log is appended. If not set then STDOUT will be used.
+* **aeron.event.buffer.length**: System property for length of the in-memory buffer used between the capture pointcut and the log reader. Defaults to 2MB.
+* ** *aeron.event.log.reader.classname*: System property for the log reader class which consumes the event buffer. Defaults to `io.aeron.agent.EventLogReaderAgent`.
+* **aeron.event.log**: System property containing a comma separated list of event codes. See below.
 
 The `aeron.event.log` system property can contain a comma separated list of event codes which will be logged to STDOUT. The possible values are defined in the [EventCode](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/EventCode.java) enum. There are two groups defined as a shorthand. These are `all` for all possible events and `admin` for administration events. An inclusive set is made from the comma separated list. For individual events the enum name or id can be used, e.g. `FRAME_IN` and `1` map to the same event code.
 
