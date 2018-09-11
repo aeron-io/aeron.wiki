@@ -12,7 +12,7 @@
 * Added a busy spin idle strategy to C driver that uses X86 PAUSE and make the noop idle strategy truly no op.
 * Added `NoOpIdleStrategy` to C++ client.
 * Fix overflow in large reassembly buffers. [PR #538](https://github.com/real-logic/aeron/pull/538).
-* Set `ByteBuffer`s in Java client to be little endian that underlie log buffers.
+* Set `ByteBuffer`s in Java client to be little endian for underlying log buffers.
 * Upgrade to Checkstyle 8.12.
 * Upgrade to Byte Buddy 1.8.15.
 * Upgrade to Mockito 2.21.0.
