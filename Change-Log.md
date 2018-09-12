@@ -1,3 +1,18 @@
+### 1.11.0 (12 Sep 2018)
+* Account for message header when listing descriptors from the archive. [Issue #550](https://github.com/real-logic/aeron/issues/550).
+* Reduce allocation of exceptions when network issues occur.
+* Delete log buffers that are no longer referenced in C media driver.
+* Add system counter for failed attempted deletes of log buffers on Windows.
+* Fix build of C++ client on Clang 3.9, 4, and 5. [Issue #544](https://github.com/real-logic/aeron/issues/544).
+* Prepare for building on Java 11.
+* Finally get Aeron working on Sparc. [Issue #359](https://github.com/real-logic/aeron/issues/359).
+* Allow for debug logging in the Java driver via the `aeron.event.log.filename` system property and reduce allocation when using this.
+* Upgrade to Byte Buddy 1.8.21.
+* Upgrade to Mockito 2.22.0.
+* Upgrade to Gradle 4.10.
+* Upgrade to SBE 1.8.8.
+* Upgrade to Agrona 0.9.24.
+
 ### 1.10.5 (18 Aug 2018)
 * Fix issue with running Java version of Aeron on Sparc CPUs due to endianess.
 * Improve efficiency and significantly reduce allocation when performing agent logging in Java driver.
