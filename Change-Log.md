@@ -1,3 +1,8 @@
+### 1.11.1 (18 Sep 2018)
+* Fix issue with polling images in a controlled or peek fashion when padding was inserted at the end of a term.
+* Add ability to set file sync level on the archive separate from segment files.
+* Upgrade to Gradle 4.10.1.
+
 ### 1.11.0 (12 Sep 2018)
 * Account for message header when listing descriptors from the archive. [Issue #550](https://github.com/real-logic/aeron/issues/550).
 * Reduce allocation of exceptions when network issues occur.
