@@ -1,6 +1,6 @@
 ### 1.11.1 (18 Sep 2018)
 * Fix issue with polling images in a controlled or peek fashion when padding was inserted at the end of a term.
-* Add ability to set file sync level on the archive separate from segment files.
+* Add ability to set file sync level on the archive catalog separate from segment files.
 * Upgrade to Gradle 4.10.1.
 
 ### 1.11.0 (12 Sep 2018)
