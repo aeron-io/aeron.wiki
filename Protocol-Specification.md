@@ -329,7 +329,7 @@ __WARNING__: Applications may piggyback feedback to sources on SMs for applicati
 
 ### RTT Measurement
 
-Some transmission media, such as UDP, can have significant transmission delay as well as queuing delay. This delay may change rapidly during operation. Applications as well as some hanlding of congestion control may desire to measure RTT during operation and adjust behavior based on how RTT changes. A special frame is used for measuring RTT during operation.
+Some transmission media, such as UDP, can have significant transmission delay as well as queuing delay. This delay may change rapidly during operation. Applications as well as some handling of congestion control may desire to measure RTT during operation and adjust behavior based on how RTT changes. A special frame is used for measuring RTT during operation.
 
 #### RTT Measurement Header
 
