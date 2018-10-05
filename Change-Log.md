@@ -1,3 +1,14 @@
+### 1.11.2 (05 Oct 2018)
+* Fix formatting of counter label for stream positions that would corrupt channel and join position. [Issue #558](https://github.com/real-logic/aeron/issues/558).
+* Fix potential race condition with updating receiver window for Java and C Media drivers. Impact likely to be more significant on 32-bit platforms.
+* Allow accepting of subscriptions when image is in the INIT state. It could be observed that 2 or more subscriptions could see only the first succeed when done in quick succession on a dedicated thread mode.
+* Fix potential overflow in position calculations when updating the Archive Catalog after an unclean shutdown.
+* Use relative source for exceptions in C++ client. [PR #555](https://github.com/real-logic/aeron/pull/555).
+* Fix SHARED_NETWORK threading mode for C Media Driver.
+* Upgrade to Shadow 4.0.0.
+* Upgrade to SBE 1.8.9.
+* Upgrade to Agrona 0.9.25.
+
 ### 1.11.1 (18 Sep 2018)
 * Fix issue with polling images in a controlled or peek fashion when padding was inserted at the end of a term.
 * Add ability to set file sync level on the archive catalog separate from segment files.
