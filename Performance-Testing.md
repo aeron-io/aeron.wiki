@@ -40,6 +40,7 @@ Run the media driver:
 
     $ java -cp aeron-samples/build/libs/samples.jar \
         -XX:BiasedLockingStartupDelay=0 \
+        -Djava.net.preferIPv4Stack=true \
         -Daeron.mtu.length=16k \
         -Daeron.socket.so_sndbuf=2m \
         -Daeron.socket.so_rcvbuf=2m \
@@ -92,6 +93,7 @@ Run the media driver:
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
         -XX:BiasedLockingStartupDelay=0 \
+        -Djava.net.preferIPv4Stack=true \
         -Dagrona.disable.bounds.checks=true \
         io.aeron.samples.LowLatencyMediaDriver
 
