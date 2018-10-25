@@ -23,6 +23,7 @@ FreeBSD / Darwin
 
 Explanation of configuration options:
  * **-XX:BiasedLockingStartupDelay=0**: The driver has no contended locks so can benefit from avoiding the CAS operations to take a lock.
+ * **-Djava.net.preferIPv4Stack=true**: The IPv4 stack can be more a efficient path than IPv6 within the Java JNI implementation.
  * **-Daeron.mtu.length=16k**: Increase the size of the maximum transmission unit to reduce system calls in a throughput scenario.
  * **-Daeron.socket.so_sndbuf=2m**: Increase the size of OS socket send buffer (SO_SNDBUF) to account for Bandwidth Delay Product (BDP) on a high bandwidth network.
  * **-Daeron.socket.so_rcvbuf=2m**: Increase the size of OS socket receive buffer (SO_RCVBUF) to account for Bandwidth Delay Product (BDP) on a high bandwidth network. 
