@@ -1,3 +1,26 @@
+### 1.11.3 (29 Oct 2018)
+* This is the first release that supports building and running on Java 11.
+* Add a build matrix for C/C++ and Java on Travis.
+* Revert failing C++ build due to [PR #555](https://github.com/real-logic/aeron/issues/555). [Issue #560](https://github.com/real-logic/aeron/issues/560).
+* Make the C/C++ build more modular. [PR #561](https://github.com/real-logic/aeron/issues/561).
+* Preserve original segment file length when extending a recording.
+* Update Java samples showing how IPv4 can give better performance.
+* Add support for multi-destination subscriptions to the C++ client. [PR #568](https://github.com/real-logic/aeron/issues/568).
+* Correct typos in documentation.
+* Add the ability to query the `stopPosition` of a recording in a single call.
+* Add the ability to query for the last recording matching `channel/stream-id/session-id` in the archive.
+* Don't attempt replay of archive entries that are marked invalid.
+* Set better example with list recordings samples from the Archive. [Issue #565](https://github.com/real-logic/aeron/issues/565).
+* Detect and handle thread interrupt in Aeron, Archive, and Cluster Java clients.
+* Initialise variable in `StringUtil.h`. [Issue #562](https://github.com/real-logic/aeron/issues/562).
+* Allow replay from the current recorded position in the Archive.
+* Add missing copy assignment operators to C++ client.
+* Upgrade to Byte Buddy 1.9.0.
+* Upgrade to Mockito 2.23.0.
+* Upgrade to Checkstyle 8.14.
+* Upgrade to SBE 1.9.0.
+* Upgrade to Agrona 0.9.26.
+
 ### 1.11.2 (05 Oct 2018)
 * Fix formatting of counter label for stream positions that would corrupt channel and join position. [Issue #558](https://github.com/real-logic/aeron/issues/558).
 * Fix potential race condition with updating receiver window for Java and C Media drivers. Impact likely to be more significant on 32-bit platforms.
