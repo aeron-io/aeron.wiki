@@ -1,5 +1,6 @@
 ### 1.11.3 (29 Oct 2018)
 * This is the first release that supports building and running on Java 11.
+* Account for negative initialisation or wrap on `System.nanoTime()` when checking deadlines.
 * Add a build matrix for C/C++ and Java on Travis.
 * Revert failing C++ build due to [PR #555](https://github.com/real-logic/aeron/issues/555). [Issue #560](https://github.com/real-logic/aeron/issues/560).
 * Make the C/C++ build more modular. [PR #561](https://github.com/real-logic/aeron/issues/561).
