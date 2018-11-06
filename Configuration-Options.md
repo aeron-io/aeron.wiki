@@ -490,7 +490,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Maximum length of a message fragment including Aeron data frame header for transmission in a network packet. This can be a larger than an Ethernet MTU provided it is smaller than the maximum UDP payload length. Larger lengths enable batching and reducing syscalls at the expense of more likely loss. |
 | **Type** | int32 |
-| **Default** | 4096 |
+| **Default** | 1408 |
 | **System&nbsp;Property** | `aeron.mtu.length` |
 | **Context** | MediaDriver.Context.mtuLength() |
 | **URI Param** | mtu |
@@ -499,7 +499,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Maximum length of a message fragment including Aeron data frame header for transmission over IPC. This cannot be greater than an network MTU as the stream can be recorded locally and replayed remote.  |
 | **Type** | int32 |
-| **Default** | 4096 |
+| **Default** | 1408 |
 | **System&nbsp;Property** | `aeron.ipc.mtu.length` |
 | **Context** | MediaDriver.Context.ipcMtuLength() |
 | **URI Param** | mtu |
