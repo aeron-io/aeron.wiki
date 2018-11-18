@@ -33,7 +33,7 @@ To guarantee that an embedded Media Driver does not interfere with other Media D
 final MediaDriver driver = MediaDriver.launchEmbedded();
 ``` 
 
-The difference is that the latter launches a Media Driver with a randomly generated CommonContext's `aeronDirectoryName` if it detects that the
+The difference is that the latter launches a Media Driver with a randomly generated `aeronDirectoryName` if it detects that the
 default value has not been changed. This is enough to isolate it from other instances of a Media Driver.
 
 ### Aeron
@@ -46,6 +46,17 @@ final Aeron aeron = Aeron.connect(new Aeron.Context());
 ```
 
 Settings for the instance may be changed via an `Aeron.Context` instance that is passed into the `Aeron.connect` method. As mentioned [here](Best-Practices-Guide#application-threads).
+
+To be able to establish connection with a Media Driver, Aeron must know the Aeron directory name used by the Media Driver.
+This can be left unspecified (default value is then used), passed as a system property, or set manually.
+When the Media Driver is launched in an embedded mode and the directory is randomly generated, one can use a convenient
+method `MediaDriver::aeronDirectoryName` that provides the directory name of the Media Driver. It can be then used to set
+`Aeron.Context::aeronDirectoryName` with this value and pass this context to the `Aeron.connect` method, as shown below.
+
+```java
+final MediaDriver driver = MediaDriver.launchEmbedded();
+Aeron aeron = Aeron.connect(new Aeron.Context().aeronDirectoryName(driver.aeronDirectoryName()))
+```
 
 #### Event Handling
 
