@@ -16,9 +16,9 @@ The Aeron Media Driver can be run standalone and handle many applications. Howev
 
 In this case, a `MediaDriver` can be instantiated in the process. Only a single one is needed, but it does require some resources as discussed [here](Best-Practices-Guide).
 
-When running an embedded media driver, it is recommended to set the following via system properties or directly via `MediaDriver.Context` passed into `MediaDriver.launch`:
+When running an embedded Media Driver, it is recommended to set the following via system properties or directly via `MediaDriver.Context` passed into `MediaDriver.launch`:
 
-* Buffer Locations should point to a specific location as to not interfere with other Media Driver instances and
+* Buffer Locations, specified by `CommonContext::aeronDirectoryName()` should point to a specific location as to not interfere with other Media Driver instances and
 * Threading Modes should be considered carefully as they will be spawned within the parent process.
 
 An example of starting up an embedded Media Driver.
@@ -26,6 +26,15 @@ An example of starting up an embedded Media Driver.
 ```java
 final MediaDriver driver = MediaDriver.launch();
 ```
+
+To guarantee that an embedded Media Driver does not interfere with other Media Drivers, one can use the following launch method
+
+```java
+final MediaDriver driver = MediaDriver.launchEmbedded();
+``` 
+
+The difference is that the latter launches a Media Driver with a randomly generated CommonContext's `aeronDirectoryName` if it detects that the
+default value has not been changed. This is enough to isolate it from other instances of a Media Driver.
 
 ### Aeron
 
