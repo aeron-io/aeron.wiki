@@ -170,8 +170,8 @@ final FragmentHandler fragmentHandler = (buffer, offset, length, header) ->
 these fragments to be reassembled prior to delivery to the `FragmentHandler` can use an instance of `FragmentAssembler` to do this.
 
 ```java
-final FragmentHandler fragmentHandler = new FragmentAssembler(printStringMessage(10));
-final Subscription subscription = aeron.addSubscription("aeron:udp?endpoint=localhost:40123", 10);
+FragmentHandler reassemblingFragmentHandler = new FragmentAssembler(fragmentHandler);
+final int fragmentsRead = subscription.poll(reassemblingFragmentHandler, 10);
 ```
 
 NOTE: Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then limiting message sizes to MTU size is a good practice.
