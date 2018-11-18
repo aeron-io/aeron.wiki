@@ -114,12 +114,31 @@ An application that desires to listen to data needs to use a [channel and stream
 
 From `BasicSubscriber`, listen on channel `aeron:udp?endpoint=localhost:40123` and stream 10:
 ```java
-final FragmentHandler fragmentHandler = printStringMessage(10);
 final Aeron aeron = Aeron.connect(new Aeron.Context());
 final Subscription subscription = aeron.addSubscription("aeron:udp?endpoint=localhost:40123", 10);
 ```
 
 NOTE: The `Aeron.addSubscription` method will block until the Media Driver acknowledges the request or a timeout occurs.
+
+#### Polling
+
+Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmenthandler) methods via the `Subscription.poll` or `Image.poll` methods, `Subscription`s delegate polling to the aggregated `Image`s. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of messages to deliver before returning.
+
+Example of polling for new messages with a per poll limit of 10 messages and an [Idle Strategy](Best-Practices-Guide#idle-strategies). The `printStringMessage` method is defined later (the stream id argument of value 10 is passed to this method for logging purposes only)
+
+```java
+
+final FragmentHandler fragmentHandler = printStringMessage(10);
+
+final IdleStrategy idleStrategy = new BackoffIdleStrategy(
+    100, 10, TimeUnit.MICROSECONDS.toNanos(1), TimeUnit.MICROSECONDS.toNanos(100));
+
+while (...)
+{
+    final int fragmentsRead = subscription.poll(fragmentHandler, 10);
+    idleStrategy.idle(fragmentsRead);
+}
+```
 
 #### FragmentHandler
 
@@ -133,32 +152,18 @@ The arguments are:
 
 Example of printing the contents of a message as a string along with some metadata:
 ```java
-(buffer, offset, length, header) ->
-{
-    final byte[] data = new byte[length];
-    buffer.getBytes(offset, data);
+public static FragmentHandler printStringMessage(final int streamId)
+    {
+        return (buffer, offset, length, header) ->
+        {
+            final byte[] data = new byte[length];
+            buffer.getBytes(offset, data);
 
-    System.out.println(
-        String.format(
-            "message to stream %d from session %x (%d@%d) <<%s>>",
-            header.streamId(), header.sessionId(), length, offset, new String(data)));
-};
-```
-
-#### Polling
-
-Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmenthandler) methods via the `Subscription.poll` or `Image.poll` methods, `Subscription`s delegate polling to the aggregated `Image`s. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of messages to deliver before returning.
-
-Example of polling for new messages with a per poll limit of 10 messages and an [Idle Strategy](Best-Practices-Guide#idle-strategies):
-```java
-final IdleStrategy idleStrategy = new BackoffIdleStrategy(
-    100, 10, TimeUnit.MICROSECONDS.toNanos(1), TimeUnit.MICROSECONDS.toNanos(100));
-
-while (...)
-{
-    final int fragmentsRead = subscription.poll(fragmentHandler, 10);
-    idleStrategy.idle(fragmentsRead);
-}
+            System.out.println(String.format(
+                "Message to stream %d from session %d (%d@%d) <<%s>>",
+                streamId, header.sessionId(), length, offset, new String(data)));
+        };
+    }
 ```
 
 #### Message Reassembly
