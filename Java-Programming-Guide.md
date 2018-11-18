@@ -124,11 +124,11 @@ NOTE: The `Aeron.addSubscription` method will block until the Media Driver ackno
 
 Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmenthandler) methods via the `Subscription.poll` or `Image.poll` methods, `Subscription`s delegate polling to the aggregated `Image`s. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of messages to deliver before returning.
 
-Example of polling for new messages with a per poll limit of 10 messages and an [Idle Strategy](Best-Practices-Guide#idle-strategies). The `printStringMessage` method is defined later (the stream id argument of value 10 is passed to this method for logging purposes only)
+Example of polling for new messages with a per poll limit of 10 messages and an [Idle Strategy](Best-Practices-Guide#idle-strategies).
 
 ```java
 
-final FragmentHandler fragmentHandler = printStringMessage(10);
+final FragmentHandler fragmentHandler = ... // defined below
 
 final IdleStrategy idleStrategy = new BackoffIdleStrategy(
     100, 10, TimeUnit.MICROSECONDS.toNanos(1), TimeUnit.MICROSECONDS.toNanos(100));
@@ -152,18 +152,16 @@ The arguments are:
 
 Example of printing the contents of a message as a string along with some metadata:
 ```java
-public static FragmentHandler printStringMessage(final int streamId)
-    {
-        return (buffer, offset, length, header) ->
-        {
-            final byte[] data = new byte[length];
-            buffer.getBytes(offset, data);
+final FragmentHandler fragmentHandler = (buffer, offset, length, header) ->
+{
+    final byte[] data = new byte[length];
+    buffer.getBytes(offset, data);
 
-            System.out.println(String.format(
-                "Message to stream %d from session %d (%d@%d) <<%s>>",
-                streamId, header.sessionId(), length, offset, new String(data)));
-        };
-    }
+    System.out.println(
+        String.format(
+            "message to stream %d from session %x (%d@%d) <<%s>>",
+            header.streamId(), header.sessionId(), length, offset, new String(data)));
+};
 ```
 
 #### Message Reassembly
