@@ -18,7 +18,7 @@ In this case, a `MediaDriver` can be instantiated in the process. Only a single 
 
 When running an embedded Media Driver, it is recommended to set the following via system properties or directly via `MediaDriver.Context` passed into `MediaDriver.launch`:
 
-* Buffer Locations, specified by `CommonContext::aeronDirectoryName()` should point to a specific location as to not interfere with other Media Driver instances and
+* Buffer Locations, specified by `MediaDriver.Context::aeronDirectoryName`, should point to a specific location as to not interfere with other Media Driver instances and
 * Threading Modes should be considered carefully as they will be spawned within the parent process.
 
 An example of starting up an embedded Media Driver.
