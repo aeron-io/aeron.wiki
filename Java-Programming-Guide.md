@@ -217,9 +217,10 @@ When calling `Publication.offer` a return value greater than 0 indicates the mes
  * `NOT_CONNECTED` means no subscriber has yet connected to the publication.
  * `BACK_PRESSURED` indicates the message was not sent due to back pressure from Subscribers, but can be retried if desired.
  * `ADMIN_ACTION` indicates the message was not sent due to an administration action, such as log rotation, but can be retried if desired.
+ * `CLOSED` indicates the Publication has been closed either by another client thread, or if the channel is invalid, or if the client has timed out.
+ * `MAX_POSITION_EXCEEDED` indicates that the Publication has reached the maximum possible position given the term-length. This is possible with a small term-length. Max position is 2^31 * term-length for a Publication.
 
-The ways that an application may handle back pressure are, by necessity, dependent on the application semantics. Here are a few
-options. This is __not__ an exhaustive list.
+The ways that an application may handle back pressure are, by necessity, dependent on the application semantics. Here are a few options. This is __not__ an exhaustive list.
 
 * Retry until success. Keep calling `Publication.offer` until it succeeds. This may spin or have some sort
 of idle strategy. Many examples do this.
