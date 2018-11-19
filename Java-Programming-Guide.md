@@ -50,8 +50,8 @@ Settings for the instance may be changed via an `Aeron.Context` instance that is
 To be able to establish connection with a Media Driver, Aeron must know the Aeron directory name used by the Media Driver.
 This can be left unspecified (default value is then used), passed as a system property, or set manually.
 When the Media Driver is launched in an embedded mode and the directory is randomly generated, one can use a convenient
-method `MediaDriver::aeronDirectoryName` that provides the directory name of the Media Driver. It can be then used to set
-`Aeron.Context::aeronDirectoryName` with this value and pass this context to the `Aeron.connect` method, as shown below.
+method `MediaDriver.aeronDirectoryName()` that provides the directory name of the Media Driver. It can be then used to set
+`Aeron.Context.aeronDirectoryName()` with this value and pass this context to the `Aeron.connect` method, as shown below.
 
 ```java
 final MediaDriver driver = MediaDriver.launchEmbedded();
