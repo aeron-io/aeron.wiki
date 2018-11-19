@@ -8,7 +8,7 @@ below.
 * [BasicSubscriber](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/java/io/aeron/samples/BasicSubscriber.java)
 * [AeronStat](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/java/io/aeron/samples/AeronStat.java)
 
-NOTE: The javadoc is the definitive source of documentation. Please consider this guide as only a starting point.
+**NOTE:** The javadoc is the definitive source of documentation. Please consider this guide as only a starting point.
 
 ### Embedded Media Driver
 
@@ -89,6 +89,7 @@ In many cases, the use of [`UnsafeBuffer`](https://github.com/real-logic/agrona/
 will allow for the most efficient operation. To be useful, a `ByteBuffer`, `byte[]`, etc. must be wrapped. Once wrapped, then mutation or access of the underlying data can be done.
 
 From `BasicPublisher`, putting some bytes into a buffer:
+
 ```java
 private static final UnsafeBuffer BUFFER = new UnsafeBuffer(ByteBuffer.allocateDirect(256));
 
@@ -113,12 +114,13 @@ For a subscriber, grabbing some bytes from a buffer:
 An application that desires to listen to data needs to use a [channel and stream](Protocol-Specification#terminology) to listen on. A `Subscription` aggregates zero or more `Image`s for the same channel and stream id. `Image`s are identified by session id from unique sources that is encoded in the opaque `Image.sourceIdentity()`.
 
 From `BasicSubscriber`, listen on channel `aeron:udp?endpoint=localhost:40123` and stream 10:
+
 ```java
 final Aeron aeron = Aeron.connect(new Aeron.Context());
 final Subscription subscription = aeron.addSubscription("aeron:udp?endpoint=localhost:40123", 10);
 ```
 
-NOTE: The `Aeron.addSubscription` method will block until the Media Driver acknowledges the request or a timeout occurs.
+**NOTE:** The `Aeron.addSubscription` method will block until the Media Driver acknowledges the request or a timeout occurs.
 
 #### Polling
 
@@ -151,16 +153,16 @@ The arguments are:
 * header holding the metadata of the message
 
 Example of printing the contents of a message as a string along with some metadata:
+
 ```java
 final FragmentHandler fragmentHandler = (buffer, offset, length, header) ->
 {
     final byte[] data = new byte[length];
     buffer.getBytes(offset, data);
 
-    System.out.println(
-        String.format(
-            "message to stream %d from session %x (%d@%d) <<%s>>",
-            header.streamId(), header.sessionId(), length, offset, new String(data)));
+    System.out.println(String.format(
+        "message to stream %d from session %x (%d@%d) <<%s>>",
+        header.streamId(), header.sessionId(), length, offset, new String(data)));
 };
 ```
 
@@ -174,7 +176,7 @@ FragmentHandler reassemblingFragmentHandler = new FragmentAssembler(fragmentHand
 final int fragmentsRead = subscription.poll(reassemblingFragmentHandler, 10);
 ```
 
-NOTE: Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then limiting message sizes to MTU size is a good practice.
+**NOTE:** Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then limiting message sizes to MTU size is a good practice.
 
 ### Advanced Polling
 
@@ -193,14 +195,15 @@ When handling a fragment with the `ControlledFragmentHandler` the following retu
 An application that desires to send data needs to specify a [channel and stream](Protocol-Specification#terminology) to send to.
 
 From `Basicpublisher`, send to channel `aeron:udp?endpoint=localhost:40123` and stream 10:
+
 ```java
 final Aeron aeron = Aeron.connect(new Aeron.Context());
 final Publication publication = aeron.addPublication("aeron:udp?endpoint=localhost:40123", 10);
 ```
 
-NOTE: The `Aeron.addPublication` method will block until the Media Driver acknowledges the request or a timeout occurs.
+**NOTE:** The `Aeron.addPublication` method will block until the Media Driver acknowledges the request or a timeout occurs.
 
-Afterward, the application is free to send data via the `Publication.offer` method.
+Afterwards, the application is free to send data via the `Publication.offer` method.
 
 ```java
 private static final UnsafeBuffer BUFFER = new UnsafeBuffer(ByteBuffer.allocateDirect(256));
