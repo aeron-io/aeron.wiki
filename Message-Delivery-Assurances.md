@@ -19,13 +19,13 @@ A stream can be explicitly requested as reliable when subscribing by adding a UR
 ```
 ## Recorded Streams
 
-By using the Aeron Archive streams of messages can be recorded to stable storage and replayed later. The Archive can be instructed to record a Publication and the status of a recording can be monitored by subscribing to the recording events stream local or remote, or move efficient locally via the Recording Position counter.
+By using the Aeron Archive streams of messages can be recorded to stable storage and replayed later. The Archive can be instructed to record a Publication and the status of a recording can be monitored by subscribing to the recording events stream local or remote, or locally via the more efficient `RecordingPos` counter.
 
-Recordings can be replayed by requesting a replay from the Archive. This can be for a stream that has stopped recording or it can be a live replay of a stream currently being recorded where the replay will track the latest recorded position.
+Recordings can be replayed by requesting a replay from the Archive. This can be for a stream that has stopped recording or it can be a replay of a live stream being recorded where the replay will track the latest recorded position.
 
-Recordings can be written to storage using regular writes and the writes can be optionally synch'ed for just data or data and metadata as required.
+Recordings can be written to storage using regular IO writes, or the writes can be optionally synch'ed for just data or data and metadata as required.
 
-A Subscriber can using a bounded controlled poll on an Image to consume up to a position as notified from the Archive as recorded.
+A Subscriber can use a bounded controlled poll on an Image to consume up to a position as notified from the Archive as recorded.
 
 ## Un-reliable Transport Subscription
 
