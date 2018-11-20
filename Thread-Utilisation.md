@@ -21,12 +21,12 @@ If you are altering the thread configuration you should think carefully about ho
 
 ## Aeron Client
 
-The Aeron client contains a conductor agent which runs every few milliseconds (16 default) to check of new images are available for a subscription and to check timeout and heartbeat to the driver for indicating the client is alive. This agent can be invoked directly like the driver to avoid having another thread by enabling the `Aeron.Context.useConductorAgentInvoker(boolean) property` before connecting the client. After the client has been connected the AgentInvoker can be obtained from the `Aeron.Context.conductorAgentInvoker()` property. This should be regularly invoked to keep the client alive. When this mode is enabled it is possible for further optimise the client by eliding the client lock if used from a single thread by setting the following property:
+The Aeron client contains a conductor agent which runs every few milliseconds (16 default) to check of new images are available for a subscription and to check timeout and heartbeat to the driver for indicating the client is alive. This agent can be invoked directly like the driver to avoid having another thread by enabling the `Aeron.Context.useConductorAgentInvoker(boolean)` property before connecting the client. After the client has been connected the AgentInvoker can be obtained from the `Aeron.conductorAgentInvoker()` property. This should be regularly invoked to keep the client alive. When this mode is enabled it is possible for further optimise the client by eliding the client lock if used from a single thread by setting the following property:
 
 ```java
     final Aeron.Context clientCtx = new Aeron.Context()
         .useConductorAgentInvoker(true)
-        .clientLock(new NoOpLock);
+        .clientLock(new NoOpLock());
 ```
 
 If the client conductor agent is being invoked directly and the driver is in `ThreadingMode.INVOKER` then the client also needs to set the `Aeron.Context.driverAgentInvoker(AgentInvoker)` property to support synchronous calls from the client to the driver for adding publications and subscriptions.
