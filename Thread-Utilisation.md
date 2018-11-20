@@ -38,6 +38,6 @@ If the client conductor agent is being invoked directly and the driver is in `Th
 
     final Aeron.Context clientCtx = new Aeron.Context()
         .useConductorAgentInvoker(true)
-        .clientLock(new NoOpLock)
-        .driverAgentInvoker(driverCtx.driverAgentInvoker());
+        .clientLock(new NoOpLock())
+        .driverAgentInvoker(mediaDriver.sharedAgentInvoker());
 ```
