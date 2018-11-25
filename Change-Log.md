@@ -1,3 +1,21 @@
+### 1.12.0 (25 Nov 2018)
+* Add `ErrorHandler` to `AeronArchive` client to better handle async errors from the archive.
+* Deprecate use of Java `ExclusiveBufferClaim` now that base `BufferClaim` has all the necessary functionality.
+* Numerous performance improvements.
+* More consistent use of `const` and formatting in C++ client.
+* Fix case of a recording failing with messages > 2MB at the end of term or on unblocking.
+* Force close Java publications and subscriptions on channel errors. [Issue #456](https://github.com/real-logic/aeron/issues/456).
+* Add monitoring counter for Aeron clients which have timed out.
+* Improve `Image` block polling to better handle padding frames.
+* Add more checks to input parameters on publications, images, and the archive to catch usage errors.
+* Add 2 buffer offer to Java `Publication` to avoid need for vectored offer.
+* Add context to C++ `Header` in fragment callback for access to the `Image`.
+* Upgrade to Shadow 4.0.3.
+* Upgrade to Byte Buddy 1.9.3.
+* Upgrade to Mockito 2.23.4.
+* Upgrade to SBE 1.10.0.
+* Upgrade to Agrona 0.9.27.
+
 ### 1.11.3 (29 Oct 2018)
 * This is the first release that supports building and running on Java 11.
 * Account for negative initialisation or wrap on `System.nanoTime()` when checking deadlines.
