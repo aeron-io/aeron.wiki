@@ -19,16 +19,18 @@ This means that at any one time, the number of shared memory buffers is:
 - 1 per media driver for control (outgoing from API/stack)
 
 __How do send buffers get created?__  
+
 The API creates a new buffer for a new Term ID. This is regardless of old Session and Channel or new Session and Channel.
 
 __How do receive buffers get created?__  
+
 The API explicitly desires data on a given Channel ID. At this point, it does not know about what sources (Session IDs) and Term IDs will appear. But it does know that the API is interested in a specific Channel ID. The API creates a new buffer for the initial Term ID it will begin with. When data arrives on that Channel ID, the Session ID and Term ID are filled in for that buffer. The media driver will create new buffers for Terms as needed on this Channel ID. If a new Session ID is seen, it is handled as a new Term would be and the media driver creates it.
 
 When a new send or receive buffer is created, a control message for media driver <—> API/stack must be sent to let the other side know of the new channel and act appropriately.
 
 ## Threading Model
 
-A typical media driver has 3 threads.
+A typical media driver has 3 threads (agents) which can be scheduled on 1 (SHARED), 2 (SHARED_NETWORK), or 3 (DEDICATED) OS threads depending on selected threading mode.
 
 __Conductor Thread__:
  * This reads from the incoming control buffer setting up and tearing down new sessions, channels and receivers. This thread also deals with detecting loss, handling NAK state, and retransmitting based on received NAKs.
