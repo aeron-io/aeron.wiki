@@ -2,6 +2,8 @@
 * Add `ErrorHandler` to `AeronArchive` client to better handle async errors from the archive.
 * Deprecate use of Java `ExclusiveBufferClaim` now that base `BufferClaim` has all the necessary functionality.
 * Numerous performance improvements.
+* Add a configurable connection timeout for response and replay streams from the archive.
+* Fix overflow in partition index calculation based on position resulting in SIGSEGV in C++ client. [Issue #579](https://github.com/real-logic/aeron/issues/579).
 * More consistent use of `const` and formatting in C++ client.
 * Fix case of a recording failing with messages > 2MB at the end of term or on unblocking.
 * Force close Java publications and subscriptions on channel errors. [Issue #456](https://github.com/real-logic/aeron/issues/456).
