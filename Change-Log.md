@@ -1,5 +1,5 @@
 ### 1.13.0 (16 Dec 2018)
-* Improve throughput and latency of archive replay, significantly so on Windows.
+* Improve throughput and latency of archive replay, significantly so on Windows and OS X.
 * Add OS X to Travis for native build.
 * Improve handling of compilation flags with CMake. [PR #572](https://github.com/real-logic/aeron/pull/572).
 * Fix Page Size constants on Mac OS. [Issue #592](https://github.com/real-logic/aeron/issues/592).
