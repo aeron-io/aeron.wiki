@@ -1,3 +1,24 @@
+### 1.13.0 (16 Dec 2018)
+* Improve throughput and latency of archive replay, significantly so on Windows.
+* Add OS X to Travis for native build.
+* Improve handling of compilation flags with CMake. [PR #572](https://github.com/real-logic/aeron/pull/572).
+* Fix Page Size constants on Mac OS. [Issue #592](https://github.com/real-logic/aeron/issues/592).
+* Fix contains match when listing recordings by URI and improve its performance.
+* Add assertions and cleanup C++ client. [PR #582](https://github.com/real-logic/aeron/issues/582).
+* Support `alias` in URI parameters.
+* Fix disparity between Java and C++ for handling of raw tail on publications. [Issue #589](https://github.com/real-logic/aeron/issues/589).
+* Deprecate Subscription `pollEndOfStreams` as Images should be used directly.
+* Use relative source location in C++ exceptions. [PR #588](https://github.com/real-logic/aeron/pull/588).
+* Account for EOS when using multi-destination subscriptions.
+* Keep an Image around while draining without a timeout to facilitate slow consumers.
+* Add the ability to linger an archive replay publication to better cope will lossy networks.
+* Refine parsing of tags to allocate less.
+* Eliminate unnecessary direct buffer allocations when allocating publication and images.
+* Warnings clean up in code base.
+* Fix some false sharing issues between agent threads.
+* Upgrade to Checkstyle 8.15.
+* Upgrade to Gradle 4.10.3.
+
 ### 1.12.0 (25 Nov 2018)
 * Add `ErrorHandler` to `AeronArchive` client to better handle async errors from the archive.
 * Deprecate use of Java `ExclusiveBufferClaim` now that base `BufferClaim` has all the necessary functionality.
