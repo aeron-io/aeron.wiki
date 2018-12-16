@@ -18,6 +18,8 @@
 * Fix some false sharing issues between agent threads.
 * Upgrade to Checkstyle 8.15.
 * Upgrade to Gradle 4.10.3.
+* Upgrade to SBE 1.10.1.
+* Upgrade to Agrona 0.9.28.
 
 ### 1.12.0 (25 Nov 2018)
 * Add `ErrorHandler` to `AeronArchive` client to better handle async errors from the archive.
