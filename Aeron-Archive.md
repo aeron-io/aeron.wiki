@@ -1,4 +1,4 @@
-The Aeron Archive service can record and replay messages streams to persistent storage. The service is designed to be high performance and test show that its major limitation is the performance of the storage for the archive or recorded streams. With sufficiently fast storage the archive can record or replay a stream of message at full 10GigE line rate.
+The [Aeron Archive](https://github.com/real-logic/aeron/tree/master/aeron-archive) service can record and replay messages streams to persistent storage. The service is designed to be high performance and test show that its major limitation is the performance of the storage for the archive or recorded streams. With sufficiently fast storage the archive can record or replay a stream of message at full 10GigE line rate.
 
 Samples can be found [here](https://github.com/real-logic/aeron/blob/master/aeron-samples/scripts/archive/README.md).
 
@@ -6,7 +6,7 @@ Samples can be found [here](https://github.com/real-logic/aeron/blob/master/aero
 
 To start the Archive service you launch the [ArchivingMediaDriver](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/ArchivingMediaDriver.java) which includes the media driver by composition. This can run standalone or be embedded in another service. The configuration options can be found in the [Archive](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/Archive.java).
 
-The service offers three main features:
+The service offers these main features:
 
 - **Record:** service can record a particular subscription, described by `<channel, streamId>`. Each resulting image for the subscription will be recorded under a new `recordingId`. Local network publications are recorded using the spy feature for efficiency. If no subscribers are active then the recording can advance the stream by setting the `aeron.spies.simulate.connection` property to true.
 
@@ -14,7 +14,7 @@ The service offers three main features:
 
 - **Replay:** service can replay a recorded `recordingId` from a particular `position` in stream for a particular length. If the value provided for the length is `Long.MAX_VALUE` then this is effectively an infinite replay and can follow an active recording.
 
-- **Query:** service provides a rudimentary query interface which allows `recordingId` discovery and description. Currently this supports a query for all descriptors or filtered by `<channel, streamId>`.
+- **Query:** service provides a query interface which allows `recordingId` discovery and description. Currently this supports a query for all descriptors or filtered by `<channel, streamId>`, plus the ability to track the extend of recordings.
 
 - **Truncate:** allows a stopped recording to have its length truncated, and if truncated to the start position then it
 is effectively deleted.
