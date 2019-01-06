@@ -1,3 +1,21 @@
+### 1.14.0 (06 Jan 2019)
+* Lots of testing on Cluster in preparation for release.
+* Avoid using unmapped files during an interrupt close which can cause seg faults. [Issue #607](https://github.com/real-logic/aeron/issues/607).
+* Store full channel URI in counters labels for the C media driver.
+* Default build to include the C media driver with C++ client.
+* Enable the setting of `mtu`, `term-length`, `sparse`, `linger`, and `reliable` as channel URI params for the C media driver.
+* Macro guard against missing _PROJECT_SOURCE_DIR_. [PR #601](https://github.com/real-logic/aeron/pull/601).
+* Clean up of warnings in native code.
+* Fix unblocking of full ring buffers when clients die.
+* Fix clearing of `linger` and `sparse` params in `ChannelUriStringBuilder`.
+* Fix issue with stripped channel keeping `linger` and `sparse` params that would make stop recording fail.
+* Fix 'extended alignment' error in Visual Studio 2017 (>15.8). [Issue #599](https://github.com/real-logic/aeron/pull/599).
+* Add definition for Add definition for __PROJECT_SOURCE_DIR__ to aeron_client's C++ public interface. [PR #596](https://github.com/real-logic/aeron/pull/596).
+* Upgrade to Google Benchmark 1.4.1.
+* Upgrade to Checkstyle 8.16.
+* Upgrade to SBE 1.10.2.
+* Upgrade to Agrona 0.9.29.
+
 ### 1.13.0 (16 Dec 2018)
 * Improve throughput and latency of archive replay, significantly so on Windows and OS X.
 * Add OS X to Travis for native build.
