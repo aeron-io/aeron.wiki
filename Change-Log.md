@@ -1,3 +1,15 @@
+### 1.15.1 (30 Jan 2019)
+* Use unique schema ids to help detect stream miss-configuration between archive and cluster protocols, and allow for future extension.
+* Additional validation of publication and subscription URI channel params.
+* Experimental build of C Media Driver for Windows. [PR #610](https://github.com/real-logic/aeron/pull/610).
+* Fix segment length recorded in the Archive Catalog when term length greater than segment length. [PR #619](https://github.com/real-logic/aeron/pull/619).
+* Add support to C Media Driver initialising a publication for replay at a given position.
+* Shadow JAR in the correct versions of HdrHistogram and ByteBuddy into `aeron-all`.
+* Upgrade to Checkstyle 8.17.
+* Upgrade to HdrHistogram_c 0.9.8.
+* Upgrade to SBE 1.12.0.
+* Upgrade to Agrona 0.9.31.
+
 ### 1.15.0 (21 Jan 2019)
 * Correct order of `correlationId` and `relevantId` when reporting asynchronous messages back from the Archive.
 * Add `INVALID_EXTENSION` error code for requests to extend an existing recording when a new image that does not match.
