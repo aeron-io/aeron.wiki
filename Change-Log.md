@@ -3,7 +3,7 @@
 * Additional validation of publication and subscription URI channel params.
 * Experimental build of C Media Driver for Windows. [PR #610](https://github.com/real-logic/aeron/pull/610).
 * Fix segment length recorded in the Archive Catalog when term length greater than segment length. [PR #619](https://github.com/real-logic/aeron/pull/619).
-* Add support to C Media Driver initialising a publication for replay at a given position.
+* Add support to C Media Driver for initialising a publication for replay at a given position.
 * Shadow JAR in the correct versions of HdrHistogram and ByteBuddy into `aeron-all`.
 * Upgrade to Checkstyle 8.17.
 * Upgrade to HdrHistogram_c 0.9.8.
