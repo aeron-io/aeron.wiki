@@ -45,7 +45,7 @@ is the `Aeron` class.
 final Aeron aeron = Aeron.connect(new Aeron.Context());
 ```
 
-Settings for the instance may be changed via an `Aeron.Context` instance that is passed into the `Aeron.connect` method. As mentioned [here](Best-Practices-Guide#application-threads).
+Settings for the instance may be changed via an `Aeron.Context` instance that is passed into the `Aeron.connect` method, as mentioned [here](Best-Practices-Guide#application-threads).
 
 To be able to establish connection with a Media Driver, Aeron must know the Aeron directory name used by the Media Driver.
 This can be left unspecified (default value is then used), passed as a system property, or set manually.
