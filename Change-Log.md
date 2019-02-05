@@ -1,3 +1,13 @@
+### 1.15.2 (05 Feb 2019)
+* Fix issue with length of channel not being taken into account when parsing commands in the C Media Driver which could lead to corrupt URI channel params.
+* Add `Automatic-Module-Name` to help support modular Java applications using Aeron. [Issue #627](https://github.com/real-logic/aeron/issues/627).
+* Reduce cache missing when handling loss in Java Media Driver.
+* Relocate Byte Buddy in fat JAR to avoid clash with other needs for Byte Buddy such as Mockito.
+* Upgrade to Byte Buddy 1.9.7.
+* Upgrade to Mockito 2.24.0.
+* Upgrade to SBE 1.12.1.
+* Upgrade to Agrona 0.9.32.
+
 ### 1.15.1 (30 Jan 2019)
 * Use unique schema ids to help detect stream miss-configuration between archive and cluster protocols, and allow for future extension.
 * Additional validation of publication and subscription URI channel params.
