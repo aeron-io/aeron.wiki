@@ -1,3 +1,13 @@
+### 1.15.3 (16 Feb 2019)
+* Cluster refinements.
+* Reset padding value on failed claim to C ring buffer. [Issue #636](https://github.com/real-logic/aeron/issues/636). 
+* Add clang 6 debug build to Travis CI.
+* Correct issue with archive and cluster mark files version so it is not tied to SBE schema and instead uses semantic versioning. [Issue #638](https://github.com/real-logic/aeron/issues/638).
+* Deal with multiple archive clients connecting on the same stream id and channel. [PR #634](https://github.com/real-logic/aeron/pull/634).
+* Cleanup of C++ client. [PR #631](https://github.com/real-logic/aeron/pull/631).
+* Upgrade to SBE 1.12.2.
+* Upgrade to Agrona 0.9.33.
+
 ### 1.15.2 (05 Feb 2019)
 * Fix issue with length of channel not being taken into account when parsing commands in the C Media Driver which could lead to corrupt URI channel params.
 * Add `Automatic-Module-Name` to help support modular Java applications using Aeron. [Issue #627](https://github.com/real-logic/aeron/issues/627).
