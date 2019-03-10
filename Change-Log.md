@@ -11,7 +11,8 @@
 * Provide the ability to list active recording subscriptions on the archive so they can be tracked and closed when clients do not clean up gracefully.
 * Handle race conditions when establishing control session connections to the archive when the same stream id and channel are used by multiple clients or over multicast.
 * Check that messages are for the correct protocol communicating with the archive and cluster.
-* Add C++ client for Aeron Archive.
+* Add experimental C++ client for Aeron Archive.
+* Add experimental `ReplayMerge` for catching up to a live stream from an archive.
 * Add semantic version support to archive and cluster protocols.
 * Upgrade to Mockito 2.25.0.
 * Upgrade to Shadow 5.0.0.
