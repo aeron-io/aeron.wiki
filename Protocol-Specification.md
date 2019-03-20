@@ -68,9 +68,13 @@ Session IDs and initial Term IDs need to be generated in a pseudo-random manner.
 ### Precedence
 
 ```
-    Sender: +SETUP, *[ DATA | DATA-PAD | HEARTBEAT | RTTM | RTTM-R ], *[ DATA | DATA-PAD | HEARTBEAT-EOS ]
+Sender
+======
+     +SETUP, *[ DATA | DATA-PAD | HEARTBEAT | RTTM | RTTM-R ], *[ DATA | DATA-PAD | HEARTBEAT-EOS ]
 
-    Receiver: +STATUS, *[ STATUS | NAK | RTTM | RTTM-R ]
+Receiver
+========
+    +STATUS, *[ STATUS | NAK | RTTM | RTTM-R ]
 ```
 
 ### General Header Format
