@@ -594,3 +594,5 @@ To avoid the use of locks when writing message frames into shared memory then a 
 1. Copy in the frame body.
 1. Insert a memory ordering store fence, aka release fence, appropriate for the programming language.
 1. Atomically write the length field with its positive value so readers know the frame is available.
+
+**Note:** The Sender reads the frames created by Publishers using the same mechanism as Subscribers do via IPC. The same also applies with the Receiver rebuilding an image of a Publication is receives so that Subscribers can consume it. This approach allows for a lock-less implementation.
