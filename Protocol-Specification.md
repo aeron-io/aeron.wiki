@@ -65,6 +65,14 @@ Session IDs and initial Term IDs need to be generated in a pseudo-random manner.
 
 ## Operation
 
+### Precedence
+
+```
+    Sender: +SETUP, *[ DATA | DATA-PAD | HEARTBEAT | RTTM | RTTM-R ], *[ DATA | DATA-PAD | HEARTBEAT-EOS ]
+
+    Receiver: +STATUS, *[ STATUS | NAK | RTTM | RTTM-R ]
+```
+
 ### General Header Format
 
 Aeron Frames begin with a header. The specifics of the header change based on operational type, but the general layout is given below.
@@ -99,7 +107,7 @@ Aeron Frames begin with a header. The specifics of the header change based on op
 | __HDR_TYPE_RTTM__  | 0x0006 | __RTT Measurement__: Measuring RTT. |
 | __HDR_TYPE_EXT__   | 0xFFFF | __Extension Header__: Used to extend more options as well as extensions (TBD). |
 
-### Stream Setup
+### Connection Setup
 
 Data flow in Aeron is uni-directional. Bi-directional communication is accomplished by establishing sessions in both directions separately.
 
@@ -107,17 +115,17 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
 
 * For unicast
     1. Receiver listens on a given unicast channel.
-    1. Sender sends a SETUP Frame to the Receiver. And waits for a Status Message to be sent back. If no response, the Sender then can retransmit the SETUP Frame until it gets a Status Message back.
-    1. Receiver sees a SETUP Frame and sends unicast Status directly back to Sender with initial buffer status and reception window.
-    1. Sender sees a Status Message and can commence streaming data and honouring reception window.
+    1. Sender sends a SETUP Frame to the Receiver. And waits for a SM to be sent back. If no response, the Sender then can retransmit the SETUP Frame until it gets a SM back.
+    1. Receiver sees a SETUP Frame and sends unicast SM directly back to Sender with initial buffer status and reception window.
+    1. Sender sees a SM and can commence streaming data and honouring reception window.
     1. __NOTES__: NAKs and SMs are always sent unicast back to Publications.
 
 * For multicast, there is an endpoint for data and an endpoint for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Protocol-Specification#multicast-mode-of-operation) for how these endpoints map onto UDP multicast addresses.
     1. Receivers listen on a given multicast endpoint for data and MAY listen on another for control.
-    1. Senders listens on a given multicast endpoint for control and sends periodic Data Frames to the data endpoint. A Sender MUST NOT send Data Frames until it receives a Status Message from at least one Receiver for the Stream ID.
-    1. Receivers that see Data Frames for Stream IDs of interest to it, send back Status Messages on the control endpoint with the SETUP flag set to elicit a SETUP Frame from the sender. Receivers MUST NOT send a Status Message with the SETUP flag set more than a few times a second.
-    1. Senders that receive a Status Message with the SETUP flag set should respond by sending a SETUP Frame to the control endpoint.
-    1. Receiver sees a SETUP Frame and sends unicast directly back to Sender with initial buffer status and reception window.
+    1. Senders listens on a given multicast endpoint for control and sends periodic DATA Frames to the data endpoint. A Sender MUST NOT send DATA Frames until it receives a SM from at least one Receiver for the Stream ID.
+    1. Receivers that see DATA Frames for Stream IDs of interest to it, send back Status Messages on the control endpoint with the SETUP flag set to elicit a SETUP Frame from the sender. Receivers MUST NOT send a Status Message with the SETUP flag set more than a few times a second.
+    1. Senders that receive a SM with the SETUP flag set should respond by sending a SETUP Frame to the control endpoint.
+    1. Receiver sees a SETUP Frame and sends and SM via unicast directly back to Sender with initial buffer status and reception window.
     1. __NOTES__:
         1. Multicast setup is in general the same as unicast setup aside from also supporting joining existing data streams.
         1. NAKs and SMs are always sent to the control endpoint.
@@ -329,7 +337,7 @@ __WARNING__: Applications may piggyback feedback to sources on SMs for applicati
 
 ### RTT Measurement
 
-Some transmission media, such as UDP, can have significant transmission delay as well as queuing delay. This delay may change rapidly during operation. Applications as well as some handling of congestion control may desire to measure RTT during operation and adjust behavior based on how RTT changes. A special frame is used for measuring RTT during operation.
+Some transmission media, such as UDP, can have significant transmission delay as well as queuing delay. This delay may change rapidly during operation. Applications as well as some handling of congestion control may desire to measure RTT during operation and adjust behaviour based on how RTT changes. A special frame is used for measuring RTT during operation.
 
 #### RTT Measurement Header
 
@@ -428,7 +436,7 @@ Length - Frame Length of Offending Header - Error Header length.
 
 ### Lifetime & Heartbeats
 
-Streams must be reclaimed after a period of inactivity. Heartbeats are Frames sent with no data, but the highest sent Term ID and Term Offset. They keep the Stream alive, but do not contain new data and can leverage the existing duplicate detection logic. Heartbeat message:
+Streams must be reclaimed after a period of inactivity. Heartbeats are DATA Frames sent with no data, but the highest sent Term ID and Term Offset. They keep the Stream alive, but do not contain new data and can leverage the existing duplicate detection logic. When the publisher has closed the stream the (S)EOS flag is set for heartbeats. Heartbeat message:
 
 ```
      0                   1                   2                   3
@@ -450,14 +458,14 @@ Streams must be reclaimed after a period of inactivity. Heartbeats are Frames se
 ```
 * __Frame Length__: (32) Special value of 0.
 * __Version__: (8) Current version is 0.
-* __Flags__: (8) B=1,E=1, no other flags -> 0x11000000 = 192.
+* __Flags__: (8) B=1,E=1,S=(1 or 0) no other flags -> 0x11000000 = 192.
 * __Type__: (16) __HDR_TYPE_DATA__
 * __Term Offset__: (31) Offset of the first byte of the frame header within the Term.
 * __Session ID__: (32) Session ID.
 * __Stream ID__: (32) Stream that message is for.
 * __Term ID__: (32) Term that message is for within the Stream.
 
-Heartbeats also inform receivers of the highest sent Term ID and Term Offset for determining missing data and thus initiating loss handling.
+Heartbeats also inform receivers of the highest sent Term ID and Term Offset for determining missing data and thus initiating loss handling. This is particularly important for detecting tail loss.
 
 Heartbeats are sent only in absence of application data to send.
 
