@@ -584,4 +584,13 @@ __Example URIs__:
 
 Aeron uses shared memory for passing messages from publisher to the Sender for transfer over the network media to other machines. Messages are passed via the log buffers. This same mechanism is used for exchanging messages between publishers and subscribers on the same machine. The protocol of exchange is by data frames written to the log. There is no need for control messages over SHM media.
 
-**TODO:** Detail memory ordering semantics for the writing of messages.
+### Memory Ordering for Frame Writing
+
+To avoid the use of locks when writing message frames into shared memory then a protocol must be employed so that reader can know when the operation is complete and and how to recover when a client crashes during the process. This is achieved by frame being written in the following order.
+
+1. Write the length of the frame header atomically with a negative value so that space can be padded later on failure. Readers check for a value greater than zero for if the frame is ready to read.
+1. Insert a memory ordering store fence, aka release fence, appropriate for the programming language.
+1. Write the remainder of the header fields.
+1. Copy in the frame body.
+1. Insert a memory ordering store fence, aka release fence, appropriate for the programming language.
+1. Atomically write the length field with its positive value so readers know the frame is available.
