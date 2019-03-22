@@ -8,6 +8,8 @@ The Aeron URI, which is the channel specification provided when adding a publica
     key       = *( "[^=]" )
     value     = *( "[^|]" )
 
+To help with building a channel URI string then use [ChannelUriStringBuilder](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/ChannelUriStringBuilder.java) for Java or [ChannelUriStringBuilder](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/cpp/ChannelUriStringBuilder.h) for C++.
+
 ## All Media Transports
 
 The following parameters are available on all media transports when applied to a Publication:
