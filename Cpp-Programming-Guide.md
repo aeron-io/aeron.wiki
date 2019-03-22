@@ -175,7 +175,6 @@ SleepingIdleStrategy idleStrategy(IDLE_SLEEP_MS);
 while (running)
 {
     const int fragmentsRead = subscription->poll(handler, 10);
-
     idleStrategy.idle(fragmentsRead);
 }
 ```
@@ -193,7 +192,6 @@ SleepingIdleStrategy idleStrategy(IDLE_SLEEP_MS);
 while (running)
 {
     const int fragmentsRead = subscription->poll(handler, 10);
-
     idleStrategy.idle(fragmentsRead);
 }
 ```
@@ -268,7 +266,7 @@ parts of an example application, [AeronStat](https://github.com/real-logic/aeron
 
 ```cpp
 MemoryMappedFile::ptr_t cncFile =
-    MemoryMappedFile::mapExisting((settings.basePath + "/" + CncFileDescriptor::CNC_FILE).c_str());
+    MemoryMappedFile::mapExistingReadOnly((settings.basePath + "/" + CncFileDescriptor::CNC_FILE).c_str());
 
 const std::int32_t cncVersion = CncFileDescriptor::cncVersion(cncFile);
 
