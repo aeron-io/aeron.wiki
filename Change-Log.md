@@ -4,7 +4,7 @@
 * Reduce module warnings on Java 11.
 * Change default archive recording progress event channel to dynamic MDC to avoid `PortUnreachableException`s that cause garbage.
 * Add the ability to terminate a Java or C media driver by sending it a command. Useful for testing in a mixed language environment.
-* Fix issue with multi-destination Subscription that are set up in advance. [PR #649](https://github.com/real-logic/aeron/pull/649).
+* Fix issue with multi-destination subscriptions that are set up in advance. [PR #649](https://github.com/real-logic/aeron/pull/649).
 * Add sender back-pressure event counters per stream for monitoring.
 * Improve `AsyncConnect` for cluster and archive clients and use it wrapped in the sync implementation.
 * Add `min` flow control strategy to the C Media Driver.
