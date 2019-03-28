@@ -2,7 +2,7 @@
 * Add a `BacklogStat` tool for inspecting the backlog in bytes for consumers of streams. [PR #650](https://github.com/real-logic/aeron/pull/650).
 * Faster startup and build time on Windows.
 * Reduce module warnings on Java 11.
-* Change default archive recording progress event stream to dynamic MDC to avoid `PortUnreachableException`s that cause garbage.
+* Change default archive recording progress event channel to dynamic MDC to avoid `PortUnreachableException`s that cause garbage.
 * Add the ability to terminate a Java or C media driver by sending it a command. Useful for testing in a mixed language environment.
 * Fix issue with multi-destination Subscription that are set up in advance. [PR #649](https://github.com/real-logic/aeron/pull/649).
 * Add sender back-pressure event counters per stream for monitoring.
