@@ -55,7 +55,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 The filter criteria options are:
 
-1. **type**: This is the type id of the counter; 0 is system counters; 1-4 are the position counters.
+1. **type**: This is the type id of the counter; 0 is system counters; 1-4 are some of the stream counters.
 1. **identity**: The key which identifies the counter within its type scope. 
 1. **session**: Session id to be used with position counters.
 1. **stream**: Stream id to be used with position counters.
