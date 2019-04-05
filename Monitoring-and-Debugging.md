@@ -130,7 +130,9 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 * **aeron.event.log.filename**: System property for the file to which the log is appended. If not set then STDOUT will be used. Logging to file is significantly more efficient than logging to STDOUT.
 * **aeron.event.buffer.length**: System property for length of the in-memory buffer used between the capture pointcut and the log reader. Defaults to 2MB.
 * **aeron.event.log.reader.classname**: System property for the log reader class which consumes the event buffer. Defaults to `io.aeron.agent.EventLogReaderAgent`.
-* **aeron.event.log**: System property containing a comma separated list of event codes. See below.
+* **aeron.event.log**: System property containing a comma separated list of driver event codes. See below for some details.
+* **aeron.event.archive.log**: System property containing a comma separated list of archive event codes.
+* **aeron.event.cluster.log**: System property containing a comma separated list of cluster event codes.
 
 The `aeron.event.log` system property can contain a comma separated list of event codes which will be logged to STDOUT. The possible values are defined in enums that implement [EventCode](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/EventCode.java), those include [DriverEventCode](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/DriverEventCode.java), [ArchiveEventCode](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/ArchiveEventCode.java), and [ClusterEventCode](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/ClusterEventCode.java). There are two groups defined as a shorthand. These are `all` for all possible events and `admin` for administration events. An inclusive set is made from the comma separated list. For individual events the enum name or id can be used, e.g. `FRAME_IN` and `1` map to the same event code.
 
