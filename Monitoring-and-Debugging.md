@@ -127,7 +127,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
   -Daeron.event.log=admin,FRAME_IN \
   io.aeron.driver.MediaDriver
 ```
-* **aeron.event.log.filename**: System property for the file to which the log is appended. If not set then STDOUT will be used.
+* **aeron.event.log.filename**: System property for the file to which the log is appended. If not set then STDOUT will be used. Logging to file is significantly more efficient than logging to STDOUT.
 * **aeron.event.buffer.length**: System property for length of the in-memory buffer used between the capture pointcut and the log reader. Defaults to 2MB.
 * **aeron.event.log.reader.classname**: System property for the log reader class which consumes the event buffer. Defaults to `io.aeron.agent.EventLogReaderAgent`.
 * **aeron.event.log**: System property containing a comma separated list of event codes. See below.
