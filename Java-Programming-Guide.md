@@ -168,8 +168,7 @@ final FragmentHandler fragmentHandler = (buffer, offset, length, header) ->
 
 #### Message Reassembly
 
-`Publication` instances automatically fragment large messages into data frames that Aeron sends. `Subscription` instances that desire
-these fragments to be reassembled prior to delivery to the `FragmentHandler` can use an instance of `FragmentAssembler` to do this.
+`Publication` instances automatically fragment large messages into data frames that Aeron sends. `Subscription` instances that desire these fragments to be reassembled prior to delivery to the `FragmentHandler` can chain an instance of `FragmentAssembler` to do this by composition.
 
 ```java
 FragmentHandler reassemblingFragmentHandler = new FragmentAssembler(fragmentHandler);
