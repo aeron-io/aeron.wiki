@@ -30,13 +30,11 @@ std::shared_ptr<Aeron> aeron = Aeron::connect(context);
 ```
 
 Settings for the instance may be changed via a `Context` instance that is passed into the `Aeron::connect` method or passed into the `Aeron` constructor.
-Similar to the Java API, the C++11 API runs an internal thread for each `Aeron` instance. So, the material [here](Best-Practices-Guide#application-threads) applies
-equally.
+Similar to the Java API, the C++11 API runs an internal thread for each `Aeron` instance. So, the material [here](Best-Practices-Guide#application-threads) applies equally.
 
 #### Event Handling
 
-`Aeron` instances have a set of handlers that might be called for some events. The application can specify these handlers via
-the `Context` instance used to create the `Aeron` instance.
+`Aeron` instances have a set of handlers that might be called for some events. The application can specify these handlers via the `Context` instance used to create the `Aeron` instance.
 
 * `Context::errorHandler` lets the application specify a lambda to call when errors/exceptions occur.
 * `Context::availableImageHandler` specifies a lambda to call when new Images are encountered. 
@@ -76,7 +74,7 @@ std::shared_ptr<Aeron> aeron = Aeron::connect(context);
 Accessing and modifying buffers that Aeron uses for sending and receiving of messages is done via an instance of
 [`AtomicBuffer`](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/cpp/concurrent/AtomicBuffer.h).
 
-The methods should look familiar to anyone you uses Java `ByteBuffer` regularly. However, it can be easily bypassed for those more familiar handling pointers to memory directly.
+The methods should look familiar to anyone you uses Java `ByteBuffer` regularly. However, it can be easily bypassed for those more familiar handling pointers to memory.
 
 An `AtomicBuffer` wraps a buffer. This can be done in the constructor or via `AtomicBuffer::wrap`. Access to the underlying buffer can be accessed via `AtomicBuffer::buffer()`.
 
@@ -118,16 +116,14 @@ data.version = 1;
 
 ### Subscription
 
-An application that desires to listen to data needs to use a [channel and stream](Protocol-Specification#terminology) to listen on.
+An application that subscribes to data streams needs to use a [channel and stream](Protocol-Specification#terminology) to listen on.
 
 From `BasicSubscriber`, listen on channel `aeron:udp?endpoint=localhost:40123` and stream 10:
 ```cpp
 std::int64_t id = aeron->addSubscription("aeron:udp?endpoint=localhost:40123", 10);
 ```
 
-The `Aeron.addSubscription` method is non-blocking in the C++11 API. The method returns an id, called a `registrationId` that
-can be used to determine if the Media Driver has acknowledged the add command successfully, a timeout has occurred, or an error has been
-returned.
+The `Aeron.addSubscription` method is non-blocking in the C++11 API. The method returns an id, called a `registrationId` that can be used to determine if the Media Driver has acknowledged the add command successfully, a timeout has occurred, or an error has been returned.
 
 It is the applications responsibility to check for the status. This can be done via `Aeron::findSubscription`.
 
@@ -163,9 +159,7 @@ Example of printing the contents of a message as a string along with some metada
 
 #### Polling
 
-Subscribing applications totally control when data is delivered to the [fragment_handler_t](#fragment_handler_t) methods via the `Subscription::poll`
-method. When called, this method determines if there is any messages to deliver and delivers them via the passed in `fragment_handler_t` up
-to the limit of the number of fragments to deliver before returning.
+Subscribing applications totally control when data is delivered to the [fragment_handler_t](#fragment_handler_t) methods via the `Subscription::poll` method. When called, this method determines if there is any fragments to deliver and delivers them via the passed in `fragment_handler_t` up to the limit of the number of fragments to deliver before returning.
 
 Example of polling for new messages with a per poll limit of 10 fragments and an [Idle Strategy](Best-Practices-Guide#idle-strategies):
 ```cpp
@@ -181,8 +175,7 @@ while (running)
 
 #### Message Reassembly
 
-`Publication` instances automatically fragment large messages into data frames that Aeron sends. `Subscription` instances that desire
-these fragments to be reassembled prior to delivery to the `fragment_handler_t` can use an instance of `FragmentAssembler` to do this.
+`Publication` instances automatically fragment large messages into data frames that Aeron sends. `Subscription` instances that desire these fragments to be reassembled prior to delivery to the `fragment_handler_t` by chaining an instance of `FragmentAssembler` to do this.
 
 ```cpp
 FragmentAssembler fragmentAssembler(printStringMessage());
