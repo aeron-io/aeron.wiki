@@ -124,9 +124,9 @@ final Subscription subscription = aeron.addSubscription("aeron:udp?endpoint=loca
 
 #### Polling
 
-Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmenthandler) methods via the `Subscription.poll` or `Image.poll` methods, `Subscription`s delegate polling to the aggregated `Image`s. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of messages to deliver before returning.
+Subscribing applications totally control when data is delivered to the [FragmentHandler](#fragmenthandler) methods via the `Subscription.poll` or `Image.poll` methods, `Subscription`s delegate polling to the matching `Image`s. When called, this method determines if there is any messages to deliver and delivers them via the `FragmentHandler` interface up to the limit of the number of fragments to deliver before returning.
 
-Example of polling for new messages with a per poll limit of 10 messages and an [Idle Strategy](Best-Practices-Guide#idle-strategies).
+Example of polling for new messages with a per poll limit of 10 fragments and an [Idle Strategy](Best-Practices-Guide#idle-strategies).
 
 ```java
 
@@ -144,7 +144,7 @@ while (...)
 
 #### FragmentHandler
 
-Messages arrive into `Image` instances via `FragmentHandler` method calls. This interface is a functional interface.
+Messages are read from `Image` instances via `FragmentHandler` callbacks. This interface is a functional interface.
 The arguments are:
 
 * buffer holding the data
