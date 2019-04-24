@@ -23,6 +23,7 @@ FreeBSD / Darwin
 
 Explanation of configuration options:
  * **-XX:BiasedLockingStartupDelay=0**: The driver has no contended locks so can benefit from avoiding the CAS operations to take a lock.
+ * **-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=300000**: To reduce the frequency of the JVM bringing all threads to a safepoint.
  * **-Djava.net.preferIPv4Stack=true**: The IPv4 stack can be more a efficient path than IPv6 within the Java JNI implementation.
  * **-Daeron.mtu.length=16k**: Increase the size of the maximum transmission unit to reduce system calls in a throughput scenario.
  * **-Daeron.socket.so_sndbuf=2m**: Increase the size of OS socket send buffer (SO_SNDBUF) to account for Bandwidth Delay Product (BDP) on a high bandwidth network.
@@ -30,7 +31,6 @@ Explanation of configuration options:
  * **-Daeron.rcv.initial.window.length=2m**: Set the initial window for flow control to account for BDP.
  * **-Daeron.term.buffer.sparse.file=false**: Do not use sparse files for the term buffers to avoid page faults.
  * **-Dagrona.disable.bounds.checks=true**: Disable bound checking to reduce instruction path on private secure networks.
- * **-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=300000**: To reduce the frequency of the JVM bringing all threads to a safepoint.
 
 ### Execution
 
