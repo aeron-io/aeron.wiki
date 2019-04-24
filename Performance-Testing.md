@@ -39,6 +39,8 @@ Sample [scripts](https://github.com/real-logic/aeron/tree/master/aeron-samples/s
 Run the media driver:
 
     $ java -cp aeron-samples/build/libs/samples.jar \
+        -XX:+UnlockDiagnosticVMOptions \
+        -XX:GuaranteedSafepointInterval=300000 \
         -XX:BiasedLockingStartupDelay=0 \
         -Djava.net.preferIPv4Stack=true \
         -Daeron.mtu.length=16k \
