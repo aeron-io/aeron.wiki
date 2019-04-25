@@ -235,7 +235,7 @@ const std::int64_t result = publication->offer(srcBuffer, 0, messageLen);
 Aeron has built in back pressure for a publisher. It will not allow a publisher to send data that exceeds proscribed flow control limits.
 
 When calling `Publication::offer` a return value greater than 0 indicates the message was sent. Negative values indicate that the messages has not be enqueued for sending. Constants for negative values are as follows:
- * `NOT_CONNECTED` means no subscriber is connected to the publication.
+ * `NOT_CONNECTED` means no subscriber is connected to the publication, this can be a transient state as subscribers come and go.
  * `BACK_PRESSURED` indicates the message was not sent due to back pressure from Subscribers, but can be retried if desired.
  * `ADMIN_ACTION` indicates the message was not sent due to an administration action, such as log rotation, but can be retried if desired.
  * `PUBLICATION_CLOSED` indicates the message was not sent due to the `Publication` being closed. This is a permanent error. 
