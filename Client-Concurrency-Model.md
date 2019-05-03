@@ -14,7 +14,7 @@ Aeron [Publication](https://github.com/real-logic/aeron/blob/master/aeron-client
 
 [ExclusivePublication](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/ExclusivePublication.java)s can be created for exclusive use by a single thread, they are not thread safe. These exclusive publications can co-exist with other publications of the same channel and stream identifiers but get another session id. Exclusive publications enjoy the benefits of the single writer principle and can benefit from greater throughput, especially in burst scenarios for small messages.
 
-Exclusive publications can additionally provide control of the header when used with the [ExclusiveBufferClaim](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/logbuffer/ExclusiveBufferClaim.java). It is also possible to set the channel URI params for `init-term-id`, `term-id`, and `term-offset` which can be useful in replay scenarios. These params combined with `mtu` and `term-length` provide for replay control.
+Exclusive publications can additionally provide control of the header when used with the [BufferClaim](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/logbuffer/BufferClaim.java). It is also possible to set the channel URI params for `init-term-id`, `term-id`, and `term-offset` which can be useful in replay scenarios. These params combined with `mtu` and `term-length` provide for replay control. **Note:** If implementing your own replay then careful consideration needs to be given to happen padding is applied in term buffers when unblocking or padding to the end.
 
 ## Subscriptions & Images
 
