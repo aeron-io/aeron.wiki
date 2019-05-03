@@ -1,6 +1,6 @@
 ### Working in IDEA
 
-IDEA imports gradle build files itself.
+IDEA imports [gradle](https://gradle.org/) build files itself.
 
 1. Install the JDK 8 or 11.
 1. Clone the Aeron project.
