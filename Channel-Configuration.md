@@ -63,6 +63,9 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **tags** - (optional) Identity and references for associating channels in simplifying configuration. See [tags](https://github.com/real-logic/aeron/wiki/Multiple-Destinations#tags) for more details.
 
+* **eos** - (optional) Indicates if a publication should send an End Of Stream (EOS) flag in its heartbeat messages when closed.
+
+
 ### Examples
 
 Simple Unicast, with any local address used for binding subscriptions:
