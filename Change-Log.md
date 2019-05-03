@@ -1,3 +1,23 @@
+### 1.18.0 (03 May 2019)
+* Various improvements and fixes for Aeron Cluster. Elections are become robust and the API is firming up.
+* Fix counter resource leak when cycling UDP publications with back pressure counters. [PR #663](https://github.com/real-logic/aeron/pull/663).
+* Add `tether` support for local flow control to Java and C media drivers. This allows a subscription to declare itself as a tether or not on local flow control. If not a tether then it can be left behind if it stops or cannot keep up.
+* C and Java media drivers can optionally print their configuration on startup.
+* Greatly improved configuration for C media driver allowing configuration via properties files fetched from local file system or over HTTP, or via API for context. The list of files can be passed on the command line to `aeronmd`.
+* Include `session-id` in archive recording key regardless of using tags or not.
+* Abort Archive sessions if the response publication fails after successfully connected or when any other exception occurs during processing. This avoid infinite failure loop in the archive on some conditions.
+* Improve Javadoc.
+* Add channel param for indicating if `EOS` should be sent on close of publication or not.
+* Improve build of native driver on Windows.
+* Output from ctest on failure for native build.
+* Upgrade to io.freefair.javadoc-links 3.2.1.
+* Upgrade to Checkstyle 8.20.
+* Upgrade to ByteBuddy 1.9.10.
+* Upgrade to Mockito 2.27.0.
+* Upgrade to Gradle 5.4.1.
+* Upgrade to SBE 1.12.5.
+* Upgrade to Agrona 1.0.0.
+
 ### 1.17.0 (28 Mar 2019)
 * Add a `BacklogStat` tool for inspecting the backlog in bytes for consumers of streams. [PR #650](https://github.com/real-logic/aeron/pull/650).
 * Faster startup and build time on Windows.
