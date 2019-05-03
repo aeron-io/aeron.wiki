@@ -26,6 +26,10 @@ The following 3 parameters can be applied as a group to an Exclusive Publication
 * **term-id** - (optional) The current term id which can be applied to an Exclusive Publication.
 * **term-offset** - (optional) The current term id which can be applied to an Exclusive Publication.
 
+Subscriptions can be tethered for if they participate in local flow control.
+
+* **tether** - (optional) Boolean value to indicate if a subscription should be a permanent tether for [local flow control](https://github.com/real-logic/aeron/wiki/Flow-And-Congestion-Control#subscription-tethering).
+
 ## IPC Media - Inter Process Communication
 
 If shared memory is to be used for communications on the same machine between threads or processes then the IPC media value can be applied. This is the highest throughput and lowest latency means of communicating between two process or threads on the same machine.
