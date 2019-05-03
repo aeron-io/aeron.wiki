@@ -14,6 +14,8 @@ To help with building a channel URI string then use [ChannelUriStringBuilder](ht
 
 The following parameters are available on all media transports when applied to a Publication:
 
+* **alias** - (optional) Reserved param which can contain a user provided string to identify a channel to for an application.
+
 * **term-length** - (optional) The term length to be applied to the log when adding a Publication. This parameter overrides the `aeron.term.buffer.length` or `aeron.ipc.term.buffer.length` system properties.
 
 * **sparse** - (optional) Boolean value to indicate if a sparse file should be used to back the log buffers. This parameter overrides the `aeron.term.buffer.sparse.file` system property.
