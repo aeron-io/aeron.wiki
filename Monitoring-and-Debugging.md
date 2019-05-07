@@ -110,8 +110,8 @@ This also works for archive segment files:
 ```
 # Dump the contents of a segment file with up to 50 bytes of each message in ASCII.
 $ java -cp aeron-samples/build/libs/samples.jar \
-  io.aeron.samples.archive.SegmentInspector \
   -Daeron.log.inspector.data.format=ascii \
+  io.aeron.samples.archive.SegmentInspector \
   <segment-filename>.rec 50 > dump.txt
 ```
 
