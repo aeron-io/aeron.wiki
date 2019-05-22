@@ -1,5 +1,5 @@
 ### 1.18.0 (03 May 2019)
-* Various improvements and fixes for Aeron Cluster. Elections are become robust and the API is firming up.
+* Various improvements and fixes for Aeron Cluster. Elections are becoming robust and the API is firming up.
 * Fix counter resource leak when cycling UDP publications with back pressure counters. [PR #663](https://github.com/real-logic/aeron/pull/663).
 * Add `tether` support for local flow control to Java and C media drivers. This allows a subscription to declare itself as a tether or not on local flow control. If not a tether then it can be left behind if it stops or cannot keep up.
 * C and Java media drivers can optionally print their configuration on startup.
