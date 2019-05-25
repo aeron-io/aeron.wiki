@@ -1,3 +1,17 @@
+### 1.19.0 (03 May 2019)
+* Add support for clustered services to send reliable ingress back into the cluster over IPC to be sequenced into the log.
+* Added `aeron.client.close.linger.duration` which can be set greater than the default of 0 to help clients in resource constrained environments, or long GC pause applications, from experiencing seg faults from unmapped files.
+* Close Java `Aeron` client when timeouts occur and delay before unmapping files to help prevent seg faults.
+* Add `dump` option to `CatalogTool` to dump out full details including recorded stream data. [PR #669](https://github.com/real-logic/aeron/pull/669).
+* Provide read only view of Archive Catalog. [PR #668](https://github.com/real-logic/aeron/pull/668).
+* Protect against contexts being used in multiple drivers or clients. [PR #666](https://github.com/real-logic/aeron/pull/666).
+* Add support for channel tags to C media driver. [Issue #622](https://github.com/real-logic/aeron/issues/622).
+* Make socket buffer config settings public for driver context.
+* Upgrade to javadoc-links 3.6.4 to allow for offline build.
+* Upgrade to hamcrest 2.1.
+* Upgrade to SBE 1.12.6.
+* Upgrade to Agrona 1.0.1.
+
 ### 1.18.0 (03 May 2019)
 * Various improvements and fixes for Aeron Cluster. Elections are becoming robust and the API is firming up.
 * Fix counter resource leak when cycling UDP publications with back pressure counters. [PR #663](https://github.com/real-logic/aeron/pull/663).
