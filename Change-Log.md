@@ -1,4 +1,9 @@
-### 1.19.0 (03 May 2019)
+### 1.19.1 (26 May 2019)
+* Fix logging of cluster election events due to class loading clash with aeron agent.
+* Fix issue with snapshot on leader not recording which service message it had appended up to.
+* Upgrade to SBE 1.12.7.
+
+### 1.19.0 (25 May 2019)
 * Add support for clustered services to send reliable ingress back into the cluster over IPC to be sequenced into the log.
 * Added `aeron.client.close.linger.duration` which can be set greater than the default of 0 to help clients in resource constrained environments, or long GC pause applications, from experiencing seg faults from unmapped files.
 * Close Java `Aeron` client when timeouts occur and delay before unmapping files to help prevent seg faults.
