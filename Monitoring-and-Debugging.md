@@ -7,6 +7,7 @@ Debugging and monitoring distributed systems can be a challenge. Aeron has been 
 1. [Log Inspection](Monitoring-and-Debugging#log-inspection)
 1. [Debug Logging](Monitoring-and-Debugging#debug-logging)
 1. [Loss Reporting](Monitoring-and-Debugging#loss-reporting)
+1. [Backlog Reporting](Monitoring-and-Debugging#backlog-reporting)
 
 ## Errors
 
@@ -143,4 +144,13 @@ When loss is detected at the receiver side it is logged to the Loss Report (loss
 ```
 $ java -cp aeron-samples/build/libs/samples.jar \
   io.aeron.samples.LossStat
+```
+
+### Backlog Reporting
+
+As data streams flow from publisher to sender, then across the network to receiver, before being consumed by the subscribers it can be buffered between each stage. The Backlog Stat tool inspects the counters and builds a report by stream showing the backlog in bytes buffered between each stage.
+
+```
+$ java -cp aeron-samples/build/libs/samples.jar \
+  io.aeron.samples.BacklogStat
 ```
