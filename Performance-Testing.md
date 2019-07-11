@@ -30,7 +30,8 @@ Explanation of configuration options:
  * **-Daeron.socket.so_rcvbuf=2m**: Increase the size of OS socket receive buffer (SO_RCVBUF) to account for Bandwidth Delay Product (BDP) on a high bandwidth network. 
  * **-Daeron.rcv.initial.window.length=2m**: Set the initial window for flow control to account for BDP.
  * **-Daeron.term.buffer.sparse.file=false**: Do not use sparse files for the term buffers to avoid page faults.
- * **-Dagrona.disable.bounds.checks=true**: Disable bound checking to reduce instruction path on private secure networks.
+ * **-Daeron.pre.touch.mapped.memory=true**: Pre-touch memory mapped files to fault the pages into client processes.
+ * **-Dagrona.disable.bounds.checks=true**: Disable bounds checking to reduce instruction path on private secure networks.
 
 ### Execution
 
@@ -49,6 +50,7 @@ Run the media driver:
         -Daeron.rcv.initial.window.length=2m \
         -Dagrona.disable.bounds.checks=true \
         -Daeron.term.buffer.sparse.file=false \
+        -Daeron.pre.touch.mapped.memory=true \
         io.aeron.samples.LowLatencyMediaDriver
 
 Run the Subscriber:
