@@ -1,7 +1,7 @@
 ### 1.20.0 (12 Jul 2019)
 * Add pre-touch option for memory mapped files in clients to fault in pages to reduce latency spikes on first cycle around log buffers.
 * Rework C++ client to share log buffer mappings between publications and subscriptions when possible to reduce mapping costs.
-* Rework C++ client to manage images via `shared_ptr` help avoid memory reclamation issues. [Issue #467](https://github.com/real-logic/aeron/issues/476).
+* Rework C++ client to manage images via `shared_ptr` to help avoid memory reclamation issues. [Issue #467](https://github.com/real-logic/aeron/issues/476).
 * Rework management of C++ client resources to be more O(1) when reacting to events from the driver.
 * Set error handler on Aeron client in Archive client when set. [PR #687](https://github.com/real-logic/aeron/pull/687).
 * Check for reentrant calls to Aeron client from C++ callbacks and call error handler if detected.
