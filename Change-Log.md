@@ -1,3 +1,20 @@
+### 1.21.0 (02 Aug 2019)
+* Complete work on IPC messages from services and reliable timers for Cluster.
+* Simplify logic in `Image.controlledPeek` methods and correct return value on closed on Java client.
+* Support OSGi manifest headers. [PR #690](https://github.com/real-logic/aeron/pull/690).
+* Add missing Javadoc to public classes.
+* Add `AeronException.Category` enum to Aeron exceptions for Java and C++ by separating warn, error, and fatal categories of exception.
+* Ability to add and remove close handlers on Java Aeron client to avoid use after close and segfaults due to unmapped files.
+* Check for Aeron client close in Archive due to starvation to avoid segfaults.
+* Remove layer of indirection from `Subscription` to `Image` in C++ client to help avoid cache misses.
+* Update licence references to https.
+* Upgrade to Mockito 3.0.0.
+* Upgrade to Checkstyle 8.23.
+* Upgrade to javadoc-links 3.8.1.
+* Upgrade to Gradle 5.5.1.
+* Upgrade to SBE 1.13.0.
+* Upgrade to Agrona 1.0.6.
+
 ### 1.20.0 (12 Jul 2019)
 * Add pre-touch option for memory mapped files in clients to fault in pages to reduce latency spikes on first cycle around log buffers.
 * Rework C++ client to share log buffer mappings between publications and subscriptions when possible to reduce mapping costs.
