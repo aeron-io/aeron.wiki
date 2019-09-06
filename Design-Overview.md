@@ -6,7 +6,7 @@ So how does Aeron implement its [Protocol](Protocol-Specification)? This diagram
 
 ![Aeron Architecture](https://github.com/real-logic/aeron/wiki/img/Aeron.png)
 
-1. Aeron uses an underlying unreliable media transport, which could be anything, eg: UDP or Infiniband.
+1. Aeron operates over an underlying unreliable media transport, which could be anything, eg: UDP or Infiniband. The [Transport Protocol Specification](Transport-Protocol-Specification) details this communication.
 
 1. Aeron has a [Media Driver](Media-Driver-Operation) which implements support for these protocols. It can operate within the same process as the client code or outside. Media drivers can be implemented using Java, C or even FPGAs and sit within either user or kernel space.
 
