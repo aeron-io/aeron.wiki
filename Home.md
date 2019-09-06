@@ -16,7 +16,7 @@ See the [Change Log](Change-Log) for what has gone into each release.
 
 ## How does Aeron work?
 
-1. [Protocol Specification](Protocol-Specification)
+1. [Transport Protocol Specification](Transport-Protocol-Specification)
 1. [Design Overview](Design-Overview)
 1. [Data Structures](Data-Structures)
 1. [Design Principles](Design-Principles)
