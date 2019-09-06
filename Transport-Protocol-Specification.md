@@ -12,6 +12,8 @@ Aeron attempts to address the following:
 
 Aeron is influenced by several other modern protocols. Such as, but not limited to, SPDY, HTTP/2, IPv6, and WebSocket.
 
+This document covers the protocol specification for Aeron transport. This is separate from the archive and cluster control protocols which operate at higher layers.
+
 ## Terminology
 
 * __Transmission Media__: Generic term used to indicate the media over which the protocol runs. Can be UDP, InfiniBand, shared memory, etc.
