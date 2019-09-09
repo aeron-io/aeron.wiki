@@ -77,9 +77,9 @@ Receiver: +[STATUS | STATUS-SETUP], *[STATUS | NAK | RTTM | RTTM-R]
 Connect
 =======
 
-    Sender: +SETUP                         +SETUP               
-                  \                      /      \
-    Receiver:      +STATUS | STATUS-SETUP        +STATUS
+    Sender: +SETUP                          +SETUP               
+                  \                        /      \
+    Receiver:      +[STATUS | STATUS-SETUP]        +STATUS
 
 Flow Control
 ============
@@ -91,7 +91,7 @@ Flow Control
 Loss Recovery
 =============
 
-    Sender: +[DATA | DATA-PAD | HEARTBEAT]     [DATA | DATA-PAD]
+    Sender: +[DATA | DATA-PAD | HEARTBEAT]     +[DATA | DATA-PAD]
                                           \   /
     Receiver:                              NAK
 
