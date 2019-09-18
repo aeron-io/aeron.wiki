@@ -58,7 +58,7 @@ See the [Change Log](Change-Log) for what has gone into each release.
     application is separated from the protocol driver logic via core-to-core communication over lock-free
     & wait-free data structures.
 
-1.  __Q__: The [protocol specification](Protocol-Specification) says that Little Endian is used for byte order
+1.  __Q__: The [protocol specification](Transport-Protocol-Specification) says that Little Endian is used for byte order
     of fields. Network order is always Big Endian. Why doesn't Aeron use Big Endian?
 
     __A__: The primary latency sensitive systems in use today are Little Endian. Adding unnecessary byte
