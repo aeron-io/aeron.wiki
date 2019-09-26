@@ -111,7 +111,7 @@ For a subscriber, grabbing some bytes from a buffer:
 
 ### Subscription
 
-An application that desires to listen to data needs to use a [channel and stream](Protocol-Specification#terminology) to listen on. A `Subscription` aggregates zero or more `Image`s for the same channel and stream id. `Image`s are identified by session id from unique sources that is encoded in the opaque `Image.sourceIdentity()`.
+An application that desires to listen to data needs to use a [channel and stream](Transport-Protocol-Specification#terminology) to listen on. A `Subscription` aggregates zero or more `Image`s for the same channel and stream id. `Image`s are identified by session id from unique sources that is encoded in the opaque `Image.sourceIdentity()`.
 
 From `BasicSubscriber`, listen on channel `aeron:udp?endpoint=localhost:40123` and stream 10:
 
@@ -191,7 +191,7 @@ When handling a fragment with the `ControlledFragmentHandler` the following retu
 
 ### Publication
 
-An application that desires to send data needs to specify a [channel and stream](Protocol-Specification#terminology) to send to.
+An application that desires to send data needs to specify a [channel and stream](Transport-Protocol-Specification#terminology) to send to.
 
 From `Basicpublisher`, send to channel `aeron:udp?endpoint=localhost:40123` and stream 10:
 
