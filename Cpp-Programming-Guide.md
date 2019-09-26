@@ -116,7 +116,7 @@ data.version = 1;
 
 ### Subscription
 
-An application that subscribes to data streams needs to use a [channel and stream](Protocol-Specification#terminology) to listen on.
+An application that subscribes to data streams needs to use a [channel and stream](Transport-Protocol-Specification#terminology) to listen on.
 
 From `BasicSubscriber`, listen on channel `aeron:udp?endpoint=localhost:40123` and stream 10:
 ```cpp
@@ -193,7 +193,7 @@ NOTE: Reassembly has been shown to be minimal impact to latency. But not _totall
 
 ### Publication
 
-An application that desires to send data needs to specify a [channel and stream](Protocol-Specification#terminology) to send to.
+An application that desires to send data needs to specify a [channel and stream](Transport-Protocol-Specification#terminology) to send to.
 
 From `BasicPublisher`, send to channel `aeron:udp?endpoint=localhost:40123` and stream 10:
 ```cpp
