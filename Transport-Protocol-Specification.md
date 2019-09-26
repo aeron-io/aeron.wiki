@@ -142,7 +142,7 @@ Aeron Frames begin with a header. The specifics of the header change based on op
 
 Data flow in Aeron is uni-directional. Bi-directional communication is accomplished by establishing sessions in both directions separately.
 
-The stream setup sequence varies by unicast vs. multicast transmission media and is intimately tied to [Status Messages](Protocol-Specification#status-messages) (SM).
+The stream setup sequence varies by unicast vs. multicast transmission media and is intimately tied to [Status Messages](Transport-Protocol-Specification#status-messages) (SM).
 
 * For unicast
     1. Receiver listens on a given unicast channel.
@@ -151,7 +151,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
     1. Sender sees a SM and can commence streaming data and honouring reception window.
     1. __NOTES__: NAKs and SMs are always sent unicast back to Publications.
 
-* For multicast, there is an endpoint for data and an endpoint for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Protocol-Specification#multicast-mode-of-operation) for how these endpoints map onto UDP multicast addresses.
+* For multicast, there is an endpoint for data and an endpoint for control (NAKs and SMs). See [UDP Multicast Mode of Operation](Transport-Protocol-Specification#multicast-mode-of-operation) for how these endpoints map onto UDP multicast addresses.
     1. Receivers listen on a given multicast endpoint for data and MAY listen on another for control.
     1. Senders listens on a given multicast endpoint for control and sends periodic DATA Frames to the data endpoint. A Sender MUST NOT send DATA Frames until it receives a SM from at least one Receiver for the Stream ID.
     1. Receivers that see DATA Frames for Stream IDs of interest to it, send back Status Messages on the control endpoint with the SETUP flag set to elicit a SETUP Frame from the sender. Receivers MUST NOT send an SM with the SETUP flag set more than a few times a second.
