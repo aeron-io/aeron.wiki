@@ -1,5 +1,5 @@
 
-This section assumes familiarity with [Aeron Terminology](https://github.com/real-logic/aeron/wiki/Protocol-Specification#wiki-terminology) and
+This section assumes familiarity with [Aeron Terminology](Transport-Protocol-Specification#wiki-terminology) and
 [Media Driver Operation](Media-Driver-Operation).
 
 The C media driver behaves almost exactly how the Java media driver operates. The threading models are the same, except where noted here. And the architecture
