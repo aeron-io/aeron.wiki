@@ -8,7 +8,7 @@ Flow and congestion control in Aeron are operational on a per Stream basis. The 
 
 ## Terminology
 
-For background, please see [Protocol Specification](Protocol-Specification) for basic Aeron terminology. In addition, there are some terminology used for flow and congestion control.
+For background, please see [Protocol Specification](Transport-Protocol-Specification) for basic Aeron terminology. In addition, there are some terminology used for flow and congestion control.
 
 * __Consumption Point__: The byte offset within a stream that has been delivered to a consuming entity, such as a driver publication or client application Subscription. Delivery to the application DOES NOT imply successful or complete processing by the application.
 * __Status Message (SM)__: A special Aeron frame sent from subscriptions back to publication to inform publication of consumption state and reception window.
