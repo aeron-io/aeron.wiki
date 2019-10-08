@@ -1,5 +1,5 @@
 ### 1.22.0 (08 Oct 2019)
-* This release increases the major version on the archive wire protocol and file format. To upgrade it is necessary to update all archive clients and the archive at the same time. Also an archive migration is required by running the `CatalogTool` with the `migrate` option. Be sure to backup the archive first before doing a migrate.
+* This release increases the major version on the archive wire protocol and file format. To upgrade it is necessary to update all archive clients and the archive at the same time. Also an archive migration is required by running the `CatalogTool` with the [migrate](https://github.com/real-logic/aeron/tree/master/aeron-archive#migration) option. Be sure to backup the archive first before doing a migrate.
 * Add recording signal reporting on the control stream for an archive. The `RecordingSignalAdapter` can be used to track signals of operations happening to recordings such as START, STOP, EXTEND, REPLICATE, MERGE, etc.
 * Improved Javadoc for archive configuration.
 * Improved checking for clashing session-ids for manually configured publications.
