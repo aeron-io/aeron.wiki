@@ -27,6 +27,8 @@ is effectively deleted.
 - **Replay Merge:** allows a late joining subscriber of a recorded stream to replay a recording and then merge with the
 live stream for cut over if the consumer is fast enough to keep up.
 
+- **Replicate:** allows for the replication of a recording from one archive to another, plus have the option to merge with a live multicast stream and record it after using the source archive to catchup.
+
 The Archive service can be run in one of three threading modes:
 
 - **ArchiveThreadingMode.DEDICATED:** 3 threads are used. One for each of the conductor responding to control signals and queries, one for recording streams, and one for replaying streams.
