@@ -65,8 +65,13 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **tags** - (optional) Identity and references for associating channels in simplifying configuration. See [tags](https://github.com/real-logic/aeron/wiki/Multiple-Destinations#tags) for more details.
 
-* **eos** - (optional) Indicates if a publication should send an End Of Stream (EOS) flag in its heartbeat messages when closed.
+* **eos** - (optional) Indicates if a publication should send an End Of Stream (EOS) flag in its heartbeat messages when closed. Value can be `true` or `false`.
 
+* **group** - (optional) Indicates if a subscription should behave as part of a receiver group such as with multicast. This will impact NAK behaviour and related semantics. It will default to `true` for multicast and `false` for unicast. For a subscriber to MDC unicast stream it will default to `false` but should be changed to `true` if the group is larger than 2.
+
+* **rejoin** - (optional) Indicates if an image should rejoin a stream if it gets disconnected due to timeout or falling behind. Defaults to `true`.
+
+* **cc** - (optional) Indicates what congestion control algorithm should be applied. Default to `static` which is static window for just flow control. Can be set to `cubic` for the Cubic congestion control algorithm. Cubic is recommend over a WAN or congested network.
 
 ### Examples
 
