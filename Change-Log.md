@@ -1,3 +1,52 @@
+### 1.22.0 (08 Oct 2019)
+* This release increases the major version on the archive wire protocol and file format. To upgrade it is necessary to update all archive clients and the archive at the same time. Also an archive migration is required by running the `CatalogTool` with the `migrate` option. Be sure to backup the archive first before doing a migrate.
+* Add recording signal reporting on the control stream for an archive. The `RecordingSignalAdapter` can be used to track signals of operations happening to recordings such as START, STOP, EXTEND, REPLICATE, MERGE, etc.
+* Improved Javadoc for archive configuration.
+* Improved checking for clashing session-ids for manually configured publications.
+* Reduce heartbeat updates to mark files to once per second to reduce IO traffic.
+* Reclaim mapped memory for images by not lingering when the last subscription is closed. This can reclaim the mapped memory 10 seconds sooner by default.
+* Fix ref counting to send channel endpoints which could cause a stream to get stopped early when multiple publications use the same channel.
+* Add Archive replication feature which replicate a recording from one archive to another with the option of merging with a live multicast stream and continuing to support multiple redundant recordings.
+* Reduce Java memory footprint of Archive client.
+* Reduce default max concurrent recordings and replay in the archive from 50 to 20.
+* Improve consistency of error codes and command validation to both Java and C Media Drivers.
+* Add `Image.activeTransportCount()` to track active transports when using MDS which can be used to make `ReplayMerge` more reliable.
+* Add correlation id to `RegistrationException` to help with debugging.
+* Allocate non-sparse files in Java media driver at safepoint to help avoid Time-To-SafePoint (TTSP) issues.
+* Add the ability to configure congestion control as a channel URI param with the `cc=static` or `cc=cubic` options.
+* Handle channel endpoint errors in the C++ client.
+* Add support to the Java client for adding an removing destinations to publications and subscriptions asynchronously.
+* Catch errors when opening receive destinations and report them to the client.
+* Clean up bound ports on Windows when destinations are removed from MDS Subscripitons.
+* Improve error messages on channel conflicts.
+* Add `rejoin` URI param to channels so that when an image gets timed out to configure if it should stream or not.
+* Don't try to send archive client close messages when publication is not connected to avoid exceptions.
+* Improve reliability of counter active and reuse checks.
+* Clean up pending setup messages when a channel when endpoints are closed.
+* Use heartbeat timestamp counters to indicate client liveness rather than command messages. This gives more stable behaviour on configurations with multiple clients sending many commands.
+* Reworking of C Media Driver internals to more easily accommodate other media APIs such as ef_vi and DPDK.
+* Add option to delete the `aeron.dir` on shutdown of the media drivers.
+* Make `MediaDriver.close()` idempotent.
+* Abort further reading of archive control stream once listed descriptors have been read so further messages are not missed.
+* Improve reliability and precision of `ReplayMerge`.
+* Update session-id in catalog entries when an archive recording is extended.
+* Add 'group' URI param to indicate if receiver group semantics, e.g. multicast NAK semantics, can be applied to Multi-Destination-Cast.
+* More efficient and less allocating IP address dissection in logging agent.
+* Change Java `RecordingReader` and `CatalogTool` so they can read active recordings.
+* Improve handling of thread interrupt in Java client and archive client.
+* Add INVOKER option and config check to C media driver.
+* Add Java client `Aeron.Context.awaitingIdleStrategy()` configuration option for what to use when making a synchronous call to the driver.
+* Add log started event with timestamp when logging is enabled.
+* Add cncVersion to configuration print on driver start.
+* Fix potential out of bounds access for bytes received update in C media driver.
+* Upgrade to Checkstyle 8.24.
+* Upgrade to Mockito 3.1.0.
+* Upgrade to javadoc-links 4.1.2.
+* Upgrade to Gradle 5.6.2.
+* Upgrade to build-scan 2.4.2.
+* Upgrade to SBE 1.13.3.
+* Upgrade to Agrona 1.0.8.
+
 ### 1.21.2 (19 Aug 2019)
 * Add client close handler to C++ client which can be used to detect close after client/driver timeouts for cleanup. It will be called on any client close including the shared pointer going out of scope and will be called only once.
 * Try to call all the unavailable handlers in Java and C++ clients regardless of how the client gets closed, especially in the case of timeouts.
