@@ -5,7 +5,7 @@
 * Rewrite messages from older clients to the archive to allow for gradual upgrade of clients to the new archive. This support will last for only one minor version.
 * Separate versioning schema for network protocol from file formats for the archive to allow them to evolve independently.
 * Only check concurrent recording limits upfront in the archive to avoid later asynchronous errors.
-* Reclaim mapped memory for IPC publications as soon as ref count is 0 and drained by subscriptions with going into 10 second linger.
+* Reclaim mapped memory for IPC publications as soon as ref count is 0 and drained by subscriptions without going into 10 second linger.
 
 ### 1.22.0 (08 Oct 2019)
 * This release increases the major version on the archive wire protocol and file format. To upgrade it is necessary to update all archive clients and the archive at the same time. Also an archive migration is required by running the `CatalogTool` with the [migrate](https://github.com/real-logic/aeron/tree/master/aeron-archive#migration) option. Be sure to backup the archive first before doing a migrate.
