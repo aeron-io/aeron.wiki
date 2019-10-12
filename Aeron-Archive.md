@@ -43,7 +43,7 @@ The [Archive Client](https://github.com/real-logic/aeron/tree/master/aeron-archi
 
 Samples using an archive can be found [here](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts/archive).
 
-## Recording Streams
+## Recording Durability
 
 An archive can be instructed to record streams, i.e. `<channel, streamId>` pairs. These streams are recorded with the file sync level the archive has been launched with. Progress is reported on the recording events stream.
 
