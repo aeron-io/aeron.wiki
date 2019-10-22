@@ -22,7 +22,7 @@ The following parameters are available on all media transports when applied to a
 
 * **session-id** - (optional) 32-bit signed integer value that is assigned for the session id to override the default generation for publications, or to restrict the scope of a subscription to a single session.
 
-The following 3 parameters can be applied as a group to an Exclusive Publication for replay purposes:
+The following 3 parameters can be applied as a group to set an initial position on an Exclusive Publication for replay purposes:
 
 * **init-term-id** - (optional) The initial term id which can be applied to an Exclusive Publication.
 * **term-id** - (optional) The current term id which can be applied to an Exclusive Publication.
