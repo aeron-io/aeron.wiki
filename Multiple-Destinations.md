@@ -1,10 +1,8 @@
-# Multiple Destination Publications & Subscriptions
-
 Both Publications and Subscriptions in Aeron can support the concept of multiple simultaneous destinations. For Publications, this means the outgoing stream is sent to each destination individually. For subscriptions, this means the incoming stream(s) may be received by a number of individual endpoints.
 
-## Multi-Destination-Cast
+## Multi-Destination-Cast Publications
 
-Aeron Publications can be configured to operate in a multiple destination mode separate from UDP multicast. Whereas multicast sends to an IP multicast address, Multi-Destination-Cast (MDC) sends a UDP unicast stream to each Receiver individually. This behavior mimics UDP multicast operation for purposes of [Flow and Congestion Control](Flow-and-Congestion-Control). Each destination is treated as a normal multicast receiver would be handled with respect to flow and congestion control.
+Aeron Publications can be configured to operate in a multiple destination mode separate from UDP multicast. Whereas multicast sends to an IP multicast address, Multi-Destination-Cast (MDC) sends a UDP unicast stream to each Receiver individually. This behaviour mimics UDP multicast operation for purposes of [Flow and Congestion Control](Flow-and-Congestion-Control). Each destination is treated as a normal multicast receiver would be handled with respect to flow and congestion control.
 
 An MDC Publication operates in one of two modes. It either dynamically allows destinations to be added and removed or manually controls the add and remove of destinations.
 
