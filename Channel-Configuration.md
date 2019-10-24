@@ -18,7 +18,7 @@ The following parameters are available on all media transports when applied to a
 
 * **sparse** - (optional) Boolean value to indicate if a sparse file should be used to back the log buffers. This parameter overrides the `aeron.term.buffer.sparse.file` system property.
 
-* **session-id** - (optional) 32-bit signed integer value that is assigned for the session id to override the default generation for publications, or to restrict the scope of a subscription to a single session. Session ids additionally support tags to pickup a configuration from another entity. For example, a session specific subscription could tag reference a specific tagged publication. `aeron-spy:aeron:udp?endpoint=224.0.1.1:40456|interface=192.168.1.0/24|session-id=tag:7' where the tag `7` refers to a publication tag.
+* **session-id** - (optional) 32-bit signed integer value that is assigned for the session id to override the default generation for publications, or to restrict the scope of a subscription to a single session. Session ids additionally support tags to pickup a configuration from another entity. For example, a session specific subscription could tag reference a specific tagged publication.
 
 The following 3 parameters can be applied as a group to set an initial position on an Exclusive Publication for replay purposes:
 
@@ -152,6 +152,8 @@ Multi-Destination-Cast manual publication using control port of 40456.
 If you wish to subscribe to a local Publication without receiving the packets back in the network interface, for which they are being sent out, then this is possible by spying on a network publication as an optimisation. A spy Subscription will receive the messages over IPC without a copy.
 
     aeron-spy:aeron:udp?endpoint=224.20.30.39:54326
+
+    aeron-spy:aeron:udp?endpoint=224.0.1.1:40456|interface=192.168.1.0/24|session-id=tag:7
 
 Note: 
  * Spy subscriptions are not applicable to IPC media.
