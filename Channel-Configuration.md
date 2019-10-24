@@ -1,6 +1,4 @@
-# Aeron URI
-
-The Aeron URI, which is the channel specification provided when adding a publication or subscription, has the following format:
+Channels are specified via an Aeron URI provided when adding a publication or subscription. The Aeron URI has the following format:
 
     aeron-uri = ["aeron-spy:"] "aeron:" media [ "?" param *( "|" param ) ]
     media     = *( "[^?:]" )
@@ -20,7 +18,7 @@ The following parameters are available on all media transports when applied to a
 
 * **sparse** - (optional) Boolean value to indicate if a sparse file should be used to back the log buffers. This parameter overrides the `aeron.term.buffer.sparse.file` system property.
 
-* **session-id** - (optional) 32-bit signed integer value that is assigned for the session id to override the default generation for publications, or to restrict the scope of a subscription to a single session.
+* **session-id** - (optional) 32-bit signed integer value that is assigned for the session id to override the default generation for publications, or to restrict the scope of a subscription to a single session. Session ids additionally support tags to pickup a configuration from another entity. For example, a session specific subscription could tag reference a specific tagged publication. `aeron-spy:aeron:udp?endpoint=224.0.1.1:40456|interface=192.168.1.0/24|session-id=tag:7' where the tag `7` refers to a publication tag.
 
 The following 3 parameters can be applied as a group to set an initial position on an Exclusive Publication for replay purposes:
 
