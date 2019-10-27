@@ -1,5 +1,22 @@
+### 1.23.0 (27 Oct 2019)
+* Support the separate configuration of idle strategies for the replay and recording agent in the archive when running dedicated threading mode.
+* Improve ownership tracking for subscriptions and images in C++ client.
+* Improve matching of tagged channels
+* Increase archive storage version to 2.0.0 which requires the use of migration tool for existing archives.
+* Add operations to purge and restore the history of a recording in the archive.
+* Add the ability to query start position for a recording.
+* Add Image specific fragment assemblers for C++ client.
+* Reduce cacheline padding to save on memory footprint.
+* Fix double delete in Aeron destructor. [Issue #717](https://github.com/real-logic/aeron/issues/717).
+* C++ client refinements. [PR #716](https://github.com/real-logic/aeron/pull/716).
+* Upgrade to javadoc-links 4.1.3.
+* Upgrade to Gradle 5.6.3.
+* Upgrade to Checkstyle 8.25.
+* Upgrade to SBE 1.14.0.
+* Upgrade to Agrona 1.0.9.
+
 ### 1.22.1 (11 Oct 2019)
-* Fix command message validation which failed to take account of message offset. [Issue #690](https://github.com/real-logic/aeron/issues/713).
+* Fix command message validation which failed to take account of message offset. 
 * Address some false sharing issues in the Java and C++ clients which can add 50ns of latency to RTT.
 * Provide original channel URI in error message when parsing fails to port for an endpoint address. [PR #714](https://github.com/real-logic/aeron/pull/714).
 * Rewrite messages from older clients to the archive to allow for gradual upgrade of clients to the new archive. This support will last for only one minor version.
