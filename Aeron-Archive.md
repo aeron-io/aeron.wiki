@@ -29,6 +29,8 @@ live stream for cut over if the consumer is fast enough to keep up.
 
 - **Replicate:** allows for the replication of a recording from one archive to another, plus have the option to merge with a live multicast stream and record it after using the source archive to catchup. When using replication it is necessary to configure the replication channel for the destination archive with `aeron.archive.replication.channel`.
 
+- **Purge & Restore:** allows for history of a long running recording, which is likely to keep extending, to have the oldest history purged, to save disk space, and restored if required later. This works at the granularity of recording segments which are a multiple of term buffers. The oldest segments can be detached from a recording to allow for compression or copying elsewhere, they can also be optionally deleted via the API, or a combination of detach and delete can be achieved with the purge operation. Segments can be copied back into place and then attached. Alternatively, a backed up stream to another archive can be replayed and recorded for the range required and then migrated to the beginning of the recording to restore them.
+
 The Archive service can be run in one of three threading modes:
 
 - **ArchiveThreadingMode.DEDICATED:** 3 threads are used. One for each of the conductor responding to control signals and queries, one for recording streams, and one for replaying streams.
