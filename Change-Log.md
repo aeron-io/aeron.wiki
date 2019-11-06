@@ -13,7 +13,7 @@
 ### 1.23.0 (27 Oct 2019)
 * Support the separate configuration of idle strategies for the replay and recording agent in the archive when running dedicated threading mode.
 * Improve ownership tracking for subscriptions and images in C++ client.
-* Improve matching of tagged channels
+* Improve matching of tagged channels.
 * Increase archive storage version to 2.0.0 which requires the use of migration tool for existing archives.
 * Add operations to purge and restore the history of a recording in the archive.
 * Add the ability to query start position for a recording.
