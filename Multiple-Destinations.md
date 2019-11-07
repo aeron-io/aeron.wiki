@@ -10,7 +10,7 @@ An MDC Publication operates in one of two modes. It either dynamically allows de
 
 In dynamic control mode, the Publication uses a `control` address, see [Channel Configuration](Channel-Configuration), to specify the address and port that the publication will use for receiving Status Messages and NAKs, as well as be the point of contact for the Publication to add and remove destinations dynamically. Multi-Destination-Cast dynamic publication using control port of 40456.
 
-    aeron:udp?control=localhost:40456
+    aeron:udp?control=localhost:40456|control-mode=dynamic
 
 The Subscriptions will need to specify this control address and port, in addition to their own `endpoint` address. Multi-Destination-Cast dynamic subscription using local endpoint port of 40457 and control port at 192.168.0.1 and port 40456
 
