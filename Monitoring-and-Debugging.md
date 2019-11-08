@@ -22,7 +22,7 @@ If errors are present in the distinct error log when the driver starts then they
 The command line tool `ErrorStat` can be used to read the error log at any time during Media Driver operation, or even after the Media Driver has been shutdown and the CnC file is still in existence.
 
 ```
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   [-Daeron.dir=<path to aeron directory>] \
   io.aeron.samples.ErrorStat
 ```
@@ -37,7 +37,7 @@ Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/r
 Counters can be inspected for any Media Driver with the `AeronStat` command line tool:
 
 ```
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   [-Daeron.dir=<path to aeron directory>] \
   io.aeron.samples.AeronStat [filter options]
 ```
@@ -46,11 +46,11 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 
 ```
 # All system counters
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.AeronStat type=0
 
 # For just the count of errors
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.AeronStat type=0 identity=15
 ```
 
@@ -66,11 +66,11 @@ The filter criteria are regular expressions which can be useful for filtering ou
 
 ```
 # All position counters
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.AeronStat type=[1-4]
 
 # The counters for a specific stream
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.AeronStat type=[1-4] \
   session=123456 stream=10 'channel=aeron:udp\?endpoint=localhost:40123'
 ```
@@ -80,7 +80,7 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 To get a rolled up view of streams with associated counters all on one line then you can use the `StreamStat` tool:
 
 ```
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   [-Daeron.dir=<path to aeron directory>] \
   io.aeron.samples.StreamStat
 ```
@@ -95,12 +95,12 @@ It is possible to inspect the contents of either a publication log buffer on the
 
 ```
 # Dump the contents of a log with up to 200 bytes of each message hex.
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.LogInspector \
   /dev/shm/aeron-mjpt777/publications/<filename>.logbuffer 200 > dump.txt
 
 # Dump the contents of a log with up to 50 bytes of each message in ASCII.
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.LogInspector \
   -Daeron.log.inspector.data.format=ascii \
   /dev/shm/aeron-mjpt777/images/<filename>.logbuffer 50 > dump.txt
@@ -110,7 +110,7 @@ This also works for archive segment files:
 
 ```
 # Dump the contents of a segment file with up to 50 bytes of each message in ASCII.
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   -Daeron.log.inspector.data.format=ascii \
   io.aeron.samples.archive.SegmentInspector \
   <segment-filename>.rec 50 > dump.txt
@@ -123,7 +123,7 @@ Aeron does not take the common approach of littering a code base with logging st
 The event logging agent can be added to the Media Driver on start up as follows, or as in this [script](https://github.com/real-logic/aeron/blob/master/aeron-samples/scripts/logging-media-driver):
 
 ```
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   -javaagent:aeron-agent/build/libs/aeron-agent-<version>-all.jar \
   -Daeron.event.log=admin,FRAME_IN \
   io.aeron.driver.MediaDriver
@@ -142,7 +142,7 @@ The `aeron.event.log` system property can contain a comma separated list of even
 When loss is detected at the receiver side it is logged to the Loss Report (loss-report.dat) in the Aeron driver directory. The log contains an aggregate entry reporting the loss by stream for the number of times loss was observed, total bytes lost, time of first observation, time of last observation, and the details for the stream. This report can be read with the `LossStat` tool or by parsing the file as the format is published. The `LossStat` tool will output to `STDOUT` in a CSV format for storage and later analysis.
 
 ```
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.LossStat
 ```
 
@@ -151,6 +151,6 @@ $ java -cp aeron-samples/build/libs/samples.jar \
 As data streams flow from publisher to sender, then across the network to receiver, before being consumed by the subscribers it can be buffered between each stage. The Backlog Stat tool inspects the counters and builds a report by stream showing the backlog in bytes buffered between each stage.
 
 ```
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.BacklogStat
 ```
