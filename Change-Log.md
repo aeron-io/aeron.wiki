@@ -1,4 +1,4 @@
-### 1.24.0 (06 Nov 2019)
+### 1.24.0 (24 Nov 2019)
 * Add bi-directional version identification to the archive network protocol
 * Add support for authenticated sessions to the archive.
 * Support setting of session-id on publications in the C media driver. [Issue #623](https://github.com/real-logic/aeron/pull/623).
