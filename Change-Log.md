@@ -15,6 +15,7 @@
 * Improve the performance for MDC dynamic mode in the Java driver.
 * Set javadoc encoding to UTF-8.
 * Improve validation of channel URIs for endpoint, control, tags, and distinguishing characteristics in both C and Java drivers.
+* Fix calculation for archive truncate when offset is beyond first term in a segment.
 * Check for reentrant calls when in Archive callbacks and throw an exception if detected.
 * Change sample scripts to use the aeron-all JAR as a better example.
 * Upgrade to javadoc-links 4.1.4.
