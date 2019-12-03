@@ -73,7 +73,7 @@ public class LowLatencyMediaDriver
 The most common way of configuring Aeron is via systems properties. System properties can be set on the Java command line by prefixing the property with `-D` followed by the property name equals property value as in the following example
 
 ```
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
     -Daeron.mtu.length=16384 \
     io.aeron.driver.MediaDriver
 ```
@@ -83,7 +83,7 @@ It is often more convenient packaging up a set of properties into a properties f
 The filenames will be treated as a URI and the driver will attempt to load the properties as resources, local files, and remotely via HTTP in that order. The following is an example of using multiple configuration properties.
 
 ```
-$ java -cp aeron-samples/build/libs/samples.jar \
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
     -Daeron.mtu.length=16384 \
     io.aeron.driver.MediaDriver \
     aeron-throughput.properties \
