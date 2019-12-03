@@ -41,22 +41,24 @@ Configuring a driver example.
 
 ```java
 /**
- * Sample setup for a {@link MediaDriver} that is configured 
- * for low latency communications.
+ * Sample setup for a {@link MediaDriver} that is configured for low latency communications. This configuration
+ * requires sufficient CPU resource to delivery low latency performance, i.e. 3 active polling threads.
  */
 public class LowLatencyMediaDriver
 {
-    public static void main(final String[] args) throws Exception
+    public static void main(final String[] args)
     {
-        MediaDriver.loadPropertiesFiles(args);
+        loadPropertiesFiles(args);
 
         final MediaDriver.Context ctx = new MediaDriver.Context()
+            .termBufferSparseFile(false)
+            .useWindowsHighResTimer(true)
             .threadingMode(ThreadingMode.DEDICATED)
-            .conductorIdleStrategy(new BusySpinIdleStrategy())
-            .receiverIdleStrategy(new BusySpinIdleStrategy())
-            .senderIdleStrategy(new BusySpinIdleStrategy());
+            .conductorIdleStrategy(BusySpinIdleStrategy.INSTANCE)
+            .receiverIdleStrategy(NoOpIdleStrategy.INSTANCE)
+            .senderIdleStrategy(NoOpIdleStrategy.INSTANCE);
 
-        try (MediaDriver ignore = MediaDriver.launch(ctx))
+        try (MediaDriver ignored = MediaDriver.launch(ctx))
         {
             new ShutdownSignalBarrier().await();
 
