@@ -506,7 +506,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 
 |  | Threading Mode for the Driver |
 |---|---|
-| **Description** | DEDICATED is a thread for each of the Conductor, Sender, and Receiver Agents. SHARED is one thread for all three Agents. SHARED_NETWORK is one thread for the conductor and one shared for the Sender and Receiver Agents.  |
+| **Description** | DEDICATED is a thread for each of the Conductor, Sender, and Receiver Agents. SHARED is one thread for all three Agents. SHARED_NETWORK is one thread for the conductor and one shared for the Sender and Receiver Agents. INVOKER is a mode with no threads, i.e. the client is responsible for using the `MediaDriver.Context.driverAgentInvoker()` to invoke the duty cycle directly. |
 | **Type** | ThreadingMode |
 | **Default** | DEDICATED |
 | **System&nbsp;Property** | `aeron.threading.mode` |
