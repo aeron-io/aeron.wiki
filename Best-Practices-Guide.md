@@ -56,7 +56,7 @@ The main difference in strategies is how responsive to changes should be the idl
 There are a couple default Media Driver main functions provided for operation. A Media Driver may use one of these when used as a stand-alone process.
 
 1. `MediaDriver` is the default main and, by default, uses the `BackOffIdleStrategy` for idling. The `aeron.threading.mode` can be used to further refine the threading model.
-1. `LowLatencyMediaDriver` is the primary main for performance and uses the `BusySpinIdleStrategy` for Sender and Receiver Agents (at least). This main function automatically uses `DEDICATED` threading mode.
+1. `LowLatencyMediaDriver` is the primary main for performance and uses the `BusySpinIdleStrategy` for Conductor and `NoOpIdleStrategy` for Sender and Receiver Agents. This main function automatically uses `DEDICATED` threading mode.
 
 #### Application Threads
 
