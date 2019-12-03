@@ -2,7 +2,7 @@ Aeron provides a number of configuration options to control its behaviour at run
 
 1. [Channel URI Params](Configuration-Options#channel-uri-params): Parameters applied to the end of the URI string when adding Publications or Subscriptions. 
 1. [Context Object Properties](Configuration-Options#context-object-properties): Properties on the context object when creating the [Aeron Client](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/Aeron.java) or [MediaDriver](https://github.com/real-logic/aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/MediaDriver.java) programatically.
-1. [System Properties](Configuration-Options#system-properties): Properties defined on the command line or loaded from properties files. For length/size values it is possible to use the full number such as `16384` or a shorten form such as `16k` with a suffix of `g`, `m`, or `k` respectively meaning gigabytes, megabytes, and kilobytes. For duration values in nanoseconds the short form can use the suffix `s`, `ms`, `us`, or `ns` for seconds, milliseconds, microseconds, and nanoseconds respectively.
+1. [System Properties](Configuration-Options#system-properties): Properties defined on the command line or loaded from properties files. For length/size values it is possible to use the full number such as `16384` or a shorten form such as `16k` with a suffix of `g`, `m`, or `k` respectively meaning gibibytes, mebibytes, and kibibytes. For duration values in nanoseconds the short form can use the suffix `s`, `ms`, `us`, or `ns` for seconds, milliseconds, microseconds, and nanoseconds respectively.
 
 A full listing of [configurations options](Configuration-Options#options-list) can be found by following the link. 
 
