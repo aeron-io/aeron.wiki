@@ -151,15 +151,6 @@ Within the client process there are a small number of available options. The goa
 | **Context** | `Aeron.Context.interServiceTimeout()` |
 | **URI Param** | N/A |
 
-|  | Publication Connection Timeout |
-|---|---|
-| **Description** | Timeout in milliseconds since the last status message after which a Publication will be considered not connected. |
-| **Type** | int64 |
-| **Default** | 5_000 (5 seconds) |
-| **System&nbsp;Property** | N/A |
-| **Context** | `Aeron.Context.publicationConnectionTimeout()` |
-| **URI Param** | N/A |
-
 |  | Client Conductor Idle Strategy |
 |---|---|
 | **Description** | Idle strategy to be used by the Client Conductor. |
@@ -369,6 +360,16 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | 128 * 1024 |
 | **System&nbsp;Property** | `aeron.rcv.initial.window.length` |
 | **Context** | MediaDriver.Context.initialWindowLength() |
+| **URI Param** | N/A |
+
+
+|  | Publication Connection Timeout |
+|---|---|
+| **Description** | Timeout in nanoseconds since the last status message after which a Publication will be considered not connected. |
+| **Type** | int64 |
+| **Default** | 5_000_000_000 (5 seconds) |
+| **System&nbsp;Property** | `aeron.publication.connection.timeout` |
+| **Context** | MediaDriver.Context.publicationConnectionTimeoutNs() |
 | **URI Param** | N/A |
 
 |  | Receiver Status Message Timeout |
