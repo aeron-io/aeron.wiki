@@ -91,7 +91,7 @@ will allow for the most efficient operation. To be useful, a `ByteBuffer`, `byte
 From `BasicPublisher`, putting some bytes into a buffer:
 
 ```java
-private static final UnsafeBuffer BUFFER = new UnsafeBuffer(ByteBuffer.allocateDirect(256));
+private static final UnsafeBuffer BUFFER = new UnsafeBuffer(BufferUtil.allocateDirectAligned(256, 64));
 
 ...
 
@@ -113,11 +113,11 @@ For a subscriber, grabbing some bytes from a buffer:
 
 An application that desires to listen to data needs to use a [channel and stream](Transport-Protocol-Specification#terminology) to listen on. A `Subscription` aggregates zero or more `Image`s for the same channel and stream id. `Image`s are identified by session id from unique sources that is encoded in the opaque `Image.sourceIdentity()`.
 
-From `BasicSubscriber`, listen on channel `aeron:udp?endpoint=localhost:40123` and stream 10:
+From `BasicSubscriber`, listen on a channel and a stream:
 
 ```java
 final Aeron aeron = Aeron.connect(new Aeron.Context());
-final Subscription subscription = aeron.addSubscription("aeron:udp?endpoint=localhost:40123", 10);
+final Subscription subscription = aeron.addSubscription(CHANNEL, STREAM_ID);
 ```
 
 **NOTE:** The `Aeron.addSubscription` method will block until the Media Driver acknowledges the request or a timeout occurs.
@@ -161,8 +161,8 @@ final FragmentHandler fragmentHandler = (buffer, offset, length, header) ->
     buffer.getBytes(offset, data);
 
     System.out.println(String.format(
-        "message to stream %d from session %x (%d@%d) <<%s>>",
-        header.streamId(), header.sessionId(), length, offset, new String(data)));
+        "Message to stream %d from session %d (%d@%d) <<%s>>",
+         streamId, header.sessionId(), length, offset, new String(data)));
 };
 ```
 
@@ -179,9 +179,9 @@ final int fragmentsRead = subscription.poll(reassemblingFragmentHandler, 10);
 
 ### Advanced Polling
 
-At times you may wish to take more control in how a Subscription/Image is polled. For example, if you wish to archive a stream of messages in parallel then the `Image.blockPoll` or `Image.filePoll` can be used to efficiently copy available ranges of messages in a stream to another location.
+At times you may wish to take more control in how a Subscription/Image is polled. For example, if you wish to archive a stream of messages in parallel then the `Image.blockPoll` or `Image.rawPoll` can be used to efficiently copy available ranges of messages in a stream to another location.
 
-It is also possible to control the polling action with the `Image` or `Subscription.controlledPoll` method. This method takes a `ControlledFragmentHandler` that returns the action which should be taken after the message fragment is handled. 
+It is also possible to control the polling action with the `Image` or `Subscription.controlledPoll` method. This method takes a `ControlledFragmentHandler` that returns the action which should be taken after the message fragment is handled.
  
 When handling a fragment with the `ControlledFragmentHandler` the following return codes can be used to control the polling action:
  * `ABORT` the current polling operation and do not advance the position for this fragment.
@@ -193,11 +193,11 @@ When handling a fragment with the `ControlledFragmentHandler` the following retu
 
 An application that desires to send data needs to specify a [channel and stream](Transport-Protocol-Specification#terminology) to send to.
 
-From `Basicpublisher`, send to channel `aeron:udp?endpoint=localhost:40123` and stream 10:
+From `Basicpublisher`, send to a channel and a stream:
 
 ```java
 final Aeron aeron = Aeron.connect(new Aeron.Context());
-final Publication publication = aeron.addPublication("aeron:udp?endpoint=localhost:40123", 10);
+final Publication publication = aeron.addPublication(CHANNEL, STREAM_ID);
 ```
 
 **NOTE:** The `Aeron.addPublication` method will block until the Media Driver acknowledges the request or a timeout occurs.
@@ -205,8 +205,7 @@ final Publication publication = aeron.addPublication("aeron:udp?endpoint=localho
 Afterwards, the application is free to send data via the `Publication.offer` method.
 
 ```java
-private static final UnsafeBuffer BUFFER = new UnsafeBuffer(ByteBuffer.allocateDirect(256));
-
+private static final UnsafeBuffer BUFFER = new UnsafeBuffer(BufferUtil.allocateDirectAligned(256, 64));
 ...
 final String message = "Hello World!";
 BUFFER.putBytes(0, message.getBytes());
@@ -238,49 +237,271 @@ The needs of an application, or system, are quite complex. The common use case i
 
 ### Monitoring
 
-The Aeron Media Driver and the status of various buffers may be monitored outside of the driver via the counter files in use by the driver. Below is an example application that reads this data and prints it periodically.
+The Aeron Media Driver and the status of various buffers may be monitored outside of the driver via the counter files in use by the driver. Below is an example application that reads this data and prints it periodically. Full source can be found [here](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/java/io/aeron/samples/AeronStat.java).
 
 ```java
+/**
+ * Tool for printing out Aeron counters. A command-and-control (CnC) file is maintained by media driver
+ * in shared memory. This application reads the the cnc file and prints the counters. Layout of the cnc file is
+ * described in {@link CncFileDescriptor}.
+ * <p>
+ * This tool accepts filters on the command line, e.g. for connections only see example below:
+ * <p>
+ * <code>
+ * java -cp aeron-samples/build/libs/samples.jar io.aeron.samples.AeronStat type=[1-9] identity=12345
+ * </code>
+ */
 public class AeronStat
 {
+    private static final String ANSI_CLS = "\u001b[2J";
+    private static final String ANSI_HOME = "\u001b[H";
+
+    /**
+     * The delay in seconds between each update.
+     */
+    private static final String DELAY = "delay";
+
+    /**
+     * Whether to watch for updates or run once.
+     */
+    private static final String WATCH = "watch";
+
+    /**
+     * Types of the counters.
+     * <ul>
+     * <li>0: System Counters</li>
+     * <li>1 - 5, 9, 10, 11: Stream Positions and Indicators</li>
+     * <li>6 - 7: Channel Endpoint Status</li>
+     * </ul>
+     */
+    private static final String COUNTER_TYPE_ID = "type";
+
+    /**
+     * The identity of each counter that can either be the system counter id or registration id for positions.
+     */
+    private static final String COUNTER_IDENTITY = "identity";
+
+    /**
+     * Session id filter to be used for position counters.
+     */
+    private static final String COUNTER_SESSION_ID = "session";
+
+    /**
+     * Stream id filter to be used for position counters.
+     */
+    private static final String COUNTER_STREAM_ID = "stream";
+
+    /**
+     * Channel filter to be used for position counters.
+     */
+    private static final String COUNTER_CHANNEL = "channel";
+
     public static void main(final String[] args) throws Exception
     {
-        final File cncFile = CommonContext.newDefaultCncFile();
-        System.out.println("Command `n Control file " + cncFile);
+        long delayMs = 1000L;
+        boolean watch = true;
+        Pattern typeFilter = null;
+        Pattern identityFilter = null;
+        Pattern sessionFilter = null;
+        Pattern streamFilter = null;
+        Pattern channelFilter = null;
 
-        final MappedByteBuffer cncByteBuffer = SamplesUtil.mapExistingFileReadOnly(cncFile);
-        final DirectBuffer metaDataBuffer = CncFileDescriptor.createMetaDataBuffer(cncByteBuffer);
-        final int cncVersion = metaDataBuffer.getInt(CncFileDescriptor.cncVersionOffset(0));
-        final long clientLiveness = metaDataBuffer.getLong(CncFileDescriptor.clientLivenessTimeoutOffset(0));
-
-        if (CncFileDescriptor.CNC_VERSION != cncVersion)
+        if (0 != args.length)
         {
-            throw new IllegalStateException("CNC version not supported: version=" + cncVersion);
+            checkForHelp(args);
+
+            for (final String arg : args)
+            {
+                final int equalsIndex = arg.indexOf('=');
+                if (-1 == equalsIndex)
+                {
+                    System.out.println("Arguments must be in name=pattern format: Invalid '" + arg + "'");
+                    return;
+                }
+
+                final String argName = arg.substring(0, equalsIndex);
+                final String argValue = arg.substring(equalsIndex + 1);
+
+                switch (argName)
+                {
+                    case WATCH:
+                        watch = Boolean.parseBoolean(argValue);
+                        break;
+
+                    case DELAY:
+                        delayMs = Long.parseLong(argValue) * 1000L;
+                        break;
+
+                    case COUNTER_TYPE_ID:
+                        typeFilter = Pattern.compile(argValue);
+                        break;
+
+                    case COUNTER_IDENTITY:
+                        identityFilter = Pattern.compile(argValue);
+                        break;
+
+                    case COUNTER_SESSION_ID:
+                        sessionFilter = Pattern.compile(argValue);
+                        break;
+
+                    case COUNTER_STREAM_ID:
+                        streamFilter = Pattern.compile(argValue);
+                        break;
+
+                    case COUNTER_CHANNEL:
+                        channelFilter = Pattern.compile(argValue);
+                        break;
+
+                    default:
+                        System.out.println("Unrecognised argument: '" + arg + "'");
+                        return;
+                }
+            }
         }
 
-        final AtomicBuffer labelsBuffer = CncFileDescriptor.createCounterLabelsBuffer(cncByteBuffer, metaDataBuffer);
-        final AtomicBuffer valuesBuffer = CncFileDescriptor.createCounterValuesBuffer(cncByteBuffer, metaDataBuffer);
-        final CountersReader countersReader = new CountersReader(labelsBuffer, valuesBuffer, StandardCharsets.US_ASCII);
+        final CncFileReader cncFileReader = CncFileReader.map();
 
-        // Setup the SIGINT handler for graceful shutdown
+        final CounterFilter counterFilter = new CounterFilter(
+            typeFilter, identityFilter, sessionFilter, streamFilter, channelFilter);
+
+        if (watch)
+        {
+            workLoop(delayMs, () -> printOutput(cncFileReader, counterFilter));
+        }
+        else
+        {
+            printOutput(cncFileReader, counterFilter);
+        }
+    }
+
+    private static void workLoop(final long delayMs, final Runnable outputPrinter) throws Exception
+    {
         final AtomicBoolean running = new AtomicBoolean(true);
         SigInt.register(() -> running.set(false));
 
-        while (running.get())
+        do
         {
-            System.out.print("\033[H\033[2J");
-            System.out.format("%1$tH:%1$tM:%1$tS - Aeron Stat", new Date());
-            System.out.format(" (CnC v%d), client liveness %,d ns\n", cncVersion, clientLiveness);
-            System.out.println("=========================");
+            clearScreen();
+            outputPrinter.run();
+            Thread.sleep(delayMs);
+        }
+        while (running.get());
+    }
 
-            countersReader.forEach(
-                (id, label) ->
+    private static void printOutput(final CncFileReader cncFileReader, final CounterFilter counterFilter)
+    {
+        final SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
+
+        System.out.print(dateFormat.format(new Date()));
+        System.out.println(
+            " - Aeron Stat (CnC v" + cncFileReader.semanticVersion() + ")" +
+            ", pid " + SystemUtil.getPid() +
+            ", heartbeat age " + cncFileReader.driverHeartbeatAgeMs() + "ms");
+        System.out.println("======================================================================");
+
+        final CountersReader counters = cncFileReader.countersReader();
+
+        counters.forEach(
+            (counterId, typeId, keyBuffer, label) ->
+            {
+                if (counterFilter.filter(typeId, keyBuffer))
                 {
-                    final long value = countersReader.getCounterValue(id);
-                    System.out.format("%3d: %,20d - %s\n", id, value, label);
-                });
+                    final long value = counters.getCounterValue(counterId);
+                    System.out.format("%3d: %,20d - %s%n", counterId, value, label);
+                }
+            }
+        );
 
-            Thread.sleep(1000);
+        System.out.println("--");
+    }
+
+    private static void checkForHelp(final String[] args)
+    {
+        for (final String arg : args)
+        {
+            if ("-?".equals(arg) || "-h".equals(arg) || "-help".equals(arg))
+            {
+                System.out.format(
+                    "Usage: [-Daeron.dir=<directory containing CnC file>] AeronStat%n" +
+                    "\t[delay=<seconds between updates>]%n" +
+                    "\t[watch=<true|false>]%n" +
+                    "filter by optional regex patterns:%n" +
+                    "\t[type=<pattern>]%n" +
+                    "\t[identity=<pattern>]%n" +
+                    "\t[sessionId=<pattern>]%n" +
+                    "\t[streamId=<pattern>]%n" +
+                    "\t[channel=<pattern>]%n");
+
+                System.exit(0);
+            }
+        }
+    }
+
+    private static void clearScreen() throws Exception
+    {
+        if (SystemUtil.osName().contains("win"))
+        {
+            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+        }
+        else
+        {
+            System.out.print(ANSI_CLS + ANSI_HOME);
+        }
+    }
+
+    static class CounterFilter
+    {
+        private final Pattern typeFilter;
+        private final Pattern identityFilter;
+        private final Pattern sessionFilter;
+        private final Pattern streamFilter;
+        private final Pattern channelFilter;
+
+        CounterFilter(
+            final Pattern typeFilter,
+            final Pattern identityFilter,
+            final Pattern sessionFilter,
+            final Pattern streamFilter,
+            final Pattern channelFilter)
+        {
+            this.typeFilter = typeFilter;
+            this.identityFilter = identityFilter;
+            this.sessionFilter = sessionFilter;
+            this.streamFilter = streamFilter;
+            this.channelFilter = channelFilter;
+        }
+
+        private static boolean match(final Pattern pattern, final Supplier<String> supplier)
+        {
+            return null == pattern || pattern.matcher(supplier.get()).find();
+        }
+
+        boolean filter(final int typeId, final DirectBuffer keyBuffer)
+        {
+            if (!match(typeFilter, () -> Integer.toString(typeId)))
+            {
+                return false;
+            }
+
+            if (SYSTEM_COUNTER_TYPE_ID == typeId && !match(identityFilter, () -> Integer.toString(keyBuffer.getInt(0))))
+            {
+                return false;
+            }
+            else if ((typeId >= PUBLISHER_LIMIT_TYPE_ID && typeId <= RECEIVER_POS_TYPE_ID) ||
+                typeId == SENDER_LIMIT_TYPE_ID || typeId == PER_IMAGE_TYPE_ID || typeId == PUBLISHER_POS_TYPE_ID)
+            {
+                return
+                    match(identityFilter, () -> Long.toString(keyBuffer.getLong(REGISTRATION_ID_OFFSET))) &&
+                    match(sessionFilter, () -> Integer.toString(keyBuffer.getInt(SESSION_ID_OFFSET))) &&
+                    match(streamFilter, () -> Integer.toString(keyBuffer.getInt(STREAM_ID_OFFSET))) &&
+                    match(channelFilter, () -> keyBuffer.getStringAscii(CHANNEL_OFFSET));
+            }
+            else if (typeId >= SEND_CHANNEL_STATUS_TYPE_ID && typeId <= RECEIVE_CHANNEL_STATUS_TYPE_ID)
+            {
+                return match(channelFilter, () -> keyBuffer.getStringAscii(ChannelEndpointStatus.CHANNEL_OFFSET));
+            }
+
+            return true;
         }
     }
 }
