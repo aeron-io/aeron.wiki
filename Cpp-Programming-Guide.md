@@ -81,21 +81,21 @@ An `AtomicBuffer` wraps a buffer. This can be done in the constructor or via `At
 From `BasicPublisher`, putting some bytes into a buffer:
 ```cpp
 AERON_DECL_ALIGNED(buffer_t buffer, 16);
-AtomicBuffer srcBuffer(&buffer[0], buffer.size());
+concurrent::AtomicBuffer srcBuffer(&buffer[0], buffer.size());
 char message[256];
 
 ...
 
-const int messageLen = ::snprintf(message, sizeof(message), "Hello World! %d", i);
+const int messageLen = ::snprintf(message, sizeof(message), "Hello World! %ld", i);
 srcBuffer.putBytes(0, reinterpret_cast<std::uint8_t *>(message), messageLen);
 ```
 
 For a subscriber, grabbing some bytes from a buffer:
 ```cpp
-(AtomicBuffer& buffer, util::index_t offset, util::index_t length, Header& header)
+(const AtomicBuffer& buffer, util::index_t offset, util::index_t length, const Header& header)
 {
     ...
-    std::cout << "<<" << std::string((char *)buffer.buffer() + offset, (unsigned long)length) << ">>" << std::endl;
+    std::cout << std::string(reinterpret_cast<const char *>(buffer.buffer()) + offset, static_cast<std::size_t>(length)) << ">>" << std::endl;
 };
 ```
 
@@ -118,9 +118,9 @@ data.version = 1;
 
 An application that subscribes to data streams needs to use a [channel and stream](Transport-Protocol-Specification#terminology) to listen on.
 
-From `BasicSubscriber`, listen on channel `aeron:udp?endpoint=localhost:40123` and stream 10:
+From `BasicSubscriber`, listen on a channel and a stream:
 ```cpp
-std::int64_t id = aeron->addSubscription("aeron:udp?endpoint=localhost:40123", 10);
+std::int64_t id = aeron->addSubscription(settings.channel, settings.streamId);
 ```
 
 The `Aeron.addSubscription` method is non-blocking in the C++11 API. The method returns an id, called a `registrationId` that can be used to determine if the Media Driver has acknowledged the add command successfully, a timeout has occurred, or an error has been returned.
@@ -149,11 +149,11 @@ Messages arrive into `Subscription` instances via `fragment_handler_t` method ca
 
 Example of printing the contents of a message as a string along with some metadata:
 ```cpp
-(AtomicBuffer& buffer, util::index_t offset, util::index_t length, Header& header)
+(const AtomicBuffer& buffer, util::index_t offset, util::index_t length, const Header& header)
 {
     std::cout << "Message to stream " << header.streamId() << " from session " << header.sessionId();
     std::cout << "(" << length << "@" << offset << ") <<";
-    std::cout << std::string((char *)buffer.buffer() + offset, (unsigned long)length) << ">>" << std::endl;
+    std::cout << std::string(reinterpret_cast<const char *>(buffer.buffer()) + offset, static_cast<std::size_t>(length)) << ">>" << std::endl;
 };
 ```
 
@@ -195,9 +195,9 @@ NOTE: Reassembly has been shown to be minimal impact to latency. But not _totall
 
 An application that desires to send data needs to specify a [channel and stream](Transport-Protocol-Specification#terminology) to send to.
 
-From `BasicPublisher`, send to channel `aeron:udp?endpoint=localhost:40123` and stream 10:
+From `BasicPublisher`, send to a channel and a stream:
 ```cpp
-std::int64_t id = aeron->addPublication("aeron:udp?endpoint=localhost:40123", 10);
+std::int64_t id = aeron->addPublication(settings.channel, settings.streamId);
 ```
 The `Aeron.addPublication` method is non-blocking in the C++11 API. The method returns an id, called a `registrationId` that
 can be used to determine if the Media Driver has acknowledged the add command successfully, a timeout has occurred, or an error has been
@@ -223,7 +223,7 @@ AERON_DECL_ALIGNED(buffer_t buffer, 16);
 concurrent::AtomicBuffer srcBuffer(&buffer[0], buffer.size());
 char message[256];
 ...
-const int messageLen = ::snprintf(message, sizeof(message), "Hello World! %d", i);
+const int messageLen = ::snprintf(message, sizeof(message), "Hello World! %ld", i);
 
 srcBuffer.putBytes(0, reinterpret_cast<std::uint8_t *>(message), messageLen);
 
@@ -258,18 +258,24 @@ The Aeron Media Driver and the status of various buffers may be monitored outsid
 parts of an example application, [AeronStat](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/cpp/AeronStat.cpp) that reads this data and prints it periodically.
 
 ```cpp
-MemoryMappedFile::ptr_t cncFile =
-    MemoryMappedFile::mapExistingReadOnly((settings.basePath + "/" + CncFileDescriptor::CNC_FILE).c_str());
+Settings settings = parseCmdLine(cp, argc, argv);
 
-const std::int32_t cncVersion = CncFileDescriptor::cncVersion(cncFile);
+MemoryMappedFile::ptr_t cncFile = MemoryMappedFile::mapExistingReadOnly(
+    (settings.basePath + "/" + CncFileDescriptor::CNC_FILE).c_str());
 
-if (cncVersion != CncFileDescriptor::CNC_VERSION)
+const std::int32_t cncVersion = CncFileDescriptor::cncVersionVolatile(cncFile);
+
+if (semanticVersionMajor(cncVersion) != semanticVersionMajor(CncFileDescriptor::CNC_VERSION))
 {
-    std::cerr << "CNC version not supported: file version=" << cncVersion << std::endl;
-    return -1;
+    std::cerr << "CNC version not supported: "
+    << " file=" << semanticVersionToString(cncVersion)
+    << " app=" << semanticVersionToString(CncFileDescriptor::CNC_VERSION) << std::endl;
+
+    return EXIT_FAILURE;
 }
 
 const std::int64_t clientLivenessTimeoutNs = CncFileDescriptor::clientLivenessTimeout(cncFile);
+const std::int64_t pid = CncFileDescriptor::pid(cncFile);
 
 AtomicBuffer metadataBuffer = CncFileDescriptor::createCounterMetadataBuffer(cncFile);
 AtomicBuffer valuesBuffer = CncFileDescriptor::createCounterValuesBuffer(cncFile);
@@ -282,26 +288,33 @@ while(running)
     char currentTime[80];
 
     ::time(&rawtime);
-    ::strftime(currentTime, sizeof(currentTime) - 1, "%H:%M:%S", localtime(&rawtime));
+    struct tm localTm;
+
+    ::localtime_r(&rawtime, &localTm);
+
+    ::strftime(currentTime, sizeof(currentTime) - 1, "%H:%M:%S", &localTm);
 
     std::printf("\033[H\033[2J");
 
     std::printf(
-        "%s - Aeron Stat (CnC v%" PRId32 "), client liveness %'" PRId64 " ns\n",
-        currentTime, cncVersion, clientLivenessTimeoutNs);
+        "%s - Aeron Stat (CnC v%s), pid %" PRId64 ", client liveness %s ns\n",
+        currentTime,
+        semanticVersionToString(cncVersion).c_str(),
+        pid,
+        toStringWithCommas(clientLivenessTimeoutNs).c_str());
     std::printf("===========================\n");
-
-    ::setlocale(LC_NUMERIC, "");
 
     counters.forEach([&](std::int32_t counterId, std::int32_t, const AtomicBuffer&, const std::string& l)
     {
         std::int64_t value = counters.getCounterValue(counterId);
 
-        std::printf("%3d: %'20" PRId64 " - %s\n", counterId, value, l.c_str());
+        std::printf("%3d: %20s - %s\n", counterId, toStringWithCommas(value).c_str(), l.c_str());
     });
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(settings.updateIntervalms));
+    std::this_thread::sleep_for(std::chrono::milliseconds(settings.updateIntervalMs));
 }
+
+std::cout << "Exiting..." << std::endl;
 ```
 
 The `AeronStat` application above does the following:
