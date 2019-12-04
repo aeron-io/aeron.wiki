@@ -209,7 +209,7 @@ Within the client process there are a small number of available options. The goa
 |---|---|
 | **Description** | Callback handler to be notified when an Image becomes available. |
 | **Type** | io.aeron.AvailableImageHandler |
-| **Default** | No Op |
+| **Default** | null |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.availableImageHandler()` |
 | **URI Param** | N/A |
@@ -218,7 +218,7 @@ Within the client process there are a small number of available options. The goa
 |---|---|
 | **Description** | Callback handler to be notified when an Image becomes unavailable. |
 | **Type** | io.aeron.UnavailableImageHandler |
-| **Default** | No Op |
+| **Default** | null |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.unavailableImageHandler()` |
 | **URI Param** | N/A |
@@ -227,7 +227,7 @@ Within the client process there are a small number of available options. The goa
 |---|---|
 | **Description** | Callback handler to be notified when a counter is available |
 | **Type** | io.aeron.AvailableCounterHandler |
-| **Default** | No Op |
+| **Default** | null |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.availableCounterHandler()` |
 | **URI Param** | N/A |
@@ -236,7 +236,7 @@ Within the client process there are a small number of available options. The goa
 |---|---|
 | **Description** | Callback handler to be notified when a counter is unavailable. |
 | **Type** | io.aeron.UnavailableCounterHandler |
-| **Default** | No Op |
+| **Default** | null |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.unavailableCounterHandler()` |
 | **URI Param** | N/A |
@@ -254,7 +254,7 @@ Within the client process there are a small number of available options. The goa
 |---|---|
 | **Description** | AgentInvoker for the Media Driver to be used while awaiting a synchronous response. |
 | **Type** | org.agrona.concurrent.AgentInvoker |
-| **Default** | No Op |
+| **Default** | null |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.driverAgentInvoker()` |
 | **URI Param** | N/A |
@@ -272,7 +272,7 @@ Within the client process there are a small number of available options. The goa
 |---|---|
 | **Description** | Callback handler to be called when the client is closed by timeout or normal means. |
 | **Type** | java.lang.Runnable |
-| **Default** | No Op |
+| **Default** | null |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.closeHandler()` |
 | **URI Param** | N/A |
@@ -942,7 +942,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Set the `CountersManager` to override the one that would have been concluded. |
 | **Type** | org.agrona.concurrent.status.CountersManager |
-| **Default** | No Op |
+| **Default** | null |
 | **System&nbsp;Property** | N/A |
 | **Context** | `MediaDriver.Context.countersManager()` |
 | **URI Param** | N/A |
@@ -1014,7 +1014,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Callback that is called when the `MediaDriver` processes a valid termination request. |
 | **Type** | java.lang.Runnable |
-| **Default** | No Op |
+| **Default** | null |
 | **System&nbsp;Property** | N/A |
 | **Context** | `MediaDriver.Context.terminationHook()` |
 | **URI Param** | N/A |
