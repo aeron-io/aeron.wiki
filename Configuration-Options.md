@@ -641,6 +641,15 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.retransmitUnicastDelayNs()` |
 | **URI Param** | N/A |
 
+|  | Retransmit Unicast Delay Generator |
+|---|---|
+| **Description** | `FeedbackDelayGenerator` for controlling the delay before sending a retransmit. |
+| **Type** | io.aeron.driver.FeedbackDelayGenerator |
+| **Default** | io.aeron.driver.StaticDelayGenerator using `aeron.retransmit.unicast.delay` |
+| **System&nbsp;Property** | N/A |
+| **Context** | `MediaDriver.Context.retransmitUnicastDelayGenerator()` |
+| **URI Param** | N/A |
+
 |  | Retransmit Unicast Linger |
 |---|---|
 | **Description** | Delay in nanoseconds for lingering after a retransmission. |
@@ -650,6 +659,15 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.retransmitUnicastLingerNs()` |
 | **URI Param** | N/A |
 
+|  | Retransmit Unicast Linger Generator |
+|---|---|
+| **Description** | `FeedbackDelayGenerator` for controlling the linger after a retransmit. |
+| **Type** | io.aeron.driver.FeedbackDelayGenerator |
+| **Default** | io.aeron.driver.StaticDelayGenerator using `aeron.retransmit.unicast.linger` |
+| **System&nbsp;Property** | N/A |
+| **Context** | `MediaDriver.Context.retransmitUnicastLingerGenerator()` |
+| **URI Param** | N/A |
+
 |  | NAK Unicast Delay |
 |---|---|
 | **Description** | Delay in nanoseconds before retransmission after an NAK on unicast. |
@@ -657,6 +675,15 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | 60_000_000 (60 ms) |
 | **System&nbsp;Property** | `aeron.nak.unicast.delay` |
 | **Context** | `MediaDriver.Context.nakUnicastDelayNs()` |
+| **URI Param** | N/A |
+
+|  | Unicast Feedback Delay Generator |
+|---|---|
+| **Description** | `FeedbackDelayGenerator` for controlling the delay of sending NAK feedback on unicast. |
+| **Type** | io.aeron.driver.FeedbackDelayGenerator |
+| **Default** | io.aeron.driver.StaticDelayGenerator using `aeron.nak.unicast.delay` |
+| **System&nbsp;Property** | N/A |
+| **Context** | `MediaDriver.Context.unicastFeedbackDelayGenerator()` |
 | **URI Param** | N/A |
 
 |  | NAK Multicast Backoff |
@@ -675,6 +702,15 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | 10 |
 | **System&nbsp;Property** | `aeron.nak.multicast.group.size` |
 | **Context** | `MediaDriver.Context.nakMulticastGroupSize()` |
+| **URI Param** | N/A |
+
+|  | Multicast Feedback Delay Generator |
+|---|---|
+| **Description** | `FeedbackDelayGenerator` for controlling the delay of sending NAK feedback on multicast. |
+| **Type** | io.aeron.driver.FeedbackDelayGenerator |
+| **Default** | io.aeron.driver.OptimalMulticastDelayGenerator using `aeron.nak.multicast.max.backoff` and `aeron.nak.multicast.group.size` |
+| **System&nbsp;Property** | N/A |
+| **Context** | `MediaDriver.Context.multicastFeedbackDelayGenerator()` |
 | **URI Param** | N/A |
 
 |  | Client Liveness Timeout |
@@ -972,42 +1008,6 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | 1000 |
 | **System&nbsp;Property** | `aeron.publication.reserved.session.id.high` |
 | **Context** | `MediaDriver.Context.publicationReservedSessionIdHigh()` |
-| **URI Param** | N/A |
-
-|  | Retransmit Unicast Delay Generator |
-|---|---|
-| **Description** | `FeedbackDelayGenerator` for controlling the delay before sending a retransmit. |
-| **Type** | io.aeron.driver.FeedbackDelayGenerator |
-| **Default** | io.aeron.driver.StaticDelayGenerator using `aeron.retransmit.unicast.delay` |
-| **System&nbsp;Property** | N/A |
-| **Context** | `MediaDriver.Context.retransmitUnicastDelayGenerator()` |
-| **URI Param** | N/A |
-
-|  | Retransmit Unicast Linger Generator |
-|---|---|
-| **Description** | `FeedbackDelayGenerator` for controlling the linger after a retransmit. |
-| **Type** | io.aeron.driver.FeedbackDelayGenerator |
-| **Default** | io.aeron.driver.StaticDelayGenerator using `aeron.retransmit.unicast.linger` |
-| **System&nbsp;Property** | N/A |
-| **Context** | `MediaDriver.Context.retransmitUnicastLingerGenerator()` |
-| **URI Param** | N/A |
-
-|  | Unicast Feedback Delay Generator |
-|---|---|
-| **Description** | `FeedbackDelayGenerator` for controlling the delay of sending NAK feedback on unicast. |
-| **Type** | io.aeron.driver.FeedbackDelayGenerator |
-| **Default** | io.aeron.driver.StaticDelayGenerator using `aeron.nak.unicast.delay` |
-| **System&nbsp;Property** | N/A |
-| **Context** | `MediaDriver.Context.unicastFeedbackDelayGenerator()` |
-| **URI Param** | N/A |
-
-|  | Multicast Feedback Delay Generator |
-|---|---|
-| **Description** | `FeedbackDelayGenerator` for controlling the delay of sending NAK feedback on multicast. |
-| **Type** | io.aeron.driver.FeedbackDelayGenerator |
-| **Default** | io.aeron.driver.OptimalMulticastDelayGenerator using `aeron.nak.multicast.max.backoff` and `aeron.nak.multicast.group.size` |
-| **System&nbsp;Property** | N/A |
-| **Context** | `MediaDriver.Context.multicastFeedbackDelayGenerator()` |
 | **URI Param** | N/A |
 
 |  | Termination Hook |
