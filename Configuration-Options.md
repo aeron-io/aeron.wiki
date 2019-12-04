@@ -115,7 +115,7 @@ Common options are those used both by the Aeron client and the Media Driver.
 |---|---|
 | **Description** | The timeout in milliseconds after which the driver is considered dead if it does not update its C'n'C timestamp. |
 | **Type** | int64 |
-| **Default** | 10000 |
+| **Default** | 10000 (10 seconds) |
 | **System&nbsp;Property** | `aeron.driver.timeout` |
 | **Context** | `CommonContext.driverTimeoutMs()` |
 | **URI Param** | N/A |
@@ -132,6 +132,14 @@ Within the client process there are a small number of available options. The goa
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.errorHandler()` |
 | **URI Param** | N/A |
+
+|  | Client Interservice Timeout |
+|---|---|
+| **Description** | The timeout in nanoseconds that if exceeded by client conductor duty cycles the client will consider itself a zombie and self suicide by closing publications and images then invoking the error handler. |
+| **Type** | int64 |
+| **Default** | 5_000_000_000 (5 seconds) and set as default from the `MediaDriver.Context.clientLivenessTimeoutNs()` (i.e. `aeron.client.liveness.timeout`) via the CnC file. |
+| **System&nbsp;Property** | N/A |
+| **Context** | `Aeron.Context.interServiceTimeout()` |
 
 |  | Client Keepalive Interval |
 |---|---|
