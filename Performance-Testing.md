@@ -40,7 +40,7 @@ Sample [scripts](https://github.com/real-logic/aeron/tree/master/aeron-samples/s
 
 Run the media driver:
 
-    $ java -cp aeron-samples/build/libs/samples.jar \
+    $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
         -XX:BiasedLockingStartupDelay=0 \
@@ -57,7 +57,7 @@ Run the media driver:
 
 Run the Subscriber:
 
-    $ java -cp aeron-samples/build/libs/samples.jar \
+    $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
         -XX:+UseParallelOldGC \
         -Dagrona.disable.bounds.checks=true \
         -Daeron.sample.frameCountLimit=256 \
@@ -65,7 +65,7 @@ Run the Subscriber:
 
 Run the Publisher:
 
-    $ java -cp aeron-samples/build/libs/samples.jar \
+    $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
         -XX:+UseParallelOldGC \
         -Daeron.sample.messageLength=32 \
         -Daeron.sample.messages=500000000 \
@@ -74,14 +74,14 @@ Run the Publisher:
 
 IPC throughput via Shared Memory that bypasses the network:
 
-    $ java -cp aeron-samples/build/libs/samples.jar \
+    $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
         -Dagrona.disable.bounds.checks=true \
         -Daeron.sample.messageLength=32 \
         io.aeron.samples.EmbeddedIpcThroughput
 
 IPC throughput via Shared Memory that bypasses the network and uses exclusive publications:
 
-    $ java -cp aeron-samples/build/libs/samples.jar \
+    $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
         -Dagrona.disable.bounds.checks=true \
         -Daeron.sample.messageLength=32 \
         io.aeron.samples.EmbeddedExclusiveIpcThroughput
@@ -97,7 +97,7 @@ Currently no specific changes required.
 
 Run the media driver:
 
-    $ java -cp aeron-samples/build/libs/samples.jar \
+    $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
         -XX:BiasedLockingStartupDelay=0 \
@@ -108,7 +108,7 @@ Run the media driver:
 
 Run the Subscriber:
 
-    $ java -cp aeron-samples/build/libs/samples.jar \
+    $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
         -XX:+UseParallelOldGC \
@@ -117,7 +117,7 @@ Run the Subscriber:
 
 Run the Publisher:
 
-    $ java -cp aeron-samples/build/libs/samples.jar \
+    $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
         -XX:+UseParallelOldGC \
