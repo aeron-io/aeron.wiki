@@ -19,7 +19,9 @@ Linux
 
 FreeBSD / Darwin 
 
-    $ sudo sysctl -w kern.ipc.maxsockbuf=2097152
+    $ sudo sysctl -w kern.ipc.maxsockbuf=4194304
+    $ sudo sysctl -w net.inet.tcp.sendspace=2097152 
+    $ sudo sysctl -w net.inet.tcp.recvspace=2097152
 
 Explanation of configuration options:
  * **-XX:BiasedLockingStartupDelay=0**: The driver has no contended locks so can benefit from avoiding the CAS operations to take a lock.
