@@ -489,7 +489,7 @@ Streams must be reclaimed after a period of inactivity. Heartbeats are DATA Fram
 ```
 * __Frame Length__: (32) Special value of 0.
 * __Version__: (8) Current version is 0.
-* __Flags__: (8) B=1,E=1,S=(1 or 0) no other flags -> 0x11000000 = 192.
+* __Flags__: (8) B=1,E=1,S=(1 or 0) no other flags -> 0x11000000 = 192 or 0x11100000 = 224.
 * __Type__: (16) __HDR_TYPE_DATA__
 * __Term Offset__: (31) Offset of the first byte of the frame header within the Term.
 * __Session ID__: (32) Session ID.
