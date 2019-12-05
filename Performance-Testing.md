@@ -24,6 +24,7 @@ FreeBSD / Darwin
 Explanation of configuration options:
  * **-XX:BiasedLockingStartupDelay=0**: The driver has no contended locks so can benefit from avoiding the CAS operations to take a lock.
  * **-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=300000**: To reduce the frequency of the JVM bringing all threads to a safepoint.
+ * **-XX:+UseParallelOldGC**: Use parallel garbage collection for the full collections.
  * **-Djava.net.preferIPv4Stack=true**: The IPv4 stack can be more a efficient path than IPv6 within the Java JNI implementation.
  * **-Daeron.mtu.length=16k**: Increase the size of the maximum transmission unit to reduce system calls in a throughput scenario.
  * **-Daeron.socket.so_sndbuf=2m**: Increase the size of OS socket send buffer (SO_SNDBUF) to account for Bandwidth Delay Product (BDP) on a high bandwidth network.
@@ -43,6 +44,7 @@ Run the media driver:
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
         -XX:BiasedLockingStartupDelay=0 \
+        -XX:+UseParallelOldGC \
         -Djava.net.preferIPv4Stack=true \
         -Daeron.mtu.length=16k \
         -Daeron.socket.so_sndbuf=2m \
@@ -56,6 +58,7 @@ Run the media driver:
 Run the Subscriber:
 
     $ java -cp aeron-samples/build/libs/samples.jar \
+        -XX:+UseParallelOldGC \
         -Dagrona.disable.bounds.checks=true \
         -Daeron.sample.frameCountLimit=256 \
         io.aeron.samples.RateSubscriber
@@ -63,6 +66,7 @@ Run the Subscriber:
 Run the Publisher:
 
     $ java -cp aeron-samples/build/libs/samples.jar \
+        -XX:+UseParallelOldGC \
         -Daeron.sample.messageLength=32 \
         -Daeron.sample.messages=500000000 \
         -Dagrona.disable.bounds.checks=true \
@@ -97,6 +101,7 @@ Run the media driver:
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
         -XX:BiasedLockingStartupDelay=0 \
+        -XX:+UseParallelOldGC \
         -Djava.net.preferIPv4Stack=true \
         -Dagrona.disable.bounds.checks=true \
         io.aeron.samples.LowLatencyMediaDriver
@@ -106,6 +111,7 @@ Run the Subscriber:
     $ java -cp aeron-samples/build/libs/samples.jar \
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
+        -XX:+UseParallelOldGC \
         -Dagrona.disable.bounds.checks=true \
         io.aeron.samples.Pong
 
@@ -114,6 +120,7 @@ Run the Publisher:
     $ java -cp aeron-samples/build/libs/samples.jar \
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
+        -XX:+UseParallelOldGC \
         -Daeron.sample.messages=100000 \
         -Daeron.sample.messageLength=32 \
         -Dagrona.disable.bounds.checks=true \
