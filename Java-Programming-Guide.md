@@ -177,6 +177,8 @@ final int fragmentsRead = subscription.poll(reassemblingFragmentHandler, 10);
 
 **NOTE:** Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then limiting message sizes to MTU size is a good practice.
 
+**NOTE:** There is a maximum length allowed for messages which is the min of 1/8th a term length or 16MB. Messages larger than this should chunked using an application level chunking protocol. Chunking has better recovery properties from failure and streams with mechanical sympathy.
+
 ### Advanced Polling
 
 At times you may wish to take more control in how a Subscription/Image is polled. For example, if you wish to archive a stream of messages in parallel then the `Image.blockPoll` or `Image.rawPoll` can be used to efficiently copy available ranges of messages in a stream to another location.
