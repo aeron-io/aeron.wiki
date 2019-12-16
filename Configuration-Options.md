@@ -338,7 +338,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Should a warning be issued if the `CommonContext.aeronDirectoryName()` exists? |
 | **Type** | boolean |
-| **Default** | true |
+| **Default** | false |
 | **System&nbsp;Property** | `aeron.dir.warn.if.exists` |
 | **Context** | `MediaDriver.Context.warnIfDirectoryExists()` |
 | **URI Param** | N/A |
