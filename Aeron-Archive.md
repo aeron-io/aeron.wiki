@@ -112,7 +112,7 @@ Replays of live streams should sent to a different `<channel, streamId>` pairing
 ## Checksums
 Archive can compute checksums while recording data and verify them during replay. Both features are enabled separately via the properties `aeron.archive.record.checksum` (for record) and `aeron.archive.replay.checksum` (for replay) or the corresponding configuration API (i.e. `io.aeron.archive.Archive.Context#recordChecksum(io.aeron.archive.checksum.Checksum)` and `io.aeron.archive.Archive.Context#replayChecksum(io.aeron.archive.checksum.Checksum)` respectively). The value to either of the properties should be a fully qualified class name that implements the `io.aeron.archive.checksum.Checksum` interface.
 
-_**NOTE:** Enabling checksums for replay should use the same `io.aeron.archive.checksum.Checksum` implementation as for the recording, otherwise replay will fail with the `io.aeron.archive.client.ArchiveException`._
+_**Note:** Enabling checksums for replay should use the same `io.aeron.archive.checksum.Checksum` implementation as for the recording, otherwise replay will fail with the `io.aeron.archive.client.ArchiveException`._
 
 Out of the box Aeron provides two implementations of the `io.aeron.archive.checksum.Checksum` interface:
 - `io.aeron.archive.checksum.Crc32` - implements CRC32 checksum algorithm. Available always.
