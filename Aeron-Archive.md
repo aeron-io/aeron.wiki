@@ -110,13 +110,14 @@ If the requested replay is for a recording that is currently in progress and the
 Replays of live streams should sent to a different `<channel, streamId>` pairing to avoid congestion.
 
 ## Checksums
+
 Archive can compute checksums while recording data and verify them during replay. Both features are enabled separately via the properties `aeron.archive.record.checksum` (for record) and `aeron.archive.replay.checksum` (for replay) or the corresponding configuration API (i.e. `io.aeron.archive.Archive.Context#recordChecksum(io.aeron.archive.checksum.Checksum)` and `io.aeron.archive.Archive.Context#replayChecksum(io.aeron.archive.checksum.Checksum)` respectively). The value to either of the properties should be a fully qualified class name that implements the `io.aeron.archive.checksum.Checksum` interface.
 
 _**Note:** Enabling checksums for replay should use the same `io.aeron.archive.checksum.Checksum` implementation as for the recording, otherwise replay will fail with the `io.aeron.archive.client.ArchiveException`._
 
 Out of the box Aeron provides two implementations of the `io.aeron.archive.checksum.Checksum` interface:
 - `io.aeron.archive.checksum.Crc32` - implements CRC32 checksum algorithm. Available always.
-- `io.aeron.archive.checksum.Crc32c` - implements CRC32C checksum algorithm. Available on JDK 9+. It is an error to configure it for JDK 8, i.e. `java.lang.IllegalStateException` will be thrown in this case.
+- `io.aeron.archive.checksum.Crc32c` - implements CRC32C checksum algorithm. Available on JDK 9+. It is an error to configure it for JDK 8, i.e. `java.lang.IllegalStateException` will be thrown in this case. This has better performance.
 
 It is also possible to access these implementations programmatically via the `io.aeron.archive.checksum.Checksums` class.
 
@@ -129,5 +130,5 @@ Besides being computed and checked during normal archive operations the checksum
 For more information please refer to the JavaDoc of the `io.aeron.archive.ArchiveTool` class.
 
 ### Performance impact of using Checksums
-When checksums are enabled they have a non-negligible negative performance effect. Although the exact impact depends on lots of factors such as the OS, file system, JDK version, checksum algorithm and the use case (record vs replay) but in local testing we observed up to 40% hit on recording and 45% hit on replay.   
 
+When checksums are enabled they have a non-negligible negative performance effect. Although the exact impact depends on lots of factors such as the OS, file system, JDK version, checksum algorithm and the message length.   
