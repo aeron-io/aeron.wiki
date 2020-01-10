@@ -157,7 +157,7 @@ The stream setup sequence varies by unicast vs. multicast transmission media and
     1. Receivers that see DATA Frames for Stream IDs of interest to it, send back Status Messages on the control endpoint with the SETUP flag set to elicit a SETUP Frame from the sender. Receivers MUST NOT send an SM with the SETUP flag set more than a few times a second.
     1. Senders that receive a SM with the SETUP flag set should respond by sending a SETUP Frame to the control endpoint.
     1. Receiver sees a SETUP Frame and sends and SM via unicast directly back to Sender with initial buffer status and reception window.
-    1. __NOTES__:
+    1. __Notes__:
         1. Multicast setup is in general the same as unicast setup aside from also supporting joining existing data streams.
         1. NAKs and SMs are always sent to the control endpoint.
         1. Receivers may listen to the control frames and suppress NAK generation. But this is an implementation choice.
@@ -250,15 +250,15 @@ Fragmentation & reassembly information is carried in each fragment via the B & E
 * __Reserved Value__: (64) Reserved value for application to use.
 * __Data__: (varies) Data Fragment or entire APDU.
 
-__NOTE__: Multiple Senders sending redundant data is supported. Can be as simple as having each use the same Session ID, Stream ID, Term ID, and term offset. Then normal duplicate elimination works. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used for providing multipath support. This means that applications need to be able to set Session ID, Stream ID, Term ID, and send consistently the same term offset and data length.
+__Note__: Multiple Senders sending redundant data is supported. Can be as simple as having each use the same Session ID, Stream ID, Term ID, and term offset. Then normal duplicate elimination works. [TCP multipath](http://tools.ietf.org/html/rfc6824.html) capability is very much akin. Thus same mechanism can be used for providing multipath support. This means that applications need to be able to set Session ID, Stream ID, Term ID, and send consistently the same term offset and data length.
 
-__NOTE__: The R-bit for Term Offset is to capture the effect that Term Offset must be a positive integer on languages not supporting unsigned 32-bit values naturally (such as Java) without resorting to 64-bit signed values.
+__Note__: The R-bit for Term Offset is to capture the effect that Term Offset must be a positive integer on languages not supporting unsigned 32-bit values naturally (such as Java) without resorting to 64-bit signed values.
 
-__NOTE__: 0 Length Data Frame headers are DATA Frames with 0 data bytes. These are to be used for heartbeat messages as well as for initial channel setup.
+__Note__: 0 Length Data Frame headers are DATA Frames with 0 data bytes. These are to be used for heartbeat messages as well as for initial channel setup.
 
-__NOTE__: Aeron aligns frames to a given frame boundary, currently 32 bytes. So, an individual frame might have a frame length value less than the given data transmitted on the wire. An example would be a message of length 19 data bytes would seem to be 64 bytes on the wire, but have a frame length of 51 (32 bytes header + 19 data bytes). The inclusion of this alignment padding on the wire is for efficiency of operation and reduced latency.
+__Note__: Aeron aligns frames to a given frame boundary, currently 32 bytes. So, an individual frame might have a frame length value less than the given data transmitted on the wire. An example would be a message of length 19 data bytes would seem to be 64 bytes on the wire, but have a frame length of 51 (32 bytes header + 19 data bytes). The inclusion of this alignment padding on the wire is for efficiency of operation and reduced latency.
 
-__NOTE__: The S bit is used to signal the end of a stream and should only be sent in heartbeat messages.
+__Note__: The S bit is used to signal the end of a stream and should only be sent in heartbeat messages.
 
 ### Padding Frames
 
@@ -268,7 +268,7 @@ Padding frames are used to pad out the end of a term or to gap fill an unblocked
 
 Data recovery in Aeron is negative acknowledgement (NAK) based. It is the Media Driver's responsibility to request retransmission of missed data.
 
-__NOTE__: For background on NAK processing dynamics, please see [IETF RFC 5401 - Multicast Negative-Acknowledgement (NACK) Building Blocks](http://tools.ietf.org/html/rfc5401). Aeron has adopted and adapted many of these aspects.
+__Note__: For background on NAK processing dynamics, please see [IETF RFC 5401 - Multicast Negative-Acknowledgement (NACK) Building Blocks](http://tools.ietf.org/html/rfc5401). Aeron has adopted and adapted many of these aspects.
 
 Aeron places very little requirements on NAK processing, but the following are general guidelines for how Aeron publications and subscriptions implementations should behave.
 
