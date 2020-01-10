@@ -31,6 +31,8 @@ live stream for cut over if the consumer is fast enough to keep up.
 
 - **Purge & Restore:** allows for history of a long running recording, which is likely to keep extending, to have the oldest history purged, to save disk space, and restored if required later. This works at the granularity of recording segments which are a multiple of term buffers. The oldest segments can be detached from a recording to allow for compression or copying elsewhere, they can also be optionally deleted via the API, or a combination of detach and delete can be achieved with the purge operation. Segments can be copied back into place and then attached. Alternatively, a backed up stream to another archive can be replayed and recorded for the range required and then migrated to the beginning of the recording to restore them.
 
+- **Checksum:** allows computing checksums such as CRC32 and CRC32C while recording and verifying them during replay.
+
 The Archive service can be run in one of three threading modes:
 
 - **ArchiveThreadingMode.DEDICATED:** 3 threads are used. One for each of the conductor responding to control signals and queries, one for recording streams, and one for replaying streams.
@@ -106,4 +108,23 @@ A replay of a recorded stream can be requested by `recordingId`. It is possible 
 If the requested replay is for a recording that is currently in progress and the length goes beyond the current recorded position then replay will track the live recording. This can be useful for a subscriber that wants to track a live stream but does not want to participate in flow control of the transient stream if it make slow the others down.
 
 Replays of live streams should sent to a different `<channel, streamId>` pairing to avoid congestion.
+
+## Checksums
+Archive can compute checksums while recording data and verify them during the replay. Both features are enabled separately via the properties `aeron.archive.record.checksum` (for record) and `aeron.archive.replay.checksum` (for replay) or the corresponding configuration API (i.e. `io.aeron.archive.Archive.Context#recordChecksum(io.aeron.archive.checksum.Checksum)` and `io.aeron.archive.Archive.Context#replayChecksum(io.aeron.archive.checksum.Checksum)` respectively). The value to either of the properties should be the fully qualified class name of the class that implements `io.aeron.archive.checksum.Checksum` interface.
+
+_**NOTE:** Enabling checksums for replay should use the same `io.aeron.archive.checksum.Checksum` implementation as for recording, otherwise replay will fail with `io.aeron.archive.client.ArchiveException`._
+
+Out of the box Aeron provides two implementations of the `io.aeron.archive.checksum.Checksum` interface:
+- `io.aeron.archive.checksum.Crc32` - implements CRC32 checksum algorithm. Available always.
+- `io.aeron.archive.checksum.Crc32c` - implements CRC32C checksum algorithm. Available on JDK 9+. It is an error to configure it for JDK 8, i.e. `java.lang.IllegalStateException` will be thrown in this case.
+
+It is also possible to access these implementations programmatically via the `io.aeron.archive.checksum.Checksums` class.
+
+A custom implementation of the `io.aeron.archive.checksum.Checksum` interface can be also provided but it should (ideally) be stateless or at the very least thread safe since Aeron will use a single instance for all invocations.
+
+Besides being computed and checks during archive checksums can be be checked and re-computed by using the `io.aeron.archive.ArchiveTool` (CLI or API):
+- **`verify`** command accepts an optional `-checksum className` argument. When specified the recorded checksums in the segment files will be verified using specified `io.aeron.archive.checksum.Checksum` implementation.
+- **`checksum`** command allow computing and overwriting checksum information in the segment files using specified `io.aeron.archive.checksum.Checksum` implementation.
+
+For more information please refer to the JavaDoc of the `io.aeron.archive.ArchiveTool` class.  
 
