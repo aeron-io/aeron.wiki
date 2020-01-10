@@ -155,7 +155,7 @@ If you wish to subscribe to a local Publication without receiving the packets ba
 
     aeron-spy:aeron:udp?endpoint=224.0.1.1:40456|interface=192.168.1.0/24|session-id=tag:7
 
-Note: 
+**Note:** 
  * Spy subscriptions are not applicable to IPC media.
  * Spy subscriptions do not affect the Publication connected status by default. They can simulate a connected publication if the `aeron.spies.simulate.connection` property is set, in which case the publication can progress if it only has spies.
  * Spy subscriptions apply back-pressure like normal Subscriptions.
