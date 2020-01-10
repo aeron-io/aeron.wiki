@@ -126,5 +126,8 @@ Besides being computed and checked during normal archive operations the checksum
 - **`verify`** command accepts an optional `-checksum className` parameter. When specified the recorded checksums in the segment files will be verified using the specified `io.aeron.archive.checksum.Checksum` implementation. If a mismatch is detected the corresponding recording is marked as invalid.
 - **`checksum`** command allows computing and overwriting checksum information in the segment files using the specified `io.aeron.archive.checksum.Checksum` implementation.
 
-For more information please refer to the JavaDoc of the `io.aeron.archive.ArchiveTool` class.  
+For more information please refer to the JavaDoc of the `io.aeron.archive.ArchiveTool` class.
+
+### Performance impact of using Checksums
+When checksums are enabled they have a non-negligible negative performance effect. Although the exact impact depends on lots of factors such as the OS, file system, JDK version, checksum algorithm and the use case (record vs replay) but in local testing we observed up to 40% hit on recording and 45% hit on replay.   
 
