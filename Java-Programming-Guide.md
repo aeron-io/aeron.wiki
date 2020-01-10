@@ -8,7 +8,7 @@ below.
 * [BasicSubscriber](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/java/io/aeron/samples/BasicSubscriber.java)
 * [AeronStat](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/java/io/aeron/samples/AeronStat.java)
 
-**NOTE:** The javadoc is the definitive source of documentation. Please consider this guide as only a starting point.
+**Note:** The javadoc is the definitive source of documentation. Please consider this guide as only a starting point.
 
 ### Embedded Media Driver
 
@@ -27,14 +27,13 @@ An example of starting up an embedded Media Driver.
 final MediaDriver driver = MediaDriver.launch();
 ```
 
-To guarantee that an embedded Media Driver does not interfere with other Media Drivers, one can use the following launch method
+To guarantee that an embedded Media Driver does not interfere with other Media Drivers, one can use the following launch method:
 
 ```java
 final MediaDriver driver = MediaDriver.launchEmbedded();
 ``` 
 
-The difference is that the latter launches a Media Driver with a randomly generated `aeronDirectoryName` if it detects that the
-default value has not been changed. This is enough to isolate it from other instances of a Media Driver.
+The difference is that the latter launches a Media Driver with a randomly generated `aeronDirectoryName` if it detects that the default value has not been changed. This is enough to isolate it from other instances of a Media Driver.
 
 ### Aeron
 
@@ -120,7 +119,7 @@ final Aeron aeron = Aeron.connect(new Aeron.Context());
 final Subscription subscription = aeron.addSubscription(CHANNEL, STREAM_ID);
 ```
 
-**NOTE:** The `Aeron.addSubscription` method will block until the Media Driver acknowledges the request or a timeout occurs.
+**Note:** The `Aeron.addSubscription` method will block until the Media Driver acknowledges the request or a timeout occurs.
 
 #### Polling
 
@@ -171,13 +170,13 @@ final FragmentHandler fragmentHandler = (buffer, offset, length, header) ->
 `Publication` instances automatically fragment large messages into data frames that Aeron sends. `Subscription` instances that desire these fragments to be reassembled prior to delivery to the `FragmentHandler` can chain an instance of `FragmentAssembler` to do this by composition.
 
 ```java
-FragmentHandler reassemblingFragmentHandler = new FragmentAssembler(fragmentHandler);
-final int fragmentsRead = subscription.poll(reassemblingFragmentHandler, 10);
+FragmentHandler fragmentAssembler = new FragmentAssembler(fragmentHandler);
+final int fragmentsRead = subscription.poll(fragmentAssembler, 10);
 ```
 
-**NOTE:** Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then limiting message sizes to MTU size is a good practice.
+**Note:** Reassembly has been shown to be minimal impact to latency. But not _totally_ negligible. If the lowest latency is desired, then limiting message sizes to MTU size is a good practice.
 
-**NOTE:** There is a maximum length allowed for messages which is the min of 1/8th a term length or 16MB. Messages larger than this should chunked using an application level chunking protocol. Chunking has better recovery properties from failure and streams with mechanical sympathy.
+**Note:** There is a maximum length allowed for messages which is the min of 1/8th a term length or 16MB. Messages larger than this should chunked using an application level chunking protocol. Chunking has better recovery properties from failure and streams with mechanical sympathy.
 
 ### Advanced Polling
 
@@ -202,7 +201,7 @@ final Aeron aeron = Aeron.connect(new Aeron.Context());
 final Publication publication = aeron.addPublication(CHANNEL, STREAM_ID);
 ```
 
-**NOTE:** The `Aeron.addPublication` method will block until the Media Driver acknowledges the request or a timeout occurs.
+**Note:** The `Aeron.addPublication` method will block until the Media Driver acknowledges the request or a timeout occurs.
 
 Afterwards, the application is free to send data via the `Publication.offer` method.
 
@@ -441,7 +440,7 @@ public class AeronStat
 
     private static void clearScreen() throws Exception
     {
-        if (SystemUtil.osName().contains("win"))
+        if (SystemUtil.isWindows())
         {
             new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
         }
