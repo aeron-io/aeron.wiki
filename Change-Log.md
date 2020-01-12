@@ -1,16 +1,64 @@
+### 1.25.0 (12 Jan 2020)
+* Where possible only weave in hooks logging when enabled in the Java driver. This can help performance for those who are only logging a few events.
+* Add ability to log the control channel responses from the Archive.
+* Fix issue with truncating recordings when truncate position equals stop position and start of segment to ensure file is deleted.
+* Fix issue with unaligned access to fields in `LossReport`.
+* Introduce interceptor bind framework to C driver for supporting loss testing, logging, and media layers other than BSD sockets.
+* Apply system tests to C driver when running in CI. When apply this a number of bugs got fixed in the C media driver.
+* Move CI from Travis to GitHub Actions and test on Windows, Linux, and OSX.
+* Support for agent logging in the C driver to file to match Java with the `aeron.event.log.filename`.
+* Support for adding checksums to archive recordings as CRCs which can be verified to detect file corruption.
+* Add support for applying and verifying checksums to recordings via `ArchiveTool`.
+* Add support for fixing recordings after after a system crash running an Archive.
+* Improve crash recovery for the archive when restarting.
+* Add cached clocks to C media driver to reduce the overhead of clock calls and improve performance, especially in cloud environments. [Issue #606](https://github.com/real-logic/aeron/issues/606).
+* Fix thread local storage for Windows C media driver. [PR #795](https://github.com/real-logic/aeron/pull/795).
+* Fixes for Windows C media driver. [PR #794](https://github.com/real-logic/aeron/pull/794).
+* Improve EOS reporting in `Image.toString()` method. [PR #792](https://github.com/real-logic/aeron/pull/792).
+* Fix recovery of stop position in crashed archive when start position was non-zero.
+* Provide API for for features that existed in `CatalogTool` in new `ArchiveTool`.
+* Don't linger replay publications in `ReplayMerge` so resources can be reclaimed sooner.
+* Default warning of Aeron direction existing on media driver start to false.
+* Add poll support to C media driver on Windows. [PR #784](https://github.com/real-logic/aeron/pull/784).
+* Name log buffers based on correlation id.
+* Provide timestamp with stacktraces in default client error logger. [PR #774](https://github.com/real-logic/aeron/pull/774).
+* Reject concurrent publications that specify `init-term-id`, `term-id`, and `term-offset`. [PR #773](https://github.com/real-logic/aeron/pull/773).
+* Add sample illustrating how to build an index and basic time series on a recording that is also replicated in `IndexedReplicatedRecording`.
+* Improve performance for getting `Header.position()` in Java fragment handler.
+* Add `BasicAuthenticator` to C++ archive client samples.
+* Fix issue with configuring threading mode in C media driver. [Issue #785](https://github.com/real-logic/aeron/issues/765).
+* Improve validation when extending recordings in the archive.
+* Add `taggedReplicate` operation to the archive for replicating a stream with provided tags so an external subscription can follow along.
+* Don't update the recording position in the archive if an exception occurs during a write. Previous behaviour could have erroneously reported progress when disk was full or underlying storage failure.
+* Fix issue in C media driver when a subscription could have go away yet the publication considered it was still connected.
+* Fix issue with incremental build dependencies. [PR #762](https://github.com/real-logic/aeron/pull/762).
+* Fix recording events enabled property name.
+* Add authentication support to C++ archive client.
+* Upgrade to Agrona 1.2.0.
+* Upgrade to SBE 1.16.0.
+* Upgrade to JUnit 5.6.0-RC1.
+* Upgrade to Checkstyle 8.28.
+* Upgrade to HdrHistogram 2.1.12.
+* Upgrade to ByteBuddy 1.10.5.
+* Upgrade to Gradle 6.0.1.
+* Upgrade to javadoc-links 4.1.6.
+* Upgrade to Mockito 3.2.0.
+* Upgrade to gtest 1.10.0.
+* Upgrade to HdrHistogram_c 0.9.12.
+
 ### 1.24.0 (24 Nov 2019)
 * Add bi-directional version identification to the archive network protocol
 * Add support for authenticated sessions to the archive.
-* Support setting of session-id on publications in the C media driver. [Issue #623](https://github.com/real-logic/aeron/pull/623).
-* Fix setting of initial position on an exclusive publication in the C driver when the initial position is beyond the first term. [Issue #750](https://github.com/real-logic/aeron/pull/750).
+* Support setting of session-id on publications in the C media driver. [PR #623](https://github.com/real-logic/aeron/pull/623).
+* Fix setting of initial position on an exclusive publication in the C driver when the initial position is beyond the first term. [PR #750](https://github.com/real-logic/aeron/pull/750).
 * Allow for archive error log to be stored in archive mark file when running out of process from a media driver.
 * Trim down unneeded dependencies in agent and all shadow JARs.
 * Clean up allocated resources in C++ and Java clients when URI errors occur.
-* Add `boundedPoll` to `Image` for C++ and Java. [Issue #744](https://github.com/real-logic/aeron/pull/744).
-* Only include what is used in C++ publication headers. [Issue #743](https://github.com/real-logic/aeron/pull/743).
-* Provide unique type ids to error counters. [Issue #741](https://github.com/real-logic/aeron/pull/741).
+* Add `boundedPoll` to `Image` for C++ and Java. [PR #744](https://github.com/real-logic/aeron/pull/744).
+* Only include what is used in C++ publication headers. [PR #743](https://github.com/real-logic/aeron/pull/743).
+* Provide unique type ids to error counters. [PR #741](https://github.com/real-logic/aeron/pull/741).
 * Add new archive control messages to agent logging and improve overall agent performance.
-* Fix pointcut for Archive control message logging. [Issue #740](https://github.com/real-logic/aeron/pull/740).
+* Fix pointcut for Archive control message logging. [PR #740](https://github.com/real-logic/aeron/pull/740).
 * Close files in Windows C++ client to prevent memory leak. [Issue #737](https://github.com/real-logic/aeron/issues/737).
 * Improve the performance for MDC dynamic mode in the Java driver.
 * Set javadoc encoding to UTF-8.
