@@ -1044,17 +1044,53 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Length of the ring buffer into which events are captured for hand off to the logger.  |
 | **Type** | uint32 |
-| **Default** | 2 * 1024 * 1024 |
+| **Default** | 4 * 1024 * 1024 |
 | **System&nbsp;Property** | `aeron.event.buffer.length` |
 | **Context** | N/A |
 | **URI Param** | N/A |
 
-|  | Enabled Event Codes |
+|  | Event Log Reader (Agent) |
 |---|---|
-| **Description** | Comma separated list of event codes that should be logged from the EventCode enum.  |
+| **Description** | Reads the event buffer and outputs to console, file, or other location.  |
+| **Type** | String |
+| **Default** | io.aeron.agent.EventLogReaderAgent |
+| **System&nbsp;Property** | `aeron.event.log.reader.classname` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Event Log Filename |
+|---|---|
+| **Description** | Optional filename that the EventLogReaderAgent will output to is set, otherwise STDOUT is used. |
+| **Type** | String |
+| **Default** | null |
+| **System&nbsp;Property** | `aeron.event.log.filename` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Driver Enabled Event Codes |
+|---|---|
+| **Description** | Comma separated list of event codes that should be logged from the DriverEventCode enum.  |
 | **Type** | String |
 | **Default** | null |
 | **System&nbsp;Property** | `aeron.event.log` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Archive Enabled Event Codes |
+|---|---|
+| **Description** | Comma separated list of event codes that should be logged from the ArchiveEventCode enum.  |
+| **Type** | String |
+| **Default** | null |
+| **System&nbsp;Property** | `aeron.event.archive.log` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Cluster Enabled Event Codes |
+|---|---|
+| **Description** | Comma separated list of event codes that should be logged from the ClusterEventCode enum.  |
+| **Type** | String |
+| **Default** | null |
+| **System&nbsp;Property** | `aeron.event.cluster.log` |
 | **Context** | N/A |
 | **URI Param** | N/A |
 
