@@ -1,5 +1,6 @@
 ### 1.25.1 (21 Jan 2020)
 * Log to ring buffer with zero copy semantics for improved logging performance. [PR #831](https://github.com/real-logic/aeron/pull/831).
+* Retain file handle after establishing mapping in Windows C++ client. [Issue #826](https://github.com/real-logic/aeron/issues/826).
 * Improve encoding performance of logging to file.
 * Log all events in a consistent manner with standard header.
 * Be consistent with the use of positional reads and writes in the archive for supported OS synchronisation and slightly improved performance.
