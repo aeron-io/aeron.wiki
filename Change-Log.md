@@ -1,5 +1,17 @@
+### 1.25.1 (21 Jan 2020)
+* Log to ring buffer with zero copy semantics for improved logging performance. [PR #831](https://github.com/real-logic/aeron/pull/831).
+* Improve encoding performance of logging to file.
+* Log all events in a consistent manner with standard header.
+* Be consistent with the use of positional reads and writes in the archive for supported OS synchronisation and slightly improved performance.
+* Configure Java `DistinctErrorLog` to be US-ASCII rather than UTF-8 for compatibility with native driver.
+* Run slow tests daily in CI.
+* add `GNU_SOURCE` to clock for native builds on CentOS.
+* Upgrade to Agrona 1.3.0.
+* Upgrade to SBE 1.16.1.
+* Upgrade to JUnit 5.6.0.
+
 ### 1.25.0 (12 Jan 2020)
-* Where possible only weave in hooks logging when enabled in the Java driver. This can help performance for those who are only logging a few events.
+* Where possible only weave in logging hooks when enabled in the Java driver. This can help performance for those who are only logging a few events.
 * Add ability to log the control channel responses from the Archive.
 * Fix issue with truncating recordings when truncate position equals stop position and start of segment to ensure file is deleted.
 * Fix issue with unaligned access to fields in `LossReport`.
