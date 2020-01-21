@@ -43,7 +43,7 @@ The overall threading usage of the Archive is a combination for the `ArchviveThr
 
 ## Archive Client
 
-The [Archive Client](https://github.com/real-logic/aeron/tree/master/aeron-archive/src/main/java/io/aeron/archive/client) can communicate with an Archive using the [control protocol](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/resources/aeron-archive-codecs.xml) and receive events on the progress of recording via the recording events stream. To support dynamic subscribers for the recording events stream then its channel can be multicast or MDC (Multi-Destination-Cast).
+The [Archive Client](https://github.com/real-logic/aeron/tree/master/aeron-archive/src/main/java/io/aeron/archive/client) can communicate with an Archive using the [control protocol](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/resources/archive/aeron-archive-codecs.xml) and receive events on the progress of recording via the recording events stream. To support dynamic subscribers for the recording events stream then its channel can be multicast or MDC (Multi-Destination-Cast).
 
 Samples using an archive can be found [here](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts/archive).
 
