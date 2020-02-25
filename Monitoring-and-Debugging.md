@@ -124,7 +124,7 @@ The event logging agent can be added to the Media Driver on start up as follows,
 
 ```
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
-  -javaagent:aeron-agent/build/libs/aeron-agent-<version>-all.jar \
+  -javaagent:aeron-agent/build/libs/aeron-agent-<version>.jar \
   -Daeron.event.log=admin,FRAME_IN \
   io.aeron.driver.MediaDriver
 ```
