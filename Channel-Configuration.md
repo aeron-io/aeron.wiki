@@ -71,7 +71,9 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **cc** - (optional) Indicates what congestion control algorithm should be applied. Default to `static` which is static window for just flow control. Can be set to `cubic` for the Cubic congestion control algorithm. Cubic is recommend over a WAN or congested networks.
 
-* **fc** - (optional) Indicates what flat control algorithm should be used and the configuration for it.  See [Flow Control Configuration](#flow-control-configuration)
+* **fc** - (optional) Indicates what flat control algorithm should be used on the Publication side and the configuration for it.  See [Flow Control Configuration](#flow-control-configuration)
+
+* **gtag** - (optional) Used to include a receiver in a specified group for tagged flow control.  See [Flow Control Configuration](#flow-control-configuration)
 
 ### Examples
 
@@ -165,7 +167,52 @@ If you wish to subscribe to a local Publication without receiving the packets ba
 ### Flow Control Configuration
 
 The flow control parameter takes the form:
-    fc      = ( "max" | "min" | "tagged" ) ?( group ) ?( timeout )
-    group   = ",g:" ( ( [0-9]+ ) | ?( [0-9]+ ) "/" ( [0-9]+ ) )
-    timeout = ",t:" ( [0-9]+ ) ?( "s" | "ns" | "us" | "ms" )
+
+    fc             = strategy ?( group ) ?( timeout )
+    strategy       = "max" | "min" | "tagged"
+    group          = ",g:" ( group_tag | ( ?( group_tag ) "/" ( group_min_size ) )
+    group_tag      = ?( "-" ) [0-9]+
+    group_min_size = [0-9]+
+    timeout        = ",t:" ( [0-9]+ ) ?( "s" | "ns" | "us" | "ms" )
+
+The first part of the parameter specifies the strategy to use.  This is limited to the built in strategies.  If you want the URI to configure a custom strategy, you will need to handle that in your own flow control supplier.  
+
+The `group` specifies the grouping configuration which can include a `group_tag` (signed 64 bit integer) and `group_min_size` (unsigned 31 bit integer).  The `group_tag` is used to identify which receivers are to be included in the group for the tagged flow control strategy.  The `group_min_size` is used to determine the minimum number of receivers required for the flow control strategy to indicate that the `Publication` should be [connected](Flow-And-Congestion-Control#connectivity).
+
+The `timeout` specifies how long the flow control strategy should wait before removing receivers that have not sent status messages from the list of valid receivers.  An optional time unit is allowed, if not time unit is nanoseconds.
+
+Some of the parameters are not relevant for the different flow control strategies, however as long the parameters are properly formed, the URI won't be rejected it will just ignore the irrelevant ones.  This is to allow the additional parameters in the future.
+
+Examples:
+
+    aeron:udp?endpoint=224.20.30.39:24326|fc=max
+    aeron:udp?endpoint=224.20.30.39:24326|fc=min
+    aeron:udp?endpoint=224.20.30.39:24326|fc=tagged
+
+Just specify the flow control strategy and use default values or those specified in the context for group parameters and timeouts.
+
+    aeron:udp?endpoint=224.20.30.39:24326|fc=min,g:/3,t:2s
+    aeron:udp?endpoint=224.20.30.39:24326|fc=min,g:/3,t:2000ms
+    aeron:udp?endpoint=224.20.30.39:24326|fc=min,g:/3,t:2000000000
+    aeron:udp?endpoint=224.20.30.39:24326|fc=min,g:1001/3,t:2000000000
+
+All of the preceding are valid and set the min strategy with a minimum of 3 receivers for connectivity and timeout of 2 seconds.  In the final case the group id is specified but ignored.
+
+    aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:1001/3,t:2s
+    aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:1001,t:2s
+    aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:/3,t:2s
+    aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,t:2s
+
+Use the tagged strategy.  Where one of the parameters are not specified the value will be taken from the media driver context.  When using the tagged strategy the receiver on the Subscription side will need to indicate that it is part of the group.  This can be done either by a media driver parameter or via the `gtag` parameter on the URI.  E.g. for a subscription to be included in the `1001` group the following could be used:
+
+    aeron:udp?endpoint=224.20.30.39:24326|gtag=1001
+
+The following are invalid and will be rejected:
+
+    aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:1001/,t:2s
+    aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:/,t:2s
+    aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:,t:2s
+    aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,t:2s
+
+
 
