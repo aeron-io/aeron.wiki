@@ -61,7 +61,7 @@ For more information, see the relevant classes and/or interfaces documentation.
 
 ### Connectivity
 
-Flow control strategies also have the ability to influence the connectivity of the Publication.  The min and tagged strategies include support for this (max does not).  It is possible to specify a group minimum size for the strategies and until that number of receivers are connected the Publication will indicate that it is not connected.  This is orthogonal to the requirement that at least one Subscription be connected for the Publication to be connected, therefore the default value for the group minimum size is 0.
+Flow control strategies also have the ability to influence the connectivity of the Publication.  The min and tagged strategies include support for this (max does not).  It is possible to specify a group minimum size for the strategies and until that number of receivers are connected the Publication will indicate that it is not connected.  This is orthogonal to the requirement of at least one Subscription to indicate connectivity, therefore the default value for the group minimum size is 0.
 
 ## Status Message Generation
 
