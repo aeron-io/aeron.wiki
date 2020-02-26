@@ -71,6 +71,8 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **cc** - (optional) Indicates what congestion control algorithm should be applied. Default to `static` which is static window for just flow control. Can be set to `cubic` for the Cubic congestion control algorithm. Cubic is recommend over a WAN or congested networks.
 
+* **fc** - (optional) Indicates what flat control algorithm should be used and the configuration for it.  See [Flow Control Configuration](#flow-control-configuration)
+
 ### Examples
 
 Simple Unicast, with any local address used for binding subscriptions:
@@ -159,3 +161,5 @@ If you wish to subscribe to a local Publication without receiving the packets ba
  * Spy subscriptions are not applicable to IPC media.
  * Spy subscriptions do not affect the Publication connected status by default. They can simulate a connected publication if the `aeron.spies.simulate.connection` property is set, in which case the publication can progress if it only has spies.
  * Spy subscriptions apply back-pressure like normal Subscriptions.
+
+### Flow Control Configuration
