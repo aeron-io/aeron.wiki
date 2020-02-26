@@ -53,7 +53,7 @@ The suppliers are designed so that it is possible to assign different strategies
 
 1. `MinMulticastFlowControlSupplier`: Track flow control to minimum of all receivers. Slowest receiver sets the pace.
 1. `MaxMulticastFlowControlSupplier`: Track flow control to maximum of all receivers. Fastest receiver sets the pace.
-1. `TaggedMulticastFlowControlSupplier`: Track flow control to minimum of _tagged_ receivers. Slowest tagged receiver sets the pace.  The previous name `PreferredMulticastFlowControlSupplier` is still supported, but deprecated.
+1. `TaggedMulticastFlowControlSupplier`: Track flow control to minimum of _tagged_ receivers. Slowest tagged receiver sets the pace.
 
 Beyond the suppliers, it is possible to customise a given `FlowControl` strategy as befits the application semantics desired. Simply implement the `FlowControl` interface. `FlowControl` strategy can be set via `aeron.unicast.flow.control.strategy` and `aeron.multicast.flow.control.strategy` properties respectively.
 
