@@ -163,3 +163,9 @@ If you wish to subscribe to a local Publication without receiving the packets ba
  * Spy subscriptions apply back-pressure like normal Subscriptions.
 
 ### Flow Control Configuration
+
+The flow control parameter takes the form:
+    fc      = ( "max" | "min" | "tagged" ) ?( group ) ?( timeout )
+    group   = ",g:" ( ( [0-9]+ ) | ?( [0-9]+ ) "/" ( [0-9]+ ) )
+    timeout = ",t:" ( [0-9]+ ) ?( "s" | "ns" | "us" | "ms" )
+
