@@ -978,7 +978,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | Group tag to be sent back to the senders on the Status Message from receivers. |
 | **Type** | Long |
 | **Default** | `null` |
-| **System&nbsp;Property** | `aeron.receiver.gtag` |
+| **System&nbsp;Property** | `aeron.receiver.group.tag` |
 | **Context** | `MediaDriver.Context.receiverGroupTag()` |
 | **URI Param** | gtag |
 
@@ -987,7 +987,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | The group tag to used on the Publication side by the tagged flow control strategy. |
 | **Type** | long |
 | **Default** | `-1` |
-| **System&nbsp;Property** | `aeron.flow.control.gtag` |
+| **System&nbsp;Property** | `aeron.flow.control.group.tag` |
 | **Context** | `MediaDriver.Context.flowControlGroupTag()` |
 | **URI Param** | fc |
 
@@ -1000,13 +1000,13 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.flowControlReceiverTimeoutNs()` |
 | **URI Param** | fc |
 
-|  | Flow Control Receiver Group Minimum Size |
+|  | Flow Control Group Minimum Size |
 |---|---|
 | **Description** | Minium size for a group within the min or tagged flow control strategy to determine if a Publication can be connected. |
 | **Type** | int |
 | **Default** | `0` |
-| **System&nbsp;Property** | `aeron.flow.control.receiver.group.min.size` |
-| **Context** | `MediaDriver.Context.flowControlReceiverGroupMinSize()` |
+| **System&nbsp;Property** | `aeron.flow.control.group.min.size` |
+| **Context** | `MediaDriver.Context.flowControlGroupMinSize()` |
 | **URI Param** | fc |
 
 |  | Use Concurrent Counters Manager |
