@@ -175,9 +175,9 @@ The flow control parameter takes the form:
     group_min_size = [0-9]+
     timeout        = ",t:" ( [0-9]+ ) ?( "s" | "ns" | "us" | "ms" )
 
-The first part of the parameter specifies the strategy to use.  This is limited to the built in strategies.  If you want the URI to configure a custom strategy, you will need to handle that in your own flow control supplier.  
+The first part of the parameter specifies the flow control strategy to use and is limited to the built in strategies.  If you want the URI to configure a custom strategy, you will need to handle that in your own flow control supplier.  
 
-The `group` specifies the grouping configuration which can include a `group_tag` (signed 64 bit integer) and `group_min_size` (unsigned 31 bit integer).  The `group_tag` is used to identify which receivers are to be included in the group for the tagged flow control strategy.  The `group_min_size` is used to determine the minimum number of receivers required for the flow control strategy to indicate that the `Publication` should be [connected](Flow-And-Congestion-Control#connectivity).
+The `group` can include a `group_tag` (signed 64 bit integer) and `group_min_size` (unsigned 31 bit integer).  The `group_tag` identifies which receivers are included in the group for the tagged flow control strategy.  The `group_min_size` is the minimum number of receivers required for the flow control strategy to indicate that the `Publication` should be [connected](Flow-And-Congestion-Control#connectivity).
 
 The `timeout` specifies how long the flow control strategy should wait before removing receivers that have not sent status messages from the list of valid receivers.  An optional time unit is allowed, if not time unit is nanoseconds.
 
