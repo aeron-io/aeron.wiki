@@ -1,8 +1,8 @@
 This section assumes familiarity with [Aeron Terminology](https://github.com/real-logic/aeron/wiki/Transport-Protocol-Specification#terminology).
 
-The __mediadriver__ is a separate process that provides a means to demux and provide buffers of data for Aeron to process from various transmission media. It decouples the means of data transmission from protocol processing. There can be many different media drivers for various media, to take advantage of different optimisations (such as Linux `epoll` and `sendmmsg`/`recvmmsg`).
+The __media driver__ is a separate process that provides a means to demux and provide buffers of data for Aeron to process from various transmission media. It decouples the means of data transmission from protocol processing. There can be many different media drivers for various media, to take advantage of different optimisations (such as Linux `epoll` and `sendmmsg`/`recvmmsg`).
 
-The __API/stack__ (or just API) is the Aeron library that interacts with the application and provides the API as well as the bulk of the protocol processing. The mediadriver and the API/stack communicate via a set of shared memory buffers.
+The __API/stack__ (or just API) is the Aeron library that interacts with the application and provides the API as well as the bulk of the protocol processing. The media driver and the API/stack communicate via a set of shared memory buffers.
 
 Each Term (which is unique to a Session and unique to a Channel) is associated with a buffer. This is purely for data.
 
