@@ -966,7 +966,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 
 |  | Application Specific Feedback (deprecated) |
 |---|---|
-| **Description** | Use groupTag instead. |
+| **Description** | Use 'Receiver Group Tag' instead. |
 | **Type** | byte[] |
 | **Default** | `new byte[0]` |
 | **System&nbsp;Property** | `aeron.flow.control.sm.applicationSpecificFeedback` |
