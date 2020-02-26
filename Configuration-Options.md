@@ -995,9 +995,9 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Timeout (ns) for receivers in flow control that haven't sent status messages. |
 | **Type** | long |
-| **Default** | 2,000,000,000 (2 seconds) |
+| **Default** | 2_000_000_000 (2 seconds) |
 | **System&nbsp;Property** | `aeron.flow.control.receiver.timeout` |
-| **Context** | `MediaDriver.Context.flowControlReceiverTimeout()` |
+| **Context** | `MediaDriver.Context.flowControlReceiverTimeoutNs()` |
 | **URI Param** | fc |
 
 |  | Flow Control Receiver Group Minimum Size |
