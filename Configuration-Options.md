@@ -964,14 +964,50 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.tempBuffer()` |
 | **URI Param** | N/A |
 
-|  | Application Specific Feedback |
+|  | Application Specific Feedback (deprecated) |
 |---|---|
-| **Description** | Application specific feedback used to identify a receiver group when using a `PreferredMulticastFlowControl` strategy which is added to Status Messages (SMs). |
+| **Description** | Use groupTag instead. |
 | **Type** | byte[] |
 | **Default** | `new byte[0]` |
 | **System&nbsp;Property** | `aeron.flow.control.sm.applicationSpecificFeedback` |
 | **Context** | `MediaDriver.Context.applicationSpecificFeedback()` |
 | **URI Param** | N/A |
+
+|  | Receiver Group Tag |
+|---|---|
+| **Description** | Group tag to be sent back to the senders on the Status Message from receivers. |
+| **Type** | Long |
+| **Default** | `null` |
+| **System&nbsp;Property** | `aeron.receiver.gtag` |
+| **Context** | `MediaDriver.Context.receiverGroupTag()` |
+| **URI Param** | gtag |
+
+|  | Flow Control Group Tag |
+|---|---|
+| **Description** | The group tag to used on the Publication side by the tagged flow control strategy. |
+| **Type** | long |
+| **Default** | `-1` |
+| **System&nbsp;Property** | `aeron.flow.control.gtag` |
+| **Context** | `MediaDriver.Context.flowControlGroupTag()` |
+| **URI Param** | fc |
+
+|  | Flow Control Receiver Timeout |
+|---|---|
+| **Description** | Timeout (ns) for receivers in flow control that haven't sent status messages. |
+| **Type** | long |
+| **Default** | 2,000,000,000 (2 seconds) |
+| **System&nbsp;Property** | `aeron.flow.control.receiver.timeout` |
+| **Context** | `MediaDriver.Context.flowControlReceiverTimeout()` |
+| **URI Param** | fc |
+
+|  | Flow Control Receiver Group Minimum Size |
+|---|---|
+| **Description** | Minium size for a group within the min or tagged flow control strategy to determine if a Publication can be connected. |
+| **Type** | int |
+| **Default** | `0` |
+| **System&nbsp;Property** | `aeron.flow.control.receiver.group.min.size` |
+| **Context** | `MediaDriver.Context.flowControlReceiverGroupMinSize()` |
+| **URI Param** | fc |
 
 |  | Use Concurrent Counters Manager |
 |---|---|
