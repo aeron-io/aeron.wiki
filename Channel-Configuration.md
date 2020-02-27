@@ -18,7 +18,7 @@ The following parameters are available on all media transports when applied to a
 
 * **sparse** - (optional) Boolean value to indicate if a sparse file should be used to back the log buffers. This parameter overrides the `aeron.term.buffer.sparse.file` system property.
 
-* **session-id** - (optional) 32-bit signed integer value that is assigned for the session id to override the default generation for publications, or to restrict the scope of a subscription to a single session. Session ids additionally support tags to pickup a configuration from another entity. For example, a session specific subscription could tag reference a specific tagged publication.
+* **session-id** - (optional) 32-bit signed integer value that is assigned for the session id to override the default generation for publications, or to restrict the scope of a subscription to a single session. Session ids additionally support tags to select a configuration from another entity. For example, a session specific subscription could tag reference a specific tagged publication.
 
 The following 3 parameters can be applied as a group to set an initial position on an Exclusive Publication for replay purposes:
 
@@ -38,17 +38,17 @@ If shared memory is to be used for communications on the same machine between th
 
 ## UDP Media
 
-The Aeron URI uses a media value of `udp` to determine that messages will be sent via the UDP protocol.  To distinguish between Unicast and Multicast, the UdpChannel will look at the specific parameters supplied and infer the appropriate choice.
+The Aeron URI uses a media value of `udp` to determine that messages will be sent via the UDP protocol. To distinguish between Unicast and Multicast, the UdpChannel will look at the specific parameters supplied and infer the appropriate choice.
 
 Many of the values options are network addresses, in this case they can take for the form of a host name, IPv4, or IPv6 address enclosed in square brackets.
 
 ### Configuration Properties
 
-Both Unicast and Multicast channel configuration uses the same set of properties.  Distinguishing between unicast and multicast is done by examining the endpoint address of the channel.  The important configuration options are:
+Both Unicast and Multicast channel configuration uses the same set of properties. Distinguishing between unicast and multicast is done by examining the endpoint address of the channel.  The important configuration options are:
 
 * **endpoint** - (required unless MDC) The socket address to which publications will send messages and from which subscriptions will receive messages.  This takes the `<host>:<port>` format, where both the `host` and `port` are required.
 
-* **interface** - (optional) The socket address that identifies that local interface that will be used for receiving messages (and sending messages in the multicast case).  The value can take the form `<host>[:<port>][/<subnet mask>]`.  When specified the system will scan the local interfaces for one that matches the specified pattern.  The default value for this field is `0.0.0.0:0\0` (or `[::]:0/0` for IPv6).  With a unicast configuration this will simply map to any local address and will listen for messages from all local network interfaces.  This setting will only impact the behaviour of subscriptions for multicast, unicast publications will effectively ignore this value.  With a multicast configuration this will scan all of the local network interfaces and will use the first non-loopback network interface that supports multicast, falling back to the local loopback if none are found.
+* **interface** - (optional) The socket address that identifies that local interface that will be used for receiving messages (and sending messages in the multicast case). The value can take the form `<host>[:<port>][/<subnet mask>]`.  When specified the system will scan the local interfaces for one that matches the specified pattern. The default value for this field is `0.0.0.0:0\0` (or `[::]:0/0` for IPv6). With a unicast configuration this will simply map to any local address and will listen for messages from all local network interfaces. This setting will only impact the behaviour of subscriptions for multicast, unicast publications will effectively ignore this value. With a multicast configuration this will scan all of the local network interfaces and will use the first non-loopback network interface that supports multicast, falling back to the local loopback if none are found.
 
 * **control** - (optional) Multi-Destination-Cast (MDC) control address to be used for dynamically allocating new destination streams. The value will be an IP address and port, e.g. `192.168.0.1:40456`. When set for the publication with MDC then `control-mode` should also be set.
 
@@ -73,7 +73,7 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **fc** - (optional) Indicates what flat control algorithm should be used on the Publication side and the configuration for it.  See [Flow Control Configuration](#flow-control-configuration)
 
-* **gtag** - (optional) Used to include a receiver in a specified group for tagged flow control.  See [Flow Control Configuration](#flow-control-configuration)
+* **gtag** - (optional) Used to include a receiver in a specified group for tagged flow control. See [Flow Control Configuration](#flow-control-configuration)
 
 ### Examples
 
@@ -85,7 +85,7 @@ Unicast with a specific address to receive messages:
 
     aeron:udp?endpoint=192.168.0.1:40456|interface=192.168.0.3
 
-Unicast with a search pattern to identify an address to receive messages.  This is especially useful if you have a large number of machines on the same network and want to reuse the same configuration string across all of them.
+Unicast with a search pattern to identify an address to receive messages. This is especially useful if you have a large number of machines on the same network and want to reuse the same configuration string across all of them.
 
     aeron:udp?endpoint=192.168.0.1:40456|interface=192.168.0.0/24
 
@@ -105,7 +105,7 @@ It is also possible to specify an IPv6 address, but the IPv6 address portion nee
 
     aeron:udp?endpoint=[ff02::1]:40456
 
-To specify which interface to use, add the interface parameter.  It will find the interface with that matches whose bound address matches the one specified.  For an interface config, such as the following:
+To specify which interface to use, add the interface parameter. It will find the interface with that matches whose bound address matches the one specified.  For an interface config, such as the following:
 
     en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500
         ether 04:0c:ce:e3:c8:c0 
@@ -123,7 +123,7 @@ Or similarly for IPv6.
 
     aeron:udp?endpoint=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3:c8c0]
 
-However, having to specify a full IP for the interface can be difficult.  Especially if you want to share the configuration throughout a number of machines in the same network.  Therefore with the interface specification you specify a subnet mask to allow Aeron to search for an appropriate interface.  The following will find an interface on the 192.168.1.x network.  If there are multiple interfaces that match the criteria, the result will be undefined.  The first interface returned from `NetworkInterface.getNetworkInterfaces()` that matches the IP address pattern and supports multicast will be used.  
+However, having to specify a full IP for the interface can be difficult.  Especially if you want to share the configuration throughout a number of machines in the same network. Therefore with the interface specification you specify a subnet mask to allow Aeron to search for an appropriate interface. The following will find an interface on the 192.168.1.x network. If there are multiple interfaces that match the criteria, the result will be undefined.  The first interface returned from `NetworkInterface.getNetworkInterfaces()` that matches the IP address pattern and supports multicast will be used.  
 
     aeron:udp?endpoint=224.0.1.1:40456|interface=192.168.1.0/24
 
@@ -166,7 +166,7 @@ If you wish to subscribe to a local Publication without receiving the packets ba
 
 ### Flow Control Configuration
 
-The flow control parameter takes the form:
+Flow control parameters take the following form:
 
     fc             = strategy ?( group ) ?( timeout )
     strategy       = "max" | "min" | "tagged"
@@ -175,13 +175,13 @@ The flow control parameter takes the form:
     group_min_size = [0-9]+
     timeout        = ",t:" ( [0-9]+ ) ?( "s" | "ns" | "us" | "ms" )
 
-The first part of the parameter specifies the flow control strategy to use and is limited to the built in strategies.  If you want the URI to configure a custom strategy, you will need to handle that in your own flow control supplier.  
+The first part of the parameter specifies the flow control strategy to use and is limited to the built in strategies. If you want the URI to configure a custom strategy, you will need to handle that in your own flow control supplier.  
 
-The `group` can include a `group_tag` (signed 64 bit integer) and `group_min_size` (unsigned 31 bit integer).  The `group_tag` identifies which receivers are included in the group for the tagged flow control strategy.  The `group_min_size` is the minimum number of receivers required for the flow control strategy to indicate that the `Publication` should be [connected](Flow-And-Congestion-Control#connectivity).
+The `group` can include a `group_tag` (signed 64 bit integer) and `group_min_size` (unsigned 31 bit integer). The `group_tag` identifies which receivers are included in the group for the tagged flow control strategy. The `group_min_size` is the minimum number of receivers required for the flow control strategy to indicate that the `Publication` should be [connected](Flow-And-Congestion-Control#connectivity).
 
-The `timeout` specifies how long the flow control strategy should wait before removing receivers that have not sent status messages from the list of valid receivers.  An optional time unit is allowed, if not time unit is nanoseconds.
+The `timeout` specifies how long the flow control strategy should wait before removing receivers that have not sent status messages from the list of valid receivers. An optional time unit is allowed, if not time unit is nanoseconds.
 
-Some of the parameters are not relevant for the different flow control strategies, however as long the parameters are properly formed, the URI won't be rejected it will just ignore the irrelevant ones.  This is to allow the additional parameters in the future.
+Some of the parameters are not relevant for the different flow control strategies, however as long the parameters are properly formed, the URI won't be rejected it will just ignore the ones which don't apply. This is to allow the additional parameters in the future.
 
 Examples:
 
@@ -189,7 +189,7 @@ Examples:
     aeron:udp?endpoint=224.20.30.39:24326|fc=min
     aeron:udp?endpoint=224.20.30.39:24326|fc=tagged
 
-Just specify the flow control strategy and use default values or those specified in the context for group parameters and timeouts.
+When specifying the flow control strategy you can use default values or those specified in the context for group parameters and timeouts.
 
     aeron:udp?endpoint=224.20.30.39:24326|fc=min,g:/3,t:2s
     aeron:udp?endpoint=224.20.30.39:24326|fc=min,g:/3,t:2000ms
@@ -203,7 +203,7 @@ All of the preceding are valid and set the min strategy with a minimum of 3 rece
     aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:/3,t:2s
     aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,t:2s
 
-Use the tagged strategy.  Where one of the parameters are not specified the value will be taken from the media driver context.  When using the tagged strategy the receiver on the Subscription side will need to indicate that it is part of the group.  This can be done either by a media driver parameter or via the `gtag` parameter on the URI.  E.g. for a subscription to be included in the `1001` group the following could be used:
+The above use the tagged strategy. Where one of the parameters are not specified the value will be taken from the media driver context. When using the tagged strategy the receiver on the Subscription side will need to indicate that it is part of the group. This can be done either by a media driver parameter or via the `gtag` parameter on the URI. For example, a subscription to be included in the `1001` group then the following could be used:
 
     aeron:udp?endpoint=224.20.30.39:24326|gtag=1001
 
@@ -213,6 +213,3 @@ The following are invalid and will be rejected:
     aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:/,t:2s
     aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:,t:2s
     aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,t:2s
-
-
-
