@@ -136,6 +136,7 @@ Aeron Frames begin with a header. The specifics of the header change based on op
 | __HDR_TYPE_ERR__   | 0x0004 | __ERROR__: Error. |
 | __HDR_TYPE_SETUP__ | 0x0005 | __SETUP__: Setup. |
 | __HDR_TYPE_RTTM__  | 0x0006 | __RTTM__: Round Trip Time Measurement. |
+| __HDR_TYPE_RES__   | 0x0007 | __RES__: Resolution. |
 | __HDR_TYPE_EXT__   | 0xFFFF | __Extension Header__: Used to extend more options as well as extensions (TBD). |
 
 ### Connection Setup
@@ -500,6 +501,75 @@ Streams must be reclaimed after a period of inactivity. Heartbeats are DATA Fram
 Heartbeats also inform receivers of the highest sent Term ID and Term Offset for determining missing data and thus initiating loss handling. This is particularly important for detecting tail loss.
 
 Heartbeats are sent only in absence of application data to send.
+
+### Name Resolution
+
+
+#### Name Resolution Header
+
+```
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+    |R|                    Frame Length (varies)                    |
+    +---------------+---------------+-------------------------------+
+    |    Version    |     Flags     |        Type (=0x07)           |
+    +---------------+---------------+-------------------------------+
+    |                   List of Resolved Entities                   |
+    +---------------------------------------------------------------+
+```
+
+* __Frame Length__: (32) Varies based on number of entities.
+* __Version__: (8) Current version is 0.
+* __Flags__: (8) Reserved.
+* __Type__: (16) __HDR_TYPE_RES__
+
+Each Frame has a number of RES (Resolutions) of various types. Each entry holds a Name and information
+about that Name, such as what type it is, how long ago it was seen, the UDP port of the resolver, and
+the IPv4/IPv6 address for the name. The resolved entities are a list. Each list entry follows the format below.
+
+
+```
+     0                   1                   2                   3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+    +---------------+-+-------------+-------------------------------+
+    |    RES Type   |S|     Flags   |            UDP Port           |
+    +---------------+-+-------------+-------------------------------+
+    |                Age (in msec) since last activity              |
+    +---------------------------------------------------------------+
+    |                                                               |
+    |                  IPv4 Address or IPv6 Address                 |
+    |                      (4 bytes or 16 bytes)                    |
+    |                                                               |
+    +-------------------------------+-------------------------------+
+    |         Name Length           |               Name           ...
+    +-------------------------------+-------------------------------+
+   ...                                             Pad to 4 bytes.  |
+    +---------------------------------------------------------------+
+```
+
+* __RES Type__: (8) Type of Resolved Data for the entry.
+* __Flags__: (8) Reserved.
+    * __(S)elf__: Entry is for sending resolver.
+* __UDP Port__: (16) UDP port for the resolver with the given name.
+* __Age__: (32) age in milliseconds of last activity for the entry.
+* __Address__: (32 or 128) IPv4 or IPv6 (depending on RES Type field) for the entry.
+* __Name Length__: (16) length (in bytes) of the Name field.
+* __Name__: (varies) Name for the entry.
+
+
+##### RES Types
+
+|  Type                     | Value  | Description |
+|:--------------------------|:-------|:------------|
+| __Reserved__              | 0x00   | Reserved. |
+| __NAME_TO_IP4_MD__        | 0x01   | Name mapping to given IPv4 (4 bytes) and UDP port (2 bytes) for resolver. |
+| __NAME_TO_IP6_MD__        | 0x02   | Name mapping to given IPv6 (16 bytes) and UDP port (2 bytes) for resolver. |
+| __NAME_TO_IP4_ENDPOINT__  | 0x03   | Reserved for IPv4 Channel Endpoint resolution. |
+| __NAME_TO_IP6_ENDPOINT__  | 0x04   | Reserved for IPv6 Channel Endpoint resolution. |
+| __NAME_TO_IP4_STREAM__    | 0x05   | Reserved for IPv4 Stream resolution. |
+| __NAME_TO_IP6_STREAM__    | 0x06   | Reserved for IPv6 Stream resolution. |
+| __RESERVED__              | 0xFF   | Reserved for extension.
 
 ## Analysis
 
