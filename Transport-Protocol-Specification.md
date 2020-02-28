@@ -345,7 +345,9 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
     |                          Receiver ID                          |
     |                                                               |
     +---------------------------------------------------------------+
-    |                  Application Specific Feedback               ...
+    |                  Receiver Group Tag Length                    |
+    +---------------------------------------------------------------+
+    |             Receiver Group Tag (8 bytes is standard)         ...
    ...                                                              |
     +---------------------------------------------------------------+
 
@@ -362,7 +364,7 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
 * __Consumption Term Offset__: (31) Term Offset of last byte of complete data consumed by subscribers.
 * __Receiver Window__: (32) Subscription advertised window.
 * __Receiver ID__: (64) ID for this Receiver. Should be as unique as possible across media drivers (UUID). A media driver may use a single ID.
-* __Application Specific Feedback__: (Varies) Application feedback piggybacked with response. Not interpreted by Aeron. MAY not be supported by implementation.
+* __Recevier Group Tag__: Used to tag a receiver as being part of a group for the purposes of flow control.
 
 __WARNING__: Applications may piggyback feedback to sources on SMs for application rate controls or other means. This data is unreliable. It will not be retransmitted if lost. This capability is implementation dependent and may not be supported.
 
