@@ -532,7 +532,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.initialWindowLength()` |
 | **URI Param** | N/A |
 
-|  | Time Interval |
+|  | Timer Interval |
 |---|---|
 | **Description** | Interval in nanoseconds between checks for timers and timeouts. |
 | **Type** | int64 |
