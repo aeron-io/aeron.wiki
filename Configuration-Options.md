@@ -1002,7 +1002,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 
 |  | Flow Control Group Minimum Size |
 |---|---|
-| **Description** | Minium size for a group within the min or tagged flow control strategy to determine if a Publication can be connected. |
+| **Description** | Minimum size for a group within the min or tagged flow control strategy to determine if a Publication can be connected. |
 | **Type** | int |
 | **Default** | `0` |
 | **System&nbsp;Property** | `aeron.flow.control.group.min.size` |
