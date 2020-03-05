@@ -1080,7 +1080,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Length of the ring buffer into which events are captured for hand off to the logger.  |
 | **Type** | uint32 |
-| **Default** | 4 * 1024 * 1024 |
+| **Default** | 8 * 1024 * 1024 |
 | **System&nbsp;Property** | `aeron.event.buffer.length` |
 | **Context** | N/A |
 | **URI Param** | N/A |
