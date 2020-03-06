@@ -101,8 +101,8 @@ options that are different or not available as appropriate.
 
 The C driver can be configured three ways.  The Java format `-D<option>=<value>` is supported in the C media driver as
 command line options.  Environment variables can also be used.  To convert from the system property name to the
-environment variables, upper case all of the alpha characters and replace `.` with `_` (this is how the C media driver
-itself) treats the Java configuration options (E.g. `aeron.print.configuration` would become
+environment variables, upper case all of the alpha characters and replace `.` with `_` (this is what the C media driver
+does internally) treats the Java configuration options (E.g. `aeron.print.configuration` would become
 `AERON_PRINT_CONFIGURATION`).
 
 The C media driver can also be embedded.  In this case the configuration options supported are environment variables and
