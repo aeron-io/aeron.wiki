@@ -91,6 +91,27 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
     ~/conf/aeron/my-test.properties
 ```
 
+## C Media Driver
+
+Aeron has two implementations of the Media Driver, one implemented in Java the other implemented in C.  While we
+endeavour to ensure parity between the two versions, some of the functionality differs.  Therefore some of the
+configuration options, either only exist for one of the drivers or do exist, but work differently.  E.g. using a
+supplier function pointer in the C driver instead of a supplier interface in the Java one.  We will highlight any
+options that are different or not available as appropriate.
+
+The C driver can be configured three ways.  The Java format `-D<option>=<value>` is supported in the C media driver as
+command line options.  Environment variables can also be used.  To convert from the system property name to the
+environment variables, upper case all of the alpha characters and replace `.` with `_` (this is how the C media driver
+itself) treats the Java configuration options (E.g. `aeron.print.configuration` would become
+`AERON_PRINT_CONFIGURATION`).
+
+The C media driver can also be embedded.  In this case the configuration options supported are environment variables and
+setting of the values manually using the `aeronmd.h` API, in a similar fashion to embedding the Java driver.  In this
+case the manual settings take precedence over the environment variables.   When embedding the C function for setting you
+should be able to translate from the Java method to the C function name.  Prefix the method name with `set` or `get` as
+appropriate, convert from camel case to snake case, and prefix with `aeron_driver_context`.  E.g.
+`MediaDriver.Context.threadingMode` would become `aeron_driver_context_set_threading_mode`.
+
 ## Options List
 
 1. [Common Options](Configuration-Options#common-options)
@@ -305,6 +326,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | false |
 | **System&nbsp;Property** | `aeron.print.configuration` |
 | **Context** | `MediaDriver.Context.printConfigurationOnStart()` |
+| **C Driver** | `aeron_driver_context_set_print_configuration()` |
 | **URI Param** | N/A |
 
 |  | Delete Aeron Directory on Start Up |
@@ -325,7 +347,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.dirDeleteOnShutdown()` |
 | **URI Param** | N/A |
 
-|  | Use High Resolution Timer on Windows |
+|  | Use High Resolution Timer on Windows (Java only) |
 |---|---|
 | **Description** | Attempt to use the high resolution timer on Windows so parking is reduced from 15ms to 1ms. |
 | **Type** | boolean |
@@ -341,9 +363,10 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | false |
 | **System&nbsp;Property** | `aeron.dir.warn.if.exists` |
 | **Context** | `MediaDriver.Context.warnIfDirectoryExists()` |
+| **C Driver** | `aeron_driver_context_set_dir_warn_if_exists()` |
 | **URI Param** | N/A |
 
-|  | Media Driver Error Handler |
+|  | Media Driver Error Handler (Java only) |
 |---|---|
 | **Description** | The error handler to be called when an exception occurs in the driver. Only override this with a specific usecase in mind. |
 | **Type** | org.agrona.ErrorHandler |
@@ -352,7 +375,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.errorHandler()` |
 | **URI Param** | N/A |
 
-|  | Media Driver Error Log |
+|  | Media Driver Error Log (Java only) |
 |---|---|
 | **Description** | Log to which exceptions are recorded. |
 | **Type** | org.agrona.concurrent.errors.DistinctErrorLog |
@@ -373,7 +396,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Term Buffer Length |
 |---|---|
 | **Description** | The length in bytes of a publication buffer to hold a term of messages. It must be a power of 2 and be in the range of 64KB to 1GB. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 16 * 1024 * 1024 |
 | **System&nbsp;Property** | `aeron.term.buffer.length` |
 | **Context** | `MediaDriver.Context.publicationTermBufferLength()` |
@@ -382,7 +405,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | IPC Term Buffer Length |
 |---|---|
 | **Description** | The length in bytes of a IPC publication buffer to hold a term of messages. It must be a power of 2 and be in the range of 64KB to 1GB. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 64 * 1024 * 1024 |
 | **System&nbsp;Property** | `aeron.ipc.term.buffer.length` |
 | **Context** | `MediaDriver.Context.ipcTermBufferLength()` |
@@ -391,7 +414,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Publication Term Window Length |
 |---|---|
 | **Description** | Default length in bytes for a term buffer window on a network publication. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 0 |
 | **System&nbsp;Property** | `aeron.publication.term.window.length` |
 | **Context** | `MediaDriver.Context.publicationTermWindowLength()` |
@@ -400,13 +423,13 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | IPC Term Window Length |
 |---|---|
 | **Description** | Default length in bytes for a term buffer window on a network publication. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 0 |
 | **System&nbsp;Property** | `aeron.ipc.publication.term.window.length` |
 | **Context** | `MediaDriver.Context.ipcPublicationTermWindowLength()` |
 | **URI Param** | N/A |
 
-|  | Conductor Idle Strategy |
+|  | Conductor Idle Strategy (Java Driver) |
 |---|---|
 | **Description** | Idle strategy to be used by the Driver Conductor agent in the media driver when in `ThreadingMode.DEDICATED` or `ThreadingMode.SHARED_NETWORK`. |
 | **Type** | org.agrona.concurrent.IdleStrategy |
@@ -415,7 +438,25 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.conductorIdleStrategy()` |
 | **URI Param** | N/A |
 
-|  | Sender Idle Strategy |
+| | Conductor Idle Strategy (C Driver) |
+|---|---|
+| **Description** | Idle strategy to be used by the Driver Conductor agent in the media driver when in `AERON_THREADING_MODE_DEDICATED` or `AERON_THREADING_MODE_SHARED_NETWORK`. Should be a string describing the strategy.  E.g. `sleeping`, `yielding`, `spinning`, `noop`, `backoff` or a symbol name that resolves to a `aeron_idle_strategy_t` |
+| **Type** | const char * |
+| **Default** | `"backoff"` |
+| **System&nbsp;Property** | `aeron.conductor.idle.strategy` |
+| **Context** | `aeron_driver_context_set_conductor_idle_strategy()` |
+| **URI Param** | N/A |
+
+| | Conductor Idle Strategy Init Args (C Driver) |
+|---|---|
+| **Description** | Initialisation parameters for the conductor idle strategies.  E.g. a value `1ms` with the `sleeping` strategy will configure it do sleep for 1ms on idle. |
+| **Type** | const char * |
+| **Default** | `NULL` |
+| **System&nbsp;Property** | `aeron.conductor.idle.strategy` |
+| **Context** | `aeron_driver_context_set_conductor_idle_strategy_init_args()` |
+| **URI Param** | N/A |
+
+|  | Sender Idle Strategy (Java Driver) |
 |---|---|
 | **Description** | Idle strategy to be used by the Sender agent in the media driver when in `ThreadingMode.DEDICATED`. |
 | **Type** | org.agrona.concurrent.IdleStrategy |
@@ -424,7 +465,25 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.senderIdleStrategy()` |
 | **URI Param** | N/A |
 
-|  | Receiver Idle Strategy |
+| | Sender Idle Strategy (C Driver) |
+|---|---|
+| **Description** | Idle strategy to be used by the Sender agent in the C media driver in `AERON_THREADING_MODE_DEDICATED`. |
+| **Type** | const char * |
+| **Default** | `"backoff"` |
+| **System&nbsp;Property** | `aeron.sender.idle.strategy` |
+| **Context** | `aeron_driver_context_set_sender_idle_strategy()` |
+| **URI Param** | N/A |
+
+| | Sender Idle Strategy Init Args (C Driver) |
+|---|---|
+| **Description** | Initialisation parameters for the Sender idle strategies. |
+| **Type** | const char * |
+| **Default** | `NULL` |
+| **System&nbsp;Property** | `aeron.conductor.sender.strategy` |
+| **Context** | `aeron_driver_context_set_sender_strategy_init_args()` |
+| **URI Param** | N/A |
+
+|  | Receiver Idle Strategy (Java Driver) |
 |---|---|
 | **Description** | Idle strategy to be used by the Sender agent in the media driver when in `ThreadingMode.DEDICATED`. |
 | **Type** | org.agrona.concurrent.IdleStrategy |
@@ -433,13 +492,49 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.receiverIdleStrategy()` |
 | **URI Param** | N/A |
 
-|  | Shared Network Idle Strategy |
+| | Receiver Idle Strategy (C Driver) |
+|---|---|
+| **Description** | Idle strategy to be used by the Receiver agent in the C media driver in `AERON_THREADING_MODE_DEDICATED`. |
+| **Type** | const char * |
+| **Default** | `"backoff"` |
+| **System&nbsp;Property** | `aeron.receiver.idle.strategy` |
+| **Context** | `aeron_driver_context_set_receiver_idle_strategy()` |
+| **URI Param** | N/A |
+
+| | Receiver Idle Strategy Init Args (C Driver) |
+|---|---|
+| **Description** | Initialisation parameters for the Receiver idle strategies. |
+| **Type** | const char * |
+| **Default** | `NULL` |
+| **System&nbsp;Property** | `aeron.conductor.receiver.strategy` |
+| **Context** | `aeron_driver_context_set_receiver_strategy_init_args()` |
+| **URI Param** | N/A |
+
+|  | Shared Network Idle Strategy (Java Driver) |
 |---|---|
 | **Description** | Idle strategy to be used by the Sender and Receiver agents in the media driver when in `ThreadingMode.SHARED_NETWORK`. |
 | **Type** | org.agrona.concurrent.IdleStrategy |
 | **Default** | org.agrona.concurrent.BackoffIdleStrategy |
 | **System&nbsp;Property** | `aeron.sharednetwork.idle.strategy` |
 | **Context** | `MediaDriver.Context.sharedNetworkIdleStrategy()` |
+| **URI Param** | N/A |
+
+| | Shared Network Idle Strategy (C Driver) |
+|---|---|
+| **Description** | Idle strategy to be used by the Shared Network agent in the C media driver in `AERON_THREADING_MODE_SHARED_NETWORK`. |
+| **Type** | const char * |
+| **Default** | `"backoff"` |
+| **System&nbsp;Property** | `aeron.sharednetwork.idle.strategy` |
+| **Context** | `aeron_driver_context_set_sharednetwork_idle_strategy()` |
+| **URI Param** | N/A |
+
+| | Shared Network Idle Strategy Init Args (C Driver) |
+|---|---|
+| **Description** | Initialisation parameters for the Shared Network idle strategies. |
+| **Type** | const char * |
+| **Default** | `NULL` |
+| **System&nbsp;Property** | `aeron.conductor.sharednetwork.strategy` |
+| **Context** | `aeron_driver_context_set_sharednetwork_strategy_init_args()` |
 | **URI Param** | N/A |
 
 |  | Shared Idle Strategy |
@@ -449,6 +544,24 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | org.agrona.concurrent.BackoffIdleStrategy |
 | **System&nbsp;Property** | `aeron.shared.idle.strategy` |
 | **Context** | `MediaDriver.Context.sharedIdleStrategy()` |
+| **URI Param** | N/A |
+
+| | Shared Idle Strategy (C Driver) |
+|---|---|
+| **Description** | Idle strategy to be used by the Shared agent in the C media driver in `AERON_THREADING_MODE_SHARED`. |
+| **Type** | const char * |
+| **Default** | `"backoff"` |
+| **System&nbsp;Property** | `aeron.shared.idle.strategy` |
+| **Context** | `aeron_driver_context_set_shared_idle_strategy()` |
+| **URI Param** | N/A |
+
+| | Shared Idle Strategy Init Args (C Driver) |
+|---|---|
+| **Description** | Initialisation parameters for the Shared idle strategies. |
+| **Type** | const char * |
+| **Default** | `NULL` |
+| **System&nbsp;Property** | `aeron.conductor.shared.strategy` |
+| **Context** | `aeron_driver_context_set_shared_strategy_init_args()` |
 | **URI Param** | N/A |
 
 |  | Use Sparse Files For Term Buffers |
@@ -469,7 +582,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.performStorageChecks()` |
 | **URI Param** | N/A |
 
-|  | Low File Store Warning Threshold |
+|  | Low File Store Warning Threshold (Java only) |
 |---|---|
 | **Description** | Threshold in bytes below which driver will warn to STDERR that file space is running low. |
 | **Type** | int64 |
@@ -481,34 +594,37 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Conductor Command Buffer Length |
 |---|---|
 | **Description** | Length in bytes for the clients to driver conductor command buffer. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | (1024 * 1024) + RingBufferDescriptor.TRAILER_LENGTH |
 | **System&nbsp;Property** | `aeron.conductor.buffer.length` |
 | **Context** | `MediaDriver.Context.conductorBufferLength()` |
+| **C Driver** | `aeron_driver_context_to_conductor_buffer_length()` | 
 | **URI Param** | N/A |
 
 |  | To Clients Broadcast Buffer Length |
 |---|---|
 | **Description** | Length in bytes for broadcasting events from the driver to clients. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | (1024 * 1024) + BroadcastBufferDescriptor.TRAILER_LENGTH |
 | **System&nbsp;Property** | `aeron.clients.buffer.length` |
 | **Context** | `MediaDriver.Context.toClientsBufferLength()` |
+| **C Driver** | `aeron_driver_context_to_client_buffer_length()` | 
 | **URI Param** | N/A |
 
 |  | Counters Buffer Length |
 |---|---|
 | **Description** | Length in bytes for the buffer containing counters. May need to increase for large numbers of streams or subscriptions. Each counter requires 128 bytes to avoid false sharing. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 1024 * 1024 |
 | **System&nbsp;Property** | `aeron.counters.buffer.length` |
 | **Context** | `MediaDriver.Conext.counterValuesBufferLength()` |
+| **C Driver** | 
 | **URI Param** | N/A |
 
 |  | Error Buffer Length |
 |---|---|
 | **Description** | Length in bytes for the buffer containing recorded errors. May need to increase if many different distinct exception traces are observed. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 1024 * 1024 |
 | **System&nbsp;Property** | `aeron.error.buffer.length` |
 | **Context** | `MediaDriver.Conext.errorBufferLength()` |
@@ -517,7 +633,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Loss Report Buffer Length |
 |---|---|
 | **Description** | Length in bytes for the buffer containing recorded loss entries. Once full no more loss will be recorded. Disable by setting the value to zero. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 1024 * 1024 |
 | **System&nbsp;Property** | `aeron.loss.report.buffer.length` |
 | **Context** | `MediaDriver.Context.lossReportBufferLength()` |
@@ -526,16 +642,17 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Initial Receiver Window Length |
 |---|---|
 | **Description** | Window for flow control of in-flight bytes between sender and receiver on a stream. This needs to be sufficient for BDP (Bandwidth Delay Product) and be greater than MTU. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 128 * 1024 |
 | **System&nbsp;Property** | `aeron.rcv.initial.window.length` |
 | **Context** | `MediaDriver.Context.initialWindowLength()` |
+| **C Driver** | `aeron_driver_context_set_rcv_initial_window_length()` |
 | **URI Param** | N/A |
 
 |  | Timer Interval |
 |---|---|
 | **Description** | Interval in nanoseconds between checks for timers and timeouts. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 1_000_000_000 (1 second) |
 | **System&nbsp;Property** | `aeron.timer.interval` |
 | **Context** | `MediaDriver.Context.timerIntervalNs()` |
@@ -544,61 +661,46 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Receiver Status Message Timeout |
 |---|---|
 | **Description** | Timeout after which a status message will be sent if one has not been triggered by data flow. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 200_000_000 (200 milliseconds) |
 | **System&nbsp;Property** | `aeron.rcv.status.message.timeout` |
 | **Context** | `MediaDriver.Context.statusMessageTimeoutNs()` |
+| **C Driver** | `aeron_driver_context_set_status_message_timeout_ns()` |
 | **URI Param** | N/A |
 
 |  | Receive Socket Buffer Length |
 |---|---|
 | **Description** | Length in bytes for the SO_RCVBUF, 0 means use OS default. This needs to be larger than Receiver Window. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 128 * 1024 |
 | **System&nbsp;Property** | `aeron.socket.so_rcvbuf` |
 | **Context** | `MediaDriver.Context.socketRcvbufLength()` |
+| **C Driver** | `aeron_driver_context_set_socket_so_rcvbuf() ` |
 | **URI Param** | N/A |
 
 |  | Sender Socket Buffer Length |
 |---|---|
 | **Description** | Length in bytes for the SO_SNDBUF, 0 means use OS default. This needs to be larger than Receiver Window. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 0 |
 | **System&nbsp;Property** | `aeron.socket.so_sndbuf` |
 | **Context** | `MediaDriver.Context.socketSndbufLength()` |
+| **C Driver** | `aeron_driver_context_set_socket_so_sndbuf() ` |
 | **URI Param** | N/A |
 
 |  | Multicast Time To Live (TTL) |
 |---|---|
 | **Description** | Number of hops multicast will be allowed to propagate, zero means use OS default. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / uint8_t |
 | **Default** | 0 |
 | **System&nbsp;Property** | `aeron.socket.multicast.ttl` |
 | **Context** | `MediaDriver.Context.socketMulticastTtl()` |
 | **URI Param** | `ttl` |
 
-|  | Publication Term Window Length |
-|---|---|
-| **Description** | Length of the flow control window between Publishers and the Sender. If zero then defaults to half a term length. If set to larger than half of a term length then it will be reduced to half a term length. |
-| **Type** | int32 |
-| **Default** | 0 |
-| **System&nbsp;Property** | `aeron.publication.term.window.length` |
-| **Context** | N/A |
-| **URI Param** | N/A |
-
-|  | IPC Publication Term Window Length |
-|---|---|
-| **Description** | Length of the flow control window between Publishers and the Subscribers. If zero then defaults to a full term length. If set to larger than a full term length then it will be reduced a term length. |
-| **Type** | int32 |
-| **Default** | 0 |
-| **System&nbsp;Property** | `aeron.ipc.publication.term.window.length` |
-| **Context** | N/A |
-| **URI Param** | N/A |
-
 |  | Publication Connection Timeout |
 |---|---|
 | **Description** | Timeout in nanoseconds since the last status message after which a Publication will be considered not connected. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 5_000_000_000 (5 seconds) |
 | **System&nbsp;Property** | `aeron.publication.connection.timeout` |
 | **Context** | `MediaDriver.Context.publicationConnectionTimeoutNs()` |
@@ -607,7 +709,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Publication Linger Timeout |
 |---|---|
 | **Description** | Timeout in nanoseconds for a publication to linger after it is closed so it can respond to NAKs. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 5_000_000_000 (5 seconds) |
 | **System&nbsp;Property** | `aeron.publication.linger.timeout` |
 | **Context** | `MediaDriver.Context.publicationLingerTimeoutNs()` |
@@ -616,7 +718,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Publication Unblock Timeout |
 |---|---|
 | **Description** | Timeout in nanoseconds after which a publication will be unblocked if an offer is partially complete to allow other publishers to make progress. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 10_000_000_000 (10 seconds) |
 | **System&nbsp;Property** | `aeron.publication.unblock.timeout` |
 | **Context** | `MediaDriver.Context.publicationUnblockTimeoutNs()` |
@@ -625,7 +727,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Untethered Window Limit Timeout |
 |---|---|
 | **Description** | The timeout for when an untethered subscription that is outside the window will participate in local flow control. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 5_000_000_000 (5 seconds) |
 | **System&nbsp;Property** | `aeron.untethered.window.limit.timeout` |
 | **Context** | `MediaDriver.Context.untetheredWindowLimitTimeoutNs()` |
@@ -634,7 +736,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Untethered Resting Timeout |
 |---|---|
 | **Description** | Timeout for when an untethered subscription is resting after not being able to keep up before it is allowed to rejoin a stream. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 10_000_000_000 (10 seconds) |
 | **System&nbsp;Property** | `aeron.untethered.resting.timeout` |
 | **Context** | `MediaDriver.Context.untetheredRestingTimeoutNs()` |
@@ -643,13 +745,13 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Retransmit Unicast Delay |
 |---|---|
 | **Description** | Delay in nanoseconds before retransmitting after a NAK. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 0 |
 | **System&nbsp;Property** | `aeron.retransmit.unicast.delay` |
 | **Context** | `MediaDriver.Context.retransmitUnicastDelayNs()` |
 | **URI Param** | N/A |
 
-|  | Retransmit Unicast Delay Generator |
+|  | Retransmit Unicast Delay Generator (Java Only) |
 |---|---|
 | **Description** | `FeedbackDelayGenerator` for controlling the delay before sending a retransmit. |
 | **Type** | io.aeron.driver.FeedbackDelayGenerator |
@@ -661,13 +763,13 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Retransmit Unicast Linger |
 |---|---|
 | **Description** | Delay in nanoseconds for lingering after a retransmission. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 60_000_000 (60 ms) |
 | **System&nbsp;Property** | `aeron.retransmit.unicast.linger` |
 | **Context** | `MediaDriver.Context.retransmitUnicastLingerNs()` |
 | **URI Param** | N/A |
 
-|  | Retransmit Unicast Linger Generator |
+|  | Retransmit Unicast Linger Generator (Java Only) |
 |---|---|
 | **Description** | `FeedbackDelayGenerator` for controlling the linger after a retransmit. |
 | **Type** | io.aeron.driver.FeedbackDelayGenerator |
@@ -679,13 +781,13 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | NAK Unicast Delay |
 |---|---|
 | **Description** | Delay in nanoseconds before retransmission after an NAK on unicast. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 60_000_000 (60 ms) |
 | **System&nbsp;Property** | `aeron.nak.unicast.delay` |
 | **Context** | `MediaDriver.Context.nakUnicastDelayNs()` |
 | **URI Param** | N/A |
 
-|  | Unicast Feedback Delay Generator |
+|  | Unicast Feedback Delay Generator (Java Only) |
 |---|---|
 | **Description** | `FeedbackDelayGenerator` for controlling the delay of sending NAK feedback on unicast. |
 | **Type** | io.aeron.driver.FeedbackDelayGenerator |
@@ -697,7 +799,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | NAK Multicast Backoff |
 |---|---|
 | **Description** | The maximum time in nanoseconds to backoff before sending a NAK on multicast. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 60_000_000 (60 ms) |
 | **System&nbsp;Property** | `aeron.nak.multicast.max.backoff` |
 | **Context** | `MediaDriver.Context.nakMulticastMaxBackoffNs()` |
@@ -706,13 +808,13 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | NAK Multicast Group Size |
 |---|---|
 | **Description** | Estimate of the multicast receiver group size on a stream. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 10 |
 | **System&nbsp;Property** | `aeron.nak.multicast.group.size` |
 | **Context** | `MediaDriver.Context.nakMulticastGroupSize()` |
 | **URI Param** | N/A |
 
-|  | Multicast Feedback Delay Generator |
+|  | Multicast Feedback Delay Generator (Java Only) |
 |---|---|
 | **Description** | `FeedbackDelayGenerator` for controlling the delay of sending NAK feedback on multicast. |
 | **Type** | io.aeron.driver.FeedbackDelayGenerator |
@@ -724,7 +826,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Client Liveness Timeout |
 |---|---|
 | **Description** | Timeout in nanoseconds after which a driver will consider a client dead if it has not received an keepalive. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 5_000_000_000 (5 seconds) |
 | **System&nbsp;Property** | `aeron.client.liveness.timeout` |
 | **Context** | `MediaDriver.Context.clientLivenessTimeoutNs()` |
@@ -733,7 +835,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Image Liveness Timeout |
 |---|---|
 | **Description** | Timeout in nanoseconds for each the INACTIVE and LINGER stages an image will be retained for when it is no longer referenced. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 10_000_000_000 (10 seconds) |
 | **System&nbsp;Property** | `aeron.image.liveness.timeout` |
 | **Context** | `MediaDriver.Context.imageLivenessTimeoutNs()` |
@@ -742,13 +844,14 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Counter Free to Reuse Timeout |
 |---|---|
 | **Description** | Time in nanoseconds after which a freed counter may be reused. |
-| **Type** | int64 |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 1_000_000_000 (1 second) |
 | **System&nbsp;Property** | `aeron.counters.free.to.reuse.timeout` |
 | **Context** | `MediaDriver.Context.counterFreeToReuseTimeoutNs()` |
+| **C Driver** | `aeron_driver_context_counters_free_to_reuse_timeout_ns()` | 
 | **URI Param** | N/A |
 
-|  | Unicast Flow Control Strategy |
+|  | Unicast Flow Control Strategy (Java Only) |
 |---|---|
 | **Description** | Strategy to be employed for flow control on UDP unicast streams which is loaded by the default supplier. |
 | **Type** | io.aeron.driver.FlowControl |
@@ -757,7 +860,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | N/A |
 | **URI Param** | N/A |
 
-|  | Unicast Flow Control Strategy Supplier |
+|  | Unicast Flow Control Strategy Supplier (Java Driver) |
 |---|---|
 | **Description** | Supplier of UDP unicast flow control strategies. |
 | **Type** | io.aeron.driver.FlowControlSupplier |
@@ -766,7 +869,17 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.unicastFlowControlSupplier()` |
 | **URI Param** | N/A |
 
-|  | Multicast Flow Control Strategy |
+|  | Unicast Flow Control Strategy Supplier (C Driver) |
+|---|---|
+| **Description** | Supplier of UDP unicast flow control strategies.  Should be `unicast_max` or the name of a supplier function to dynamically load. |
+| **Type (property)** | const char * |
+| **Type&nbsp;(API)** | aeron_flow_control_strategy_supplier_func_t |
+| **Default** | `"aeron_unicast_flow_control_strategy_supplier"` |
+| **System&nbsp;Property** | `aeron.unicast.FlowControl.supplier` |
+| **Context** | `aeron_driver_context_set_unicast_flowcontrol_supplier()` |
+| **URI Param** | N/A |
+
+|  | Multicast Flow Control Strategy (Java Only) |
 |---|---|
 | **Description** | Strategy to be employed for flow control on UDP multicast streams which is loaded by the default supplier. |
 | **Type** | io.aeron.driver.FlowControl |
@@ -775,7 +888,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | N/A |
 | **URI Param** | N/A |
 
-|  | Multicast Flow Control Strategy Supplier |
+|  | Multicast Flow Control Strategy Supplier (Java Driver) |
 |---|---|
 | **Description** | Supplier of UDP multicast flow control strategies. |
 | **Type** | io.aeron.driver.FlowControlSupplier |
@@ -784,7 +897,17 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.multicastFlowControlSupplier()` |
 | **URI Param** | N/A |
 
-|  | Congestion Control Supplier |
+|  | Multicast Flow Control Strategy Supplier (C Driver) |
+|---|---|
+| **Description** | Supplier of UDP multicast flow control strategies.  Should be one of `multicast_min`, `multicast_max`, `multicast_tagged` or the name of a supplier function to dynamically load. |
+| **Type (property)** | const char * |
+| **Type&nbsp;(API)** | aeron_flow_control_strategy_supplier_func_t |
+| **Default** | `"aeron_max_multicast_flow_control_strategy_supplier"` |
+| **System&nbsp;Property** | `aeron.multicast.FlowControl.supplier` |
+| **Context** | `aeron_driver_context_set_multicast_flowcontrol_supplier()` |
+| **URI Param** | N/A |
+
+|  | Congestion Control Supplier (Java Driver) |
 |---|---|
 | **Description** | Supplier of dynamically created `CongestionControl` strategies for individual connections. |
 | **Type** | io.aeron.driver.CongestionControlSupplier |
@@ -793,10 +916,20 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.congestionControlSupplier()` |
 | **URI Param** | N/A |
 
+|  | Congestion Control Supplier (C Driver) |
+|---|---|
+| **Description** | Supplier of dynamically created `CongestionControl` strategies for individual connections.  Should be name of a supplier function to dynamically load. |
+| **Type (property)** | const char * |
+| **Type&nbsp;(API)** | aeron_congestion_control_strategy_supplier_func_t |
+| **Default** | `"aeron_static_window_congestion_control_strategy_supplier"` |
+| **System&nbsp;Property** | `aeron.CongestionControl.supplier` |
+| **Context** | `aeron_driver_context_set_congestioncontrol_supplier()` |
+| **URI Param** | N/A |
+
 |  | MTU (Maximum Transmission Unit) Length |
 |---|---|
 | **Description** | Maximum length of a message fragment including Aeron data frame header for transmission in a network packet. This can be a larger than an Ethernet MTU provided it is smaller than the maximum UDP payload length. Larger lengths enable batching and reducing syscalls at the expense of more likely loss. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 1408 |
 | **System&nbsp;Property** | `aeron.mtu.length` |
 | **Context** | `MediaDriver.Context.mtuLength()` |
@@ -805,7 +938,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | IPC MTU (Maximum Transmission Unit) Length |
 |---|---|
 | **Description** | Maximum length of a message fragment including Aeron data frame header for transmission over IPC. This cannot be greater than an network MTU as the stream can be recorded locally and replayed remote.  |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 1408 |
 | **System&nbsp;Property** | `aeron.ipc.mtu.length` |
 | **Context** | `MediaDriver.Context.ipcMtuLength()` |
@@ -813,8 +946,8 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 
 |  | Threading Mode for the Driver |
 |---|---|
-| **Description** | DEDICATED is a thread for each of the Conductor, Sender, and Receiver Agents. SHARED is one thread for all three Agents. SHARED_NETWORK is one thread for the conductor and one shared for the Sender and Receiver Agents. INVOKER is a mode with no threads, i.e. the client is responsible for using the `MediaDriver.Context.driverAgentInvoker()` to invoke the duty cycle directly. |
-| **Type** | ThreadingMode |
+| **Description** | DEDICATED is a thread for each of the Conductor, Sender, and Receiver Agents. SHARED is one thread for all three Agents. SHARED_NETWORK is one thread for the conductor and one shared for the Sender and Receiver Agents. INVOKER is a mode with no threads, i.e. the client is responsible for using the `MediaDriver.Context.driverAgentInvoker()` to invoke the duty cycle directly.  For embedding the C driver prefix the name with `AERON_THREADING_MODE_`. |
+| **Type (Java / C)** | ThreadingMode / aeron_threading_mode_t |
 | **Default** | DEDICATED |
 | **System&nbsp;Property** | `aeron.threading.mode` |
 | **Context** | `MediaDriver.Context.threadingMode()` |
@@ -823,7 +956,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Send to Status Poll Ratio |
 |---|---|
 | **Description** | Ratio of maximum number of data packets sent per publication to poll actions for control messages. |
-| **Type** | int32 |
+| **Type (Java / C)** | int32 / size_t |
 | **Default** | 4 |
 | **System&nbsp;Property** | `aeron.send.to.status.poll.ratio` |
 | **Context** | `MediaDriver.Context.sendToStatusMessagePollRatio()` |
@@ -859,7 +992,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Receiver Group Consideration |
 |---|---|
 | **Description** | Should network subscriptions be considered part of a group even if using a unicast endpoint, should it be considered an individual even if using a multicast endpoint, or should the use of a unicast/multicast endpoint infer the usage. |
-| **Type** | io.aeron.CommonContext.InferableBoolean |
+| **Type (Java / C)** | io.aeron.CommonContext.InferableBoolean / aeron_inferable_boolean_t |
 | **Default** | INFER |
 | **System&nbsp;Property** | `aeron.receiver.group.consideration` |
 | **Context** | `MediaDriver.Context.receiverGroupConsideration()` |
@@ -874,7 +1007,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.rejoinStream()` |
 | **URI Param** | `rejoin` |
 
-|  | Epoch Clock |
+|  | Epoch Clock (Java Only) |
 |---|---|
 | **Description** | The EpochClock to be used as a source of time in milliseconds for wall clock time. |
 | **Type** | org.agrona.concurrent.EpochClock |
@@ -883,7 +1016,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.epochClock()` |
 | **URI Param** | N/A |
 
-|  | Nano Clock |
+|  | Nano Clock (Java Only) |
 |---|---|
 | **Description** | The NanoClock to be used as a source of time in nanoseconds for measuring duration. |
 | **Type** | org.agrona.concurrent.NanoClock |
@@ -892,7 +1025,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.nanoClock()` |
 | **URI Param** | N/A |
 
-|  | Cached Epoch Clock |
+|  | Cached Epoch Clock (Java Only) |
 |---|---|
 | **Description** | The CachedEpochClock to be used as a source of time in milliseconds for wall clock time. |
 | **Type** | org.agrona.concurrent.CachedEpochClock |
@@ -901,7 +1034,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.cachedEpochClock()` |
 | **URI Param** | N/A |
 
-|  | Cached Nano Clock |
+|  | Cached Nano Clock (Java Only) |
 |---|---|
 | **Description** | The CachedNanoClock to be used as a source of time in nanoseconds for measuring duration. This is updated once per duty cycle of the DriverConductor. |
 | **Type** | org.agrona.concurrent.CachedNanoClock |
@@ -910,7 +1043,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.cachedNanoClock()` |
 | **URI Param** | N/A |
 
-|  | Sender Thread Factory |
+|  | Sender Thread Factory (Java Only) |
 |---|---|
 | **Description** | ThreadFactory to be used for creating agent thread for the Sender when running in ThreadingMode#DEDICATED. |
 | **Type** | java.util.concurrent.ThreadFactory |
@@ -919,7 +1052,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.senderThreadFactory()` |
 | **URI Param** | N/A |
 
-|  | Receiver Thread Factory |
+|  | Receiver Thread Factory (Java Only) |
 |---|---|
 | **Description** | ThreadFactory to be used for creating agent thread for the Receiver when running in ThreadingMode#DEDICATED. |
 | **Type** | java.util.concurrent.ThreadFactory |
@@ -928,7 +1061,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.conductorThreadFactory()` |
 | **URI Param** | N/A |
 
-|  | Conductor Thread Factory |
+|  | Conductor Thread Factory (Java Only) |
 |---|---|
 | **Description** | ThreadFactory to be used for creating agent thread for the DriverConductor when running in ThreadingMode#DEDICATED or ThreadingMode#SHARED_NETWORK. |
 | **Type** | java.util.concurrent.ThreadFactory |
@@ -937,7 +1070,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.conductorThreadFactory()` |
 | **URI Param** | N/A |
 
-|  | Shared Thread Factory |
+|  | Shared Thread Factory (Java Only) |
 |---|---|
 | **Description** | ThreadFactory to be used for creating agent thread for the all driver agents as a CompositeAgent when running in ThreadingMode#SHARED. |
 | **Type** | java.util.concurrent.ThreadFactory |
@@ -946,7 +1079,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.sharedThreadFactory()` |
 | **URI Param** | N/A |
 
-|  | Shared Network Thread Factory |
+|  | Shared Network Thread Factory (Java Only) |
 |---|---|
 | **Description** | ThreadFactory to be used for creating agent thread for the sender and receiver agents as a CompositeAgent when running in ThreadingMode#SHARED_NETWORK. |
 | **Type** | java.util.concurrent.ThreadFactory |
@@ -955,7 +1088,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.sharedNetworkThreadFactory()` |
 | **URI Param** | N/A |
 
-|  | Temp Buffer |
+|  | Temp Buffer (Java Only) |
 |---|---|
 | **Description** | The temporary buffer than can be used to build up counter labels to avoid allocation. |
 | **Type** | org.agrona.MutableDirectBuffer |
@@ -964,7 +1097,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.tempBuffer()` |
 | **URI Param** | N/A |
 
-|  | Application Specific Feedback (deprecated) |
+|  | Application Specific Feedback (deprecated) (Java Only) |
 |---|---|
 | **Description** | Use 'Receiver Group Tag' instead. |
 | **Type** | byte[] |
@@ -976,8 +1109,8 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Receiver Group Tag |
 |---|---|
 | **Description** | Group tag to be sent back to the senders on the Status Message from receivers. |
-| **Type** | Long |
-| **Default** | `null` |
+| **Type (Java / C)** | Long / (bool & int64_t)  |
+| **Default&nbsp;(Java&nbsp;/&nbsp;C)** | `null` / `(false, -1)` |
 | **System&nbsp;Property** | `aeron.receiver.group.tag` |
 | **Context** | `MediaDriver.Context.receiverGroupTag()` |
 | **URI Param** | gtag |
@@ -985,7 +1118,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Flow Control Group Tag |
 |---|---|
 | **Description** | The group tag to used on the Publication side by the tagged flow control strategy. |
-| **Type** | long |
+| **Type** | int64 |
 | **Default** | `-1` |
 | **System&nbsp;Property** | `aeron.flow.control.group.tag` |
 | **Context** | `MediaDriver.Context.flowControlGroupTag()` |
@@ -994,7 +1127,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Flow Control Receiver Timeout |
 |---|---|
 | **Description** | Timeout (ns) for receivers in flow control that haven't sent status messages. |
-| **Type** | long |
+| **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 2_000_000_000 (2 seconds) |
 | **System&nbsp;Property** | `aeron.flow.control.receiver.timeout` |
 | **Context** | `MediaDriver.Context.flowControlReceiverTimeoutNs()` |
@@ -1003,13 +1136,13 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |  | Flow Control Group Minimum Size |
 |---|---|
 | **Description** | Minimum size for a group within the min or tagged flow control strategy to determine if a Publication can be connected. |
-| **Type** | int |
+| **Type** | int32 |
 | **Default** | `0` |
 | **System&nbsp;Property** | `aeron.flow.control.group.min.size` |
 | **Context** | `MediaDriver.Context.flowControlGroupMinSize()` |
 | **URI Param** | fc |
 
-|  | Use Concurrent Counters Manager |
+|  | Use Concurrent Counters Manager (Java Only) |
 |---|---|
 | **Description** | Should a `ConcurrentCountersManager` be used to allow for cross thread usage. |
 | **Type** | boolean |
@@ -1018,7 +1151,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.useConcurrentCountersManager()` |
 | **URI Param** | N/A |
 
-|  | Counters Manager |
+|  | Counters Manager (Java Only) |
 |---|---|
 | **Description** | Set the `CountersManager` to override the one that would have been concluded. |
 | **Type** | org.agrona.concurrent.status.CountersManager |
@@ -1027,7 +1160,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.countersManager()` |
 | **URI Param** | N/A |
 
-|  | System Counters |
+|  | System Counters (Java Only) |
 |---|---|
 | **Description** | The `SystemCounters` for the driver for recording aggregate events of system status. |
 | **Type** | io.aeron.driver.status.SystemCounters |
@@ -1054,7 +1187,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.publicationReservedSessionIdHigh()` |
 | **URI Param** | N/A |
 
-|  | Termination Hook |
+|  | Termination Hook (Java Driver) |
 |---|---|
 | **Description** | Callback that is called when the `MediaDriver` processes a valid termination request. |
 | **Type** | java.lang.Runnable |
@@ -1063,13 +1196,32 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.terminationHook()` |
 | **URI Param** | N/A |
 
-|  | Termination Validator |
+|  | Termination Hook (C Driver) |
+|---|---|
+| **Description** | Callback that is called when the `MediaDriver` processes a valid termination request. |
+| **Type** | aeron_driver_termination_hook_func_t |
+| **Default** | null |
+| **System&nbsp;Property** | N/A |
+| **Context** | `aeron_driver_context_set_driver_termination_hook()` |
+| **URI Param** | N/A |
+
+|  | Termination Validator (Java Driver) |
 |---|---|
 | **Description** | `TerminationValidator` to be used to validate termination requests. |
 | **Type** | io.aeron.driver.TerminationValidator |
 | **Default** | io.aeron.driver.DefaultDenyTerminationValidator |
 | **System&nbsp;Property** | `aeron.driver.termination.validator` |
 | **Context** | `MediaDriver.Context.terminationValidator()` |
+| **URI Param** | N/A |
+
+|  | Termination Validator (C Driver) |
+|---|---|
+| **Description** | `TerminationValidator` to be used to validate termination requests.  String of `allow` or `deny` |
+| **Type&nbsp;(property)** | const char * |
+| **Type&nbsp;(API)** | aeron_driver_termination_validator_func_t |
+| **Default** | `"deny"` |
+| **System&nbsp;Property** | `aeron.driver.termination.validator` |
+| **Context** | `aeron_driver_context_set_driver_termination_validator()` |
 | **URI Param** | N/A |
 
 ### Event Logging Options
