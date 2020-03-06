@@ -1282,7 +1282,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | N/A |
 | **URI Param** | N/A |
 
-### Channel Endpoint Extension Options
+### Channel Endpoint Extension Options (Java Driver)
 
 Aeron is designed for extension. One good example is how the interaction with the network media layer can be extended for interaction on the sender or receiver side. Channel endpoints can sub-classed by configured suppliers. Examples are provided for testing and debugging that introduce packet loss.
 
@@ -1383,4 +1383,39 @@ Aeron is designed for extension. One good example is how the interaction with th
 | **Default** | -1 |
 | **System&nbsp;Property** | `aeron.debug.receive.control.loss.seed` |
 | **Context** | N/A |
+| **URI Param** | N/A |
+
+### UDP Channel Transport Bindings (C Driver)
+
+The C driver manages extensions to the driver in a different manner to the Java implementation and uses the concept of
+UDP transport bindings and interceptors to provide similar functionality.
+
+|  | UDP Channel Transport Bindings |
+|---|---|
+| **Description** | The transport bindings for sending and receiving UDP network traffic. |
+| **Type&nbsp;(property)** | const char * |
+| **Type&nbsp;(API)** | aeron_udp_channel_transport_bindings_t |
+| **Default** | `"default"` |
+| **System&nbsp;Property** | `aeron.udp.channel.transport.bindings.media` |
+| **Context** | `aeron_driver_context_set_udp_channel_transport_bindings()` |
+| **URI Param** | N/A |
+
+|  | UDP Channel Outgoing Interceptors |
+|---|---|
+| **Description** | List of interceptors for outgoing network traffic, e.g `logging` for packet logging. |
+| **Type&nbsp;(property)** | const char * |
+| **Type&nbsp;(API)** | aeron_udp_channel_interceptor_bindings_t |
+| **Default** | `NULL` |
+| **System&nbsp;Property** | `aeron.udp.channel.outgoing.interceptors` |
+| **Context** | `aeron_driver_context_set_udp_channel_outgoing_interceptors()` |
+| **URI Param** | N/A |
+
+|  | UDP Channel Incoming Interceptors |
+|---|---|
+| **Description** | List of interceptors for incoming network traffic, e.g `loss` for configuring loss generation. |
+| **Type&nbsp;(property)** | const char * |
+| **Type&nbsp;(API)** | aeron_udp_channel_interceptor_bindings_t |
+| **Default** | `NULL` |
+| **System&nbsp;Property** | `aeron.udp.channel.incoming.interceptors` |
+| **Context** | `aeron_driver_context_set_udp_channel_incoming_interceptors()` |
 | **URI Param** | N/A |
