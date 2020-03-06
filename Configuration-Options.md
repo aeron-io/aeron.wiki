@@ -1233,6 +1233,33 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.reResolutionCheckIntervalNs()` |
 | **URI Param** | N/A |
 
+|  | Driver Resolver Name |
+|---|---|
+| **Description** | Name for the driver resolver. |
+| **Type (Java)** | String |
+| **Default** | Canonical name of the host. |
+| **System&nbsp;Property** | `aeron.driver.resolver.name` |
+| **Context** | `MediaDriver.Context.resolverName()` |
+| **URI Param** | N/A |
+
+|  | Driver Resolver Interface |
+|---|---|
+| **Description** | Interface for the driver resolver in the form `address:port/mask`. |
+| **Type (Java)** | String |
+| **Default** | null |
+| **System&nbsp;Property** | `aeron.driver.resolver.interface` |
+| **Context** | `MediaDriver.Context.resolverInterface()` |
+| **URI Param** | N/A |
+
+|  | Driver Resolver Bootstrap Neighbor |
+|---|---|
+| **Description** | Bootstrap neighbor for the driver resolver in the form `host:port`. |
+| **Type (Java)** | String |
+| **Default** | null |
+| **System&nbsp;Property** | `aeron.driver.resolver.bootstrap.neighbor` |
+| **Context** | `MediaDriver.Context.resolverBootstrapNeighbor()` |
+| **URI Param** | N/A |
+
 ### Event Logging Options
 
 [Debug Logging](https://github.com/real-logic/aeron/wiki/Monitoring-and-Debugging#debug-logging) can be enabled in the driver via a Java agent which performs bytecode weaving. Aeron pays zero penalty for logging when it is not enabled.
