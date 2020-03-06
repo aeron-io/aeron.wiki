@@ -1224,6 +1224,15 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `aeron_driver_context_set_driver_termination_validator()` |
 | **URI Param** | N/A |
 
+|  | Re-resolution check interval |
+|---|---|
+| **Description** | Frequency that names should be checked for re-resolution. |
+| **Type (Java / C)** | int64 / uint64_t |
+| **Default** | `1_000_000_000 (1s)` |
+| **System&nbsp;Property** | `aeron.driver.reresolution.check.interval` |
+| **Context** | `MediaDriver.Context.reResolutionCheckIntervalNs()` |
+| **URI Param** | N/A |
+
 ### Event Logging Options
 
 [Debug Logging](https://github.com/real-logic/aeron/wiki/Monitoring-and-Debugging#debug-logging) can be enabled in the driver via a Java agent which performs bytecode weaving. Aeron pays zero penalty for logging when it is not enabled.
