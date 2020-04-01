@@ -5,7 +5,7 @@
 * Multicast flow control is selected when using manual or dynamic MDC (Multi-Destination-Cast).
 * Add `tryStopRecording` method to the archive client so they can be called without raising an exception if no recording is active.
 * Add a counter for the number of active control session on the archive.
-* Add auto stop overload for starting a recording in the archive so it is automatically cleaned up when the first matching recordings stops.
+* Add `autoStop` overload for stopping a recording in the archive so it is automatically cleaned up when the first matching recordings stops.
 * Resend recording progress events after back pressure to detect tail progress.
 * Improve URI channel parsing validation. [Issue #887](https://github.com/real-logic/aeron/issues/887).
 * Reduce allocation when churning publications.
