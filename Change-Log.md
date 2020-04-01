@@ -3,7 +3,7 @@
 * Fix header file dependencies for C++ archive client.
 * Spy subscriptions can now match on channel tag for publications.
 * Multicast flow control is selected when using manual or dynamic MDC (Multi-Destination-Cast).
-* Add `tryStopRecording` method to the archive client so they can be called without raising an exception if no recording is active.
+* Add `tryStopRecording` methods to the archive client so they can be called without raising an exception if no recording is active.
 * Add a counter for the number of active control session on the archive.
 * Add `autoStop` overload when starting a recording in the archive so it is automatically cleaned up when the first matching recordings stops.
 * Resend recording progress events after back pressure to detect tail progress.
