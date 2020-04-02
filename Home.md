@@ -30,6 +30,10 @@ See the [Change Log](Change-Log) for what has gone into each release.
 1. [Hacking on Aeron](Hacking-on-Aeron)
 1. [Performance Testing](Performance-Testing)
 
+## Guides and Blogs
+
+1. [Aeron Guide](https://io7m.com/documents/aeron-guide/) by Mark Raynsford
+
 ## FAQ
 
 1.  __Q__: What does the name, Aeron, mean?
