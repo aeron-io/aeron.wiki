@@ -85,7 +85,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.StreamStat
 ```
 
-**Note:** The pub-pos (sampled) counters are sampled once per second so can appear to be behind the other counters which are a live view.
+**Note:** The `pub-pos (sampled)` counters are sampled once per second so can appear to be behind the other counters which are a live view.
 
 ## Log Inspection
 
