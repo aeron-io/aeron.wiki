@@ -54,7 +54,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.AeronStat type=0 identity=15
 ```
 
-The filter criteria options are:
+The filter criteria options on stream position counters are:
 
 1. **type**: This is the type id of the counter; 0 is system counters; 1-4 are some of the stream counters.
 1. **identity**: The key which identifies the counter within its type scope. 
@@ -84,6 +84,8 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   [-Daeron.dir=<path to aeron directory>] \
   io.aeron.samples.StreamStat
 ```
+
+**Note:** The pub-pos (sampled) counters are sampled once per second so can appear to be behind the other counters which are a live view.
 
 ## Log Inspection
 
