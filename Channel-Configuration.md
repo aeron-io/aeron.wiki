@@ -46,7 +46,7 @@ Many of the values options are network addresses, in this case they can take for
 
 Both Unicast and Multicast channel configuration uses the same set of properties. Distinguishing between unicast and multicast is done by examining the endpoint address of the channel.  The important configuration options are:
 
-* **endpoint** - (required unless MDC) The socket address to which publications will send messages and from which subscriptions will receive messages.  This takes the `<host>:<port>` format, where both the `host` and `port` are required.
+* **endpoint** - (required unless MDC or MDS) The socket address to which publications will send messages and from which subscriptions will receive messages.  This takes the `<host>:<port>` format, where both the `host` and `port` are required.  The `port` value can be a wildcard (`0`), see section on [wildcard ports](#wildcard-ports) below.
 
 * **interface** - (optional) The socket address that identifies that local interface that will be used for receiving messages (and sending messages in the multicast case). The value can take the form `<host>[:<port>][/<subnet mask>]`.  When specified the system will scan the local interfaces for one that matches the specified pattern. The default value for this field is `0.0.0.0:0\0` (or `[::]:0/0` for IPv6). With a unicast configuration this will simply map to any local address and will listen for messages from all local network interfaces. This setting will only impact the behaviour of subscriptions for multicast, unicast publications will effectively ignore this value. With a multicast configuration this will scan all of the local network interfaces and will use the first non-loopback network interface that supports multicast, falling back to the local loopback if none are found.
 
@@ -213,3 +213,49 @@ The following are invalid and will be rejected:
     aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:/,t:2s
     aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:,t:2s
     aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,t:2s
+
+### Wildcard Ports
+
+At times it is possible that we don't want to pre-assign ports for the endpoint or control address.  The common use case for this is where we want to create a subscription that has a transient lifetime.  I.e. it will be created, provided to another service in order to receive messages, then be closed down later.
+
+The simplest way to do this is to make use of the wildcard port (`0`) and let the operating system handle the port assignment.  Aeron supports using wildcard ports and making the assigned ports available via the client from version `1.28.0` onwards.
+
+Firstly declare the URI and create a subscription to it.
+
+```java
+final String wildcardUriA = "aeron:udp?tags=1001|endpoint=192.168.10.1:0";
+final Subscription subscriptionA1 = client.addSubscription(wildcardUriA);
+```
+    
+We recommend using tags with wildcard ports so that further subscriptions to the same channel are possible.  Therefore if you want to create a second subscription to the same endpoint use the tag.  If you need a separate channel with a different port use a different tag.
+
+```java
+final String tagUriA = "aeron:udp?tags=1001";
+final Subscription subscriptionA2 = client.addSubscription(tagUriA, STREAM_ID);
+
+final String wildcardUriB = "aeron:udp?tags=1002|endpoint=192.168.10.1:0";
+final Subscription subscriptionB = client.addSubscription(wildcardUriB, STREAM_ID);
+```
+
+Once the subscription is established and bound, the list of local socket addresses that the subscription is bound to is available from the Subscription via the `Subscription::localSocketAddresses()` method.  In the case of MDS it is possible to have multiple destinations on the same subscription this will return a list.  If the socket has not been bound, as there is a possible delay between creating a subscription and it being bound, then the list will be empty.  The result will be a list of strings formatted in the same manner as an ip address that is used in an Aeron URI, so they can be used directly in a URI for a publication.
+
+```java
+List<String> localSocketAddresses
+while ((localSocketAddresses = subscriptionA1.localSocketAddresses()).isEmpty())
+{
+    Thread.yield();
+    // Check for timeout...
+}
+
+// Assuming a simple unicast subscription
+final String uri = new ChannelUriStringBuilder()
+    .media("udp")
+    .endpoint(localSocketAddresses.get(0))
+    .build();
+
+final Publication publication = client.addPublication(uri, STREAM_ID);
+``` 
+
+The same approach can be used when setting up explicit control addresses for publications.  Use `Publication::localSocketAddresses()` to get the local socket address for the control.  This returns a list for symmetry with the subscription, but as of version `1.28.0` it will at most have 1 entry.
+
+Caveat: Currently only supported in the Java Client and Driver.  C++ client and C driver support is pending.
