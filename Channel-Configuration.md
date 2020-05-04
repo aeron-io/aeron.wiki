@@ -216,9 +216,9 @@ The following are invalid and will be rejected:
 
 ### Wildcard Ports
 
-At times it is possible that we don't want to pre-assign ports for the endpoint or control address.  The common use case for this is where we want to create a subscription that has a transient lifetime.  I.e. it will be created, provided to another service in order to receive messages, then be closed down later.
+At times it is possible that we don't want to pre-assign ports for the endpoint or control address. The common usecase for this is where we want to create a subscription that has a transient lifetime. For example, a channel provided to another service in order to receive messages, then be closed down later.
 
-The simplest way to do this is to make use of the wildcard port (`0`) and let the operating system handle the port assignment.  Aeron supports using wildcard ports and making the assigned ports available via the client from version `1.28.0` onwards.
+The simplest way to do this is to make use of the wildcard port (`0`) and let the operating system handle the port assignment. Aeron supports using wildcard ports and making the assigned ports available via the client from version `1.28.0`.
 
 Firstly declare the URI and create a subscription to it.
 
@@ -227,7 +227,7 @@ final String wildcardUriA = "aeron:udp?tags=1001|endpoint=192.168.10.1:0";
 final Subscription subscriptionA1 = client.addSubscription(wildcardUriA);
 ```
     
-We recommend using tags with wildcard ports so that further subscriptions to the same channel are possible.  Therefore if you want to create a second subscription to the same endpoint use the tag.  If you need a separate channel with a different port use a different tag.
+We recommend using tags with wildcard ports so that further subscriptions to the same channel are possible. Therefore if you want to create a second subscription to the same endpoint use the tag. If you need a separate channel with a different port use a different tag.
 
 ```java
 final String tagUriA = "aeron:udp?tags=1001";
@@ -237,7 +237,7 @@ final String wildcardUriB = "aeron:udp?tags=1002|endpoint=192.168.10.1:0";
 final Subscription subscriptionB = client.addSubscription(wildcardUriB, STREAM_ID);
 ```
 
-Once the subscription is established and bound, the list of local socket addresses that the subscription is bound to is available from the Subscription via the `Subscription::localSocketAddresses()` method.  In the case of MDS it is possible to have multiple destinations on the same subscription this will return a list.  If the socket has not been bound, as there is a possible delay between creating a subscription and it being bound, then the list will be empty.  The result will be a list of strings formatted in the same manner as an ip address that is used in an Aeron URI, so they can be used directly in a URI for a publication.
+Once the subscription is established and bound, the list of local bound socket addresses is available via the `Subscription.localSocketAddresses()` method. In the case of MDS it is possible to have multiple destinations on the same subscription returned as a list. If the socket has not been bound, as there is a possible delay between creating a subscription and it being bound, then the list will be empty. The result will be a list of strings formatted in the same manner as an IP address that is used in an Aeron URI, so they can be used directly in a URI for a publication.
 
 ```java
 List<String> localSocketAddresses
@@ -256,6 +256,6 @@ final String uri = new ChannelUriStringBuilder()
 final Publication publication = client.addPublication(uri, STREAM_ID);
 ``` 
 
-The same approach can be used when setting up explicit control addresses for publications.  Use `Publication::localSocketAddresses()` to get the local socket address for the control.  This returns a list for symmetry with the subscription, but as of version `1.28.0` it will at most have 1 entry.
+The same approach can be used when setting up explicit control addresses for publications. Use `Publication.localSocketAddresses()` to get the local socket address for the control. This returns a list for symmetry with the subscription, but as of version `1.28.0` it will at most have 1 entry.
 
-Caveat: Currently only supported in the Java Client and Driver.  C++ client and C driver support is pending.
+**Caveat:** Currently only supported in the Java Client and Driver. C++ client and C driver support is pending.
