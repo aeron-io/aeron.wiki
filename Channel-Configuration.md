@@ -258,4 +258,4 @@ final Publication publication = client.addPublication(uri, STREAM_ID);
 
 The same approach can be used when setting up explicit control addresses for publications. Use `Publication.localSocketAddresses()` to get the local socket address for the control. This returns a list for symmetry with the subscription, but as of version `1.28.0` it will at most have 1 entry.
 
-**Caveat:** Currently only supported in the Java Client and Driver. C++ client and C driver support is pending.
+**Caveat:** Currently only supported in the Java Media Driver. C driver support is pending.
