@@ -100,3 +100,9 @@ See the [Change Log](Change-Log) for what has gone into each release.
 1.  __Q__: My build is failing, what can be wrong?
 
     __A__: Early versions of Java 8 have bugs that can generate incorrect code. Please use the latest version of Java 8 with an absolute minimum of 1.8.0_65. Aeron is tested and supported on Java 8 and 11.
+
+1.  __Q__: Aeron seems slow on Mac OS, why is that?
+
+    __A__: Mac OS does not have a concept of `/dev/shm` so the Aeron directory is created on a normal disc. Which means that access to the metadata requires disc access whereas on Linux `/dev/shm` is used by default and therefore no disc access occurs.
+    
+    You can create a RAM disc on Mac and place Aeron directory there. See [Best-Practices-Guide#macdarwin](https://github.com/real-logic/aeron/wiki/Best-Practices-Guide#macdarwin) on how to do that.
