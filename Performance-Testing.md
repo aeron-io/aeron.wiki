@@ -23,7 +23,7 @@ Adjust socket limits:
     $ sudo sysctl -w net.inet.tcp.sendspace=2097152 
     $ sudo sysctl -w net.inet.tcp.recvspace=2097152
 
-_**Note:** Make sure that the Aeron directory is created on the RAM disc. See [Best-Practices-Guide#macdarwin](https://github.com/real-logic/aeron/wiki/Best-Practices-Guide#macdarwin) on how to do that._
+_**Note:** Make sure that the Aeron directory is created on a RAM disc. See [Best-Practices-Guide#macdarwin](https://github.com/real-logic/aeron/wiki/Best-Practices-Guide#macdarwin) on how to do that._
 
 Explanation of configuration options:
  * **-XX:BiasedLockingStartupDelay=0**: The driver has no contended locks so can benefit from avoiding the CAS operations to take a lock.
@@ -116,6 +116,7 @@ Run the Subscriber:
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
         -XX:+UseParallelOldGC \
+        -Daeron.pre.touch.mapped.memory=true \
         -Dagrona.disable.bounds.checks=true \
         io.aeron.samples.Pong
 
@@ -127,6 +128,7 @@ Run the Publisher:
         -XX:+UseParallelOldGC \
         -Daeron.sample.messages=100000 \
         -Daeron.sample.messageLength=32 \
+        -Daeron.pre.touch.mapped.memory=true \
         -Dagrona.disable.bounds.checks=true \
         io.aeron.samples.Ping
 
