@@ -2,7 +2,7 @@
 * An experimental C API client is now available. We are happy to take feedback but be aware the API is subject to change as it gets refined.
 * Cluster has changed status from experimental to being a preview feature. Many refinements and bug fixes have been made to cluster in the last few months as a result of significant destructive testing. The API is now stable as of this release and will only change before going GA if a significant issue is found. Support is commercially available.
 * Correct implementation of Cubic congestion control implementation to align with spec.
-* Add support to the C media driver for session-specific and multi-destination subscriptions (MDS) and complete the functionality so the C media driver can be used with `Archive`.
+* Add support to the C media driver for session-specific and multi-destination subscriptions (MDS), plus complete the functionality so the C media driver can support `Archive`.
 * Support using `0` for port on `endpoint` or `control` so OS assigns the port without conflict and then make it available on `Publication` or `Subscription` via each getting a new `localSocketAddresses()` method. Local socket addresses also get their own counters.
 * Reduced CPU time spent scanning for loss in Java and C drivers so they can scale to a larger number of connections.
 * Apply consistent approach to merge window for `ReplayMerge`, Archive replication, and Cluster catchup.
