@@ -1,3 +1,9 @@
+### 1.28.1 (27 May 2020)
+* Fix race condition when calling size on C queues.
+* Remove clashing non `const` `ExclusivePublication::channelStatus()` method. [Issue #946](https://github.com/real-logic/aeron/issues/946).
+* Upgrade to SBE 1.18.2.
+* Upgrade to Agrona 1.5.1.
+
 ### 1.28.0 (25 May 2020)
 * An experimental C API client is now available. We are happy to take feedback but be aware the API is subject to change as it gets refined.
 * [Cluster](Cluster-Tutorial) has changed status from experimental to being a preview feature. Many refinements and bug fixes have been made to cluster in the last few months as a result of significant destructive testing. The API is now stable as of this release and will only change before going GA if a significant issue is found. Support is commercially available.
