@@ -1,3 +1,8 @@
+### 1.28.2 (28 May 2020)
+* Fix issue with replaying cluster log when a snapshot is invalidated after a clean termination.
+* Correct arguments to `onReplayNewLeadershipTerm` which got transposed in 1.27.0 release.
+* Validate lower bound of MTU in config so payload must have some contents.
+
 ### 1.28.1 (27 May 2020)
 * Fix race condition when calling size on C queues.
 * Remove clashing non `const` `ExclusivePublication::channelStatus()` method. [Issue #946](https://github.com/real-logic/aeron/issues/946).
