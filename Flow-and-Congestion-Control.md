@@ -126,5 +126,9 @@ If more than one subscription matches on the same driver then each can be consid
 
 The default for if subscriptions tether or not is controlled by the `aeron.tether.subscriptions` boolean system property which can be overridden for each subscription with the `tether` URI channel param, e.g. `aeron:ipc?tether=false`.
 
-Tethering on IPC channels have the window as defined by `aeron.ipc.publication.term.window.length`. Tether is also available on UDP subscriptions where the window is the current window as advertised for Status Messages which begins at `aeron.rcv.initial.window.length`,  and `aeron.publication.term.window.length` for spying on network publications. 
+Tethering on IPC or spy channels have the window as defined by `aeron.ipc.publication.term.window.length`. Tether is also available on UDP subscriptions where the window is the current window as advertised for Status Messages which begins at `aeron.rcv.initial.window.length`, and `aeron.publication.term.window.length` for spying on network publications.
+
+## Spy Subscriptions
+
+A subscription which spies, e.g. `aeron-spy:aeron:udp?endpoint=<multicast.address:port>`, on an outgoing local UDP publication is not involved in receiver based flow control for min, max, or tagged. It participates in flow control in a similar fashion to IPC and can use `tether` URI param.
 
