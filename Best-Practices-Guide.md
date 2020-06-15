@@ -120,7 +120,9 @@ Linux normally requires some settings of sysctl values. One is `net.core.rmem_ma
 
 #### Windows
 
-Windows tends to use `SO_SNDBUF` values that are too small. It is recommended to use values more like 1MB or so.
+Windows tends to use `SO_SNDBUF` values that are too small. It is recommended to use values more like 1MB or greater.
+
+**Note:** Since Windows does not have built in support for `/dev/shm` it is advised to create a RAM disk for the Aeron directory (`aeron.dir`). This can be done with a tool like http://www.radeonramdisk.com/.
 
 #### Mac/Darwin
 
