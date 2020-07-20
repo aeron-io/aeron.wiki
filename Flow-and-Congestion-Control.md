@@ -8,7 +8,7 @@ Flow and congestion control in Aeron are operational on a per Stream basis. The 
 
 ## Terminology
 
-For background, please see [Transport Protocol Specification](Transport-Protocol-Specification) for basic Aeron terminology. In addition, there are some terminology used for flow and congestion control.
+For background, please see [Transport Protocol Specification](Transport-Protocol-Specification) for basic Aeron terminology. In addition, there is some terminology applied for flow and congestion control.
 
 * __Consumption Point__: The byte offset within a stream that has been delivered to a consuming entity, such as a driver publication or client application Subscription. Delivery to the application DOES NOT imply successful or complete processing by the application.
 * __Status Message (SM)__: A special Aeron frame sent from subscriptions back to publication to inform publication of consumption state and reception window.
@@ -18,7 +18,7 @@ For background, please see [Transport Protocol Specification](Transport-Protocol
 
 ## Design Methodology
 
-Low latency applications typically should not leave data in buffers for very long. Hence, the design of Aeron's flow control is to serve as a means to buffer bursts of activity in a safe manner for very high throughput rates and to provide back pressure when that buffering is at or near exhaustion. To this end, the buffering in use by Aeron is much larger than is typical for some transports that assume file transfer like semantics. However, this is configurable.
+Low latency applications typically should not leave data in buffers for very long. Hence, the design of Aeron's flow control is to serve as a means to buffer bursts of activity in a safe manner for very high-throughput rates and to provide back-pressure when that buffering is at, or near, exhaustion. To this end, the buffering in use by Aeron is much larger than is typical for some transports that assume file transfer like semantics. However, this is configurable.
 
 ## Unicast Operation
 
@@ -41,7 +41,7 @@ Multicast operation subsumes all of unicast operation. In addition, the handling
 
 ### Flow Control Strategies
 
-Flow Control Strategy is concerned with how multiple driver subscription feedback, via SMs, is treated to consolidate a single driver publication view of the subscriptions. By default, Aeron uses a maximum flow control strategy, i.e. the highest known consumption point from all receivers is used. A consequence of this default strategy is that if a slow receiver falls behind, it will eventually stop processing data, let the image go unavailable, then start again at the latest point in the stream. 
+Flow Control Strategy is concerned with how multiple driver receivers feedback, via SMs, is treated to consolidate a single driver publication view of the receivers. By default, Aeron uses a maximum (`max`) flow control strategy, i.e. the highest known consumption point from all receivers is used. A consequence of this default strategy is that if a slow receiver falls behind, it will eventually stop processing data, let the image go unavailable, then start again at the latest point in the stream. 
 
 Custom flow control strategies are supported for both unicast and multicast operation.
 
@@ -51,17 +51,19 @@ The flow control strategy used by the driver Sender is set via the system proper
 
 The suppliers are designed so that it is possible to assign different strategies based on channel and/or stream Id. However, convenient suppliers are provided for common strategies that can be applied to all instances.
 
-1. `MinMulticastFlowControlSupplier`: Track flow control to minimum of all receivers. Slowest receiver sets the pace.
-1. `MaxMulticastFlowControlSupplier`: Track flow control to maximum of all receivers. Fastest receiver sets the pace.
-1. `TaggedMulticastFlowControlSupplier`: Track flow control to minimum of _tagged_ receivers. Slowest tagged receiver sets the pace.
+1. `MinMulticastFlowControlSupplier`: Track flow control to minimum (`min`) of all receivers. Slowest receiver sets the pace.
+1. `MaxMulticastFlowControlSupplier`: Track flow control to maximum (`max`) of all receivers. Fastest receiver sets the pace.
+1. `TaggedMulticastFlowControlSupplier`: Track flow control to minimum of tagged (`tagged`) receivers. Slowest tagged receiver sets the pace.
 
-Beyond the suppliers, it is possible to customise a given `FlowControl` strategy as befits the application semantics desired. Simply implement the `FlowControl` interface. `FlowControl` strategy can be set via `aeron.unicast.flow.control.strategy` and `aeron.multicast.flow.control.strategy` properties respectively.
+Beyond the suppliers, it is possible to customise a given `FlowControl` strategy as befits the application semantics desired by implementing the `FlowControl` interface. `FlowControl` strategy can be set via `aeron.unicast.flow.control.strategy` and `aeron.multicast.flow.control.strategy` properties respectively.
 
 For more information, see the relevant classes and/or interfaces documentation.
 
 ### Connectivity
 
-Flow control strategies also have the ability to influence the connectivity of the Publication.  The min and tagged strategies include support for this (max does not).  It is possible to specify a group minimum size for the strategies and until that number of receivers are connected the Publication will indicate that it is not connected.  This is orthogonal to the requirement of at least one Subscription to indicate connectivity, therefore the default value for the group minimum size is 0.
+Flow control strategies also have the ability to influence the connectivity of the Publication.  The `min` and `tagged` strategies include support for this (`max` does not).  It is possible to specify a minimum group size for the strategies and until that number of receivers are connected the Publication will indicate that it is not connected.  This is orthogonal to the requirement of at least one Subscription to indicate connectivity, therefore the default value for the group minimum size is 0.
+
+**Note:** If the `ssc=true` (Spies Simulate Connection) property is set for a publication the publication will be connected regardless of receiver group size if a spy subscription is connected.
 
 ## Status Message Generation
 
@@ -102,7 +104,7 @@ The following are the provided congestion control suppliers and strategies.
 1. `StaticWindowCongestionControl`: A static window that effectively disables congestion control.
 1. `CubicCongestionControl` and `CubicCongestionControlSupplier`: A CUBIC implementation of receiver window modification with and without TCP Mode support.
 
-Beyond the suppliers, it is possible to customise a given `CongestionControl` strategy as befits the application semantics desired. Simply implement the `CongestionControl` interface.
+Beyond the suppliers, it is possible to customise a given `CongestionControl` strategy as befits the application semantics by implementing the `CongestionControl` interface.
 
 For more information, see the relevant classes and/or interfaces documentation.
 
@@ -130,5 +132,5 @@ Tethering on IPC or spy channels have the window as defined by `aeron.ipc.public
 
 ## Spy Subscriptions
 
-A subscription which spies, e.g. `aeron-spy:aeron:udp?endpoint=<multicast.address:port>`, on an outgoing local UDP publication is not involved in receiver based flow control for min, max, or tagged. It participates in flow control in a similar fashion to IPC and can use `tether` URI param.
+A subscription which spies, e.g. `aeron-spy:aeron:udp?endpoint=<multicast.address:port>`, on an outgoing local UDP publication is not involved in receiver based flow control for `min`, `max`, or `tagged`. It participates in flow control in a similar fashion to IPC and can use `tether` URI param.
 
