@@ -75,6 +75,8 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **gtag** - (optional) Used to include a receiver in a specified group for tagged flow control. See [Flow Control Configuration](#flow-control-configuration)
 
+* **ssc** - (optional) Used on a publication to indicate is a spy subscription being present simulates a connection even if there are no receivers. Note that this can override a min groups size with `min` or `tagged` flow control is configured.
+
 ### Examples
 
 Simple Unicast, with any local address used for binding subscriptions:
@@ -89,7 +91,7 @@ Unicast with a search pattern to identify an address to receive messages. This i
 
     aeron:udp?endpoint=192.168.0.1:40456|interface=192.168.0.0/24
 
-Use host names instead of addresses:
+Use hostnames instead of addresses:
 
     aeron:udp?endpoint=localhost:40456
 
@@ -163,6 +165,7 @@ If you wish to subscribe to a local Publication without receiving the packets ba
  * Spy subscriptions are not applicable to IPC media.
  * Spy subscriptions do not affect the Publication connected status by default. They can simulate a connected publication if the `aeron.spies.simulate.connection` property is set, in which case the publication can progress if it only has spies.
  * Spy subscriptions apply back-pressure like normal Subscriptions.
+ * Spy subscriptions override the min group size for `min` and `tagged` flow control strategies.
 
 ### Flow Control Configuration
 
