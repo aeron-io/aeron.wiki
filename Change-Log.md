@@ -3,7 +3,7 @@
 * Improve error messages when parsing URI params.
 * Fix application of sparse terms in Java Media driver when not used on a per channel basis.
 * Add support for session based subscriptions on IPC and spies to the C media driver.
-* Use `ssc` only in cluster when membership size is 1. This avoids the leader racing ahead of followers that are catching up and a number of cases where the start of a recording can be missed.
+* Use `ssc` (Spies Simulate Connection) only in cluster when membership size is 1. This avoids the leader racing ahead of followers that are catching up and a number of cases where the start of a recording can be missed.
 * Add the ability to have spies simulation connection (ssc) configured on a per stream basis for both Java and C media drivers.
 * Fix some false sharing issued introduced for channel re-resolution checking to give a tighter latency distribution.
 * Add state checks to Cluster operations so services do no use features at inappropriate times.
