@@ -3,7 +3,7 @@
 * Improve error messages when parsing URI params.
 * Fix application of sparse terms in Java Media driver when not used on a per channel basis.
 * Add support for session based subscriptions on IPC and spies to the C media driver.
-* Use `ssc` (Spies Simulate Connection) only in cluster when membership size is 1. This avoids the leader racing ahead of followers that are catching up and a number of cases where the start of a recording can be missed.
+* Use `ssc` (Spies Simulate Connection) only in cluster when membership size is 1. This avoids the leader racing ahead of followers which are catching up and a number of cases where the start of a recording can be missed.
 * Add the ability to have spies simulation connection (ssc) configured on a per stream basis for both Java and C media drivers.
 * Fix some false sharing issued introduced for channel re-resolution checking to give a tighter latency distribution.
 * Add state checks to Cluster operations so services do no use features at inappropriate times.
@@ -17,10 +17,10 @@
 * Change defaults for throughput tests to use 8k rather than 16k MTUs to better fit with jumbograms.
 * Close recording Archive recording subscriptions with `autoStop = true` that have an error on first image.
 * Detect Archive errors in Cluster so waiting operations can abort and be retried.
-* Fix `aeron_ftruncate` on Windows for native driver so it behaves like Linux. This addresses races with client and driver starting at the same time which can result in corrupt CnC file.
+* Fix `aeron_ftruncate` on Windows for native driver so it behaves more like Linux. This addresses races with client and driver starting at the same time which can result in a corrupt CnC file.
 * Avoid int overflow with Cluster snapshots greater than 2GB in length. [PR #959](https://github.com/real-logic/aeron/pull/959).
 * Fix C++ client compile for CentOS 7 with GCC 4.8.5.
-* Add flow control and group tag URI params to Archive stripped channels.
+* Add flow control (fc) and group tag (gtag) URI params to Archive stripped channels.
 * Configurable buffer length for Archive record and replay file operations to control batch size via `aeron.archive.file.io.max.length`. New default shows a marked increase in throughput and reduced latency in all our tests.
 * Capture logs from failed Cluster tests to aid debugging.
 * Agent logging for untethered subscription state changes in Java and C media driver.
