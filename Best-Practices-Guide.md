@@ -86,7 +86,7 @@ MTU length also has implications for socket buffer sizing. Please see [below](#o
 
 * `aeron.dir` is the location directory containing the Aeron files.
 
-Bounds checks are done by the buffer primitives by default in Aeron. These do take up some CPU cycles, but normally are predicted out. However, they can be disabled by setting `aeron.disable.bounds.checks` to false.
+Bounds checks are done by the buffer primitives by default in Aeron. These do take up some CPU cycles, but normally are predicted out. However, they can be disabled by setting `agrona.disable.bounds.checks` to true.
 
 The length of term buffers is controlled by `aeron.term.buffer.length` and `aeron.ipc.term.buffer.length` properties. The max length of a term buffer is 1GB. If larger than this, an exception will be generated and shown on the Media Driver console. Setting the term buffer length is mostly a concern for how far ahead a Publisher might be from Subscribers. As a quick and dirty measure, a single term buffer is the measure. For more details see [Flow Control](https://github.com/real-logic/aeron/wiki/Flow-and-Congestion-Control).
 
