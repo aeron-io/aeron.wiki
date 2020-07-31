@@ -1468,7 +1468,7 @@ UDP transport bindings and interceptors to provide similar functionality.
 | **Context** | `AeronArchive.Context.controlResponseChannel()` |
 | **URI Param** | N/A |
 
-The `aeron.archive.control.response.channel` can be configured without specifying an explicit port number. The following list show the an example of valid configurations:
+Starting with vewrsion **1.30.0** the `aeron.archive.control.response.channel` can be configured without specifying an explicit port number. The following list show the an example of valid configurations:
 - `aeron:udp?endpoint=localhost:8020` - listen on port {@code 8020} on localhost.
 - `aeron:udp?endpoint=192.168.10.10:8020` - listen on port {@code 8020} on `192.168.10.10`.
 - `aeron:udp?endpoint=localhost:0` - in this case the port is unspecified and the OS will assign a free port from an [ephemeral range port](https://en.wikipedia.org/wiki/Ephemeral_port).
