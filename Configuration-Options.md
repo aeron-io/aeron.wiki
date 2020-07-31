@@ -117,7 +117,7 @@ appropriate, convert from camel case to snake case, and prefix with `aeron_drive
 1. [Common Options](Configuration-Options#common-options)
 1. [Aeron Client Options](Configuration-Options#aeron-client-options)
 1. [Media Driver Options](Configuration-Options#media-driver-options)
-1. [Channel Endpoint Extension Options](Configuration-Options#channel-endpoint-extension-options)
+1. [Channel Endpoint Extension Options](Configuration-Options#channel-endpoint-extension-options-java-driver)
 
 ### Common Options
 
