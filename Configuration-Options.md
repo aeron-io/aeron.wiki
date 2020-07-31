@@ -118,6 +118,7 @@ appropriate, convert from camel case to snake case, and prefix with `aeron_drive
 1. [Aeron Client Options](Configuration-Options#aeron-client-options)
 1. [Media Driver Options](Configuration-Options#media-driver-options)
 1. [Channel Endpoint Extension Options](Configuration-Options#channel-endpoint-extension-options-java-driver)
+1. [Aeron Archive Client Options](Configuration-Options#aeron-archive-client-options)
 
 ### Common Options
 
@@ -1455,3 +1456,19 @@ UDP transport bindings and interceptors to provide similar functionality.
 | **System&nbsp;Property** | `aeron.udp.channel.incoming.interceptors` |
 | **Context** | `aeron_driver_context_set_udp_channel_incoming_interceptors()` |
 | **URI Param** | N/A |
+
+### Aeron Archive Client Options
+
+|  | Control Response Channel |
+|---|---|
+| **Description** | Channel for receiving control response messages from an archive. |
+| **Type** | String |
+| **Default** | `aeron:udp?endpoint=localhost:0` |
+| **System&nbsp;Property** | `aeron.archive.control.response.channel` |
+| **Context** | `AeronArchive.Context.controlResponseChannel()` |
+| **URI Param** | N/A |
+
+The `aeron.archive.control.response.channel` can be configured without specifying an explicit port number. The following list show the an example of valid configurations:
+- `aeron:udp?endpoint=localhost:8020` - listen on port {@code 8020} on localhost.
+- `aeron:udp?endpoint=192.168.10.10:8020` - listen on port {@code 8020} on `192.168.10.10`.
+- `aeron:udp?endpoint=localhost:0` - in this case the port is unspecified and the OS will assign a free port from an  [ephemeral port range](https://en.wikipedia.org/wiki/Ephemeral_port).
