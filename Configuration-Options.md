@@ -119,6 +119,7 @@ appropriate, convert from camel case to snake case, and prefix with `aeron_drive
 1. [Media Driver Options](Configuration-Options#media-driver-options)
 1. [Channel Endpoint Extension Options](Configuration-Options#channel-endpoint-extension-options-java-driver)
 1. [Aeron Archive Client Options](Configuration-Options#aeron-archive-client-options)
+1. [Aeron Cluster Client Options](Configuration-Options#aeron-cluster-client-options)
 
 ### Common Options
 
@@ -1469,6 +1470,23 @@ UDP transport bindings and interceptors to provide similar functionality.
 | **URI Param** | N/A |
 
 Starting with version **1.30.0**, the `aeron.archive.control.response.channel` can be configured without specifying an explicit port number. The following list shows examples of valid configurations:
-- `aeron:udp?endpoint=localhost:8020` - listen on port {@code 8020} via localhost.
-- `aeron:udp?endpoint=192.168.10.10:8020` - listen on port {@code 8020} via `192.168.10.10`.
+- `aeron:udp?endpoint=localhost:8020` - listen on port `8020` via localhost.
+- `aeron:udp?endpoint=192.168.10.10:8020` - listen on port `8020` via `192.168.10.10`.
 - `aeron:udp?endpoint=localhost:0` - in this case the port is unspecified and the OS will assign a free port from the [ephemeral port range](https://en.wikipedia.org/wiki/Ephemeral_port).
+
+### Aeron Cluster Client Options
+
+|  | Egress Channel |
+|---|---|
+| **Description** | Channel for receiving response messages from a cluster. |
+| **Type** | String |
+| **Default** | `aeron:udp?endpoint=localhost:0` |
+| **System&nbsp;Property** | `aeron.cluster.egress.channel` |
+| **Context** | `AeronCluster.Context.egressChannel()` |
+| **URI Param** | N/A |
+
+Starting with version **1.30.0**, the `aeron.cluster.egress.channel` can be configured without specifying an explicit port number. The following list shows examples of valid configurations:
+- `aeron:udp?endpoint=localhost:9020` - listen on port `9020` via localhost.
+- `aeron:udp?endpoint=192.168.10.10:9020` - listen on port `9020` via `192.168.10.10`.
+- `aeron:udp?endpoint=localhost:0` - in this case the port is unspecified and the OS will assign a free port from the [ephemeral port range](https://en.wikipedia.org/wiki/Ephemeral_port).
+
