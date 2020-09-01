@@ -71,7 +71,7 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **cc** - (optional) Indicates what congestion control algorithm should be applied. Default to `static` which is static window for just flow control. Can be set to `cubic` for the Cubic congestion control algorithm. Cubic is recommend over a WAN or congested networks.
 
-* **fc** - (optional) Indicates what flat control algorithm should be used on the Publication side and the configuration for it.  See [Flow Control Configuration](#flow-control-configuration)
+* **fc** - (optional) Indicates what flow control algorithm should be used on the Publication side and the configuration for it.  See [Flow Control Configuration](#flow-control-configuration)
 
 * **gtag** - (optional) Used to include a receiver in a specified group for tagged flow control. See [Flow Control Configuration](#flow-control-configuration)
 
