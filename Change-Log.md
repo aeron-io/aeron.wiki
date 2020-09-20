@@ -1,5 +1,5 @@
 ### 1.30.0 (20 Sep 2020)
-* Add hooks so ATS (Aeron Transport Security) can be loaded as a premium feature on the C media driver.
+* Add hooks so ATS (Aeron Transport Security) can be loaded as a premium feature on the C media driver. [Issue #203](https://github.com/real-logic/aeron/issues/203).
 * Numerous improvements for the native driver on Windows.
 * Further refinement and additions to the C client which is currently at preview status.
 * Remove a number of data dependent loads caused by indirection to reduce latency outliers.
