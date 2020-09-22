@@ -17,7 +17,7 @@
 = Aeron Cluster Tutorial
 :sampleBaseDir: ../../..
 :sampleSourceDir: {sampleBaseDir}/src/main/java
-:aeronVersion: 1.29.0
+:aeronVersion: 1.30.0
 :sectnums:
 :source-highlighter: prettify
 :autofit-option:
@@ -226,7 +226,7 @@ this value as the timestamp within your application state, so it will be consist
         final int length,
         final Header header)
     {
-        final long correlationId = buffer.getLong(offset + CORRELATION_ID_OFFSET);            // <1>
+        final long correlationId = buffer.getLong(offset + CORRELATION_ID_OFFSET);                   // <1>
         final long customerId = buffer.getLong(offset + CUSTOMER_ID_OFFSET);
         final long price = buffer.getLong(offset + PRICE_OFFSET);
 
@@ -239,7 +239,7 @@ this value as the timestamp within your application state, so it will be consist
             egressMessageBuffer.putLong(PRICE_OFFSET, auction.getBestPrice());
             egressMessageBuffer.putByte(BID_SUCCEEDED_OFFSET, bidSucceeded ? (byte)1 : (byte)0);
 
-            while (session.offer(egressMessageBuffer, 0, EGRESS_MESSAGE_LENGTH) < 0)          // <5>
+            while (session.offer(egressMessageBuffer, 0, EGRESS_MESSAGE_LENGTH) < 0)                 // <5>
             {
                 idleStrategy.idle();                                                                 // <6>
             }
@@ -283,7 +283,7 @@ For now, our state is so simple neither of those will impact us.
 ----
     public void onTakeSnapshot(final ExclusivePublication snapshotPublication)
     {
-        snapshotBuffer.putLong(CUSTOMER_ID_OFFSET, auction.getCurrentWinningCustomerId());           // <1>
+        snapshotBuffer.putLong(CUSTOMER_ID_OFFSET, auction.getCurrentWinningCustomerId());    // <1>
         snapshotBuffer.putLong(PRICE_OFFSET, auction.getBestPrice());
 
         while (snapshotPublication.offer(snapshotBuffer, 0, SNAPSHOT_MESSAGE_LENGTH) < 0)     // <2>
@@ -418,9 +418,9 @@ While we don't really need 100 ports for each node (closer to 10), it does make 
 each service. Each endpoint will be an offset from the first port in a node's range. E.g. the archive control request
 port has an offset of 1, so for Node 2 it will have port 9201.
 
-To start the cluster node we are going define our own class has a main method, it will construct all contexts for the
-necessary components and then start them. As indicated above we are going to give each node of the cluster a unique id
-(0, 1, and 2). We are also going to use this value as the cluster member id.
+To start the cluster node we are going define our own class with a main method.  It will construct and start all of the
+necessary components. As indicated above we are going to give each node of the cluster a unique id (0, 1, and 2). We are
+also going to use this value as the cluster member id.
 
 [source, Java, indent=0, options="nowrap"]
 ----
@@ -649,6 +649,7 @@ function startNode() {
     ${JAVA_HOME}/bin/java \
         -cp ../../../aeron-all/build/libs/aeron-all-${VERSION}.jar \
         -javaagent:../../../aeron-agent/build/libs/aeron-agent-${VERSION}.jar \
+        -XX:+UseBiasedLocking \
         -XX:BiasedLockingStartupDelay=0 \
         -XX:+UnlockExperimentalVMOptions \
         -XX:+TrustFinalNonStaticFields \
@@ -750,13 +751,13 @@ second of the two items that are connected at start up. This class provides an A
     private long sendBid(final AeronCluster aeronCluster, final long price)
     {
         final long correlationId = this.correlationId++;
-        actionBidBuffer.putLong(CORRELATION_ID_OFFSET, correlationId);                   // <1>
+        actionBidBuffer.putLong(CORRELATION_ID_OFFSET, correlationId);            // <1>
         actionBidBuffer.putLong(CUSTOMER_ID_OFFSET, customerId);
         actionBidBuffer.putLong(PRICE_OFFSET, price);
 
         while (aeronCluster.offer(actionBidBuffer, 0, BID_MESSAGE_LENGTH) < 0)    // <2>
         {
-            idleStrategy.idle(aeronCluster.pollEgress());                                // <3>
+            idleStrategy.idle(aeronCluster.pollEgress());                         // <3>
         }
 
         return correlationId;
