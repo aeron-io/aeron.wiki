@@ -6,10 +6,10 @@
 * Improve javadoc and reduce the scope of some methods that should not have been public.
 * Fix C++ `AtomicCounter::getAndSet`.
 * Fix timer cancellation when scheduling in cluster. [Issue #1071](https://github.com/real-logic/aeron/issues/1071).
-* `ReplayMerge` no substitutes the endpoint from the `replayDestination` into the `replayChannel` to simplify configuration.
-* Support using a port of 0 on the replay destination for `ReplayMerge` so that it is assigned by the OS from the ephemeral range.
-* Support using a port of 0 on the replication channel between archives so that it is assigned by the OS from the ephemeral range.
-* Fix the ability to add and remove a destination with port 0 to an MDS Subscription.
+* `ReplayMerge` now substitutes the endpoint from the `replayDestination` into the `replayChannel` to simplify configuration.
+* Support using a port of `0` on the replay destination for `ReplayMerge` so that it is assigned by the OS from the ephemeral range.
+* Support using a port of `0` on the replication channel between archives so that it is assigned by the OS from the ephemeral range.
+* Fix the ability to add and remove a destination with port `0` to an MDS Subscription.
 * New subscriptions now late join a stream at the min of existing subscriptions rather than max.
 * Fix implementation of `ExclusivePublication::tryClaim` in C++ wrapper client.
 * Add Cubic congestion control support to the C media driver. [PR #1065](https://github.com/real-logic/aeron/pull/1065).
@@ -17,7 +17,7 @@
 * Improve the native Windows build for CLion.
 * Remove the need for having 7-Zip installed for native build on Windows.
 * Improve error handling for archive errors in the consensus module so warnings can be issued and retried.
-* Set media driver heartbeat to -1 on clean shutdown so it can be immediately restarted without waiting for driver timeout.
+* Set media driver heartbeat to `-1` on clean shutdown so it can be immediately restarted without waiting for driver timeout.
 * Add Clang 11 to build mix.
 * Add Java 15 to build mix.
 * Change stop replay failures in the cluster from errors to warnings.
