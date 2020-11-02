@@ -70,10 +70,10 @@ Be careful to ensure determinism in clustered service, common pitfalls include:
 - Timestamps
 - Random Numbers
 - Reading from configuration files.
-- Iterating over some types of collections, eg. HashMaps.
+- Iterating over some types of collections, e.g. HashMaps.
 ====
 
-Timestamps are provide by Aeron Cluster (will be shown later). Random numbers are best avoided or use a seed fixed in
+Time, as timestamps, is provided by Aeron Cluster (will be shown later). Random numbers are best avoided or use a seed fixed in
 the initial state or via a message. Configuration changes should be pushed into the application logic via messages.
 Iterating over collections should happen in a known order, with a collection that preserves ordering (e.g. TreeMap,
 LinkedHashMap) through sorting the values from the collection before sending them as messages. Alternatively, the
@@ -108,7 +108,7 @@ Raft is primarily a log replication protocol, so Aeron Cluster uses Aeron Archiv
 ==== ConsensusModule
 
 The Consensus Module is the key component with Aeron Cluster and ensures the nodes have a consistent copy of the
-replicated log. The Consensus Module will co-ordinate with the Archive to persist messages, replicate/ack messages
+replicated log. The Consensus Module will coordinate with the Archive to persist messages, replicate/ack messages
 to/from other nodes and deliver messages through to the Clustered Services.
 
 ==== ClusteredServiceContainer
@@ -155,7 +155,7 @@ You may wish to open these up in your favourite IDE or editor while we proceed w
 
 == Implementing a Clustered Service
 
-The first step to setting up a cluster is to implement the application logic. For this tutorial we are going implement
+The first step to setting up a cluster is to implement the application logic. For this tutorial we are going to implement
 a simple auction service. It will have one auction and will track the best price, and an id for the customer who bid
 that price. To properly demonstrate the state management and recovery features of cluster it is important to have some
 functionality that is stateful, rather than something that is stateless like an echo service.
@@ -364,15 +364,15 @@ also be used to indicate an issue.
 
 === Other events
 
-There a number other events received by the `ClusteredService` interface, such as timer events, clients connecting and
-disconnecting from the cluster, and leadership and role changes. We won't look at these in this tutorial.
+There a number of other events received by the `ClusteredService` interface, such as timer events, clients connecting and
+disconnecting from the cluster, plus leadership and role changes. We won't look at these in this tutorial.
 
 == Configuring a Cluster
 
 Now we have our application implemented we can move onto running it in a cluster. There are a number of moving parts to
 setting up a cluster node, one of the trickiest parts of using Aeron Cluster is getting the configuration correct. We
 are going to start with a static three-node cluster with a simplified configuration where all the components
-(MediaDriver, Archive, ConsensusModule and ClusteredServiceContainer) for a single node withing a single process. Later
+(MediaDriver, Archive, ConsensusModule and ClusteredServiceContainer) for a single node within a single process. Later
 we will then start the cluster as three separate processes.
 
 === Running Multiple Nodes on the Same Host
@@ -520,7 +520,7 @@ using port 0 to prevent collisions and have the port to be assigned by the OS fr
             .archiveContext(aeronArchiveContext.clone());                                                // <6>
 ----
 
-This is first of the two configuration sections that specific to Cluster. The Consensus Module is responsible for
+This is first of the two configuration sections that are specific to Cluster. The Consensus Module is responsible for
 handling the main aspects of the Raft protocol, e.g. leader election, ensuring consensus-based consistency of the data
 in the log and passing properly replicated messages onto the Cluster Container.
 
@@ -644,7 +644,7 @@ You should also be able to see the stored data for each of the nodes in the work
 basic-auction-client  basic-auction-cluster  logs  node0  node1  node2  script-common
 ----
 
-Lets look briefly how the script launches the code.
+Let's look briefly how the script launches the code.
 
 [source, Bash, indent=0, options="nowrap"]
 ----
@@ -738,12 +738,12 @@ is via UDP.
 ingress channel.
 
 NOTE: This example is using UDP unicast for the ingress and egress channels. It is possible to use multicast, but you
-will need to be in environment where multicast is supported. In cloud deployments UDP multicast is typically not
+will need to be in an environment where multicast is supported. In cloud deployments UDP multicast is typically not
 supported or in very early stages, so unicast is currently recommended in those environments.
 
 === Publishing to the Cluster
 
-Next we are going push messages into the cluster itself. So that the client is able to fail over to different nodes, as
+Next we are going to push messages into the cluster itself. So that the client is able to fail over to different nodes, as
 nodes come and go, in the cluster the Aeron publications are contained in a class called `AeronCluster`. This is the
 second of the two items that are connected at start up. This class provides an API very similar to the Publication API.
 
