@@ -2,6 +2,7 @@
 * Fix bug in C++ client managing images under a subscriptions due to bug with GCC 7.3.1 failing to emit an acquire fence.
 * Fix bug with cleaning up log buffers which could result in segfault in native driver.
 * Fix bug in C++ client with `putValueVolatile`.
+* Add exception `AeronException.Category` name to the beginning of the error message to indicate the severity in the `DistinctErrorLog`.
 * Improved Javadoc.
 * Schedule Status Messages with more relaxed memory ordering for a ~3% throughput improvement in the Java driver.
 * Memory order fix for scheduling NAKs and Status Messages in native C driver.
