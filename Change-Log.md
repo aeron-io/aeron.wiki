@@ -1,3 +1,13 @@
+### 1.31.1 (02 Nov 2020)
+* Fix bug in C++ client managing images under a subscriptions due to bug with GCC 7.3.1 failing to emit an acquire fence.
+* Fix bug with cleaning up log buffers which could result in segfault in native driver.
+* Fix bug in C++ client with `putValueVolatile`.
+* Improved Javadoc.
+* Schedule Status Messages with more relaxed memory ordering for a ~3% throughput improvement in the Java driver.
+* Memory order fix for scheduling NAKs and Status Messages in native C driver.
+* Enable higher-resolution timers on Windows for native driver so sleep periods less than 16ms.
+* Upgrade to Mockito 3.5.15.
+
 ### 1.31.0 (14 Oct 2020)
 * Handle failed log buffer delete in C media driver on Windows. This can happen when a client holds a mapped file open and the driver tries to delete it. [PR #1073](https://github.com/real-logic/aeron/pull/1073).
 * Increase default client liveness timeout from 5->10s and publication unblock timeout from 10-15s to be softer on clients that experience bad GC pauses or run in resource starved environments.
