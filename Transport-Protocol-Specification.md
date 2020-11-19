@@ -37,7 +37,7 @@ a Channel. For different transmission media, the channel is defined differently.
 * __Term ID__: A unique identifier for a Term within a Stream. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value thus having a maximum position of term length times the range of term ids.
 * __Term Offset__: Identifier of a single byte within the Term. Always starts at 0. This is the index of the byte within a given term starting from the beginning.
 * __Frame__: The unit of data for Aeron. Measured in bytes. The transmission media may include multiple Frames into a single packet of data for batching.
-* __Message__ : The unit of data for the application(hence aka __APDU__ Application Data Unit). A single Message may be fragmented over multiple Frames.
+* __Message__: The unit of data for the application (hence aka __APDU__ Application Data Unit). A single Message may be fragmented over multiple Frames.
 Alternatively, a single Message may fit into a single Frame. A Message (all of its Fragments) must fit into a single Term.
 * __Fragment__: The unit of data for a fragmented Message that fits into a single Frame.
 
