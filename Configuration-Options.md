@@ -74,7 +74,7 @@ The most common way of configuring Aeron is via systems properties. System prope
 
 ```
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
-    -Daeron.mtu.length=16384 \
+    -Daeron.mtu.length=8k \
     io.aeron.driver.MediaDriver
 ```
 
@@ -84,7 +84,7 @@ The filenames will be treated as a URI and the driver will attempt to load the p
 
 ```
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
-    -Daeron.mtu.length=16384 \
+    -Daeron.mtu.length=8k \
     io.aeron.driver.MediaDriver \
     aeron-throughput.properties \
     http://config.server.local/aeron-deployment.properties \
