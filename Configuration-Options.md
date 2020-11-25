@@ -160,7 +160,7 @@ Within the client process there are a small number of available options. The goa
 |---|---|
 | **Description** | The timeout in nanoseconds that if exceeded by client conductor duty cycles the client will consider itself a zombie and self suicide by closing publications and images then invoking the error handler. |
 | **Type** | int64 |
-| **Default** | 5_000_000_000 (5 seconds) and set as default from the `MediaDriver.Context.clientLivenessTimeoutNs()` (i.e. `aeron.client.liveness.timeout`) via the CnC file. |
+| **Default** | 10_000_000_000 (10 seconds) and set as default from the `MediaDriver.Context.clientLivenessTimeoutNs()` (i.e. `aeron.client.liveness.timeout`) via the CnC file. |
 | **System&nbsp;Property** | N/A |
 | **Context** | `Aeron.Context.interServiceTimeout()` |
 
@@ -721,7 +721,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Timeout in nanoseconds after which a publication will be unblocked if an offer is partially complete to allow other publishers to make progress. |
 | **Type (Java / C)** | int64 / uint64_t |
-| **Default** | 10_000_000_000 (10 seconds) |
+| **Default** | 15_000_000_000 (15 seconds) |
 | **System&nbsp;Property** | `aeron.publication.unblock.timeout` |
 | **Context** | `MediaDriver.Context.publicationUnblockTimeoutNs()` |
 | **URI Param** | N/A |
@@ -829,7 +829,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Timeout in nanoseconds after which a driver will consider a client dead if it has not received an keepalive. |
 | **Type (Java / C)** | int64 / uint64_t |
-| **Default** | 5_000_000_000 (5 seconds) |
+| **Default** | 10_000_000_000 (10 seconds) |
 | **System&nbsp;Property** | `aeron.client.liveness.timeout` |
 | **Context** | `MediaDriver.Context.clientLivenessTimeoutNs()` |
 | **URI Param** | N/A |
