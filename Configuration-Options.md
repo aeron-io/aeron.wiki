@@ -188,7 +188,7 @@ Within the client process there are a small number of available options. The goa
 | **Type** | int64 |
 | **Default** | 0 |
 | **System&nbsp;Property** | `aeron.client.close.linger.duration` |
-| **Context** | `Aeron.Context.resourceLingerDurationNs()` |
+| **Context** | `Aeron.Context.closeLingerDurationNs()` |
 | **URI Param** | N/A |
 
 |  | Client Conductor Idle Strategy |
