@@ -40,6 +40,8 @@ In order for another Subscription to share the same driver Subscription, [Tags](
 
 Once a Subscription has been created that allows manual control of destinations, the API methods `Subscription.addDestination(endpoint)` and `Subscription.removeDestination(endpoint)` may be used to add and remove specific destination endpoints for the Subscription to listen on. These endpoints follow the normal channel rules for operation. It is possible for a Subscription to mix, UDP unicast, UDP multicast, and dynamic/manual MDC endpoints as desired.
 
+MDS subscriptions can be session-specific to reduce the scope of joined images. In this case the `session-id` param is added to the subscription and not to each of the destinations. If a `session-id` param is added to a destination then it is ignored.
+
 UDP unicast destination with endpoint of localhost and port 54325.
 
     Subscription.addDestination("aeron:udp?endpoint=localhost:54325")
