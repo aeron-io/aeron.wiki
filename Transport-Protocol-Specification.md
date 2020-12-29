@@ -31,7 +31,7 @@ This document covers the protocol specification for Aeron transport. This is sep
 a Channel. For different transmission media, the channel is defined differently. In general, a URI is used for specifying a channel.
 * __Physical Source__: Source of a Session.
 * __Physical Receiver__: Receiver of a Session.
-* __Stream__: A Session carries sub-sessions within it. Streams are these sub-sessions.
+* __Stream__: Is an ordered stream of messages scoped within a channel that can have multiple instances over time identified by session id, stream id, and channel.
 * __Stream ID__: A unique identifier for a Stream multiplexed within a channel. The value of 0 is reserved.
 * __Term__: A section of data within a Stream. Each Term is associated with a Media Driver send and receive log buffer. The length of a Term must be a power of two and must be the same length on both ends.
 * __Term ID__: A unique identifier for a Term within a Stream. Starts randomly. Must increase monotonically. Can wrap around. Can not go back to a wrapped value thus having a maximum position of term length times the range of term ids.
