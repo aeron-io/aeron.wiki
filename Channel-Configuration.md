@@ -24,7 +24,7 @@ The following 3 parameters can be applied as a group to set an initial position 
 
 * **init-term-id** - (optional) The initial term id which can be applied to an Exclusive Publication.
 * **term-id** - (optional) The current term id which can be applied to an Exclusive Publication.
-* **term-offset** - (optional) The current term id which can be applied to an Exclusive Publication.
+* **term-offset** - (optional) The current term offset from the base of the term buffer which can be applied to an Exclusive Publication.
 
 Subscriptions can be tethered for how they participate in [local flow control](https://github.com/real-logic/aeron/wiki/Flow-And-Congestion-Control#subscription-tethering).
 
