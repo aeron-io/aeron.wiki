@@ -1,3 +1,6 @@
+### 1.31.2 (14 Feb 2021)
+* Respond to cluster client with session open event only after the open session is successfully appended to the cluster log.
+
 ### 1.32.0 (26 Jan 2021)
 * [C/Java] Fix unexpected image unavailable when a rush of connections comes in for MDC or multicast publication. [Issue #1115](https://github.com/real-logic/aeron/issues/1115).
 * Increase default flow control receiver timeout from 2 to 5 seconds.
