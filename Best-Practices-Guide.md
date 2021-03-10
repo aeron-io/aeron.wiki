@@ -28,8 +28,8 @@ A Media Driver, whether being run embedded or not, needs 1-3 threads to perform 
 There are three main Agents in the driver:
 
 1. __Conductor__: Responsible for reacting to client requests and house keeping duties as well as detecting loss, sending NAKs, rotating buffers, etc.
-1. __Sender__: Responsible for shovelling messages from publishers to the network.
-1. __Receiver__: Responsible for shovelling messages from the network to subscribers.
+1. __Sender__: Responsible for shoveling messages from publishers to the network.
+1. __Receiver__: Responsible for shoveling messages from the network to subscribers.
 
 The value of `aeron.threading.mode` can be one of:
 
