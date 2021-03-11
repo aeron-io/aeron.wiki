@@ -208,7 +208,7 @@ snapshot is stored.
 
 The `onSessionMessage` callback is the main entry point for requests coming into the cluster. Messages reach here by
 being published to Cluster's ingress channel. This method will also be passed messages during log replay. It is from
-within this method we will interact with our application logic. Cluster also provides a reliable timestamp as a
+within this method that we will interact with our application logic. Cluster also provides a reliable timestamp as a
 parameter to this method. As mentioned earlier this is one of the challenges of building deterministic systems. Use
 this value as the timestamp within your application state, so it will be consistent under replay.
 
