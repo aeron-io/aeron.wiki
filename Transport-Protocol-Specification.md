@@ -659,7 +659,7 @@ Aeron uses shared memory for passing messages from publisher to the Sender for t
 
 ### Memory Ordering for Frame Writing
 
-To avoid the use of locks when writing message frames into shared memory then a protocol must be employed so that reader can know when the operation is complete and and how to recover when a client crashes during the process. This is achieved by frame being written in the following order.
+To avoid the use of locks when writing message frames into shared memory then a protocol must be employed so that reader can know when the operation is complete and how to recover when a client crashes during the process. This is achieved by frame being written in the following order.
 
 1. Write the length of the frame header atomically with a negative value so that space can be padded later on failure. Readers check for a value greater than zero for if the frame is ready to read.
 1. Insert a memory ordering store fence, aka release fence, appropriate for the programming language.
