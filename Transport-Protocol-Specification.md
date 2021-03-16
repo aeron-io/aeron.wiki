@@ -309,7 +309,7 @@ Aeron places very little requirements on NAK processing, but the following are g
 
 ### Status Messages
 
-Aeron's Status Messages are used for both flow and congestion control. These are used to control feedback from subscriptions to publications as well as monitoring and status indicators. Users can utilise different strategies to how Senders send SMs and how the Receiver Window is managed.
+Aeron's Status Messages are used for both flow and congestion control. These are used to control feedback from subscriptions to publications as well as monitoring and status indicators. Users can utilize different strategies to how Senders send SMs and how the Receiver Window is managed.
 
 Flow control in Aeron is Stream specific. When used over UDP or non-rate controlled media, each Stream has, in effect, a different QoS.
 
