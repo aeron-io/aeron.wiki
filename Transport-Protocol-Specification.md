@@ -25,7 +25,7 @@ This document covers the protocol specification for Aeron transport. This is sep
 * __Sender__: The media driver endpoint which sends the messages produced by the client publisher.
 * __Receiver__: The media driver endpoint which receives messages sent by the Sender.
 * __Driver Subscription__: The media driver in charge of message receipt. These messages are passed on to client Subscriber applications.
-* __Session__: A unique association that identifies a single Publication as source and all Subscriptions for that Publication which can be span many receivers in the case of Multicast or Multi-Destination-Cast.
+* __Session__: A unique association that identifies a single Publication as source and all Subscriptions for that Publication which can span many receivers in the case of Multicast or Multi-Destination-Cast.
 * __Session ID__: A unique identifier for a Session from a given source.
 * __Channel__: A transmission media needs to have a means of identifying a flow of data and the addressing model of the media. For Aeron, this is called
 a Channel. For different transmission media, the channel is defined differently. In general, a URI is used for specifying a channel.
