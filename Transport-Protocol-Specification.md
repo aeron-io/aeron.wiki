@@ -370,7 +370,7 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
 
 ### RTT Measurement
 
-Some transmission media, such as UDP, can have significant transmission delay as well as queuing delay. This delay may change rapidly during operation. Applications as well as some handling of congestion control may desire to measure RTT during operation and adjust behaviour based on how RTT changes. A special RRTM frame is used for measuring RTT during operation.
+Some transmission media, such as UDP, can have significant transmission delay as well as queuing delay. This delay may change rapidly during operation. Applications as well as some handling of congestion control may desire to measure RTT during operation and adjust behaviour based on how RTT changes. A special RTTM frame is used for measuring RTT during operation.
 
 #### RTT Measurement Header
 
