@@ -7,7 +7,7 @@
 * Fix short send of recording start event when tracking recording progress. [PR #1155](https://github.com/real-logic/aeron/pull/1155).
 * Improve clean up of subscriptions and control sessions in the Archive when failures occur.
 * [Java] Fix bug with flow control `gtag` being carried over erroneously which can cause issues with `ReplayMerge` and other features dependent on group flow control semantics.
-* Reduce the number of memory fences used and min and preferred flow control.
+* Reduce the number of memory fences used with min and preferred flow control.
 * Set initial window segments to 10 for Cubic congestion control and fix issue measuring RTT in the presence of loss.
 * Add the ability to configure archive replication channel on a per operation basis. This enables the setting of congestion control and socket buffer lengths which are important for cluster backup.
 * Use Archive replication for cluster replication, dynamic join, and cluster backup. This requires the cluster and archive config to be correct as configuration errors will not be evident until used - be careful of using localhost for endpoints.
