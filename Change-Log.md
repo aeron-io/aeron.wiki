@@ -1,6 +1,6 @@
 ### 1.33.1 (14 May 2021)
 * [C] Fix clean up in CSV name resolver on error. 
-* Improve error messages for channel uri configuration and clash errors.
+* Improve error messages for channel URI configuration and clash errors.
 * [Java/C++] Add missing arguments for full replicate and tagged replication API to Archive.
 * [Java] Avoid channel leak on error configuring send and receive channel.
 * [Java] Avoid double suffix of exception category to message for `RegistationException`.
