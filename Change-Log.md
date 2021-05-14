@@ -1,3 +1,11 @@
+### 1.33.1 (14 May 2021)
+* [C] Fix clean up in CSV name resolver on error. 
+* Improve error messages for channel uri configuration and clash errors.
+* [Java/C++] Add missing arguments for full replicate and tagged replication API to Archive.
+* [Java] Avoid channel leak on error configuring send and receive channel.
+* [Java] Avoid double suffix of exception category to message for `RegistationException`.
+* [Java] Allow setting of socket and receiver buffer lengths in `ChannelUriStringBuilder` from `ChannelUri` with short form human friendly names.
+
 ### 1.33.0 (10 May 2021)
 * The focus for this release has been a significant rework of cluster to make consensus more robust especially in recovery scenarios. We consider this the penultimate release to cluster being GA. As of this release we plan to stabilise the API and only make breaking changes if a significant issue is raised by a customer on commercial support.
 * Expand the range of channel URI params supported by the archive on a per stream basis.
