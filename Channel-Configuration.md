@@ -38,7 +38,7 @@ If shared memory is to be used for communications on the same machine between th
 
 ## UDP Media
 
-The Aeron URI uses a media value of `udp` to determine that messages will be sent via the UDP protocol. To distinguish between Unicast and Multicast, the UdpChannel will look at the specific parameters supplied and infer the appropriate choice.
+The Aeron URI uses a media value of `udp` to determine that messages will be sent via the UDP protocol. To distinguish between Unicast and Multicast, the `UdpChannel` will look at the specific parameters supplied and infer the appropriate choice.
 
 Many of the values options are network addresses, in this case they can take for the form of a host name, IPv4, or IPv6 address enclosed in square brackets.
 
@@ -78,11 +78,11 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **ssc** - (optional) Used on a publication to indicate is a spy subscription being present simulates a connection even if there are no receivers. Note that this can override a min groups size with `min` or `tagged` flow control is configured.
 
-* **media-rcv-ts-offset** - (optional) An offset within the incoming message to store a timestamp captured at the closest point to the networking hardware.  The special value of "reserved" can be used to store the value in the message's reserved field. Only supported on the C media driver, will error with the Java Driver. See [Timestamps](#timestamps).
+* **media-rcv-ts-offset** - (optional) An offset within a incoming message to store a timestamp captured at the closest point to the networking hardware. The special value of "reserved" can be used to store the value in the message's reserved field. Only supported on the C media driver, will error with the Java Driver. See [Timestamps](#timestamps).
 
-* **channel-rcv-ts-offset** - (optional) An offset within the incoming message to store a timestamp when received by receive channel endpoint within Aeron.  The special value of "reserved" can be used to store the value in the message's reserved field. See [Timestamps](#timestamps).
+* **channel-rcv-ts-offset** - (optional) An offset within a incoming message to store a timestamp when received by receive channel endpoint within Aeron. The special value of "reserved" can be used to store the value in the message's reserved field. See [Timestamps](#timestamps).
 
-* **channel-send-ts-offset** - (optional) An offset within the outgoing message to store a timestamp captured by the send channel endpoint.  The special value of "reserved" can be used to store the value in the message's reserved field. See [Timestamps](#timestamps).
+* **channel-send-ts-offset** - (optional) An offset within a outgoing message to store a timestamp captured by the send channel endpoint. The special value of "reserved" can be used to store the value in the message's reserved field. See [Timestamps](#timestamps).
 
 
 ### Examples
@@ -115,7 +115,7 @@ It is also possible to specify an IPv6 address, but the IPv6 address portion nee
 
     aeron:udp?endpoint=[ff02::1]:40456
 
-To specify which interface to use, add the interface parameter. It will find the interface with that matches whose bound address matches the one specified.  For an interface config, such as the following:
+To specify which interface to use, add the interface parameter. It will find the interface with that matches whose bound address matches the one specified. For an interface config, such as the following:
 
     en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500
         ether 04:0c:ce:e3:c8:c0 
@@ -137,7 +137,7 @@ However, having to specify a full IP for the interface can be difficult. Especia
 
     aeron:udp?endpoint=224.0.1.1:40456|interface=192.168.1.0/24
 
-Specifically the `/24` means that the first 24 bits of the IP address will be used when comparing against the IP addresses on the interface.  Similarly for IPv6.
+Specifically the `/24` means that the first 24 bits of the IP address will be used when comparing against the IP addresses on the interface. Similarly for IPv6.
 
     aeron:udp?endpoint=[ff02::1]:40456|interface=[fe80::60c:ceff:fee3]/88
 
@@ -153,7 +153,7 @@ Multi-Destination-Cast dynamic publication using control port of 40456.
 
     aeron:udp?control=localhost:40456
 
-Multi-Destination-Cast dynamic subscription using local endpoint port of 40457 and control port at 192.168.0.1 and port 40456
+Multi-Destination-Cast dynamic subscription using local endpoint port of 40457 and control port at 192.168.0.1 and port 40456.
 
     aeron:udp?endpoint=localhost:40457|control=192.168.0.1:40456|control-mode=dynamic
 
@@ -207,7 +207,7 @@ When specifying the flow control strategy you can use default values or those sp
     aeron:udp?endpoint=224.20.30.39:24326|fc=min,g:/3,t:2000000000
     aeron:udp?endpoint=224.20.30.39:24326|fc=min,g:1001/3,t:2000000000
 
-All of the preceding are valid and set the min strategy with a minimum of 3 receivers for connectivity and timeout of 2 seconds.  In the final case the group id is specified but ignored.
+All of the preceding are valid and set the min strategy with a minimum of 3 receivers for connectivity and timeout of 2 seconds. In the final case the group id is specified but ignored.
 
     aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:1001/3,t:2s
     aeron:udp?endpoint=224.20.30.39:24326|fc=tagged,g:1001,t:2s
@@ -271,8 +271,8 @@ The same approach can be used when setting up explicit control addresses for pub
 
 ### Timestamps
 
-Aeron supports the capturing of timestamps at within the system (3 points within the C driver, 2 within the Java Driver).  These can be used to measure queuing at different parts of the system.  Both drivers support capturing timestamps as the message moves through the channel endpoints. On Linux the C driver supports capture packet level timestamps. Linux has broad support for [packet timestamps](https://www.kernel.org/doc/Documentation/networking/timestamping.txt). Aeron uses `SO_TIMESTAMPNS` and `SOF_TIMESTAMPING_RX_HARDWARE`, which generate nanosecond precision timestamps using network card hardware when available and will fall back to software timestamps otherwise.
+Aeron supports the capturing of timestamps within the system (3 points within the C driver, 2 within the Java Driver). These can be used to measure queuing between different parts of the system. Both drivers support capturing timestamps as the message moves through the channel endpoints. On Linux the C driver supports capture packet level timestamps. Linux has broad support for [packet timestamps](https://www.kernel.org/doc/Documentation/networking/timestamping.txt). Aeron uses `SO_TIMESTAMPNS` and `SOF_TIMESTAMPING_RX_HARDWARE`, which generate nanosecond precision timestamps using network card hardware when available and will fall back to software timestamps otherwise.
 
-If the machine's network card's supports packet timestamping, then this will need to be enabled on the system. This is a privileged operation, so can be set up automatically by Aeron. Look at the `hwstamp_ctl` program provided the `linuxptp` (precision time protocol) package as a means to do this.
+If the machine's network card's supports packet timestamping, then this will need to be enabled on the system. This is a privileged operation, so cannot be set up automatically by Aeron. Look at the `hwstamp_ctl` program provided the `linuxptp` (precision time protocol) package as a means to do this.
 
-The easiest way to make the timestamp visible to the user was to store them in the incoming packet, so all of the configuration options take an offest from the beginning of the message. If more than one timestamp is required, then space will need to be make within the application message for the value to be stored. Care is required as this will overwrite application data. The special value of `reserved` can also be used, this will store the timestamp within the reserved field. There is only one reserved field available on the message, so it can only be used for a single timestamp. Timestamps are a little-endian 64-bit integer which encodes the number of nanoseconds since the epoch.
+The easiest way to make the timestamp visible to the user was to store them in the incoming packet, so all of the configuration options take an offset from the beginning of the message. If more than one timestamp is required, then space will need to be made within the application message for the value to be stored. Care is required as this may overwrite application data. The special value of `reserved` can also be used, this will store the timestamp within the reserved field. There is only one reserved field available on the message, so it can only be used for a single timestamp. Timestamps are a little-endian 64-bit integer which encodes the number of nanoseconds since the epoch 1 Jan 1970.
