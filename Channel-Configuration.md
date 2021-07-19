@@ -78,6 +78,13 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **ssc** - (optional) Used on a publication to indicate is a spy subscription being present simulates a connection even if there are no receivers. Note that this can override a min groups size with `min` or `tagged` flow control is configured.
 
+* **media-rcv-ts-offset** - (optional) An offset within the incoming message to store a timestamp captured at the closest point to the networking hardware.  The special value of "reserved" can be used to store the value in the message's reserved field. Only supported on the C media driver, will error with the Java Driver. See [Timestamps](#timestamps).
+
+* **channel-rcv-ts-offset** - (optional) An offset within the incoming message to store a timestamp when received by receive channel endpoint within Aeron.  The special value of "reserved" can be used to store the value in the message's reserved field. See [Timestamps](#timestamps).
+
+* **channel-send-ts-offset** - (optional) An offset within the outgoing message to store a timestamp captured by the send channel endpoint.  The special value of "reserved" can be used to store the value in the message's reserved field. See [Timestamps](#timestamps).
+
+
 ### Examples
 
 Simple Unicast, with any local address used for binding subscriptions:
@@ -261,3 +268,11 @@ final Publication publication = client.addPublication(uri, STREAM_ID);
 ``` 
 
 The same approach can be used when setting up explicit control addresses for publications. Use `Publication.localSocketAddresses()` to get the local socket address for the control. This returns a list for symmetry with the subscription, but as of version `1.28.0` it will at most have 1 entry.
+
+### Timestamps
+
+Aeron supports the capturing of timestamps at within the system (3 points within the C driver, 2 within the Java Driver).  These can be used to measure queuing at different parts of the system.  Both drivers support capturing timestamps as the message moves through the channel endpoints. On Linux the C driver supports capture packet level timestamps. Linux has broad support for [packet timestamps](https://www.kernel.org/doc/Documentation/networking/timestamping.txt). Aeron uses `SO_TIMESTAMPNS` and `SOF_TIMESTAMPING_RX_HARDWARE`, which generate nanosecond precision timestamps using network card hardware when available and will fall back to software timestamps otherwise.
+
+If the machine's network card's supports packet timestamping, then this will need to be enabled on the system. This is a privileged operation, so can be set up automatically by Aeron. Look at the `hwstamp_ctl` program provided the `linuxptp` (precision time protocol) package as a means to do this.
+
+The easiest way to make the timestamp visible to the user was to store them in the incoming packet, so all of the configuration options take an offest from the beginning of the message. If more than one timestamp is required, then space will need to be make within the application message for the value to be stored. Care is required as this will overwrite application data. The special value of `reserved` can also be used, this will store the timestamp within the reserved field. There is only one reserved field available on the message, so it can only be used for a single timestamp. Timestamps are a little-endian 64-bit integer which encodes the number of nanoseconds since the epoch.
