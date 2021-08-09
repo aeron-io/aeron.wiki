@@ -82,7 +82,7 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **channel-rcv-ts-offset** - (optional) An offset within a incoming message to store a timestamp when received by receive channel endpoint within Aeron. The special value of "reserved" can be used to store the value in the message's reserved field. See [Timestamps](#timestamps).
 
-* **channel-send-ts-offset** - (optional) An offset within a outgoing message to store a timestamp captured by the send channel endpoint. The special value of "reserved" can be used to store the value in the message's reserved field. See [Timestamps](#timestamps).
+* **channel-snd-ts-offset** - (optional) An offset within a outgoing message to store a timestamp captured by the send channel endpoint. The special value of "reserved" can be used to store the value in the message's reserved field. See [Timestamps](#timestamps).
 
 
 ### Examples
@@ -271,7 +271,7 @@ The same approach can be used when setting up explicit control addresses for pub
 
 ### Timestamps
 
-Aeron supports the capturing of timestamps within the system (3 points within the C driver, 2 within the Java Driver). These can be used to measure queuing between different parts of the system. Both drivers support capturing timestamps as the message moves through the channel endpoints. On Linux the C driver supports capture packet level timestamps. Linux has broad support for [packet timestamps](https://www.kernel.org/doc/Documentation/networking/timestamping.txt). Aeron uses `SO_TIMESTAMPNS` and `SOF_TIMESTAMPING_RX_HARDWARE`, which generate nanosecond precision timestamps using network card hardware when available and will fall back to software timestamps otherwise.
+Aeron supports the capturing of timestamps within the system - 3 points within the C driver (`media-rcv-ts-offset`, `channel-rcv-ts-offset`, `channel-snd-ts-offset`), 2 within the Java Driver (`channel-rcv-ts-offset`, `channel-snd-ts-offset`). These can be used to measure queuing between different parts of the system. Both drivers support capturing timestamps as the message moves through the channel endpoints. On Linux the C driver supports capture packet level timestamps. Linux has broad support for [packet timestamps](https://www.kernel.org/doc/Documentation/networking/timestamping.txt). Aeron uses `SO_TIMESTAMPNS` and `SOF_TIMESTAMPING_RX_HARDWARE`, which generate nanosecond precision timestamps using network card hardware when available and will fall back to software timestamps otherwise.
 
 If the machine's network card's supports packet timestamping, then this will need to be enabled on the system. This is a privileged operation, so cannot be set up automatically by Aeron. Look at the `hwstamp_ctl` program provided the `linuxptp` (precision time protocol) package as a means to do this.
 
