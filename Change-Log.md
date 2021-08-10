@@ -6,6 +6,7 @@
 * [C++] Fix missing use of `FragmentAssembler` in Archive response and clean up type warnings.
 * [Java] Fix packaging declaration in POM file.
 * [Java] Javadoc improvements.
+* [Java] Separate thread factories for replay and recording agents in Archive for when setting thread affinity is required.
 * [C] Agent logging fixes. [PR #1198](https://github.com/real-logic/aeron/pull/1198).
 * [Java/C] Support a list of bootstrap neighbours for fault tolerance in gossip protocol for driver naming.
 * [C] Handle connection reset without error when polling a socket on Windows.
