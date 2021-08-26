@@ -31,9 +31,9 @@ They take a request containing application specific types and coerce them into r
 
 Examples include:
 
-* ArchiveProxy
-* DriverProxy
-* ConsensusModuleProxy
+* [ArchiveProxy](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/client/ArchiveProxy.java#L33)
+* [DriverProxy](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/DriverProxy.java#L32)
+* [ConsensusModuleProxy](https://github.com/real-logic/aeron/blob/master/aeron-cluster/src/main/java/io/aeron/cluster/service/ConsensusModuleProxy.java#L32)
 
 The `ArchiveProxy` and `ConsensusModuleProxy` are both examples of using SBE to define the encoding flyweights and each has an instances of SBE encoders as fields use to converts the application types into a serialised form, before offering the encoded message onto an Aeron Publication.
 The `DriverProxy` in a similar manner to the `DriverEventAdapter` uses the hand written flyweight do perform the encoding.
