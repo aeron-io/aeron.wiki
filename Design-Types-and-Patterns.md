@@ -53,4 +53,4 @@ It calls into the appropriate methods on the `ClusteredService` interface whenev
 
 # Agent
 
-A unit in Agrona's agent concurrent model.
+A unit in [Agrona's agent concurrent model](https://github.com/real-logic/agrona/wiki/Agent-Concurrency-Model).
