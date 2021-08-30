@@ -79,5 +79,5 @@ An interface that is implemented by a user to contain their application logic.
 ### ClusterClientSession
 
 A session is created for each client that connects to the cluster.
-The application logic can use the session to send response messages back to specific client using it's offer method.
+The application logic can use the session to send response messages back to specific client using its offer method.
 Those messages will be forwarded to the `ConsensusModuleAgent` to be published to the egress channel back to the client.
