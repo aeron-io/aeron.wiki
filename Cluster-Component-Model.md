@@ -4,7 +4,7 @@ Aeron Cluster is a Raft-based consensus system, designed host application in the
 
 Below is a high-level diagram of some of the main components in play when a cluster is running normally (without faults).  To simply the image some components of Aeron have been hidden (media driver, client, and archive).  This doesn't include the components that come into play during the election cycle.
 
-![Aeron Cluster](https://raw.githubusercontent.com/real-logic/aeron/master/aeron-samples/src/docs/images/Aeron%20Cluster.png)
+![Aeron Cluster](https://raw.githubusercontent.com/real-logic/aeron/wiki/img/Aeron%20Cluster.png)
 
 Aeron Cluster, more so than any other part of Aeron has a lot of moving parts that need to co-ordinate in order to provide the desired functionality.
 
