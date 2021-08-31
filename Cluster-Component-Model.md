@@ -81,3 +81,35 @@ An interface that is implemented by a user to contain their application logic.
 A session is created for each client that connects to the cluster.
 The application logic can use the session to send response messages back to specific client using its offer method.
 Those messages will be forwarded to the `ConsensusModuleAgent` to be published to the egress channel back to the client.
+
+# Inbound Message Flow
+
+One of the tricky concepts to internalise with respect to cluster, is that there is not a direct flow for a message from ingress to application logic.
+The message must be stored in a log on each of the cluster nodes and a quorum need to agree on what messages are available to be consumed.
+As well as the requirement for consensus, Aeron Cluster aims for high performance delivery of messages, so in a number of cases relaying of messages from one component to another is elided in favour of sharing an term buffer (using a spy subscription) and polling a counter to determine if forward progress can be made.
+To understand the flow of a message from ingress to application it is necessary to break up the flow and understand the basic pieces to see how they fit together.
+
+![Aeron Cluster](https://github.com/real-logic/aeron/wiki/img/Cluster%20Sequence%20Diagrams.png)
+
+There three main parts of the message flow are illustrated above.
+
+### Ingress and Log
+
+Firstly the incoming ingress messages come in via the `IngressAdapter` and are published using the `LogPublisher`.
+The leader creates a local recording and the followers create a remote recording to store the messages in the Raft log.
+The followers also read the message into the `ConsensusModuleAgent` via the `LogAdapter` in order to keep bits of internal state correct.
+
+### Append & Commit Position
+
+In the `ConsensusModuleAgent` counter call `appendPosition` tracks the recording position of the log from within the archive.
+During the duty cycle of the `ConsensusModuleAgent` the followers will check the `appendPosition` and communicate those values back to the leader.
+When the leader sees a quorum agreement on the positions within the log of the followers and its own append position, it will publish a `CommitPosition` event.
+The `CommitPosition` counter will be updated by all the followers in the cluster.
+
+### ClusteredService session messages
+
+The `ClusteredServiceAgent`, which is hosting the user defined application logic in the form of an implementation of the `ClusteredService` will poll a spy subscription of the log channel.
+This makes the transfer of data between the `ConsensusModuleAgent` and the `ClusteredServiceAgent` very efficient as they will effectively be sharing the data via the same underlying term buffer.
+The `ClusteredServiceAgent` holds a reference to the `CommitPosition` counter and will poll that value each time it polls the subscription using the `BoundedLogAdapter`.
+This prevents the `ClusteredServiceAgent` from progressing past the point which has quorum has been reached by the cluster.
+The messages from the `BoundedLogAdapter` are passed back through the `ClusteredServiceAgent` and onto the application logic, when they can finally be processed by the application.
