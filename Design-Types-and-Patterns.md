@@ -1,12 +1,12 @@
-Throughout Aeron there are a number of common types and approaches that are reused in a number of different scenarios.  Generally a naming convention is used to highlight this common behaviour.
+Throughout Aeron there are a number of common types and approaches that are reused in a number of different scenarios. Generally a naming convention is used to highlight this common behaviour.
 This page will attempt to outline some of those concepts, describe the common behaviour and point out some example use cases.
 
 # Adapter
 
-The purpose of an adapter is to handling incoming messages in their raw binary form and coerce them to application type or types for use elsewhere in the system.
+The purpose of an adapter is to handle incoming messages in their raw binary form and coerce them to application type or types for use elsewhere in the system.
 A common response to this "oh, this is where serialisation occurs".
 However, this is not quite correct as in a number of places Aeron doesn't do serialisation, instead it does flyweight based decoding, so much of the serialisation happens lazily.
-In these cases the Apapter will be doing a partial decode in order to determine the appropriate flyweight to apply to the incoming message.
+In these cases the Adapter will be doing a partial decode in order to determine the appropriate flyweight to apply to the incoming message.
 
 Some examples of Adapters in Aeron include:
 
