@@ -1,3 +1,6 @@
+### 1.35.1 (06 Sep 2021)
+* [Java] Fix selection of channel based on add publication registration id rather and original registration id. [Issue #1218](https://github.com/real-logic/aeron/issues/1218).
+
 ### 1.35.0 (09 Aug 2021)
 * [Java] Fix truncation of linger timeout in `ChannelUriStringBuilder` which lead to a short linger of Archive replays.
 * [Java] Remove incorrect publication linger validation.
@@ -26,12 +29,12 @@
 * Upgrade to Agrona 1.12.0.
 
 ### 1.34.0 (16 Jun 2021)
-* [Java]: added nanoClock to `AeronArchive.Context` to control time more directly. PR #1188 .
+* [Java]: added nanoClock to `AeronArchive.Context` to control time more directly. [PR #1188](https://github.com/real-logic/aeron/pull/1188).
 * [Java]: added `ClusterBackup.Context.toString`.
 * Various changes for Cubic congestion control, Status Message generation, and overrun determination to handle high loss scenarios with congestion control better.
 * [Java]: use separate archive contexts for local and remote archive clients in cluster backup. Local archive must be configured to use IPC.
 * [Java]: relocated ByteBuddy in agent jar.
-* [Java]: support constructing a `ChannelUriStringBuilder` from an existing URI. PR #1186 .
+* [Java]: support constructing a `ChannelUriStringBuilder` from an existing URI. [PR #1186](https://github.com/real-logic/aeron/pull/1186).
 * Several improvements to handling initial name resolution failures for cluster and cluster clients when using name resolution from containers.
 * [Java]: improve tag usage for `IndexedReplicatedRecording` example.
 * [Java]: more information included in `extendRecoding` failures.
@@ -42,8 +45,8 @@
 * [Java]: timeout Archive replication if recording subscription endpoint fails to resolve.
 * [Java]: added `AeronEvent` exception type that does not generate a stack trace.
 * MDC manual destinations can now be initially unresolved.
-* [Java]: Fix NPE on cluster client after multiple redirects. PR #1179.
-* [C]: improve common hash functions. PR #1178.
+* [Java]: Fix NPE on cluster client after multiple redirects. [PR #1179](https://github.com/real-logic/aeron/pull/1179).
+* [C]: improve common hash functions. [PR #1178](https://github.com/real-logic/aeron/pull/1178).
 * Various fixes for re-resolution of endpoints and adding more tests to re-resolution scenarios.
 * [C]: add interface URI param to MDC publication channels.
 * [Java]: MDS will now use the base subscription URI for congestion control, receive window, and socket buffer URI params.
