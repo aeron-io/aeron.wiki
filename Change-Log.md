@@ -1,5 +1,5 @@
 ### 1.35.1 (06 Sep 2021)
-* [Java] Fix selection of channel based on add publication registration id rather and original registration id. [Issue #1218](https://github.com/real-logic/aeron/issues/1218).
+* [Java] Fix selection of channel based on add publication registration id rather than original registration id. [Issue #1218](https://github.com/real-logic/aeron/issues/1218).
 
 ### 1.35.0 (09 Aug 2021)
 * [Java] Fix truncation of linger timeout in `ChannelUriStringBuilder` which lead to a short linger of Archive replays.
