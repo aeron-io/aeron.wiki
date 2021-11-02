@@ -143,3 +143,15 @@ For example, the following command creates a RAM disk named `DevShm` which is `2
 $ diskutil erasevolume HFS+ "DevShm" `hdiutil attach -nomount ram://$((2048 * 2048))`
 ```
 After this command is executed the new disk will be mounted under `/Volumes/DevShm`.
+
+### C Error handling
+
+The C code used throughout Aeron has a specific mechanism built to manage the propagation of errors in a useful and readable way.  There are specific patterns for it use, which are outlined here.  There are two main macros that should be used when handling errors (three if you are using Windows).  They are `AERON_SET_ERR`, `AERON_APPEND_ERR` and `AERON_SET_ERR_WIN`.  These macros allow for the code to build up an error stack that traces an error through the call stack and allow functions to add additional context information to the error message to aid diagnosis without have to push data down or up the call stack to where the original error is reported.
+
+#### Using `AERON_SET_ERR`  
+
+The `AERON_SET_ERR` macro should be used at first point where an error is encountered.  There are two common cases for its used.  Firstly when an error is returned from any function that does NOT start with `aeron_`.  Most commonly this will be a system calls or calls to third party libraries (e.g. `setsockopt`, `sendmsg`).  Secondly if some input validation is required within a function and the input is incorrect the function should use `AERON_SET_ERR`.  The first parameter to `AERON_SET_ERR` is an error code.  This can be a system error code, e.g. one that is set in errno by a libc call or it can be a negated aeron error code.  The remaining parameters is a `printf` format string and a matching variable arguments list.  If an Aeron function has call `AERON_SET_ERR` then it will generally 
+
+#### Using `AERON_APPEND_ERR`
+
+The `AERON_APPEND_ERR` call is used when an error has been detect by an Aeron function.  I.e. that is any function prefixed with `aeron_` that returns -1 indicating and error.  In this case the assumption should be that `AERON_SET_ERR` has already been called.  The `AERON_APPEND_ERR` adds context information to the error stack.
