@@ -5,7 +5,7 @@
 * [Java] Make `ClusterConfig.calculatePort` public.
 * [C] Correct channel length on metadata for stream counters.
 * [Java] Extract channel value from counter label when longer than what will fit in metadata for `StreamStat`.
-* [Java] Relocated HdrHistogram and ByteBuddy in `aeron-all` JAR.
+* [Java] Relocate HdrHistogram and ByteBuddy in `aeron-all` JAR.
 * Upgrade to BND 6.1.0.
 * Upgrade to ByteBuddy 1.12.2.
 * Upgrade to Mockito 4.1.0.
