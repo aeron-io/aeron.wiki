@@ -1,3 +1,17 @@
+### 1.37.0 (26 Nov 2021)
+* [Java] Improve error messages on channel conflicts.
+* [C] Remove replicated command prefix in debug agent logging.
+* [Java] Use async publication add for async connect to an Archive to minimise the impact of name resolution pauses.
+* [Java] Make `ClusterConfig.calculatePort` public.
+* [C] Correct channel length on metadata for stream counters.
+* [Java] Extract channel value from counter label when longer than what will fit in metadata for `StreamStat`.
+* [Java] Relocated HdrHistogram and ByteBuddy in `aeron-all` JAR.
+* Upgrade to BND 6.1.0.
+* Upgrade to ByteBuddy 1.12.2.
+* Upgrade to Mockito 4.1.0.
+* Upgrade to SBE 1.25.1.
+* Upgrade to Agrona 1.14.0.
+
 ### 1.36.0 (19 Nov 2021)
 * [C/C++] Handle SIGINT in code samples.
 * [Java] Retry adding cluster member publication in election canvass to address late name registration in containers such as Kubernetes.
