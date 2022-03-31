@@ -151,7 +151,7 @@ Messages arrive into `Subscription` instances via `fragment_handler_t` method ca
 
 Example of printing the contents of a message as a string along with some metadata:
 ```cpp
-(const AtomicBuffer &buffer, util::index_t offset, util::index_t length, const Header &header)
+[](const AtomicBuffer &buffer, util::index_t offset, util::index_t length, const Header &header)
 {
     std::cout << "Message to stream " << header.streamId() << " from session " << header.sessionId();
     std::cout << "(" << length << "@" << offset << ") <<";
