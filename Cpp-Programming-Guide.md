@@ -49,7 +49,7 @@ From `BasicSubscriber`:
 Context context;
 
 context.newSubscriptionHandler(
-    [](const std::string& channel, std::int32_t streamId, std::int64_t correlationId)
+    [](const std::string &channel, std::int32_t streamId, std::int64_t correlationId)
     {
         std::cout << "Subscription: " << channel << " " << correlationId << ":" << streamId << std::endl;
     });
@@ -92,7 +92,7 @@ srcBuffer.putBytes(0, reinterpret_cast<std::uint8_t *>(message), messageLen);
 
 For a subscriber, grabbing some bytes from a buffer:
 ```cpp
-(const AtomicBuffer& buffer, util::index_t offset, util::index_t length, const Header& header)
+(const AtomicBuffer &buffer, util::index_t offset, util::index_t length, const Header &header)
 {
     ...
     std::cout << std::string(reinterpret_cast<const char *>(buffer.buffer()) + offset, static_cast<std::size_t>(length)) << ">>" << std::endl;
@@ -108,7 +108,7 @@ struct DataLayout
     // ...
 };
 ...
-DataLayout& data = buffer.overlayStruct<DataLayout>(0);
+DataLayout &data = buffer.overlayStruct<DataLayout>(0);
 
 data.type = 5;
 data.version = 1;
@@ -149,7 +149,7 @@ Messages arrive into `Subscription` instances via `fragment_handler_t` method ca
 
 Example of printing the contents of a message as a string along with some metadata:
 ```cpp
-(const AtomicBuffer& buffer, util::index_t offset, util::index_t length, const Header& header)
+(const AtomicBuffer &buffer, util::index_t offset, util::index_t length, const Header &header)
 {
     std::cout << "Message to stream " << header.streamId() << " from session " << header.sessionId();
     std::cout << "(" << length << "@" << offset << ") <<";
@@ -284,7 +284,7 @@ AtomicBuffer valuesBuffer = CncFileDescriptor::createCounterValuesBuffer(cncFile
 
 CountersReader counters(metadataBuffer, valuesBuffer);
 
-while(running)
+while (running)
 {
     time_t rawtime;
     char currentTime[80];
@@ -306,12 +306,13 @@ while(running)
         toStringWithCommas(clientLivenessTimeoutNs).c_str());
     std::printf("===========================\n");
 
-    counters.forEach([&](std::int32_t counterId, std::int32_t, const AtomicBuffer&, const std::string& l)
-    {
-        std::int64_t value = counters.getCounterValue(counterId);
+    counters.forEach(
+        [&](std::int32_t counterId, std::int32_t, const AtomicBuffer &, const std::string &label)
+        {
+            std::int64_t value = counters.getCounterValue(counterId);
 
-        std::printf("%3d: %20s - %s\n", counterId, toStringWithCommas(value).c_str(), l.c_str());
-    });
+            std::printf("%3d: %20s - %s\n", counterId, toStringWithCommas(value).c_str(), label.c_str());
+        });
 
     std::this_thread::sleep_for(std::chrono::milliseconds(settings.updateIntervalMs));
 }
