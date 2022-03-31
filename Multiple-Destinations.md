@@ -28,7 +28,9 @@ In manual mode subscriptions do not need to specify control address and port. No
 
 The destination channel used with `Publication.addDestination(endpoint)` and `Publication.removeDestination(endpoint)` should only include `endpoint` specification. All else will be ignored. Below is an example of adding a subscription endpoint at localhost and port 30567.
 
+```java
     Publication.addDestination("aeron:udp?endpoint=localhost:30567")
+```
 
 ## Multi-Destination Subscriptions
 
@@ -44,11 +46,15 @@ MDS subscriptions can be session-specific to reduce the scope of joined images. 
 
 UDP unicast destination with endpoint of localhost and port 54325.
 
+```java
     Subscription.addDestination("aeron:udp?endpoint=localhost:54325")
+```
 
 UDP multicast destination with endpoint of `224.20.30.39`, port 54326, and interface on localhost.
 
+```java
     Subscription.addDestination("aeron:udp?endpoint=224.20.30.39:54326|interface=localhost")
+```
 
 Dynamic MDC Publication using the following specification.
 
@@ -56,7 +62,9 @@ Dynamic MDC Publication using the following specification.
 
 Subscription can listen to this Publication on endpoint localhost and port 54326.
 
+```java
     Subscription.addDestination("aeron:udp?endpoint=localhost:54326|control=localhost:54325")
+```
 
 ## Tags
 
