@@ -94,7 +94,7 @@ srcBuffer.putBytes(0, reinterpret_cast<std::uint8_t *>(message), messageLen);
 
 For a subscriber, grabbing some bytes from a buffer:
 ```cpp
-(const AtomicBuffer &buffer, util::index_t offset, util::index_t length, const Header &header)
+[](const AtomicBuffer &buffer, util::index_t offset, util::index_t length, const Header &header)
 {
     ...
     std::cout << std::string(reinterpret_cast<const char *>(buffer.buffer()) + offset, static_cast<std::size_t>(length)) << ">>" << std::endl;
