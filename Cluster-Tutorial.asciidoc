@@ -101,8 +101,6 @@ be run all in the same process, in separate processes or any arbitrary combinati
 The MediaDriver is the means by which the cluster communicates. Aeron Cluster reuses the Publication, Subscription, and
 Counter functionality in Aeron to handle all distributed and inter-process communication.
 
-NOTE: Currently, only the Java implementation of the MediaDriver is supported for use in Aeron Cluster.
-
 ==== Archive
 
 Raft is primarily a log replication protocol, so Aeron Cluster uses Aeron Archive to persist its log.
