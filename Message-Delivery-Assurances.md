@@ -2,7 +2,7 @@ Aeron is described as a reliable messaging transport. You may ask, "what assuran
 
 For the purpose of this documentation we will be referring to the reliable transport of messages between Aeron media drivers and the hand off from driver to subscriber is out of scope. The subscriber is responsible for controlled consumption by taking responsibility for what state the messages are in the archive or cluster.
 
-The following modes are mutually exclusive on the same stream (channel and stream id pair) for the same media driver. If a later subscription conflicts with an preexisting active subscription then a error will be raised with the new subscription is added.
+The following modes are mutually exclusive on the same stream (channel and stream id pair) for the same media driver. If a later subscription conflicts with an pre-existing active subscription then a error will be raised with the new subscription is added.
 
 It is possible to get a report on observed loss via the [System Counters](https://github.com/real-logic/aeron/wiki/Monitoring-and-Debugging#system-and-position-counters) and [Loss Reporting](https://github.com/real-logic/aeron/wiki/Monitoring-and-Debugging#loss-reporting) tool.
 
@@ -14,8 +14,9 @@ When loss is detected on a reliable transport Aeron will NAK for the gap in the 
 
 A stream can be explicitly requested as reliable when subscribing by adding a URI parameter of `reliable=true` to the channel URI. This is not required for a reliable subscription as this is the default.
 
-```
-    e.g. channel URI = "aeron:udp?endpoint=localhost:54325|reliable=true"
+```java
+    // e.g.
+    String channelUri = "aeron:udp?endpoint=localhost:54325|reliable=true";
 ```
 ## Recorded/Durable Streams
 
@@ -33,8 +34,9 @@ For some subscribers, especially on multicast, it is preferable to accept some l
 
 A stream can be requested as unreliable when subscribing by adding a URI parameter of `reliable=false` to the channel URI.
 
-```
-    e.g. channel URI = "aeron:udp?endpoint=localhost:54325|reliable=false"
+```java
+    // e.g.
+    String channelUri = "aeron:udp?endpoint=localhost:54325|reliable=false";
 ```
 
 ## IPC (Inter Process Communication) with shared memory (SHM)
