@@ -101,7 +101,7 @@ See the [Change Log](Change-Log) for what has gone into each release.
 
 1.  __Q__: My build is failing, what can be wrong?
 
-    __A__: Early versions of Java 8 have bugs that can generate incorrect code. Please use the latest version of Java 8 with an absolute minimum of 1.8.0_65. Aeron is tested and supported on Java 8 and 11.
+    __A__: Early versions of Java 8 have bugs that can generate incorrect code. Please use the latest version of Java 8 with an absolute minimum of 1.8.0_65. Aeron is tested and supported on Java 8, 11, and 17.
 
 1.  __Q__: Aeron seems slow on Mac OS, why is that?
 
