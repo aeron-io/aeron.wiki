@@ -54,13 +54,15 @@ context.newSubscriptionHandler(
         std::cout << "Subscription: " << channel << " " << correlationId << ":" << streamId << std::endl;
     });
 
-context.availableImageHandler([](Image &image)
+context.availableImageHandler(
+    [](Image &image)
     {
         std::cout << "Available image correlationId=" << image.correlationId() << " sessionId=" << image.sessionId();
         std::cout << " at position=" << image.position() << " from " << image.sourceIdentity() << std::endl;
     });
 
-context.unavailableImageHandler([](Image &image)
+context.unavailableImageHandler(
+    [](Image &image)
     {
         std::cout << "Unavailable image on correlationId=" << image.correlationId() << " sessionId=" << image.sessionId();
         std::cout << " at position=" << image.position() << " from " << image.sourceIdentity() << std::endl;
