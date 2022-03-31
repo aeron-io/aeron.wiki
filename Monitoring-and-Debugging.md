@@ -21,7 +21,7 @@ If errors are present in the distinct error log when the driver starts then they
 
 The command line tool `ErrorStat` can be used to read the error log at any time during Media Driver operation, or even after the Media Driver has been shutdown and the CnC file is still in existence.
 
-```
+```sh
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   [-Daeron.dir=<path to aeron directory>] \
   io.aeron.samples.ErrorStat
@@ -36,7 +36,7 @@ Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/r
 
 Counters can be inspected for any Media Driver with the `AeronStat` command line tool:
 
-```
+```sh
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   [-Daeron.dir=<path to aeron directory>] \
   io.aeron.samples.AeronStat [filter options]
@@ -44,7 +44,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 
 `AeronStat` will run continuously and output the counters once per second. The default is to output all counters if no filter criteria is provided.
 
-```
+```sh
 # All system counters
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.AeronStat type=0
@@ -64,7 +64,7 @@ The filter criteria options on stream position counters are:
 
 The filter criteria are regular expressions which can be useful for filtering out a range of streams.
 
-```
+```sh
 # All position counters
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.AeronStat type=[1-4]
@@ -79,7 +79,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 
 To get a rolled up view of streams with associated counters all on one line then you can use the `StreamStat` tool:
 
-```
+```sh
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   [-Daeron.dir=<path to aeron directory>] \
   io.aeron.samples.StreamStat
@@ -95,7 +95,7 @@ It is possible to inspect the contents of either a publication log buffer on the
  * **aeron.log.inspector.skipDefaultHeader**: is a boolean flag indicating if the default header output should be skipped, defaults to false. Valid values are `true` and `false`.
  * **aeron.log.inspector.scanOverZeroes**: should the inspector skip of zeros in the file, defaults to false. Useful for scanning a log that joined late or experienced loss.
 
-```
+```sh
 # Dump the contents of a log with up to 200 bytes of each message hex.
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.LogInspector \
@@ -110,7 +110,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 
 This also works for archive segment files:
 
-```
+```sh
 # Dump the contents of a segment file with up to 50 bytes of each message in ASCII.
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   -Daeron.log.inspector.data.format=ascii \
@@ -124,7 +124,7 @@ Aeron does not take the common approach of littering a code base with logging st
 
 The event logging agent can be added to the Media Driver on start up as follows, or as in this [script](https://github.com/real-logic/aeron/blob/master/aeron-samples/scripts/logging-media-driver):
 
-```
+```sh
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   -javaagent:aeron-agent/build/libs/aeron-agent-<version>.jar \
   -Daeron.event.log=admin,FRAME_IN \
@@ -143,7 +143,7 @@ The `aeron.event.log` system property can contain a comma separated list of even
 
 When loss is detected at the receiver side it is logged to the Loss Report (loss-report.dat) in the Aeron driver directory. The log contains an aggregate entry reporting the loss by stream for the number of times loss was observed, total bytes lost, time of first observation, time of last observation, and the details for the stream. This report can be read with the `LossStat` tool or by parsing the file as the format is published. The `LossStat` tool will output to `STDOUT` in a CSV format for storage and later analysis.
 
-```
+```sh
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.LossStat
 ```
@@ -151,7 +151,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 ### Backlog Reporting
 
 As data streams flow from publisher to sender, then across the network to receiver, before being consumed by the subscribers it can be buffered between each stage. The Backlog Stat tool inspects the counters and builds a report by stream showing the backlog in bytes buffered between each stage.
-
+sh
 ```
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.BacklogStat
