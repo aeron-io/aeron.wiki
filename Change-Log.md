@@ -2,7 +2,7 @@
 * [Java/C/C++] Ensure driver is in ready state when requesting termination from client.
 * [Java] Reduce allocation when listing archive directories to find segment files.
 * [Java] Add flag to `ClusterTerminationException` to indicate if the termination was expected.
-* [Java] Expand agent logging for consensus module operations.
+* [Java] Expand agent logging for consensus module operations, be careful if using `all` for cluster events as volume may now be greatly expanded.
 * [C] Use connect and send to improve latency in C driver when sending data at lower volumes.
 * [Java] Improve reliability of transferring snapshots to `ClusterBackup` via archive replication with improved re-try semantics.
 * [Java] Support adding an IPC ingress destination to cluster leader for ingress optimisation.
@@ -32,6 +32,7 @@
 * [Java] Ensure Cluster will start on a consistent initial term id when racing to create first term.
 * [Java] Prevent unnecessary creation of `RecordingLog` files when using `ClusterTool`.
 * [Java] Add cluster session timeout to set adjusted when debugging.
+* Minimum CMake version was raised to 3.14.
 * Upgrade to HdrHistogram_c 1.11.4.
 * Upgrade to BND 6.2.0.
 * Upgrade to Versions 0.42.0.
