@@ -1,3 +1,7 @@
+### 1.38.1 (14 Apr 2022)
+* Upgrade to SBE 1.25.3.
+* Upgrade to Agrona 1.15.1.
+
 ### 1.38.0 (14 Apr 2022)
 * [Java/C/C++] Ensure driver is in ready state when requesting termination from client.
 * [Java] Reduce allocation when listing archive directories to find segment files.
