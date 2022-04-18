@@ -36,6 +36,7 @@
 * [Java] Ensure Cluster will start on a consistent initial term id when racing to create first term.
 * [Java] Prevent unnecessary creation of `RecordingLog` files when using `ClusterTool`.
 * [Java] Add cluster session timeout to set adjusted when debugging.
+* [C] Fixes to prevent message duplication and unnecessary sending of messages in MDS.
 * Minimum CMake version was raised to 3.14.
 * Upgrade to HdrHistogram_c 1.11.4.
 * Upgrade to BND 6.2.0.
