@@ -1266,7 +1266,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Set the CPU to pin the conductor thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
 | **Type (C)** | int32_t |
-| **Default** | null |
+| **Default** | -1 |
 | **System&nbsp;Property** | `aeron.conductor.cpu.affinity` |
 | **Context** | N/A |
 | **URI Param** | N/A |
@@ -1275,7 +1275,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Set the CPU to pin the sender thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
 | **Type (C)** | int32_t |
-| **Default** | null |
+| **Default** | -1 |
 | **System&nbsp;Property** | `aeron.sender.cpu.affinity` |
 | **Context** | N/A |
 | **URI Param** | N/A |
@@ -1284,7 +1284,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Set the CPU to pin the receiver thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
 | **Type (C)** | int32_t |
-| **Default** | null |
+| **Default** | -1 |
 | **System&nbsp;Property** | `aeron.receiver.cpu.affinity` |
 | **Context** | N/A |
 | **URI Param** | N/A |
