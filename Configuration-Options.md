@@ -1262,6 +1262,33 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.resolverBootstrapNeighbor()` |
 | **URI Param** | N/A |
 
+|  | Conductor Thread Affinity (C only) |
+|---|---|
+| **Description** | Set the CPU to pin the conductor thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
+| **Type (C)** | int32_t |
+| **Default** | null |
+| **System&nbsp;Property** | `aeron.conductor.cpu.affinity` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Sender Thread Affinity (C only) |
+|---|---|
+| **Description** | Set the CPU to pin the sender thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
+| **Type (C)** | int32_t |
+| **Default** | null |
+| **System&nbsp;Property** | `aeron.sender.cpu.affinity` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
+|  | Receiver Thread Affinity (C only) |
+|---|---|
+| **Description** | Set the CPU to pin the receiver thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
+| **Type (C)** | int32_t |
+| **Default** | null |
+| **System&nbsp;Property** | `aeron.receiver.cpu.affinity` |
+| **Context** | N/A |
+| **URI Param** | N/A |
+
 ### Event Logging Options
 
 [Debug Logging](https://github.com/real-logic/aeron/wiki/Monitoring-and-Debugging#debug-logging) can be enabled in the driver via a Java agent which performs bytecode weaving. Aeron pays zero penalty for logging when it is not enabled.
