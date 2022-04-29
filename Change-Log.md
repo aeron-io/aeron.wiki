@@ -1,3 +1,8 @@
+### 1.38.2 (29 Apr 2022) - C Driver/Client Release Only
+* [C] Driver - Ensure the correct control address is used when adding multicast destinations with MDS.
+* [C] Driver - Allow thread affinity on CPU 0.
+* [C] API - Check handler parameter before polls. Check images for NULL before polling images.
+
 ### 1.38.1 (14 Apr 2022)
 * Upgrade to SBE 1.25.3.
 * Upgrade to Agrona 1.15.1.
