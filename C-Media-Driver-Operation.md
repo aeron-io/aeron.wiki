@@ -26,7 +26,7 @@ The driver can be started simply by executing `aeronmd`.
 
     $ aeronmd
 
-The driver can be stopped gracefully via `Control-C` or `SIGINT` just like the Java media driver.
+The driver can be stopped gracefully via `Ctrl-c` or `SIGINT` just like the Java media driver.
 
 ## Embedding the Driver
 
