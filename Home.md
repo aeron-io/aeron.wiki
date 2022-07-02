@@ -15,6 +15,7 @@ See the [Change Log](Change-Log) for what has gone into each release.
 1. [Multiple Destination Publications & Subscriptions](Multiple-Destinations)
 1. [Driver Name Resolution](Driver-Name-Resolution)
 1. [Cluster Tutorial](Cluster-Tutorial)
+1. [Troubleshooting](Troubleshooting)
 
 ## How does Aeron work?
 
