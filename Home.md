@@ -31,6 +31,7 @@ See the [Change Log](Change-Log) for what has gone into each release.
 
 1. [Hacking on Aeron](Hacking-on-Aeron)
 1. [Performance Testing](Performance-Testing)
+1. [Building Aeron](Building-Aeron)
 
 ## Guides and Blogs
 
