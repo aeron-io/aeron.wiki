@@ -13,7 +13,7 @@ Full clean and build of all modules
 ```shell
     $ ./gradlew
 ```
-    
+
 ### C++ Build
 
 You require the following to build the C++ API for Aeron:
@@ -69,3 +69,7 @@ by running `cpack` directly.
 ```shell
     $ make package
 ```
+
+The Media Driver is packaged by the default build into an application that can be found here
+
+    aeron-driver/build/distributions/aeron-driver-${VERSION}.zip
