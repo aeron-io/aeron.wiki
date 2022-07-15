@@ -4,6 +4,7 @@ See the [Change Log](Change-Log) for what has gone into each release.
 
 1. [Java Programming Guide](Java-Programming-Guide)
 1. [C++11 Programming Guide](Cpp-Programming-Guide)
+1. [Running Samples](Running-Samples)
 1. [Best Practices Guide](Best-Practices-Guide)
 1. [Monitoring and Debugging](Monitoring-and-Debugging)
 1. [Configuration Options](Configuration-Options)
