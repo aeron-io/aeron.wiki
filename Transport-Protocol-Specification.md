@@ -330,9 +330,9 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
     |R|                 Frame Length (=header + data)               |
-    +---------------+-+-------------+-------------------------------+
-    |   Version     |S|    Flags    |          Type (=0x03)         |
-    +---------------+-+-------------+-------------------------------+
+    +---------------+-+-+-----------+-------------------------------+
+    |   Version     |S|E|  Flags    |          Type (=0x03)         |
+    +---------------+-+-+-----------+-------------------------------+
     |                          Session ID                           |
     +---------------------------------------------------------------+
     |                           Stream ID                           |
@@ -358,6 +358,7 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
 * __Version__: (8) Current version is 0.
 * __Flags__: (8) Reserved.
     * __(S)ETUP__: SETUP Flag
+    * __(E)OS__: End of Stream Flag
 * __Type__: (16) __HDR_TYPE_SM__
 * __Session ID__: (32) Session that SM pertains to.
 * __Stream ID__: (32) Stream that SM pertains to.
