@@ -52,7 +52,7 @@
 * [Java] Improve reliability of transferring snapshots to `ClusterBackup` via archive replication with improved re-try semantics.
 * [Java] Support adding an IPC ingress destination to cluster leader for ingress optimisation.
 * [Java] Create replay publication asynchronously to reduce latency pauses in Archive.
-* [Java/C++] Add new `REPLICATION_STOP` recording signal to indicate end of a replication operation.
+* [Java/C++] Add new `RecordingSignal.REPLICATE_END` recording signal to indicate end of a replication operation.
 * [Java/C++] Make delivery of `RecordingSignal`s to archive client sessions reliable and ordered.
 * [Java] Support specifying interface with endpoints in cluster config for multi-home members. PR #1290.
 * [C] Add thread affinity support to C media driver. PR #1298.
