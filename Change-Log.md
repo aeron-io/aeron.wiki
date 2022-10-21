@@ -54,19 +54,19 @@
 * [Java] Create replay publication asynchronously to reduce latency pauses in Archive.
 * [Java/C++] Add new `RecordingSignal.REPLICATE_END` recording signal to indicate end of a replication operation.
 * [Java/C++] Make delivery of `RecordingSignal`s to archive client sessions reliable and ordered.
-* [Java] Support specifying interface with endpoints in cluster config for multi-home members. PR #1290.
-* [C] Add thread affinity support to C media driver. PR #1298.
+* [Java] Support specifying interface with endpoints in cluster config for multi-home members. [PR #1290](https://github.com/real-logic/aeron/pull/1290).
+* [C] Add thread affinity support to C media driver. [PR #1298](https://github.com/real-logic/aeron/pull/1298).
 * [C/C++] Update CMake build to use `FetchContent` instead of `ExternalProject`.
-* [C/C++] Fix build on ARM with clang. PR #1291.
+* [C/C++] Fix build on ARM with clang. [PR #1291](https://github.com/real-logic/aeron/pull/1291).
 * [Java] Improve progress tracking and retry semantics for cluster members catching up in elections.
 * [C/C++] Enable support for parallel build on Windows.
 * [Java] Add ability to async remove/close a publication by registration id.
 * [Java] Fix publication leak in `ClusterBackup` when backup response timesout.
 * [C] Improve agent logging in C media driver to be more consistent with Java drive.
-* [C] Allow for configurable IO vector for `sendmmsg` and `recmmsg` in the C media driver. PR #1285.
-* [C] Support static linking of the C media driver. PR #1261.
+* [C] Allow for configurable IO vector for `sendmmsg` and `recmmsg` in the C media driver. [PR #1285](https://github.com/real-logic/aeron/pull/1285).
+* [C] Support static linking of the C media driver. [PR #1261](https://github.com/real-logic/aeron/pull/1261).
 * [Java/C] Support ability to extend concurrent publications by setting initial values to be equivalent to exclusive publications.
-* [Java] Fixed bug in `PriorityHeapTimerService.cancelTimerByCorrelationId`. PR #1281.
+* [Java] Fixed bug in `PriorityHeapTimerService.cancelTimerByCorrelationId`. [PR #1281](https://github.com/real-logic/aeron/pull/1281).
 * [C++] Improve error reporting in Archive client when a response is not received.
 * [Java/C++] Additional user specified delegating Invoker for Archive client to be used for progressing actions when awaiting responses.
 * [Java] Rename Archive segment files before delete to avoid races with streams being extended.
