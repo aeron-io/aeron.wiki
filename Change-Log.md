@@ -70,7 +70,7 @@
 * [C++] Improve error reporting in Archive client when a response is not received.
 * [Java/C++] Additional user specified delegating Invoker for Archive client to be used for progressing actions when awaiting responses.
 * [Java] Rename Archive segment files before delete to avoid races with streams being extended.
-* [C++] Fixes for `ChannelUriStringBuilder`. PR #1268.
+* [C++] Fixes for `ChannelUriStringBuilder`. [PR #1268](https://github.com/real-logic/aeron/pull/1268).
 * [Java] Add admin command so that cluster snapshot can be triggered remotely via an authorised session.
 * [Java] Support authorisation of service actions with a new API `AuthorisationService`. The hooks for this have been added to Archive requests and Cluster Snapshot requests. 
 * [Java/C] Support adding spy and IPC destinations to MDS subscriptions so destinations can be all channel types.
