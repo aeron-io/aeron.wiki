@@ -122,7 +122,7 @@ For more information on concerns with congestion control and TCP, please see the
 
 ## IPC Operation
 
-IPC operation does not use SMs. Instead the media driver periodically updates the limit that a publication can send based on the state of the Subscriptions. First the minimum of the Subscription consumption points is determined then a window is added and that limit updated for the Publications. This window is controlled by a single property, `aeron.ipc.publication.term.window.length`. This acts as the window that the Publication can directly use before it is back pressured. When not set, this value defaults to the length of a term buffer. The resulting window will be a minimum of any configured value and a half of a term buffer length.
+IPC operation does not use SMs. Instead the media driver periodically updates the limit that a publication can send based on the state of the Subscriptions. First the minimum of the Subscription consumption points is determined then a window is added and that limit updated for the Publications. This window is controlled by a single property, `aeron.ipc.publication.term.window.length`. This acts as the window that the Publication can directly use before it is back pressured. When not set, a default value of 1/2 the term buffer length is used. The resulting window will be a minimum of any configured value and 1/2 of the term buffer length.
 
 ## Subscription Tethering
 
