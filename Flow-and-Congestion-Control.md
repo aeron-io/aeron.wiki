@@ -24,10 +24,10 @@ Low latency applications typically should not leave data in buffers for very lon
 
 There are three points of flow control in an Aeron stream.
 
-1. _From client application Publication to driver based Sender_: An application is allowed to succeed a call to `offer` as long as it will not exceed the consumption point of the driver publication plus the Publication Term Window Length. The Publication Term Window Length is set by the media driver and can be controlled via the property, `aeron.publication.term.window.length`. When not set, a default value of 1/2 the term window length is used. No matter what it is set to, the Publication Term Window is not allowed to be more than 1/2 the term window length.
+1. _From client application Publication to driver based Sender_: An application is allowed to succeed a call to `offer` as long as it will not exceed the consumption point of the driver publication plus the Publication Term Window Length. The Publication Term Window Length is set by the media driver and can be controlled via the property, `aeron.publication.term.window.length`. When not set, a default value of 1/2 the term buffer length is used. The resulting window will be a minimum of any configured value and 1/2 of the term buffer length.
 1. _From Sender to Receiver_: A Sender is allowed to immediately send data frames if doing so will not exceed
 the Consumption Term Offset plus Receiver Window set by the Flow Control Strategy from SM information from the subscriptions.
-1. _From driver based Receiver to client application Subscription_: A Receiver is allowed to receive data and buffer it if the data lies within the last sent SM Consumption Term Offset plus the Receiver Window. The Receiver Window defaults to 128KB and may be controlled by the `aeron.rcv.initial.window.length` property, or by the congestion control strategy. No matter what it is set to, the Receiver Window is not allowed to be more than 1/2 the term window length.
+1. _From driver based Receiver to client application Subscription_: A Receiver is allowed to receive data and buffer it if the data lies within the last sent SM Consumption Term Offset plus the Receiver Window. The Receiver Window defaults to 128KB and may be controlled by the `aeron.rcv.initial.window.length` property, or by the congestion control strategy. The resulting window will be a minimum of any configured value and 1/2 of the term buffer length.
 
 From an end-to-end perspective, a publisher in a client application may be ahead of a subscriber by
 
@@ -122,7 +122,7 @@ For more information on concerns with congestion control and TCP, please see the
 
 ## IPC Operation
 
-IPC operation does not use SMs. Instead the media driver periodically updates the limit that a publication can send based on the state of the Subscriptions. First the minimum of the Subscription consumption points is determined then a window is added and that limit updated for the Publications. This window is controlled by a single property, `aeron.ipc.publication.term.window.length`. This acts as the window that the Publication can directly use before it is back pressured. When not set, this value defaults to the length of a term buffer. The resulting window will be a minimum of any configured value and length of half a term buffer.
+IPC operation does not use SMs. Instead the media driver periodically updates the limit that a publication can send based on the state of the Subscriptions. First the minimum of the Subscription consumption points is determined then a window is added and that limit updated for the Publications. This window is controlled by a single property, `aeron.ipc.publication.term.window.length`. This acts as the window that the Publication can directly use before it is back pressured. When not set, this value defaults to the length of a term buffer. The resulting window will be a minimum of any configured value and a half of a term buffer length.
 
 ## Subscription Tethering
 
