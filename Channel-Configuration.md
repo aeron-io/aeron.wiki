@@ -18,7 +18,7 @@ The following parameters are available on all media transports when applied to a
 
 * **sparse** - (optional) Boolean value to indicate if a sparse file should be used to back the log buffers. This parameter overrides the `aeron.term.buffer.sparse.file` system property.
 
-* **session-id** - (optional) 32-bit signed integer value that is assigned for the session id to override the default generation for publications, or to restrict the scope of a subscription to a single session. Session ids additionally support tags to select a configuration from another entity. For example, a session specific subscription could tag reference a specific tagged publication.
+* **session-id** - (optional) 32-bit signed integer value that is assigned for the session id to override the default generation for publications, or to restrict the scope of a subscription to a single session. Session ids additionally support tags to select a configuration from another entity using the `session-id=tag:<tag>` syntax. For example, a session specific subscription could tag reference a specific tagged publication.
 
 The following 3 parameters can be applied as a group to set an initial position on an Exclusive Publication for replay purposes:
 
