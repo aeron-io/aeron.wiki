@@ -54,6 +54,8 @@ The suppliers are designed so that it is possible to assign different strategies
 1. `MinMulticastFlowControlSupplier`: Track flow control to minimum (`min`) of all receivers. Slowest receiver sets the pace.
 1. `MaxMulticastFlowControlSupplier`: Track flow control to maximum (`max`) of all receivers. Fastest receiver sets the pace.
 1. `TaggedMulticastFlowControlSupplier`: Track flow control to minimum of tagged (`tagged`) receivers. Slowest tagged receiver sets the pace.
+1. `DefaultMulticastFlowControlSupplier`: Used when the `aeron.multicast.FlowControl.supplier` is not set. First looks into the `fc` parameter of the channel and if one is set will use its value to create a `FlowControl` strategy instance. To that end it recognizes the following values `max`, `min` and `tagged`. If the `fc` is not defined it returns a `FlowControl` instance based on the `aeron.multicast.flow.control.strategy` property value.
+1. `DefaultUnicastFlowControlSupplier`: Used when the `aeron.unicast.FlowControl.supplier` is not set. Does not support any `fc` parameter values on the channel and uses the `aeron.unicast.flow.control.strategy` property to configure `FlowControl` strategy.
 
 Beyond the suppliers, it is possible to customise a given `FlowControl` strategy as befits the application semantics desired by implementing the `FlowControl` interface. `FlowControl` strategy can be set via `aeron.unicast.flow.control.strategy` and `aeron.multicast.flow.control.strategy` properties respectively.
 
