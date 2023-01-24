@@ -124,7 +124,7 @@
 * [C/C++] Enable support for parallel build on Windows.
 * [Java] Add ability to async remove/close a publication by registration id.
 * [Java] Fix publication leak in `ClusterBackup` when backup response timesout.
-* [C] Improve agent logging in C media driver to be more consistent with Java drive.
+* [C] Improve agent logging in C media driver to be more consistent with Java driver.
 * [C] Allow for configurable IO vector for `sendmmsg` and `recmmsg` in the C media driver. [PR #1285](https://github.com/real-logic/aeron/pull/1285).
 * [C] Support static linking of the C media driver. [PR #1261](https://github.com/real-logic/aeron/pull/1261).
 * [Java/C] Support ability to extend concurrent publications by setting initial values to be equivalent to exclusive publications.
