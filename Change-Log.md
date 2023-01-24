@@ -68,7 +68,7 @@
 * [C++] Improve efficiency by reducing the number of copy operations for fragment assembly when a stream has many fragmented messages.
 * [C] Default to `CLOCK_REALTIME` for send/receive timestamps.
 * [Java] Add setters for send/receive timestamp clocks to the `MediaDriver.Context`.
-* Fix handling of fragment assemble when `reliable=false` is set for a channel and loss occurs.
+* Fix handling of fragment assembly when `reliable=false` is set for a channel and loss occurs.
 * Improve handling of short sends on MDC publication to backoff from overloading a socket.
 * Add round-robin facility to MDC publication for increased fairness.
 * [Java] Publish `aeron-test-support` package as a JAR.
