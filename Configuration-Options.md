@@ -1491,7 +1491,7 @@ UDP transport bindings and interceptors to provide similar functionality.
 |---|---|
 | **Description** | Channel for receiving control response messages from an archive. |
 | **Type** | String |
-| **Default** | `aeron:udp?endpoint=localhost:0` |
+| **Default** | None, must be user supplied |
 | **System&nbsp;Property** | `aeron.archive.control.response.channel` |
 | **Context** | `AeronArchive.Context.controlResponseChannel()` |
 | **URI Param** | N/A |
