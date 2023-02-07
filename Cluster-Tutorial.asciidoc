@@ -135,7 +135,7 @@ code, use the appropriate release version and build the projects.
 ----
 > git clone https://github.com/real-logic/aeron.git
 > cd aeron
-> git checkout -b my_tutorial {aeronVersion}
+> git checkout -b my_tutorial {aeronVersion}_tutorial_patch
 > ./gradlew
 ----
 
