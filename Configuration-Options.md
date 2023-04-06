@@ -1262,6 +1262,16 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.resolverBootstrapNeighbor()` |
 | **URI Param** | N/A |
 
+|  | Resource Free Limit |
+|---|---|
+| **Description** | Maximum number of DriverManagedResource(s) to free within a single duty cycle within the conductor. |
+| **Type (Java/C)** | int/uint32_t |
+| **Default** | 10 |
+| **System&nbsp;Property** | `aeron.driver.resource.free.limit` |
+| **Context** | `MediaDriver.Context.resourceFreeLimit()` |
+| **URI Param** | N/A |
+| **Since Version ** | 1.41.0 |
+
 |  | Conductor Thread Affinity (C only) |
 |---|---|
 | **Description** | Set the CPU to pin the conductor thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
