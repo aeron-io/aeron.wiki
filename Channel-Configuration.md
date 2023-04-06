@@ -248,6 +248,15 @@ final String wildcardUriB = "aeron:udp?tags=1002|endpoint=192.168.10.1:0";
 final Subscription subscriptionB = client.addSubscription(wildcardUriB, STREAM_ID);
 ```
 
+Tags should also be used when using wildcard control ports for publications and spies.
+```java
+final String publicationUri = "aeron:udp?control=localhost:0|control-mode=dynamic|ssc=true|tags=1003";
+final Publication publication = client.addPublication(publicationUri, STREAM_ID);
+
+final String spyUri = "aeron:udp?tags=1003";
+final Subscription spy = client.addSubscription(spyUri, STREAM_ID);
+```
+
 Once the subscription is established and bound, the list of local bound socket addresses is available via the `Subscription.localSocketAddresses()` method. In the case of MDS it is possible to have multiple destinations on the same subscription returned as a list. If the socket has not been bound, as there is a possible delay between creating a subscription and it being bound, then the list will be empty. The result will be a list of strings formatted in the same manner as an IP address that is used in an Aeron URI, so they can be used directly in a URI for a publication.
 
 ```java
