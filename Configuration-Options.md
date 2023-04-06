@@ -1270,7 +1270,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **System&nbsp;Property** | `aeron.driver.resource.free.limit` |
 | **Context** | `MediaDriver.Context.resourceFreeLimit()` |
 | **URI Param** | N/A |
-| **Since Version ** | 1.41.0 |
+| **Since Version** | 1.41.0 |
 
 |  | Conductor Thread Affinity (C only) |
 |---|---|
