@@ -82,7 +82,7 @@
 * Upgrade to Mockito 4.11.0.
 * Upgrade to Version 0.46.0.
 * Upgrade to Gradle 7.6.
-* Upgrade to SBE 1.28.0.
+* Upgrade to SBE 1.28.1.
 * Upgrade to Agrona 1.18.0.
 
 ### 1.40.0 (21 Oct 2022)
