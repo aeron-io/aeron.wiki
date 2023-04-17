@@ -1,3 +1,6 @@
+### 1.41.1 (17 Apr 2023)
+* Upgrade to Agrona 1.18.1.
+* Upgrade to SBE 1.28.2.
 ### 1.41.0 (14 Apr 2023)
 * Allow `NameResolver` to be configured for the `ConsensusModule` in order to support custom name resolution when configuring the ingress channel.
 * Delay election state transitions if there is an active leader to avoid unnecessary reset and new election.
