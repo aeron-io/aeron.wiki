@@ -1,3 +1,11 @@
+### 1.41.2 (20 Apr 2023)
+* [Java] Fixed ClusterBackup backwards compatibility issue caused by the missing `memberId` field.
+* [Java] Set isLeader flag on the list of cluster members passed to `ClusterBackupEventsListener`.
+* [C] Prevent negative shifts when receiving some messages from ATS.
+* Upgrade to ByteBuddy 1.14.4.
+* Upgrade to Gradle 8.1.
+* Upgrade to Shadow 8.1.1.
+
 ### 1.41.1 (17 Apr 2023)
 * Upgrade to Agrona 1.18.1.
 * Upgrade to SBE 1.28.2.
