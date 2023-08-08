@@ -1,3 +1,18 @@
+### 1.41.4 (14 Jun 2023)
+* Store `Aeron.NULL_VALUE` for lastActivityTimestamp in the snapshot for sessions as the value should be transient (Cluster).
+* On snapshot of PendingServiceMessageTracker, check to see if the buffer is empty and the nextServiceSessionId is lower than what it should be. Correct this and log an error that follower may not have executed the service IPC logic deterministically (Cluster).
+* Include the recording position in the debug log when replicate session state changes (Archive).
+* Don't cool down an Image that is EOS (Driver)
+* Reset eos_flagged when adding a receiver (C Driver)
+* Filter images by session id when adding new network subscriptions (C Driver)
+* Allow the session-id of the publication used during replication to be specified to avoid session-id clashes on replication retries (Archive).
+* Allow the authorisation credentials to be specified on a replication request to support simple authentication between the destination and source archives (Archive).
+* Use custom session-ids when replicating snapshots and logs (Cluster).
+* SBE 1.28.3
+* Agrona 1.18.2
+* ByteBuddy 1.14.5
+* Version 0.47.0.
+
 ### 1.41.3 (16 May 2023)
 * [Java] Add debug method for a replication completing withing Cluster.
 * [Java] Let Archive take care of handling Aeron exceptions when client is embedded.
