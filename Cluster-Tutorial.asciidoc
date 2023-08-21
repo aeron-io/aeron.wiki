@@ -18,7 +18,7 @@
 = Aeron Cluster Tutorial
 :sampleBaseDir: ../../..
 :sampleSourceDir: {sampleBaseDir}/src/main/java
-:aeronVersion: 1.41.3
+:aeronVersion: 1.42.0
 :sectnums:
 :source-highlighter: prettify
 :autofit-option:
@@ -311,46 +311,45 @@ detected from the stored messages. The two approaches can be used to sanity chec
 ----
     private void loadSnapshot(final Cluster cluster, final Image snapshotImage)
     {
-        final MutableBoolean allDataLoaded = new MutableBoolean(false);
-
-        while (!snapshotImage.isEndOfStream())                                                       // <1>
+        final MutableBoolean isAllDataLoaded = new MutableBoolean(false);
+        final FragmentHandler fragmentHandler = (buffer, offset, length, header) ->         // <1>
         {
-            final int fragmentsPolled = snapshotImage.poll(
-                (buffer, offset, length, header) -> // <2>
-                {
-                    assert length >= SNAPSHOT_MESSAGE_LENGTH;                                        // <3>
+            assert length >= SNAPSHOT_MESSAGE_LENGTH;                                       // <2>
 
-                    final long customerId = buffer.getLong(offset + SNAPSHOT_CUSTOMER_ID_OFFSET);
-                    final long price = buffer.getLong(offset + SNAPSHOT_PRICE_OFFSET);
+            final long customerId = buffer.getLong(offset + SNAPSHOT_CUSTOMER_ID_OFFSET);
+            final long price = buffer.getLong(offset + SNAPSHOT_PRICE_OFFSET);
 
-                    auction.loadInitialState(price, customerId);                                     // <4>
+            auction.loadInitialState(price, customerId);                                    // <3>
 
-                    allDataLoaded.set(true);
-                },
-                1);
+            isAllDataLoaded.set(true);
+        };
 
-            if (allDataLoaded.value)                                                                 // <5>
+        while (!snapshotImage.isEndOfStream())                                              // <4>
+        {
+            final int fragmentsPolled = snapshotImage.poll(fragmentHandler, 1);
+
+            if (isAllDataLoaded.value)                                                      // <5>
             {
                 break;
             }
 
-            idleStrategy.idle(fragmentsPolled);                                                      // <6>
+            idleStrategy.idle(fragmentsPolled);                                             // <6>
         }
 
-        assert snapshotImage.isEndOfStream();                                                        // <7>
-        assert allDataLoaded.value;
+        assert snapshotImage.isEndOfStream();                                               // <7>
+        assert isAllDataLoaded.value;
     }
 ----
 
-<1> The method `Image::isEndOfStream` can be used to determine if there is going to be any more input.
-
-<2> Because our snapshot is a stream of messages written to a `Publication`, we use the `Image.poll` method for
+<1> Our snapshot is a stream of messages written to a `Publication`, we then use the `Image::poll` method for
 extracting data from the snapshot.
 
-<3> Our total snapshot length (16 bytes) is going to be smaller than any reasonable MTU therefore we can assume that all
-the data will come in a single message.
+<2> Our total snapshot length (16 bytes) is going to be smaller than any reasonable MTU therefore we can assume that all
+the data will come in a single message fragment.
 
-<4> Once all data is loaded, we can initialise the application logic state from the snapshot.
+<3> Once all data is loaded, we can initialise the application logic state from the snapshot.
+
+<4> The method `Image::isEndOfStream` can be used to determine if there is going to be any more input.
 
 <5> Once we've loaded all the data for the application we can break out of the snapshot loading loop.
 
@@ -371,12 +370,12 @@ and disconnecting from the cluster, plus leadership and role changes. We won't l
 Now we have our application implemented we can move onto running it in a Cluster. There are a number of moving parts to
 setting up a cluster node, one of the trickiest parts of using Aeron Cluster is getting the configuration correct. We
 are going to start with a static three-node cluster with a simplified configuration where all the components
-(`MediaDriver`, `Archive`, `ConsensusModule` and `ClusteredServiceContainer`) for a single node within a single process.
-Later we will then start the cluster as three separate processes.
+(`MediaDriver`, `Archive`, `ConsensusModule`, and `ClusteredServiceContainer`) for a single node within a single
+process. Later we will then start the cluster as three separate processes.
 
 === Running Multiple Nodes on the Same Host
 
-In a production deployment, you will want to run the 3 instances on three separate servers, however for our example we
+In a production deployment, you will want to run the 3 instances on 3 separate servers, however for our example we
 want to run the services on a single machine. This does make port allocation a concern as each node within the cluster
 needs to bind to a number of ports, so we need to make sure are no clashes. We could do this with VMs or containers,
 but in the interest of simplicity we are going to specify a port range for each node. For example:
@@ -395,7 +394,6 @@ but in the interest of simplicity we are going to specify a port range for each 
     private static final int LOG_PORT_OFFSET = 4;
     private static final int TRANSFER_PORT_OFFSET = 5;
     private static final int LOG_CONTROL_PORT_OFFSET = 6;
-    private static final int REPLICATION_PORT_OFFSET = 7;
     private static final int TERM_LENGTH = 64 * 1024;
 
     static int calculatePort(final int nodeId, final int offset)
@@ -517,7 +515,7 @@ Archive, we're going to use the local (IPC) configuration. It is also worth noti
             .errorHandler(errorHandler("Consensus Module"))
             .clusterMemberId(nodeId)                                                                     // <1>
             .clusterMembers(clusterMembers(Arrays.asList(hostnames)))                                    // <2>
-            .clusterDir(new File(baseDir, "cluster"))                                               // <3>
+            .clusterDir(new File(baseDir, "cluster"))                                                   // <3>
             .ingressChannel("aeron:udp?term-length=64k")                                                 // <4>
             .logChannel(logControlChannel(nodeId, hostname, LOG_CONTROL_PORT_OFFSET))                    // <5>
             .replicationChannel(logReplicationChannel(hostname))                                         // <6>
