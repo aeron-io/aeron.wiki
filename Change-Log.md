@@ -29,7 +29,7 @@
 * C driver handle untethered subscriptions correctly, ensure that tethering behaviour matches Java driver (C Driver).
 * Fix name in toString (Java Client).
 * Improve error message (C++ Archive Client).
-* clean up Apple M1 compilation. Move loss reporter function into compilation unit. Add pragmas to account for unused but set variables (C).
+* Clean up Apple M1 compilation. Move loss reporter function into compilation unit. Add pragmas to account for unused but set variables (C).
 * Add logging to track information when a `ReplicationSession` ends (Archive).
 * Add deduplication step for aeron-agent jar.
 * Add deduplication step for aeron-all jar.
