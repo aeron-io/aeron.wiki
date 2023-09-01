@@ -1,3 +1,9 @@
+### 1.42.1 (1 Sept 2023)
+* [Java] Ensure that the `LoggingErrorHandler` instance is closed when wrapping a user-defined `ErrorHandler`.
+* [Java] Invoke background work when idle and service is active so external connections from a cluster can be maintained.
+* [Doc] JavaDoc clarifications on MediaDriver dirDeleteOnStart behavior.
+* Upgrade to Agrona 1.19.2.
+* Upgrade to ByteBuddy 1.14.7.
 ### 1.42.0 (21 Aug 2023)
 * Add port manager to C and Java drivers to allow for a limited range of ports that can be used when subscription endpoint addresses and publication control addresses specify a port of `0`.  This can make network access configuration simpler (Driver).
 * Wait for end of stream event on the log instead of the counter becoming unavailable before entering into a new Election (Cluster).
