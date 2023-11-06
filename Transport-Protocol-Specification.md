@@ -346,10 +346,8 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
     |                          Receiver ID                          |
     |                                                               |
     +---------------------------------------------------------------+
-    |                  Receiver Group Tag Length                    |
-    +---------------------------------------------------------------+
-    |             Receiver Group Tag (8 bytes is standard)         ...
-   ...                                                              |
+    |                      Receiver Group Tag                       |
+    |                                                               |
     +---------------------------------------------------------------+
 
 ```
