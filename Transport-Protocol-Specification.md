@@ -366,8 +366,7 @@ On Aeron stream setup, Receivers send initial SMs to set initial window length. 
 * __Consumption Term Offset__: (31) Term Offset of last byte of complete data consumed by subscribers.
 * __Receiver Window__: (32) Subscription advertised window.
 * __Receiver ID__: (64) ID for this Receiver. Should be as unique as possible across media drivers (UUID). A media driver may use a single ID.
-* __Recevier Group Tag Length__: (32) Denotes the length of the group tag to follow. This is 8 bytes for `gtag` which replaces the deprecated Application Specific Feedback (ASF) which was typically 4 bytes.
-* __Recevier Group Tag__: Used to tag a receiver as being part of a group for the purposes of flow control.
+* __Recevier Group Tag__: (64) Used to tag a receiver as being part of a group for the purposes of flow control. Much older versions would have a variable length Application Specific Feedback (ASF) field here that could be variable length, but would typically be 4 bytes in length. ASF is no longer supported.
 
 ### RTT Measurement
 
