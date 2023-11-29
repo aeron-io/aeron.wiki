@@ -45,7 +45,7 @@ static inline int aeron_driver_conductor_validate_endpoint_for_publication(aeron
     return 0;
 }
 ```
-
+https://docs.google.com/spreadsheets/d/1cEIh3M9fZniTUw25jaYsCq1C3-3HSwTfnyZR1caUeqY/edit#gid=401553572
 ## External API Example
 In this example we are calling the Linux library function `sendmmsg`, which returns `-1` on failure and sets `errno` to the specific error.
 Because this error originated outside of the Aeron code base an in an library function we are using `AERON_SET_ERR` and in this case we use `errno` as the error number to use.
@@ -158,6 +158,6 @@ This still adds value as it include that location in the error trace even if the
 ### Calling `AERON_APPEND_ERR` without calling `AERON_SET_ERR`
 This can sometimes happen if a function doesn't realise what it should be doing.
 In this case the error will simply not be reported.
-When we reach a code entry point, e.g. the `_do_work` method of an agent we will check any error code that may be set.
+When we reach a code entry point, e.g. the `..._do_work` method of an agent we will check any error code that may be set.
 If an error has occurred, then it will be logged and the error stack reset.
 If `AERON_SET_ERR` has not been called, then the error code may not be set correctly and the error not recorded or returned correctly to the user via a message.
