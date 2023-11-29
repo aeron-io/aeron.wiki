@@ -155,6 +155,18 @@ This still adds value as it include that location in the error trace even if the
     }
 ```
 
+# Error Stack
+When this works the resulting message will end up before formatted in a manner similar to the following:
+```
+ERROR - (22) Invalid argument
+[aeron_driver_conductor_validate_channel_buffer_length, aeron_driver_conductor.c:345] so-sndbuf=65536 does not match existing value of 131072: existingChannel=aeron:udp?endpoint=localhost:9999|so-sndbuf=131072 channel=aeron:udp?endpoint=localhost:9999|so-sndbuf=65536
+[aeron_driver_conductor_get_or_add_send_channel_endpoint, aeron_driver_conductor.c:2219] 
+```
+The first line will be the system error code, with a associated text for that error message.
+In this case 22 (EINVAL) with the text of "Invalid argument".
+The we have the error trace, with the top error trace line indicating where the error occurred and the subsequent lines showing the path to get there.
+It will list the C function, filename and the line number.
+
 ### Calling `AERON_APPEND_ERR` without calling `AERON_SET_ERR`
 This can sometimes happen if a function doesn't realise what it should be doing.
 In this case the error will simply not be reported.
