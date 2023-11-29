@@ -154,3 +154,10 @@ This still adds value as it include that location in the error trace even if the
         return -1;
     }
 ```
+
+### Calling `AERON_APPEND_ERR` without calling `AERON_SET_ERR`
+This can sometimes happen if a function doesn't realise what it should be doing.
+In this case the error will simply not be reported.
+When we reach a code entry point, e.g. the `_do_work` method of an agent we will check any error code that may be set.
+If an error has occurred, then it will be logged and the error stack reset.
+If `AERON_SET_ERR` has not been called, then the error code may not be set correctly and the error not recorded or returned correctly to the user via a message.
