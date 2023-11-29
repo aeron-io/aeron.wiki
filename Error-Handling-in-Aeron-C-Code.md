@@ -49,7 +49,6 @@ static inline int aeron_driver_conductor_validate_endpoint_for_publication(aeron
 }
 
 ```
-https://docs.google.com/spreadsheets/d/1cEIh3M9fZniTUw25jaYsCq1C3-3HSwTfnyZR1caUeqY/edit#gid=401553572
 
 ## External API Example
 
