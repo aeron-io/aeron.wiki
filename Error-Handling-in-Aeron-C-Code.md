@@ -4,14 +4,14 @@ This is similar to stack trace that would be produced by an exception in Java, b
 Firstly, it needs to be manually constructed, i.e. each step in the stack needs to be set by code and it also allows for additional context information to be captured at each level in the stack.
 Being able to append user data to the error stack is useful to allow context information to be included in the error without having to pass it up or down the call tree just for it to be included in the error message.
 
-With the file [aeron_err.h](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/c/util/aeron_error.h) there are two macros that are defined, `AERON_SET_ERR` and `AERON_APPEND_ERR`.
+With the file [aeron_error.h](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/c/util/aeron_error.h) there are two macros that are defined, `AERON_SET_ERR` and `AERON_APPEND_ERR`.
 These should be used whenever an error is encountered.
 There are some rules that should be applied to determine which one to use.
 
 # `AERON_SET_ERR`
 
 The `AERON_SET_ERR` macro should be used whenever an error is first detected.
-The two most common cases where `AERON_SET_ERR` should be used are when a function applies some validation to the input and it fails and if an error is detected in some call to an external library, e.g. the c standard library.
+The two most common cases where `AERON_SET_ERR` should be used are when a function applies some validation to the input and it fails and if an error is detected in some call to an external library, e.g. the C standard library.
 The format of the `AERON_SET_ERR` macro is:
 
 ```c
@@ -53,7 +53,7 @@ static inline int aeron_driver_conductor_validate_endpoint_for_publication(aeron
 ## External API Example
 
 In this example we are calling the Linux library function `sendmmsg`, which returns `-1` on failure and sets `errno` to the specific error.
-Because this error originated outside of the Aeron code base in an library function we are using `AERON_SET_ERR` and in this case we use `errno` as the error number to use.
+Because this error originated outside of the Aeron code base in a library function we are using `AERON_SET_ERR` and in this case we use `errno` as the error number to use.
 
 ```c
     int num_sent = sendmmsg(transport->fd, msg, msg_i, 0);
@@ -85,7 +85,7 @@ Because this error originated outside of the Aeron code base in an library funct
 # `AERON_SET_ERR_WIN`
 
 When working on Windows not all errors can be resolved using `errno` and `strerror`.
-Many of the Windows specific APIs, e.g. networking use different functions to report error codes and retrieve error descriptions.
+Many of the Windows specific APIs, e.g. networking, use different functions to report error codes and retrieve error descriptions.
 If the particular API call requires getting the error code via `GetLastError()` or `WSAGetLastError()` then you should use this macro to record the error.
 This macro will ensure that the Windows function `FormatMessage` is used instead of `strerror` to retrieve the descriptive form of the error.
 
@@ -111,8 +111,8 @@ The `AERON_APPEND_ERR` macro should be used whenever an error has already occurr
 Typically you should assume that if a function that is prefixed with `aeron_` returns an error result (generally `-1`) then `AERON_SET_ERR` will have been called.
 This should be true for the vast majority of the Aeron code base.
 Any places where this is not done properly should be considered a bug and therefore be addressed.
-The value of `AERON_APPEND_ERR` is two fold.
-Firstly, the benefit of not just having an error message from the source of the error, but a trace of the path through the code can be invaluable, especially if there a multiple paths through the code to the place where the error occurred.
+The value of `AERON_APPEND_ERR` is twofold.
+Firstly, the benefit of not just having an error message from the source of the error, but a trace of the path through the code can be invaluable, especially if there are multiple paths through the code to the place where the error occurred.
 Secondly, it prevents the anti-pattern of having to pass context down the stack to lower level calls just for the purpose of having them included in the error message.
 
 In the following example we are calling `aeron_setsockopt` which is a wrapper around the system supplied `setsockopt`.
