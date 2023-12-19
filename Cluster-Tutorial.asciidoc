@@ -18,7 +18,7 @@
 = Aeron Cluster Tutorial
 :sampleBaseDir: ../../..
 :sampleSourceDir: {sampleBaseDir}/src/main/java
-:aeronVersion: 1.42.1
+:aeronVersion: 1.44.0-SNAPSHOT
 :sectnums:
 :source-highlighter: prettify
 :autofit-option:
