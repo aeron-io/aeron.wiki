@@ -151,8 +151,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 ### Backlog Reporting
 
 As data streams flow from publisher to sender, then across the network to receiver, before being consumed by the subscribers it can be buffered between each stage. The Backlog Stat tool inspects the counters and builds a report by stream showing the backlog in bytes buffered between each stage.
-sh
-```
+```sh
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.BacklogStat
 ```
