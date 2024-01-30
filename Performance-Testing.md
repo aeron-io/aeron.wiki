@@ -4,6 +4,8 @@ A number of tests are provided in the samples module to test both latency and th
 
 Comparisons of Aeron with other algorithms for RTT IPC latency can be found [here](https://github.com/real-logic/benchmarks).
 
+A guide for running running tests on AWS can be found [here](https://hub.aeron.io/aeron_performance_testing).
+
 ## Throughput Testing
 
 ### System Preparation
