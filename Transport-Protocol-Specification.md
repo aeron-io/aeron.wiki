@@ -3,7 +3,7 @@
 Aeron attempts to address the following:
 * high-throughput and low-latency communication for unicast and multicast
 * reliable multicast operation for modest receiver set size (< 100 receivers)
-* multiple transmission media support (UDP, InfiniBand, Shared Memory, etc.)
+* multiple transmission media support (UDP & Shared Memory)
 * multiple streams that can provide different QoS
 * effective flow and congestion control for multicast and unicast
 * receiver application paced flow control on a per stream basis
