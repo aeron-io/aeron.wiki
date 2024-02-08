@@ -75,5 +75,8 @@ This is represented in a similar way to the response subscription on the client 
 We also need to create a link between this publication and the image that was received from the client connection, so we also put the `response-correlation-id` with the Image's correlation id as a parameter onto the channel URI.
 This link allow for the necessary control traffic to be sent back to the client to establish the connection.
 
+When the server starts polling the incoming subscription, it will receive messages from all clients.
+It will need to use the message to resolve the source image of that message, then use the image to look up the response publication so that the response can be sent back to the client.
+
 Each time a publication is added with a unique `response-correlation-id` it will create a unique publication within the driver.
 On the client side, once the subscription is connected to the incoming response publication, internally the media driver will use a session specific subscription so it will only see data that is flowing from the associate response publication on the server.
