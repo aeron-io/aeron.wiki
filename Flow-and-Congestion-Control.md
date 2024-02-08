@@ -117,7 +117,7 @@ For more information on concerns with congestion control and TCP, please see the
 * [__TCP Reno__](https://en.wikipedia.org/wiki/TCP_congestion-avoidance_algorithm#TCP_Tahoe_and_Reno)
 * [__TCP-friend Rate Control__](http://tools.ietf.org/html/rfc5348)
 * [__Multipath TCP Congestion Control__](http://tools.ietf.org/html/rfc6356)
-* [__BIC and CUBIC__](http://research.csc.ncsu.edu/netsrv/?q=content/bic-and-cubic)
+* [__BIC and CUBIC__](https://www.cs.princeton.edu/courses/archive/fall16/cos561/papers/Cubic08.pdf)
 * [__BBR: Congestion-based Congestion Control__](http://queue.acm.org/detail.cfm?id=3022184)
 
 ## IPC Operation
