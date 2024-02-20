@@ -1,4 +1,4 @@
-Feature only available in version 1.44.0 or later.
+**This Feature currently experimental and only available in version 1.44.0 or later.**
 
 Response channels are a mechanism to provide server/client to Aeron clients.
 One of the difficulties when trying to implement a bi-directional behaviour with Aeron is that the server needs to know the address of the client.
