@@ -149,3 +149,7 @@ Aeron supports the recording and replay of live streams from persistent storage.
 
  * Java Flight Recorder: `-XX:+UnlockCommercialFeatures -XX:+FlightRecorder -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints`
  * Get the hotspot compiler log: `-XX:+UnlockDiagnosticVMOptions -XX:+TraceClassLoading -XX:+LogCompilation -XX:+PrintAssembly` (see also http://mechanical-sympathy.blogspot.co.uk/2013/06/printing-generated-assembly-code-from.html)
+
+## Native Code Bounds Checking
+
+With the Java Driver it is possible to disable bounds checking by using a system property, however with the C driver and clients it is not as straight forward.  If a user needs the extra performance boost and is willing to take the associated risk, the the `DISABLE_BOUNDS_CHECK` define can be used at compile time.  This is not set by default.
