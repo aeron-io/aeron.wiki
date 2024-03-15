@@ -13,6 +13,8 @@ You should now have a top level "Aeron" project with sub-modules.
 
 When running `./gradlew`, if you see any unit test failures with `io.aeron.exceptions.DriverTimeoutException` in the stack trace, you may be running afoul of [this](https://aeroncookbook.com/cookbook-content/aeron-slow-media-driver-after-launch-mac/)
 
+It may also be useful to update to a newer version of `bash`, as Mac's ship with a much older version.  `brew install bash` should do the trick.
+
 ### Other IDEs
 
 The main IDE used by the Aeron contributors is IDEA.  Please share experiences if you have had success setting up any other IDEs to work with Aeron.
