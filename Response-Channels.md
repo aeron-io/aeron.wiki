@@ -1,14 +1,14 @@
-**This Feature currently experimental and only available in version 1.44.0 or later.**
+**This Feature currently experimental and only available from 1.44.0 and later.**
 
-Response channels are a mechanism to provide server/client to Aeron clients.
+Response channels are a mechanism to provide a simpler server/client request-response configuration to Aeron clients.
 One of the difficulties when trying to implement a bi-directional behaviour with Aeron is that the server needs to know the address of the client.
 This is problematic for two reasons.
-Firstly, the client needs to resolve a local address that is reachable by the server, which can be complicated if the client machine has multiple network addresses and does require extra configuration for the clients.
+Firstly, the client needs to resolve a local address that is reachable by the server, which can be complicated if the client machine has multiple network addresses and requires extra configuration for the clients.
 Secondly, it doesn't work when network address translation is in place between the client and the server hosts.
 
-The response channels features addresses this by making it possible to setup the return channel by specifying a control address of the server instead of the endpoint on the client.
-Because Aeron channels are unidirectional, in order to get bi-directional communication two channels are required, one in each direction.
-In this case we a channel that flows from client to server, which we refer to as the request channel.
+The response channels feature addresses this by making it possible to setup the return channel by specifying a control endpoint of the server instead of the endpoint on the client.
+Because Aeron channels are unidirectional, in order to get bi-directional communication two channels are required, one for each direction.
+In this case we have a channel that flows from client to server, which we refer to as the request channel.
 The channel that sends data back from the server to the client is the response channel.
 
 The examples below show the bare minimum needed to configuration the response channels.
@@ -22,7 +22,7 @@ final Subscription responseSubscription = aeron.addSubscription(
     "aeron:udp?control-mode=response|control=server.host.name:10001", 
     RESPONSE_STREAM_ID);
 ```
-The important parts to note is that the response channel (both the publication and subscriptions sides) will set the `control-mode=response` parameter and instead of specifying an endpoint a control address will be used.  
+The important part to note is that the response channel (both the publication and subscriptions sides) will set the `control-mode=response` parameter and instead of specifying an endpoint a control address will be used.  
 It is worth noting that it is still possible to set an endpoint here if there is a specific endpoint that the channel would to have bound on the client machine, which is not necessary most of the time, but can be useful if a setup requires fixed ports to make it easier to configure firewall rules.
 Once the subscription is created we can then start to setup the client's publication.
 
@@ -32,13 +32,13 @@ final Publication requestPublication = aeron.addPubliation(
     REQUEST_STREAM_ID);
 ```
 The interesting difference here is that we are setting the new parameter of `response-correlation-id` to be the registration id of the response subscription that we have just created.
-This allows for the media driver to maintain a correlation between the response and subscription indicating that this publication is the request publication for the previously constructed subscription.
+This allows the media driver to maintain a correlation between the response and subscription indicating that this publication is the request publication for the previously constructed subscription.
 
 ## Server Setup
 
 On the server side of the pairing we have some similar configuration, but there are some important differences.
 The main one is that on the server we will actually end up having to maintain multiple response publications as we will have multiple clients connecting.
-In this scenario, we represent an incoming connection as an image, so to write an effective server we would need to maintain an association between each image and its response publication to accurately route responses back to the appropriate client.
+In this scenario, we represent an incoming connection as an image, so to write an effective server we would need to maintain an association between each image and its response publication to route responses back to the appropriate client.
 
 Similar to the client we will want to setup the subscription first.
 ```java
