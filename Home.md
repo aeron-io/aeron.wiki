@@ -9,6 +9,7 @@ See the [Change Log](Change-Log) for what has gone into each release.
 1. [Monitoring and Debugging](Monitoring-and-Debugging)
 1. [Configuration Options](Configuration-Options)
 1. [Channel Specific Configuration](Channel-Configuration)
+1. [Response-Channels](Response-Channels)
 1. [Client Concurrency Model](Client-Concurrency-Model)
 1. [Thread Utilisation](Thread-Utilisation)
 1. [Message Delivery Assurances](Message-Delivery-Assurances)
