@@ -139,9 +139,19 @@ Common options are those used both by the Aeron client and the Media Driver.
 | **Description** | The timeout in milliseconds after which the driver is considered dead if it does not update its C'n'C timestamp. |
 | **Type** | int64 |
 | **Default** | 10000 (10 seconds) |
-| **System&nbsp;Property** | `aeron.driver.timeout` |
+| **System&nbsp;Property** | `aeron.enable.experimental.features` |
 | **Context** | `CommonContext.driverTimeoutMs()` |
 | **URI Param** | N/A |
+
+|  | Enable Experimental Features |
+|---|---|
+| **Description** | Determine if new experimental features should be enabled. |
+| **Type** | boolean (bool) |
+| **Default** | false |
+| **System&nbsp;Property** | `aeron.enable.experimental.features` |
+| **Context** | `CommonContext.enableExperimentalFeatures()` |
+| **URI Param** | N/A |
+| **Since Version ** | 1.44.0 |
 
 ### Aeron Client Options
 
