@@ -151,7 +151,7 @@ Common options are those used both by the Aeron client and the Media Driver.
 | **System&nbsp;Property** | `aeron.enable.experimental.features` |
 | **Context** | `CommonContext.enableExperimentalFeatures()` |
 | **URI Param** | N/A |
-| **Since Version ** | 1.44.0 |
+| **Since Version** | 1.44.0 |
 
 ### Aeron Client Options
 
