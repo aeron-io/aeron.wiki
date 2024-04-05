@@ -139,7 +139,7 @@ Common options are those used both by the Aeron client and the Media Driver.
 | **Description** | The timeout in milliseconds after which the driver is considered dead if it does not update its C'n'C timestamp. |
 | **Type** | int64 |
 | **Default** | 10000 (10 seconds) |
-| **System&nbsp;Property** | `aeron.enable.experimental.features` |
+| **System&nbsp;Property** | `aeron.driver.timeout` |
 | **Context** | `CommonContext.driverTimeoutMs()` |
 | **URI Param** | N/A |
 
@@ -958,12 +958,22 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 
 |  | Threading Mode for the Driver |
 |---|---|
-| **Description** | DEDICATED is a thread for each of the Conductor, Sender, and Receiver Agents. SHARED is one thread for all three Agents. SHARED_NETWORK is one thread for the conductor and one shared for the Sender and Receiver Agents. INVOKER is a mode with no threads, i.e. the client is responsible for using the `MediaDriver.Context.driverAgentInvoker()` to invoke the duty cycle directly.  For embedding the C driver prefix the name with `AERON_THREADING_MODE_`. |
+| **Description** | `DEDICATED` is a thread for each of the Conductor, Sender, and Receiver Agents. `SHARED` is one thread for all three Agents. `SHARED_NETWORK` is one thread for the conductor and one shared for the Sender and Receiver Agents. `INVOKER` is a mode with no threads, i.e. the client is responsible for using the `MediaDriver.Context.driverAgentInvoker()` to invoke the duty cycle directly.  For embedding the C driver prefix the name with `AERON_THREADING_MODE_`. |
 | **Type (Java / C)** | ThreadingMode / aeron_threading_mode_t |
-| **Default** | DEDICATED |
+| **Default** | `DEDICATED` |
 | **System&nbsp;Property** | `aeron.threading.mode` |
 | **Context** | `MediaDriver.Context.threadingMode()` |
 | **URI Param** | N/A |
+
+|  | Asynchronous Executor Threads |
+|---|---|
+| **Description** | Configure the number of asynchronous executor threads (used for async DNS name resolution). Setting this property to zero or negative value disables async execution. |
+| **Type** | int32 |
+| **Default** | 1 |
+| **System&nbsp;Property** | `aeron.driver.async.executor.threads` |
+| **Context** | `MediaDriver.Context#asyncTaskExecutorThreads()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.44.0 |
 
 |  | Send to Status Poll Ratio |
 |---|---|
