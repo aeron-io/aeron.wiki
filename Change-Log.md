@@ -1,5 +1,5 @@
 ### 1.44.0 (2024-04-08)
-## Noteworthy Changes
+#### Noteworthy Changes
 * [Response Channels](https://github.com/real-logic/aeron/wiki/Response-Channels)
   * A new experimental feature that provides server/client behaviour to Aeron clients. 
 * Asynchronous DNS Name Resolution
@@ -13,8 +13,7 @@
   * Significantly reduce recovery time in congested networks, without the need for any configuration changes.
 * Loss Recovery Improvements
   * Reduce negative acknowledgements and message redelivery to improve the efficiency of message recovery.
-
-## Changelog
+#### Changelog
 * [Java/C Driver] Support configuration flag for experimental features (#1577)
 * [C Driver] Fix buffer overflow when updating counter labels.
 * [Java ConsensusModule] Log cluster session failures.
