@@ -1,3 +1,9 @@
+### 1.44.1 (2024-04-12)
+* [Java] Fix ClusterBackup getting stuck in the `LIVE_LOG_REPLAY` state. 
+* [Java] Validate that the egressChannel is set.
+* [CI] Add Clang 18 to the build matrix.
+* Upgrade to SBE 1.31.1.
+
 ### 1.44.0 (2024-04-08)
 #### Noteworthy Changes
 * [Response Channels](https://github.com/real-logic/aeron/wiki/Response-Channels)
@@ -13,6 +19,8 @@
   * Significantly reduce recovery time in congested networks, without the need for any configuration changes.
 * Loss Recovery Improvements
   * Reduce negative acknowledgements and message redelivery to improve the efficiency of message recovery.
+#### Known issues
+* ClusterBackup is stuck in the `LIVE_LOG_REPLAY` state as it trying to find recording using wrong `archiveId`. Fixed in [1.44.1](https://github.com/real-logic/aeron/releases/tag/1.44.1).
 #### Changelog
 * [Java/C Driver] Support configuration flag for experimental features (#1577)
 * [C Driver] Fix buffer overflow when updating counter labels.
