@@ -30,9 +30,9 @@ Subscriptions can be tethered for how they participate in [local flow control](h
 
 * **tether** - (optional) Boolean value to indicate if a subscription should be a permanent tether for local flow control.
 
-* **untethered-window-limit-timeout** - (optional, since 1.45.0) a [duration](#durations) that sets the timeout for how long an untethered subscription that is outside the window will participate in local flow control.  This overrides the `aeron.untethered.window.limit.timeout` media driver property.
+* **untethered-window-limit-timeout** - (optional, since 1.45.0) a [duration](#durations) in nanoseconds that sets the timeout for how long an untethered subscription that is outside the window will participate in local flow control.  This overrides the `aeron.untethered.window.limit.timeout` media driver property.
 
-* **untethered-resting-timeout** - (optional, since 1.45.0) a [duration](#durations) that sets the timeout for how long an untethered subscription is resting after not being able to keep up before it is allowed to rejoin a stream.  This overrides the `aeron.untethered.resting.timeout` media driver property.
+* **untethered-resting-timeout** - (optional, since 1.45.0) a [duration](#durations) in nanoseconds that sets the timeout for how long an untethered subscription is resting after not being able to keep up before it is allowed to rejoin a stream.  This overrides the `aeron.untethered.resting.timeout` media driver property.
 
 ## IPC Media - Inter Process Communication
 
