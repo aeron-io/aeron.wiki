@@ -30,6 +30,10 @@ Subscriptions can be tethered for how they participate in [local flow control](h
 
 * **tether** - (optional) Boolean value to indicate if a subscription should be a permanent tether for local flow control.
 
+* **untethered-window-limit-timeout** - (optional, since 1.45.0) a [duration](#durations) that sets the timeout for how long an untethered subscription that is outside the window will participate in local flow control.  This overrides the `aeron.untethered.window.limit.timeout` media driver property.
+
+* **untethered-resting-timeout** - (optional, since 1.45.0) a [duration](#durations) that sets the timeout for how long an untethered subscription is resting after not being able to keep up before it is allowed to rejoin a stream.  This overrides the `aeron.untethered.resting.timeout` media driver property.
+
 ## IPC Media - Inter Process Communication
 
 If shared memory is to be used for communications on the same machine between threads or processes then the IPC media value can be applied. This is the highest throughput and lowest latency means of communicating between two process or threads on the same machine.
@@ -84,11 +88,7 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **channel-snd-ts-offset** - (optional) An offset within a outgoing message to store a timestamp captured by the send channel endpoint. The special value of "reserved" can be used to store the value in the message's reserved field. See [Timestamps](#timestamps).
 
-* **nak-delay** - (optional, since 1.44.0) a [duration](#durations) in nanoseconds that sets the amount of time between the initial detection of a missing message and the sending of the nak for that range of data.  This value overrides `aeron.nak.unicast.delay` for unicast UDP streams.
-
-* **untethered-window-limit-timeout** - (optional, since 1.45.0) a [duration](#durations) that sets the timeout for how long an untethered subscription that is outside the window will participate in local flow control.
-
-* **untethered-resting-timeout** - (optional, since 1.45.0) a [duration](#durations) that sets the timeout for how long an untethered subscription is resting after not being able to keep up before it is allowed to rejoin a stream.
+* **nak-delay** - (optional, since 1.44.0) a [duration](#durations) in nanoseconds that sets the amount of time between the initial detection of a missing message and the sending of the nak for that range of data.  This value overrides `aeron.nak.unicast.delay` for unicast streams.
 
 ### Examples
 
