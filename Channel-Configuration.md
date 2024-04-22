@@ -60,7 +60,7 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **reliable** - (optional) The reliable property when applied to a Subscription disables the NAK'ing of lost packets on the stream. The lost packets are gap filled so the stream can progress. Valid values are `true` and `false` with the default being `true`.
 
-* **linger** - (optional) Timeout in nanoseconds a network publication should linger around to service NAKs. This parameter overrides the `aeron.publication.linger.timeout` system property.
+* **linger** - (optional) [Timeout](#durations) in nanoseconds a network publication should linger around to service NAKs. This parameter overrides the `aeron.publication.linger.timeout` system property.
 
 * **tags** - (optional) Identity and references for associating channels in simplifying configuration. See [tags](https://github.com/real-logic/aeron/wiki/Multiple-Destinations#tags) for more details.
 
@@ -84,6 +84,11 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **channel-snd-ts-offset** - (optional) An offset within a outgoing message to store a timestamp captured by the send channel endpoint. The special value of "reserved" can be used to store the value in the message's reserved field. See [Timestamps](#timestamps).
 
+* **nak-delay** - (optional, since 1.44.0) a [duration](#durations) in nanoseconds that sets the amount of time between the initial detection of a missing message and the sending of the nak for that range of data.  This value overrides `aeron.nak.unicast.delay` for unicast UDP streams.
+
+* **untethered-window-limit-timeout** - (optional, since 1.45.0) a [duration](#durations) that sets the timeout for how long an untethered subscription that is outside the window will participate in local flow control.
+
+* **untethered-resting-timeout** - (optional, since 1.45.0) a [duration](#durations) that sets the timeout for how long an untethered subscription is resting after not being able to keep up before it is allowed to rejoin a stream.
 
 ### Examples
 
@@ -277,6 +282,16 @@ final Publication publication = client.addPublication(uri, STREAM_ID);
 ``` 
 
 The same approach can be used when setting up explicit control addresses for publications. Use `Publication.localSocketAddresses()` to get the local socket address for the control. This returns a list for symmetry with the subscription, but as of version `1.28.0` it will at most have 1 entry.
+
+### Durations
+
+Some of the parameters on a channel reference a length of time.  For convenience these can be express with a suffix to represent units.  The following suffixes are supported:
+| Suffix | Units        | Example |
+|--------|--------------|---------|
+| s      | seconds      | 10s     |
+| ms     | milliseconds | 10ms    |
+| us     | microseconds | 10us    |
+| ns     | nanoseconds  | 10ns    |
 
 ### Timestamps
 
