@@ -57,7 +57,7 @@ private void handleConnect(final Image image)
 
 private void handleDisconnect(final Image image)
 {
-    final Publication publication = clientConnections.get(image);
+    final Publication publication = clientConnections.remove(image);
     CloseHelper.quietClose(publication);
 }
 
