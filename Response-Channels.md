@@ -26,7 +26,7 @@ The important part to note is that the response channel (both the publication an
 Once the subscription is created we can then setup the client's publication.
 
 ```java
-final Publication requestPublication = aeron.addPubliation(
+final Publication requestPublication = aeron.addPublication(
     "aeron:udp?endpoint=server.host.name=10000|response-correlation-id=" + responseSubscription.registrationId(),
     REQUEST_STREAM_ID);
 ```
