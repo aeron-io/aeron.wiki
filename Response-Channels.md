@@ -49,7 +49,7 @@ final Subscription requestSubscription = aeron.addSubscription(
 private void handleConnect(final Image image)
 {
     final Publication publication = aeron.addPublication(
-        "aeron:udp?control-mode=response|control=server.host.name:10001|response-correlation-id=" = image.correlationId(), 
+        "aeron:udp?control-mode=response|control=server.host.name:10001|response-correlation-id=" + image.correlationId(), 
         RESPONSE_STREAM_ID);
     // Maintain the association somewhere.
     clientConnections.put(image, publication);
