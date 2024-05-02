@@ -157,6 +157,16 @@ Common options are those used both by the Aeron client and the Media Driver.
 
 Within the client process there are a small number of available options. The goal is to keep this list to a minimum with instruction taken from the Media Driver.
 
+|  | Client Name |
+|---|---|
+| **Description** | The name of the client. |
+| **Type** | String |
+| **Default** | Empty |
+| **System&nbsp;Property** | `aeron.client.name` |
+| **Context** | `io.aeron.Aeron.Context#clientName()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.44.0 |
+
 |  | Client Error Handler |
 |---|---|
 | **Description** | The error handler to be called by the client conductor when it detects and issue with the driver. It is recommended that users set their own error handler. |
