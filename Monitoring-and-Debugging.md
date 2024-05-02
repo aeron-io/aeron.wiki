@@ -139,7 +139,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 * **aeron.event.cluster.log**: System property containing a comma separated list of [Cluster event codes](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/ClusterEventCode.java).  `all` can be used to enable all Cluster events.
 * **aeron.event.cluster.log.disable**: System property containing a comma separated list of Cluster events to exclude.
 
-_**Note:** When using `all` be careful as these logs can be very verbose e.g. all frames on the Media Driver or all position events in Cluster. New events may also appear with newer releases, which could increase the amount of data in the debug log._
+  _**Note:** When using `all` be careful as these logs can be very verbose e.g. all frames on the Media Driver or all position events in Cluster. New events may also appear with newer releases, which could increase the amount of data in the debug log._
 
 ## Loss Reporting
 
