@@ -85,8 +85,6 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   io.aeron.samples.StreamStat
 ```
 
-**Note:** The `pub-pos (sampled)` counters are sampled once per second so can appear to be behind the other counters which are a live view.
-
 ## Log Inspection
 
 It is possible to inspect the contents of either a publication log buffer on the producer side of a connection, or the rebuilt image on the consumer side, with the `LogInspector` command line tool. This tool takes two arguments. First is the filename of the log to be inspected. The second optional argument is a limit in number of bytes to be dumped for the body of each message in the log. Additionally, the following system properties can be provided to customise the output:
@@ -141,7 +139,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 * **aeron.event.cluster.log**: System property containing a comma separated list of [Cluster event codes](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/ClusterEventCode.java).  `all` can be used to enable all Cluster events.
 * **aeron.event.cluster.log.disable**: System property containing a comma separated list of Cluster events to exclude.
 
-**WARNING:** When using `all` be careful as these logs can be very verbose e.g. all frames on the Media Driver or all position events in Cluster. New events may also appear with newer releases, which could increase the amount of data in the debug log.
+_**Note:** When using `all` be careful as these logs can be very verbose e.g. all frames on the Media Driver or all position events in Cluster. New events may also appear with newer releases, which could increase the amount of data in the debug log._
 
 ## Loss Reporting
 
