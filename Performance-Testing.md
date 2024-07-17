@@ -10,7 +10,7 @@ A guide for running tests on AWS can be found [here](https://hub.aeron.io/aeron_
 
 ### System Preparation
 
-For some context, Todd co-authored a [paper](https://www.informatica.com/downloads/1568_high_perf_messaging_wp/Topics-in-High-Performance-Messaging.htm) in a previous life.
+For some context, Todd co-authored a [paper](https://ultramessaging.github.io/thpm/thpm.html) in a previous life.
 
 Adjust socket limits:
 
