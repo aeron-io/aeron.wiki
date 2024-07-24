@@ -8,7 +8,7 @@ Within a process the Aeron client is thread safe by default and can be shared be
 
 ## Publications
 
-Aeron [Publication](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/Publication.java)s are thread safe within and across processes. A Publication object can be used concurrently from many threads. When separate processes add the same Publication (channel and stream id) then they will map to the same underlying memory-mapped file and can be safely used concurrently. Messages offered to the same publication will be serialised. Publications with a different channel and stream id are completely independent from each other and operate in parallel.
+Aeron [Publication](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/Publication.java)s are thread safe within and across processes. A Publication object can be used concurrently from many threads. When separate processes add the same Publication (channel and stream id) then they will map to the same underlying memory-mapped file and can be safely used concurrently. Messages offered to the same publication will be serialised. Publications with a different channel and/or stream id are completely independent from each other and can be used concurrently.
 
 ## Exclusive Publications
 
