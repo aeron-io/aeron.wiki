@@ -1339,6 +1339,16 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **URI Param** | N/A |
 | **Since Version** | 1.43.0 |
 
+|  | Stream Session Limit |
+|---|---|
+| **Description** | Limit the maximum number of sessions allowed per stream for a subscription. |
+| **Type (Java/C)** | int/int32_t |
+| **Default** | 2147483647 (Max signed 32 bit int, effectively unlimited) |
+| **System&nbsp;Property** | `aeron.driver.stream.session.limit` |
+| **Context** | `MediaDriver.Context.streamSessionLimit()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.45.0 |
+
 ### Event Logging Options
 
 [Debug Logging](https://github.com/real-logic/aeron/wiki/Monitoring-and-Debugging#debug-logging) can be enabled in the driver via a Java agent which performs bytecode weaving. Aeron pays zero penalty for logging when it is not enabled.
