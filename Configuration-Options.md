@@ -1329,6 +1329,16 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | N/A |
 | **URI Param** | N/A |
 
+|  | Socket Connect (C only) |
+|---|---|
+| **Description** | Set the UDP transport to use connect and send instead of sendmsg to potentially reduce system call cost. |
+| **Type (C)** | bool |
+| **Default** | true |
+| **System&nbsp;Property** | `aeron.driver.connect` |
+| **Context** | `aeron_driver_context_set_connect_enabled` |
+| **URI Param** | N/A |
+| **Since Version** | 1.43.0 |
+
 ### Event Logging Options
 
 [Debug Logging](https://github.com/real-logic/aeron/wiki/Monitoring-and-Debugging#debug-logging) can be enabled in the driver via a Java agent which performs bytecode weaving. Aeron pays zero penalty for logging when it is not enabled.
