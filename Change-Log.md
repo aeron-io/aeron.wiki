@@ -1,3 +1,9 @@
+### 1.45.0 (2024-07-XX)
+#### Noteworthy Changes
+* Static counters
+  * Set of new APIs to create counters whose lifecycle is decoupled from the Aeron client instance that created them. Unlike normal counters these counters remain valid even after Aeron client instance is closed or times out. 
+#### Changelog
+
 ### 1.44.1 (2024-04-12)
 * [Java] Fix ClusterBackup getting stuck in the `LIVE_LOG_REPLAY` state. 
 * [Java] Validate that the egressChannel is set.
