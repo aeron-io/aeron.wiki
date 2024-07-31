@@ -14,11 +14,10 @@ Full clean and build of all modules
     $ ./gradlew
 ```
 
-### C++ Build
+### C/C++ Build
 
 You require the following to build the C++ API for Aeron:
 
-* 3.6.1 or higher of [CMake](http://www.cmake.org/)
 * C++11 supported compiler for the supported platform
 * C11 supported compiler for the supported platform
 * Requirements to build [HdrHistogram_c](https://github.com/HdrHistogram/HdrHistogram_c). 
@@ -26,13 +25,13 @@ You require the following to build the C++ API for Aeron:
 
 __Note__: Aeron support is available for 64-bit Linux, OSX, and Windows. 
 
-For convenience, the `cppbuild` script does a full clean, build, and test of all targets as a Release build.
+For convenience, the `cppbuild` script does a full clean, build, and test of all targets as a Release build.  By default the script will download a recent version of CMake to use for the build.
 
 ```shell
     $ ./cppbuild/cppbuild
 ```
 
-For those comfortable with CMake - then a clean, build, and test looks like:
+For those comfortable with CMake and want to do a build manually (CMake 3.26 is required) - then a clean, build, and test looks like:
 
 ```shell
     $ mkdir -p cppbuild/Debug
@@ -40,6 +39,14 @@ For those comfortable with CMake - then a clean, build, and test looks like:
     $ cmake -DCMAKE_BUILD_TYPE=Debug ../..
     $ cmake --build . --clean-first
     $ ctest
+```
+
+### C/C++ Build - Windows
+
+In order to use the `cppbuild` script on Windows Aeron requires PowerShell.  The Windows script is called `cppbuild.ps1`, which PowerShell should resolve if the command without the extension is run.
+
+```shell
+    PS> .\cppbuild\cppbuild
 ```
 
 #### C Media Driver
