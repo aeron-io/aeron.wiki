@@ -18,7 +18,7 @@
 = Aeron Cluster Tutorial
 :sampleBaseDir: ../../..
 :sampleSourceDir: {sampleBaseDir}/src/main/java
-:aeronVersion: 1.44.0
+:aeronVersion: 1.45.0
 :sectnums:
 :source-highlighter: prettify
 :autofit-option:
@@ -77,7 +77,8 @@ Be careful to ensure determinism in how you code a clustered service, common pit
 Time, as timestamps, is provided by Aeron Cluster (will be shown later). Random numbers are best avoided or use a seed
 fixed in the initial state or via a message. Configuration changes should be pushed into the application logic via
 messages. Iterating over collections should happen in a known order, with a collection that preserves ordering (e.g.
-TreeMap, LinkedHashMap) through sorting the values from the collection before sending them as messages.
+TreeMap, LinkedHashMap) through sorting the values from the collection before sending them as messages. Alternatively,
+the Agrona collections can be used with their consistent iteration order and low allocation characteristics.
 
 As it may be impractical to replay all data from the "beginning of time" the system should take snapshots periodically,
 e.g. daily or hourly. The frequency of snapshots should be determined by the volume of data into the system, the
