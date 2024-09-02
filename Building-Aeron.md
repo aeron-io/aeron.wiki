@@ -3,10 +3,9 @@
 Build the project with [Gradle](http://gradle.org/) using this
 [build.gradle](https://github.com/real-logic/aeron/blob/master/build.gradle) file.
 
-You will require the Java 8+ to build Aeron:
+You will require the Java 17+ to build Aeron:
 
-* [JDK 8](https://adoptopenjdk.net/index.html) or later, Java versions before 1.8.0_65 are very buggy and can cause
-tests to fail.
+* [JDK 17](https://adoptium.net/) or later.
 
 Full clean and build of all modules
 
@@ -21,7 +20,7 @@ You require the following to build the C++ API for Aeron:
 * C++11 supported compiler for the supported platform
 * C11 supported compiler for the supported platform
 * Requirements to build [HdrHistogram_c](https://github.com/HdrHistogram/HdrHistogram_c). 
-* JDK 8 or later to compile the SBE schema definitions used by the archive client and run the system tests.
+* JDK 17 or later to compile the SBE schema definitions used by the archive client and run the system tests.
 
 __Note__: Aeron support is available for 64-bit Linux, OSX, and Windows. 
 
