@@ -62,6 +62,8 @@ Both Unicast and Multicast channel configuration uses the same set of properties
   * `dynamic` - if initiated by connections to the control address.
   * `response` - used for response channel configuration.
 
+* **response-correlation-id** - (optional, since 1.44.0) The registration id of the resource (e.g. `Subscription` or `Image`) linked to [Response Channels](https://github.com/real-logic/aeron/wiki/Response-Channels).
+
 * **ttl** - (optional) The TTL used for multicast traffic. Only used when the endpoint specified is a multicast address. This value is passed directly as the `IP_MULTICAST_TTL` and should be within the range `0 - 255`. A value outside this range will generate an exception set as the socket option.
 
 * **mtu** - (optional) The MTU is the Maximum Transmission Unit which sets the length limit for a UDP datagram payload on this stream. This overrides the `aeron.mtu.length` property for the driver when adding a new Publication.
