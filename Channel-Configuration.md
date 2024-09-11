@@ -56,7 +56,11 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **control** - (optional) Multi-Destination-Cast (MDC) control address to be used for dynamically allocating new destination streams. The value will be an IP address and port, e.g. `192.168.0.1:40456`. When set for the publication with MDC then `control-mode` should also be set.
 
-* **control-mode** - (optional) Valid value is `manual` if using the `Publication.addDestination(String)` / `Publication.removeDestination(String)` API, or `dynamic`, if initiated by connections to the control address.
+* **control-mode** - (optional) Valid value is one of the following:
+
+  * `manual` - if using the `Publication.addDestination(String)` / `Publication.removeDestination(String)` API.
+  * `dynamic` - if initiated by connections to the control address.
+  * `response` - used for response channel configuration.
 
 * **ttl** - (optional) The TTL used for multicast traffic. Only used when the endpoint specified is a multicast address. This value is passed directly as the `IP_MULTICAST_TTL` and should be within the range `0 - 255`. A value outside this range will generate an exception set as the socket option.
 
