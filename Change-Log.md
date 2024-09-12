@@ -1,3 +1,13 @@
+# 1.46.2 (2024-09-11)
+* [Java] Fix ClusterBackup issue whereby upon restart it could end up reading data from the previously started replay thus failing to recover the log.
+
+# 1.46.1 (2024-08-30)
+* [Java] Fail build on JavaDoc errors.
+* [Java] Remove Nashorn dependency.
+* [Java] Upgrade to Checkstyle 10.18.0.
+* [Java] Upgrade to Mockito 5.13.0.
+* [Java] Upgrade to ByteBuddy 1.15.1.
+
 # 1.46.0 (2024-08-24)
 ## Breaking changes
 * **JDK 17 is required for compiling and running!**
