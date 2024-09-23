@@ -415,6 +415,28 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.filePageSize()` |
 | **URI Param** | N/A |
 
+|  | Sender wildcard port range |
+|---|---|
+| **Description** | A wildcard port range for the receiver in the format `low high`. Used for replacing port `0` on a control address with a port from the configured range. |
+| **Type** | String |
+| **Default** | Empty |
+| **System&nbsp;Property** | `aeron.sender.wildcard.port.range` |
+| **Context** | `MediaDriver.Context#senderWildcardPortRange()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.42.0 |
+
+
+|  | Receiver wildcard port range |
+|---|---|
+| **Description** | A wildcard port range for the receiver in the format `low high`. Used for replacing port `0` on a subscription with a port from the configured range. |
+| **Type** | String |
+| **Default** | Empty |
+| **System&nbsp;Property** | `aeron.receiver.wildcard.port.range` |
+| **Context** | `MediaDriver.Context#receiverWildcardPortRange()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.42.0 |
+
+
 |  | Term Buffer Length |
 |---|---|
 | **Description** | The length in bytes of a publication buffer to hold a term of messages. It must be a power of 2 and be in the range of 64KB to 1GB. |
