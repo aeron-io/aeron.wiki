@@ -1,3 +1,9 @@
+# 1.46.4 (2024-09-24)
+* [C] Move cast outside fenced code.
+
+# 1.44.3 (2024-09-24)
+* [C] Move cast outside fenced code.
+
 # 1.46.3 (2024-09-24)
 * [C] Fix potential race conditions around handling loss and SMs.
 
