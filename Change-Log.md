@@ -4,7 +4,7 @@
 # 1.44.2 (2024-09-24)
 * [C] Fix potential race conditions around handling loss and SMs.
 
-# 1.44.7 (2024-09-24)
+# 1.41.7 (2024-09-24)
 * [C] Fix potential race conditions around handling loss and SMs.
 
 # 1.46.2 (2024-09-11)
