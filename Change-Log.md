@@ -1,3 +1,7 @@
+# 1.46.5 (2024-09-28)
+* [Java] Delete segment files without renaming so that the Archive conductor thread will not be blocked for a long period of time.
+* [Java] Remove expensive file existence checks when scheduling segment file deletion.
+
 # 1.46.4 (2024-09-24)
 * [C] Move cast outside fenced code.
 
