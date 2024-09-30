@@ -6,7 +6,7 @@
 * [C] Align loss and SMs handling between Java and C media drivers.
 
 # 1.44.3 (2024-09-24)
-* C] Align loss and SMs handling between Java and C media drivers.
+* [C] Align loss and SMs handling between Java and C media drivers.
 
 # 1.46.2 (2024-09-11)
 * [Java] Fix ClusterBackup issue whereby upon restart it could end up reading data from the previously started replay thus failing to recover the log.
