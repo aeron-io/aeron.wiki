@@ -1,3 +1,7 @@
+# 1.44.4 (2024-10-10)
+* [C] Check subscribed sessions before removing a stream interest before removing by stream_id.
+* [Java] Add end-to-end test for session interest fix.
+
 # 1.46.5 (2024-09-28)
 * [Java] Delete segment files without renaming so that the Archive conductor thread will not be blocked for a long period of time.
 * [Java] Remove expensive file existence checks when scheduling segment file deletion.
