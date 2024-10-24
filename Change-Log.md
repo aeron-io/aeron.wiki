@@ -1,5 +1,5 @@
 # 1.45.1 (2024-10-24)
-* [C/Java] Un-tethered subscriptions join position fixes.
+* [C/Java] Prevent an untethered subscription re-joining the stream at an old position.
 
 # 1.46.6 (2024-10-15)
 * [Java] Fix a performance regression in `ControlTransportPoller/DataTransportPoller` when the number of transports is larger than five, i.e. the `bytesReceived` count was zero and as a result `IdleStrategy.idle()` was invoked on each duty cycle.
