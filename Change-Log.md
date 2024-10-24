@@ -1,3 +1,6 @@
+# 1.45.1 (2024-10-24)
+* [C/Java] Un-tethered subscriptions join position fixes.
+
 # 1.46.6 (2024-10-15)
 * [Java] Fix a performance regression in `ControlTransportPoller/DataTransportPoller` when the number of transports is larger than five, i.e. the `bytesReceived` count was zero and as a result `IdleStrategy.idle()` was invoked on each duty cycle.
 * [Java] Assert that synchronous ControlSession calls are only allowed from a conductor thread.
