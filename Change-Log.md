@@ -1,3 +1,6 @@
+# 1.46.7 (2024-10-25)
+* [C/Java] Prevent an untethered subscription re-joining the stream at an old position.
+
 # 1.45.1 (2024-10-24)
 * [C/Java] Prevent an untethered subscription re-joining the stream at an old position.
 
