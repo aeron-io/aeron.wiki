@@ -1,3 +1,6 @@
+# 1.44.6 (2024-11-11)
+* [Java] Update RecoverPlan after standby snapshot replication completes with the replicated snapshot entries.
+
 # 1.46.7 (2024-10-25)
 * [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
