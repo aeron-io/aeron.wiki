@@ -1,16 +1,16 @@
-# 1.44.6 (2024-11-11)
+## 1.44.6 (2024-11-11)
 * [Java] Update RecoverPlan after standby snapshot replication completes with the replicated snapshot entries.
 
-# 1.46.7 (2024-10-25)
+## 1.46.7 (2024-10-25)
 * [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
-# 1.44.5 (2024-10-25)
+## 1.44.5 (2024-10-25)
 * [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
-# 1.45.1 (2024-10-24)
+## 1.45.1 (2024-10-24)
 * [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
-# 1.46.6 (2024-10-15)
+## 1.46.6 (2024-10-15)
 * [Java] Fix a performance regression in `ControlTransportPoller/DataTransportPoller` when the number of transports is larger than five, i.e. the `bytesReceived` count was zero and as a result `IdleStrategy.idle()` was invoked on each duty cycle.
 * [Java] Assert that synchronous ControlSession calls are only allowed from a conductor thread.
 * [C] Check subscribed sessions before removing a stream interest before removing by stream_id.
@@ -20,35 +20,35 @@
 * [Java] Track total snapshot duration on the follower nodes.
 * [Java] Upgrade to Agrona 1.23.1.
 
-# 1.44.4 (2024-10-10)
+## 1.44.4 (2024-10-10)
 * [C] Check subscribed sessions before removing a stream interest before removing by stream_id.
 * [Java] Add end-to-end test for session interest fix.
 
-# 1.46.5 (2024-09-28)
+## 1.46.5 (2024-09-28)
 * [Java] Delete segment files without renaming so that the Archive conductor thread will not be blocked for a long period of time.
 * [Java] Remove expensive file existence checks when scheduling segment file deletion.
 
-# 1.46.4 (2024-09-24)
+## 1.46.4 (2024-09-24)
 * [C] Align loss and SMs handling between Java and C media drivers.
 
-# 1.44.3 (2024-09-24)
+## 1.44.3 (2024-09-24)
 * [C] Align loss and SMs handling between Java and C media drivers.
 
-# 1.46.2 (2024-09-11)
+## 1.46.2 (2024-09-11)
 * [Java] Fix ClusterBackup issue whereby upon restart it could end up reading data from the previously started replay thus failing to recover the log.
 
-# 1.46.1 (2024-08-30)
+## 1.46.1 (2024-08-30)
 * [Java] Fail build on JavaDoc errors.
 * [Java] Remove Nashorn dependency.
 * [Java] Upgrade to Checkstyle 10.18.0.
 * [Java] Upgrade to Mockito 5.13.0.
 * [Java] Upgrade to ByteBuddy 1.15.1.
 
-# 1.46.0 (2024-08-24)
-## Breaking changes
+## 1.46.0 (2024-08-24)
+### Breaking changes
 * **JDK 17 is required for compiling and running!**
 
-## Changelog
+### Changelog
 * [Java] Use new Selector API and fix samples.
 * [Java] Fix config validation on JDK 17  by using an external Nashorn ScriptEngine.
 * [CI] Execute tests using `ubuntu-24.04` and `macos-latest`.
@@ -63,8 +63,8 @@
 * [Java] Upgrade to JGit 6.10.0.202406032230-r.
 * [Java] Force ASM 9.7.
 
-# 1.45.0 (2024-08-21)
-## Noteworthy Changes
+## 1.45.0 (2024-08-21)
+### Noteworthy Changes
 
 * Per-Stream Session Limits
   * Allows users to limit the number of different sessions (i.e. distinct publication images) that can be created connecting to the same subscription (channel & stream).  This can be used to avoid resource exhaustion the driver hosting the subscription, when clients on other drivers are over zealously creating publications.
@@ -91,7 +91,7 @@
 * C++ API Deprecation
   * Aeron currently has two C++ APIs, a pure C++ version and a wrapper over the C API.  This release we are no longer adding new features to the C++ API.  This include being able to offer raw `uint8_t *` values and the new static counters feature.
 
-## Changelog
+### Changelog
 
 * [Java Cluster] IngressAdapter to delegate to ConsensusModuleAgent when schema id is unknown
 * [C++ Wrapper] Correctly implement tracking of context on the header.
@@ -232,14 +232,14 @@
 * Upgrade to SBE 1.32.1.
 * Upgrade to JUnit 5.11.0.
 
-# 1.44.1 (2024-04-12)
+## 1.44.1 (2024-04-12)
 * [Java] Fix ClusterBackup getting stuck in the `LIVE_LOG_REPLAY` state. 
 * [Java] Validate that the egressChannel is set.
 * [CI] Add Clang 18 to the build matrix.
 * Upgrade to SBE 1.31.1.
 
-# 1.44.0 (2024-04-08)
-## Noteworthy Changes
+## 1.44.0 (2024-04-08)
+### Noteworthy Changes
 * [Response Channels](https://github.com/real-logic/aeron/wiki/Response-Channels)
   * A new experimental feature that provides server/client behaviour to Aeron clients. 
 * Asynchronous DNS Name Resolution
@@ -253,9 +253,9 @@
   * Significantly reduce recovery time in congested networks, without the need for any configuration changes.
 * Loss Recovery Improvements
   * Reduce negative acknowledgements and message redelivery to improve the efficiency of message recovery.
-## Known issues
+### Known issues
 * ClusterBackup is stuck in the `LIVE_LOG_REPLAY` state as it trying to find recording using wrong `archiveId`. Fixed in [1.44.1](https://github.com/real-logic/aeron/releases/tag/1.44.1).
-## Changelog
+### Changelog
 * [Java/C Driver] Support configuration flag for experimental features (#1577)
 * [C Driver] Fix buffer overflow when updating counter labels.
 * [Java ConsensusModule] Log cluster session failures.
@@ -321,13 +321,13 @@
 * Upgrade to ByteBuddy 1.14.13.
 * Upgrade to ASM 9.7.
 
-# 1.41.6 (2024-01-06)
+## 1.41.6 (2024-01-06)
 * [Java/C] Allow publication image flow control under runs if they are heartbeats so a stream can be kept connected and to get a more accurate EOS when using MDS.
 * [Java/C] Restrict the allowing of heartbeat under runs to only one term behind.
 * [Java/C] Count under runs for heartbeats.
 * [Java/C] Track EOS position per image connection for MDS.
 
-# 1.43.0 (2023-12-19)
+## 1.43.0 (2023-12-19)
 * [Driver] Support specifying endpoints and tags in the same URI
 * [C Driver] Add reference id to counters.
 * [Driver] Set reference id of sub-pos to registration id of the image/publication.
@@ -409,19 +409,19 @@
 * Upgrade to JUnit 5.10.1
 * Upgrade to SBE 1.30.0
 
-# 1.41.5 (2023-11-09)
+## 1.41.5 (2023-11-09)
 - [Java] A leader should assert its leadership when a follower requests a vote and the leader has a more up-to-date log rather than re-initialising an election which could result in log truncation.
 - [Java] Change role to leader after winning election so leadership can be asserted during replay or replication.
 - [Java] Log event for unknown session close in service container rather than throw and exception.
 
-# 1.42.1 (1 Sept 2023)
+## 1.42.1 (1 Sept 2023)
 * [Java] Ensure that the `LoggingErrorHandler` instance is closed when wrapping a user-defined `ErrorHandler`.
 * [Java] Invoke background work when idle and service is active so external connections from a cluster can be maintained.
 * [Doc] JavaDoc clarifications on MediaDriver dirDeleteOnStart behavior.
 * Upgrade to Agrona 1.19.2.
 * Upgrade to ByteBuddy 1.14.7.
 
-# 1.42.0 (21 Aug 2023)
+## 1.42.0 (21 Aug 2023)
 * Add port manager to C and Java drivers to allow for a limited range of ports that can be used when subscription endpoint addresses and publication control addresses specify a port of `0`.  This can make network access configuration simpler (Driver).
 * Wait for end of stream event on the log instead of the counter becoming unavailable before entering into a new Election (Cluster).
 * Close log publications before trying to stop recording to speed up graceful leader step down (Cluster).
@@ -463,7 +463,7 @@
 * Upgrade to JUnit 5.10.0.
 * Upgrade to Agrona 1.19.1.
 
-# 1.41.4 (14 Jun 2023)
+## 1.41.4 (14 Jun 2023)
 * Store `Aeron.NULL_VALUE` for lastActivityTimestamp in the snapshot for sessions as the value should be transient (Cluster).
 * On snapshot of PendingServiceMessageTracker, check to see if the buffer is empty and the nextServiceSessionId is lower than what it should be. Correct this and log an error that follower may not have executed the service IPC logic deterministically (Cluster).
 * Include the recording position in the debug log when replicate session state changes (Archive).
@@ -478,7 +478,7 @@
 * ByteBuddy 1.14.5
 * Version 0.47.0.
 
-# 1.41.3 (16 May 2023)
+## 1.41.3 (16 May 2023)
 * [Java] Add debug method for a replication completing withing Cluster.
 * [Java] Let Archive take care of handling Aeron exceptions when client is embedded.
 * [C] Prevent double free of the `aeron_udp_channel_t` when creating a `send_channel_endpoint_t`.
@@ -490,7 +490,7 @@
 * [C] Fix potential memory leak.  Use correct action with publication notification.
 * [Java] Ensure segment file write of final byte for extension is successful
 
-# 1.41.2 (20 Apr 2023)
+## 1.41.2 (20 Apr 2023)
 * [Java] Fixed ClusterBackup backwards compatibility issue caused by the missing `memberId` field.
 * [Java] Set isLeader flag on the list of cluster members passed to `ClusterBackupEventsListener`.
 * [C] Prevent negative shifts when receiving some messages from ATS.
@@ -498,11 +498,11 @@
 * Upgrade to Gradle 8.1.
 * Upgrade to Shadow 8.1.1.
 
-# 1.41.1 (17 Apr 2023)
+## 1.41.1 (17 Apr 2023)
 * Upgrade to Agrona 1.18.1.
 * Upgrade to SBE 1.28.2.
 
-# 1.41.0 (14 Apr 2023)
+## 1.41.0 (14 Apr 2023)
 * Allow `NameResolver` to be configured for the `ConsensusModule` in order to support custom name resolution when configuring the ingress channel.
 * Delay election state transitions if there is an active leader to avoid unnecessary reset and new election.
 * Make `AeronCluster.asyncConnect` work completely asynchronously. Don't report exceptions to the error handler that are used for async resources.
@@ -589,7 +589,7 @@
 * Upgrade to SBE 1.28.1.
 * Upgrade to Agrona 1.18.0.
 
-# 1.40.0 (21 Oct 2022)
+## 1.40.0 (21 Oct 2022)
 * Memory align allocated buffers in `PublicationTest` so it works on Apple M1 processors.
 * Check that` NoOpLock` is only allowed to be used when using Aeron client in invoker mode.
 * Handle case of a delayed concurrent offer to a publication in which other threads have raced terms ahead without throwing an exception.
@@ -651,7 +651,7 @@
 * Upgrade to SBE 1.27.0.
 * Upgrade to Agrona 1.17.1.
 
-# 1.39.0 (14 Jul 2022)
+## 1.39.0 (14 Jul 2022)
 * [Java] Fix `IllegalStateException` that could exist for an MDS subscription on the rapid recycling of `ReplayMerge` operations.
 * [C] Align ring buffer implementations and feature set with Java.
 * [Java] Make sure that C and Java are aligned on resend window. Re-instate the max message length being accounted in the bottom of the resend window for Java.
@@ -687,16 +687,16 @@
 * Upgrade to SBE 1.26.0.
 * Upgrade to Agrona 1.16.0.
 
-# 1.38.2 (29 Apr 2022) - C Driver/Client Release Only
+## 1.38.2 (29 Apr 2022) - C Driver/Client Release Only
 * [C] Driver - Ensure the correct control address is used when adding multicast destinations with MDS.
 * [C] Driver - Allow thread affinity on CPU 0.
 * [C] API - Check handler parameter before polls. Check images for NULL before polling images.
 
-# 1.38.1 (14 Apr 2022)
+## 1.38.1 (14 Apr 2022)
 * Upgrade to SBE 1.25.3.
 * Upgrade to Agrona 1.15.1.
 
-# 1.38.0 (14 Apr 2022)
+## 1.38.0 (14 Apr 2022)
 * [Java/C/C++] Ensure driver is in ready state when requesting termination from client.
 * [Java] Reduce allocation when listing archive directories to find segment files.
 * [Java] Add flag to `ClusterTerminationException` to indicate if the termination was expected.
@@ -744,7 +744,7 @@
 * Upgrade to SBE 1.25.2.
 * Upgrade to Agrona 1.15.0.
 
-# 1.37.0 (26 Nov 2021)
+## 1.37.0 (26 Nov 2021)
 * [Java] Improve error messages on channel conflicts.
 * [C] Remove replicated command prefix in debug agent logging.
 * [Java] Use async publication add for async connect to an Archive to minimise the impact of name resolution pauses.
@@ -758,7 +758,7 @@
 * Upgrade to SBE 1.25.1.
 * Upgrade to Agrona 1.14.0.
 
-# 1.36.0 (19 Nov 2021)
+## 1.36.0 (19 Nov 2021)
 * [C/C++] Handle SIGINT in code samples.
 * [Java] Retry adding cluster member publication in election canvass to address late name registration in containers such as Kubernetes.
 * [Java] Log resolution failures in Cluster as warning event rather than exception.
@@ -791,10 +791,10 @@
 * Upgrade to SBE 1.25.0.
 * Upgrade to Agrona 1.13.0.
 
-# 1.35.1 (06 Sep 2021)
+## 1.35.1 (06 Sep 2021)
 * [Java] Fix selection of channel based on add publication registration id rather than original registration id. [Issue #1218](https://github.com/real-logic/aeron/issues/1218).
 
-# 1.35.0 (09 Aug 2021)
+## 1.35.0 (09 Aug 2021)
 * [Java] Fix truncation of linger timeout in `ChannelUriStringBuilder` which lead to a short linger of Archive replays.
 * [Java] Remove incorrect publication linger validation.
 * [C] Add sanitize build for MSVC and fix issues found.
@@ -821,7 +821,7 @@
 * Upgrade to SBE 1.24.0.
 * Upgrade to Agrona 1.12.0.
 
-# 1.34.0 (16 Jun 2021)
+## 1.34.0 (16 Jun 2021)
 * [Java]: added nanoClock to `AeronArchive.Context` to control time more directly. [PR #1188](https://github.com/real-logic/aeron/pull/1188).
 * [Java]: added `ClusterBackup.Context.toString`.
 * Various changes for Cubic congestion control, Status Message generation, and overrun determination to handle high loss scenarios with congestion control better.
@@ -852,7 +852,7 @@
 * Upgrade to Mockito 3.10.0, then to 3.11.1
 * Upgrade to ByteBuddy 1.11.0, then to 1.11.2
 
-# 1.33.1 (14 May 2021)
+## 1.33.1 (14 May 2021)
 * [C] Fix clean up in CSV name resolver on error. 
 * Improve error messages for channel URI configuration and clash errors.
 * [Java/C++] Add missing arguments for full replicate and tagged replication API to Archive.
@@ -860,7 +860,7 @@
 * [Java] Avoid double suffix of exception category to message for `RegistationException`.
 * [Java] Allow setting of socket and receiver buffer lengths in `ChannelUriStringBuilder` from `ChannelUri` with short form human friendly names.
 
-# 1.33.0 (10 May 2021)
+## 1.33.0 (10 May 2021)
 * The focus for this release has been a significant rework of cluster to make consensus more robust especially in recovery scenarios. We consider this the penultimate release to cluster being GA. As of this release we plan to stabilise the API and only make breaking changes if a significant issue is raised by a customer on commercial support.
 * Expand the range of channel URI params supported by the archive on a per stream basis.
 * Add support for dynamically switching debug logging on and off. [PR #1155](https://github.com/real-logic/aeron/pull/1167).
@@ -907,10 +907,10 @@
 * Upgrade to SBE 1.22.0.
 * Upgrade to Agrona 1.10.0.
 
-# 1.31.2 (14 Feb 2021)
+## 1.31.2 (14 Feb 2021)
 * Respond to cluster client with session open event only after the open session is successfully appended to the cluster log.
 
-# 1.32.0 (26 Jan 2021)
+## 1.32.0 (26 Jan 2021)
 * [C/Java] Fix unexpected image unavailable when a rush of connections comes in for MDC or multicast publication. [Issue #1115](https://github.com/real-logic/aeron/issues/1115).
 * Increase default flow control receiver timeout from 2 to 5 seconds.
 * [Java] Cluster performance improvements.
@@ -946,7 +946,7 @@
 * Upgrade to SBE 1.21.0.
 * Upgrade to Agrona 1.9.0.
 
-# 1.31.1 (02 Nov 2020)
+## 1.31.1 (02 Nov 2020)
 * Fix bug in C++ client managing images under a subscriptions due to bug with GCC 7.3.1 failing to emit an acquire fence.
 * Fix bug with cleaning up log buffers which could result in segfault in native driver.
 * Fix bug in C++ client with `putValueVolatile`.
@@ -957,7 +957,7 @@
 * Enable higher-resolution timers on Windows for native driver so sleep periods less than 16ms.
 * Upgrade to Mockito 3.5.15.
 
-# 1.31.0 (14 Oct 2020)
+## 1.31.0 (14 Oct 2020)
 * Handle failed log buffer delete in C media driver on Windows. This can happen when a client holds a mapped file open and the driver tries to delete it. [PR #1073](https://github.com/real-logic/aeron/pull/1073).
 * Increase default client liveness timeout from 5->10s and publication unblock timeout from 10-15s to be softer on clients that experience bad GC pauses or run in resource starved environments.
 * Add C++ `ChannelUriStringBuilder#initialPosition` method to set the initial position of a publication.
@@ -990,7 +990,7 @@
 * Upgrade to SBE 1.20.3.
 * Upgrade to Agrona 1.8.0.
 
-# 1.30.0 (20 Sep 2020)
+## 1.30.0 (20 Sep 2020)
 * Add hooks so ATS (Aeron Transport Security) can be loaded as a premium feature on the C media driver. [Issue #203](https://github.com/real-logic/aeron/issues/203).
 * Numerous improvements for the native driver on Windows.
 * Further refinement and additions to the C client which is currently at preview status.
@@ -1032,7 +1032,7 @@
 * Upgrade to SBE 1.20.2.
 * Upgrade to Agrona 1.7.2.
 
-# 1.29.0 (21 Jul 2020)
+## 1.29.0 (21 Jul 2020)
 * Further refinement and additions to the C client which is currently at experimental status.
 * Improve error messages when parsing URI params.
 * Fix application of sparse terms in Java Media driver when not used on a per channel basis.
@@ -1072,18 +1072,18 @@
 * Upgrade to SBE 1.19.0.
 * Upgrade to Agrona 1.6.0.
 
-# 1.28.2 (28 May 2020)
+## 1.28.2 (28 May 2020)
 * Fix issue with replaying cluster log when a snapshot is invalidated after a clean termination.
 * Correct arguments to `onReplayNewLeadershipTerm` which got transposed in 1.27.0 release.
 * Validate lower bound of MTU in config so payload must have some contents.
 
-# 1.28.1 (27 May 2020)
+## 1.28.1 (27 May 2020)
 * Fix race condition when calling size on C queues.
 * Remove clashing non `const` `ExclusivePublication::channelStatus()` method. [Issue #946](https://github.com/real-logic/aeron/issues/946).
 * Upgrade to SBE 1.18.2.
 * Upgrade to Agrona 1.5.1.
 
-# 1.28.0 (25 May 2020)
+## 1.28.0 (25 May 2020)
 * An experimental C API client is now available. We are happy to take feedback but be aware the API is subject to change as it gets refined.
 * [Cluster](Cluster-Tutorial) has changed status from experimental to being a preview feature. Many refinements and bug fixes have been made to cluster in the last few months as a result of significant destructive testing. The API is now stable as of this release and will only change before going GA if a significant issue is found. Support is commercially available.
 * Correct implementation of Cubic congestion control implementation to align with spec.
@@ -1106,7 +1106,7 @@
 * Upgrade to SBE 1.18.1.
 * Upgrade to Agrona 1.5.0.
 
-# 1.27.0 (01 Apr 2020)
+## 1.27.0 (01 Apr 2020)
 * Drivers can be named and names are gossiped between drivers so that they can be used to simplify configuration for endpoints. [Driver Name Resolution](https://github.com/real-logic/aeron/wiki/Driver-Name-Resolution).
 * Fix header file dependencies for C++ archive client.
 * Spy subscriptions can now match on channel tag for publications.
@@ -1124,7 +1124,7 @@
 * Upgrade to SBE 1.17.0.
 * Upgrade to Agrona 1.4.1.
 
-# 1.26.0 (04 Mar 2020)
+## 1.26.0 (04 Mar 2020)
 * Add correlation-id to `ArchiveException` and provide the ability to get the last used correlation-id in `AeronArchive` client.
 * Add re-resolution of endpoints when they timeout and become unconnected which can happen when machines migrate in a cloud environment to the Java driver.
 * Add `TaggedMulticastFlowControl` and ability to configure flow control via URI params for Java and C media drivers.
@@ -1159,7 +1159,7 @@
 * Upgrade to SBE 1.16.3.
 * Upgrade to Agrona 1.4.0.
 
-# 1.25.1 (21 Jan 2020)
+## 1.25.1 (21 Jan 2020)
 * Log to ring buffer with zero copy semantics for improved logging performance. [PR #831](https://github.com/real-logic/aeron/pull/831).
 * Retain file handle after establishing mapping in Windows C++ client. [Issue #826](https://github.com/real-logic/aeron/issues/826).
 * Improve encoding performance of logging to file.
@@ -1172,7 +1172,7 @@
 * Upgrade to SBE 1.16.1.
 * Upgrade to JUnit 5.6.0.
 
-# 1.25.0 (12 Jan 2020)
+## 1.25.0 (12 Jan 2020)
 * Where possible only weave in logging hooks when enabled in the Java driver. This can help performance for those who are only logging a few events.
 * Add ability to log the control channel responses from the Archive.
 * Fix issue with truncating recordings when truncate position equals stop position and start of segment to ensure file is deleted.
@@ -1220,7 +1220,7 @@
 * Upgrade to gtest 1.10.0.
 * Upgrade to HdrHistogram_c 0.9.12.
 
-# 1.24.0 (24 Nov 2019)
+## 1.24.0 (24 Nov 2019)
 * Add bi-directional version identification to the archive network protocol
 * Add support for authenticated sessions to the archive.
 * Support setting of session-id on publications in the C media driver. [PR #623](https://github.com/real-logic/aeron/pull/623).
@@ -1247,7 +1247,7 @@
 * Upgrade to SBE 1.15.0.
 * Upgrade to Agrona 1.1.0.
 
-# 1.23.1 (06 Nov 2019)
+## 1.23.1 (06 Nov 2019)
 * Correct bug when setting `MediaDriver.Context.rejoinStream` which set `reliableStream` property by mistake and update configuration output dump.
 * Add bind address and port to channel endpoint counter label to help with debugging connections.
 * Fix narrowing type conversion in C++ client for subscription images. [PR #726](https://github.com/real-logic/aeron/pull/726).
@@ -1259,7 +1259,7 @@
 * Upgrade to SBE 1.14.1.
 * Upgrade to Agrona 1.0.11.
 
-# 1.23.0 (27 Oct 2019)
+## 1.23.0 (27 Oct 2019)
 * Support the separate configuration of idle strategies for the replay and recording agent in the archive when running dedicated threading mode.
 * Improve ownership tracking for subscriptions and images in C++ client.
 * Improve matching of tagged channels.
@@ -1276,7 +1276,7 @@
 * Upgrade to SBE 1.14.0.
 * Upgrade to Agrona 1.0.9.
 
-# 1.22.1 (11 Oct 2019)
+## 1.22.1 (11 Oct 2019)
 * Fix command message validation which failed to take account of message offset. 
 * Address some false sharing issues in the Java and C++ clients which can add 50ns of latency to RTT.
 * Provide original channel URI in error message when parsing fails to port for an endpoint address. [PR #714](https://github.com/real-logic/aeron/pull/714).
@@ -1285,7 +1285,7 @@
 * Only check concurrent recording limits upfront in the archive to avoid later asynchronous errors.
 * Reclaim mapped memory for IPC publications as soon as ref count is 0 and drained by subscriptions without going into 10 second linger.
 
-# 1.22.0 (08 Oct 2019)
+## 1.22.0 (08 Oct 2019)
 * This release increases the major version on the archive wire protocol and file format. To upgrade it is necessary to update all archive clients and the archive at the same time. Also an archive migration is required by running the `CatalogTool` with the [migrate](https://github.com/real-logic/aeron/tree/master/aeron-archive#migration) option. Be sure to backup the archive first before doing a migrate.
 * Add recording signal reporting on the control stream for an archive. The `RecordingSignalAdapter` can be used to track signals of operations happening to recordings such as START, STOP, EXTEND, REPLICATE, MERGE, etc.
 * Improved Javadoc for archive configuration.
@@ -1334,14 +1334,14 @@
 * Upgrade to SBE 1.13.3.
 * Upgrade to Agrona 1.0.8.
 
-# 1.21.2 (19 Aug 2019)
+## 1.21.2 (19 Aug 2019)
 * Add client close handler to C++ client which can be used to detect close after client/driver timeouts for cleanup. It will be called on any client close including the shared pointer going out of scope and will be called only once.
 * Try to call all the unavailable handlers in Java and C++ clients regardless of how the client gets closed, especially in the case of timeouts.
 * Add addition relevant fields to `Image.toString()` method for debugging.
 * Correct log position in some cluster event messages which had the potential to be wrong.
 * Upgrade to SBE 1.13.2.
 
-# 1.21.1 (14 Aug 2019)
+## 1.21.1 (14 Aug 2019)
 * Enable timestamping of sequenced events in cluster at greater precision than milliseconds.
 * Avoid seg faults by not incrementing error counters when starvation timeouts occur.
 * Check for thread interrupt in spin loops so agents can be interrupted and tests can abort more cleanly.
@@ -1352,7 +1352,7 @@
 * Upgrade to SBE 1.13.1.
 * Upgrade to Agrona 1.0.7.
 
-# 1.21.0 (02 Aug 2019)
+## 1.21.0 (02 Aug 2019)
 * Complete work on IPC messages from services and reliable timers for Cluster.
 * Simplify logic in `Image.controlledPeek` methods and correct return value on closed on Java client.
 * Support OSGi manifest headers. [PR #690](https://github.com/real-logic/aeron/pull/690).
@@ -1369,7 +1369,7 @@
 * Upgrade to SBE 1.13.0.
 * Upgrade to Agrona 1.0.6.
 
-# 1.20.0 (12 Jul 2019)
+## 1.20.0 (12 Jul 2019)
 * Add pre-touch option for memory mapped files in clients to fault in pages to reduce latency spikes on first cycle around log buffers.
 * Rework C++ client to share log buffer mappings between publications and subscriptions when possible to reduce mapping costs.
 * Rework C++ client to manage images via `shared_ptr` to help avoid memory reclamation issues. [Issue #467](https://github.com/real-logic/aeron/issues/476).
@@ -1403,12 +1403,12 @@
 * Upgrade to SBE 1.12.8.
 * Upgrade to Agrona 1.0.3.
 
-# 1.19.1 (26 May 2019)
+## 1.19.1 (26 May 2019)
 * Fix logging of cluster election events due to class loading clash with aeron agent.
 * Fix issue with snapshot on leader not recording which service message it had appended up to.
 * Upgrade to SBE 1.12.7.
 
-# 1.19.0 (25 May 2019)
+## 1.19.0 (25 May 2019)
 * Add support for clustered services to send reliable ingress back into the cluster over IPC to be sequenced into the log.
 * Added `aeron.client.close.linger.duration` which can be set greater than the default of 0 to help clients in resource constrained environments, or long GC pause applications, from experiencing seg faults from unmapped files.
 * Close Java `Aeron` client when timeouts occur and delay before unmapping files to help prevent seg faults.
@@ -1422,7 +1422,7 @@
 * Upgrade to SBE 1.12.6.
 * Upgrade to Agrona 1.0.1.
 
-# 1.18.0 (03 May 2019)
+## 1.18.0 (03 May 2019)
 * Various improvements and fixes for Aeron Cluster. Elections are becoming robust and the API is firming up.
 * Fix counter resource leak when cycling UDP publications with back pressure counters. [PR #663](https://github.com/real-logic/aeron/pull/663).
 * Add `tether` support for local flow control to Java and C media drivers. This allows a subscription to declare itself as a tether or not on local flow control. If not a tether then it can be left behind if it stops or cannot keep up.
@@ -1442,7 +1442,7 @@
 * Upgrade to SBE 1.12.5.
 * Upgrade to Agrona 1.0.0.
 
-# 1.17.0 (28 Mar 2019)
+## 1.17.0 (28 Mar 2019)
 * Add a `BacklogStat` tool for inspecting the backlog in bytes for consumers of streams. [PR #650](https://github.com/real-logic/aeron/pull/650).
 * Faster startup and build time on Windows.
 * Reduce module warnings on Java 11.
@@ -1471,7 +1471,7 @@
 * Upgrade to SBE 1.12.4.
 * Upgrade to Agrona 0.9.35.
 
-# 1.16.0 (10 Mar 2019)
+## 1.16.0 (10 Mar 2019)
 * Remove deprecated Subscription `EOS` handlers and `ExclusiveBufferClaim` from Java and C++.
 * Provide the ability to ignore warning for Aeron direction existence in C Media Driver. [Issue #639](https://github.com/real-logic/aeron/issues/639).
 * Fix memory leak when adding and removing destinations for the C Media Driver.
@@ -1494,7 +1494,7 @@
 * Upgrade to SBE 1.12.3.
 * Upgrade to Agrona 0.9.34.
 
-# 1.15.3 (16 Feb 2019)
+## 1.15.3 (16 Feb 2019)
 * Cluster refinements.
 * Reset padding value on failed claim to C ring buffer. [Issue #636](https://github.com/real-logic/aeron/issues/636). 
 * Add clang 6 debug build to Travis CI.
@@ -1504,7 +1504,7 @@
 * Upgrade to SBE 1.12.2.
 * Upgrade to Agrona 0.9.33.
 
-# 1.15.2 (05 Feb 2019)
+## 1.15.2 (05 Feb 2019)
 * Fix issue with length of channel not being taken into account when parsing commands in the C Media Driver which could lead to corrupt URI channel params.
 * Add `Automatic-Module-Name` to help support modular Java applications using Aeron. [Issue #627](https://github.com/real-logic/aeron/issues/627).
 * Reduce cache missing when handling loss in Java Media Driver.
@@ -1514,7 +1514,7 @@
 * Upgrade to SBE 1.12.1.
 * Upgrade to Agrona 0.9.32.
 
-# 1.15.1 (30 Jan 2019)
+## 1.15.1 (30 Jan 2019)
 * Use unique schema ids to help detect stream miss-configuration between archive and cluster protocols, and allow for future extension.
 * Additional validation of publication and subscription URI channel params.
 * Experimental build of C Media Driver for Windows. [PR #610](https://github.com/real-logic/aeron/pull/610).
@@ -1526,7 +1526,7 @@
 * Upgrade to SBE 1.12.0.
 * Upgrade to Agrona 0.9.31.
 
-# 1.15.0 (21 Jan 2019)
+## 1.15.0 (21 Jan 2019)
 * Correct order of `correlationId` and `relevantId` when reporting asynchronous messages back from the Archive.
 * Add `INVALID_EXTENSION` error code for requests to extend an existing recording when a new image that does not match.
 * Add checks to Archive client for use after close.
@@ -1544,7 +1544,7 @@
 * Upgrade to SBE 1.11.0.
 * Upgrade to Agrona 0.9.30.
 
-# 1.14.0 (06 Jan 2019)
+## 1.14.0 (06 Jan 2019)
 * Lots of testing on Cluster in preparation for release.
 * Avoid using unmapped files during an interrupt close which can cause seg faults. [Issue #607](https://github.com/real-logic/aeron/issues/607).
 * Store full channel URI in counters labels for the C media driver.
@@ -1562,7 +1562,7 @@
 * Upgrade to SBE 1.10.2.
 * Upgrade to Agrona 0.9.29.
 
-# 1.13.0 (16 Dec 2018)
+## 1.13.0 (16 Dec 2018)
 * Improve throughput and latency of archive replay, significantly so on Windows and OS X.
 * Add OS X to Travis for native build.
 * Improve handling of compilation flags with CMake. [PR #572](https://github.com/real-logic/aeron/pull/572).
@@ -1585,7 +1585,7 @@
 * Upgrade to SBE 1.10.1.
 * Upgrade to Agrona 0.9.28.
 
-# 1.12.0 (25 Nov 2018)
+## 1.12.0 (25 Nov 2018)
 * Add `ErrorHandler` to `AeronArchive` client to better handle async errors from the archive.
 * Deprecate use of Java `ExclusiveBufferClaim` now that base `BufferClaim` has all the necessary functionality.
 * Numerous performance improvements.
@@ -1605,7 +1605,7 @@
 * Upgrade to SBE 1.10.0.
 * Upgrade to Agrona 0.9.27.
 
-# 1.11.3 (29 Oct 2018)
+## 1.11.3 (29 Oct 2018)
 * This is the first release that supports building and running on Java 11.
 * Account for negative initialisation or wrap on `System.nanoTime()` when checking deadlines.
 * Add a build matrix for C/C++ and Java on Travis.
@@ -1629,7 +1629,7 @@
 * Upgrade to SBE 1.9.0.
 * Upgrade to Agrona 0.9.26.
 
-# 1.11.2 (05 Oct 2018)
+## 1.11.2 (05 Oct 2018)
 * Fix formatting of counter label for stream positions that would corrupt channel and join position. [Issue #558](https://github.com/real-logic/aeron/issues/558).
 * Fix potential race condition with updating receiver window for Java and C Media drivers. Impact likely to be more significant on 32-bit platforms.
 * Allow accepting of subscriptions when image is in the INIT state. It could be observed that 2 or more subscriptions could see only the first succeed when done in quick succession on a dedicated thread mode.
@@ -1640,12 +1640,12 @@
 * Upgrade to SBE 1.8.9.
 * Upgrade to Agrona 0.9.25.
 
-# 1.11.1 (18 Sep 2018)
+## 1.11.1 (18 Sep 2018)
 * Fix issue with polling images in a controlled or peek fashion when padding was inserted at the end of a term.
 * Add ability to set file sync level on the archive catalog separate from segment files.
 * Upgrade to Gradle 4.10.1.
 
-# 1.11.0 (12 Sep 2018)
+## 1.11.0 (12 Sep 2018)
 * Account for message header when listing descriptors from the archive. [Issue #550](https://github.com/real-logic/aeron/issues/550).
 * Reduce allocation of exceptions when network issues occur.
 * Delete log buffers that are no longer referenced in C media driver.
@@ -1660,7 +1660,7 @@
 * Upgrade to SBE 1.8.8.
 * Upgrade to Agrona 0.9.24.
 
-# 1.10.5 (18 Aug 2018)
+## 1.10.5 (18 Aug 2018)
 * Fix issue with running Java version of Aeron on Sparc CPUs due to endianess.
 * Improve efficiency and significantly reduce allocation when performing agent logging in Java driver.
 * Fix regression to agent logging for Java driver due to broken pointcut.
@@ -1681,7 +1681,7 @@
 * Upgrade to SBE 1.8.7.
 * Upgrade to Agrona 0.9.23.
 
-# 1.10.4 (30 Jul 2018)
+## 1.10.4 (30 Jul 2018)
 * Small improvement to startup time for Java Media Driver.
 * Fix C++ compile for Visual Studio on Windows. [PR #528](https://github.com/real-logic/aeron/pull/528).
 * Fix issue causing a seg fault on Windows when connections are closed but clients are holding subscriptions.
@@ -1693,11 +1693,11 @@
 * Upgrade to Mockito 2.20.1.
 * Upgrade to Gradle 4.9.
 
-# 1.10.3 (19 Jul 2018)
+## 1.10.3 (19 Jul 2018)
 * Fix bug with printing contents of `DistinctErrorLog` on start-up with existing errors.
 * Upgrade to SBE 1.8.5.
 
-# 1.10.2 (16 Jul 2018)
+## 1.10.2 (16 Jul 2018)
 * Reduce allocation when setting up new connections.
 * Allow multiple replays for the same session in the archive if using tag references.
 * Change response publication from concurrent to exclusive so that a connect response is not missed due to another connection on the same channel and stream id. [Issue #525](https://github.com/real-logic/aeron/issues/525).
@@ -1709,7 +1709,7 @@
 * Upgrade to SBE 1.8.4.
 * Upgrade to Agrona 0.9.21.
 
-# 1.10.1 (07 Jul 2018)
+## 1.10.1 (07 Jul 2018)
 * Change default send to status message poll ratio from 4 to 6 for more efficient message sending.
 * Check send and receive channel endpoint UDP datagram channels are open and connected to avoid exception allocation.
 * Move authentication interfaces from the cluster module to aeron client module under the security package.
@@ -1719,7 +1719,7 @@
 * Upgrade to SBE 1.8.3.
 * Upgrade to Agrona 0.9.20.
 
-# 1.10.0 (03 Jul 2018)
+## 1.10.0 (03 Jul 2018)
 * Preparing for beta release of Aeron Cluster.
 * Add the ability to query the `Image.sourceIdentity()` from a `RecordingPos` counter.
 * Support the extending of an existing recording with a different `session-id`.
@@ -1739,10 +1739,10 @@
 * Upgrade to SBE 1.8.2.
 * Upgrade to Agrona 0.9.19.
 
-# 1.9.3 (09 May 2018)
+## 1.9.3 (09 May 2018)
 * Fix for overflow in calculation on `Image.boundedControlledPoll()` that can result in not progressing past the end of a term.
 
-# 1.9.2 (04 May 2018)
+## 1.9.2 (04 May 2018)
 * Add `SegmentInspector` tool for debugging archive segment files.
 * Fix calculation for replaying a recording when the start is not the beginning of the stream and the position is greater than the start.
 * Address race condition between `File.length()` and `FileChannel.size()` when starting Aeron client before Media Driver.
@@ -1754,7 +1754,7 @@
 * Upgrade to SBE 1.8.1.
 * Upgrade to Agrona 0.9.18
 
-# 1.9.1 (29 Apr 2018)
+## 1.9.1 (29 Apr 2018)
 * Set HTML 5 version in javadoc if building under Java 10 to avoid warning.
 * Use `Constructor` to avoid Java 10 deprecation warning when dynamically creating new object instances from a class.
 * Fix catalog refresh for Archive on restart for recordings that did not finish gracefully. [PR #502](https://github.com/real-logic/aeron/pull/502).
@@ -1762,7 +1762,7 @@
 * Upgrade to SBE 1.8.0.
 * Upgrade to Agrona 0.9.17.
 
-# 1.9.0 (23 Apr 2018)
+## 1.9.0 (23 Apr 2018)
 * Add a new exclusive publication handler for the C++ client. [Issue #500](https://github.com/real-logic/aeron/issues/500).
 * Add a `StreamStat` tool for give a summary of all counters grouped by stream for monitoring.
 * Provide a publication position counter that is updated once per second for tracking the publishers for monitoring.
@@ -1787,7 +1787,7 @@
 * Upgrade to SBE 1.7.10.
 * Upgrade to Agrona 0.9.16.
 
-# 1.8.2 (09 Mar 2018)
+## 1.8.2 (09 Mar 2018)
 * Fix vectored offer of large messages with offsets that do not start at zero. PR [#475](https://github.com/real-logic/aeron/pull/475).
 * Replace hot switch statements in the Java driver so the JIT can make better optimisation decisions.
 * Fix race issue with archive replaying an active recording and the existing recording stopping mid replay.
@@ -1796,7 +1796,7 @@
 * Upgrade to SBE 1.7.9.
 * Upgrade to Agrona 0.9.15.
 
-# 1.8.1 (28 Feb 2018)
+## 1.8.1 (28 Feb 2018)
 * Guard against a counter being added with no key in C++ client. 
 * Change move to copy semantics for C++ client to avoid concurrency issues while iterating images under a subscription. Issue [#472](https://github.com/real-logic/aeron/issues/472).
 * Simplify archive recording so it works more consistently on all platforms. This has resulted in a better throughput and latency profile.
@@ -1807,7 +1807,7 @@
 * Upgrade to SBE 1.7.8.
 * Upgrade to Agrona 0.9.14.
 
-# 1.8.0 (23 Feb 2018)
+## 1.8.0 (23 Feb 2018)
 * Fix idle config for C driver from env vars.
 * Add low-latency config to Java sample scripts.
 * Allow all context types to be `Cloneable` in Java for easier config in testing.
@@ -1845,7 +1845,7 @@
 * Upgrade to SBE 1.7.7.
 * Upgrade to Agrona 0.9.13.
 
-# 1.7.0 (15 Dec 2017)
+## 1.7.0 (15 Dec 2017)
 * Bring the C++ client up to par with the Java client on feature set.
 * Use `fallocate` on Linux with the C driver if supported.
 * Allow `spiesSimulateConnection` to be configured for an `ArchivingMediaDriver`, it was previously hard coded to `true`.
@@ -1872,7 +1872,7 @@
 * Upgrade to SBE 1.7.6.
 * Upgrade to Agrona 0.9.12.
 
-# 1.6.0 (15 Nov 2017)
+## 1.6.0 (15 Nov 2017)
 * Change Aeron client ownership in `AeronArchive` so that the archive client will default to not owning the Aeron client unless it creates it.
 * Detection of network channel setup errors, e.g. port already in use, and propagation back to the client public the addition of channel status indications of publications and subscriptions.
 * Reduced use of capturing lambdas to allow for faster warmup and reduced allocation on connection setup.
@@ -1889,7 +1889,7 @@
 * Update to Mockito 2.12.0.
 * Update to Checkstyle 8.4.
 
-# 1.5.2 (01 Nov 2017)
+## 1.5.2 (01 Nov 2017)
 * Improve failure detection in `AeronArchive` client for when connections drop. Issue [#427](https://github.com/real-logic/aeron/issues/427).
 * Add a lock to `AeronArchive` client so it is threadsafe.
 * Fix issue introduced with unblock logic that would not unblock when term had rotated ahead of blocked position. Issue [#424](https://github.com/real-logic/aeron/issues/424).
@@ -1901,7 +1901,7 @@
 * Add generated codecs to aeron-archive.jar. Issue [#416](https://github.com/real-logic/aeron/issues/416).
 * Upgrade to Mockito 2.11.0.
 
-# 1.5.1 (16 Oct 2017)
+## 1.5.1 (16 Oct 2017)
 * Fix bug with segment filename generation for the Archive. [#414](https://github.com/real-logic/aeron/issues/414).
 * Further validation of publication parameters to the C media driver.
 * Duplicate ByteBuffers for terms in client so independent subscriptions can operate in a threadsafe manner if they require access to the underlying ByteBuffers for onwards IO.
@@ -1910,7 +1910,7 @@
 * Upgrade to SBE 1.7.3.
 * Upgrade to Agrona 0.9.9.
 
-# 1.5.0 (11 Oct 2017)
+## 1.5.0 (11 Oct 2017)
 * Separate `sendmmsg` and `recvmmsg` detection in C driver to support older kernels. Issue [#412](https://github.com/real-logic/aeron/issues/412).
 * Better support the cycling of connections so they consume less resources when lingering.
 * Provide more immediate detection of an unconnected IPC stream.
@@ -1931,14 +1931,14 @@
 * Upgrade to Mockito 2.10.0.
 * Upgrade to Byte Buddy 1.7.4.
 
-# 1.4.1 (25 Aug 2017)
+## 1.4.1 (25 Aug 2017)
 * Update the aeron-archive module to Maven Central as part of the build.
 * Improve C driver build when OS features are not available so it degrades more gracefully.
 * Tidy up of media driver configuration and added Javadoc. Note that if you used `Context.dirsDeleteOnStart(boolean)` for testing that it has been renamed to `Context.dirDeleteOnStart(boolean)`.
 * Add configuration option so that high resolution timers can be enabled on Windows.
 * Fix issue with term buffer length of 1GB. [Issue #388](https://github.com/real-logic/aeron/issues/388).
 
-# 1.4.0 (21 Aug 2017)
+## 1.4.0 (21 Aug 2017)
 * Native media driver written in C for greater throughput on Linux. Get started [here...](https://github.com/real-logic/aeron/wiki/C-Media-Driver-Operation).
 * Archive service in Java to support the recording and replay of message streams. Get started [here...](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts/archive).
 * Improved `AeronStat` for running in a Windows console and added `delay` param for controlling the update cycle in seconds.
@@ -1970,7 +1970,7 @@
 * Upgrade to sevntu-checks:1.24.1.
 * Upgrade to Gradle 4.1.
 
-# 1.3.0 (14 May 2017)
+## 1.3.0 (14 May 2017)
 * Fixed issue with a Subscription being closed and rapidly reopened on the same streamId and channel.
 * Add `ThreadingMode.INVOKER` to the driver so no threads are started and the media driver can be invoked by the client for its duty cycle. Example in the Archiver.
 * Added system property that allows TCP_MODE to be enabled on CUBIC congestion control.
@@ -1987,7 +1987,7 @@
 * Upgrade to Checkstyle 7.7.
 * Upgrade to Agrona 0.9.6.
 
-# 1.2.5 (12 Apr 2017)
+## 1.2.5 (12 Apr 2017)
 * Make `ExclusiveBufferClaim.flags()` consistent with `Header.flags()`.
 * Move responsibility for closing channel endpoints on shutdown from the driver-conductor to sender and receiver as appropriate.
 * Don't wait for Receiver to close a channel endpoint within the driver conductor. Issue [#338](https://github.com/real-logic/aeron/issues/338).
@@ -1997,7 +1997,7 @@
 * Upgrade to Mockito 2.7.22.
 * Upgrade to Gradle 3.5.
 
-# 1.2.4 (06 Apr 2017)
+## 1.2.4 (06 Apr 2017)
 * Update CnC file to accommodate counters with labels up to 380 bytes. This bumps the CNC_VERSION so all clients and the driver on the same machine need to be upgraded at the same time.
 * Truncate log buffers when a stream is closed so space can be reclaimed as soon as possible.
 * Add `Image.controlledPeek` to peek ahead into a stream without advancing the subscriber position.
@@ -2017,21 +2017,21 @@
 * Upgrade to Mockito 2.7.21.
 * Upgrade to Agrona 0.9.4.
 
-# 1.2.3 (02 Mar 2017)
+## 1.2.3 (02 Mar 2017)
 * Fix bug with managing the lifetime of `Subscription`s to IPC `Publication`s when a publication is added and removed multiple times in quick succession without break on the same stream id.
 * Improvements to C++ client for building on Windows.
 
-# 1.2.2 (01 Mar 2017)
+## 1.2.2 (01 Mar 2017)
 * Fix bug with IPC `Subscription`s being linked multiple times when `Publication` added from different clients that match.
 * Transition IPC `Publication`s to inactive as soon as the Publication reference count reaches zero.
 
-# 1.2.1 (28 Feb 2017)
+## 1.2.1 (28 Feb 2017)
 * Fix bug with IPC `Publication`s going `NOT_CONNECTED` with very slow subscribers that are still connected.
 * Grow fragment assembly buffer using the golden ratio rather than doubling on a `Subscription`.
 * Improve Javadoc for Multi-Destination-Cast params.
 * Upgrade to SBE 1.6.0.
 
-# 1.2.0 (22 Feb 2017)
+## 1.2.0 (22 Feb 2017)
 * [Multi-Destination-Cast](https://github.com/real-logic/Aeron/wiki/Channel-Configuration) for multicast like semantics over multiple UDP unicast streams.
 * Linger networked `Publication`s that have spies until the spies have caught up with the sender position.
 * Manage `Image` availability and `Subscription`s for IPC in the same way as for network streams.
@@ -2047,7 +2047,7 @@
 * Upgrade to Mockito 2.7.9.
 * Upgrade to Agrona 0.9.3.
 
-# 1.1.0 (23 Jan 2017)
+## 1.1.0 (23 Jan 2017)
 * Numerous small performance improvements.
 * Fix bug with publications going NOT_CONNECTED because nano time was used rather than the epoch clock.
 * Ability to subscribe to a stream as `reliable=false` which enables gaps being filled without invoking the [reliable recovery](https://github.com/real-logic/Aeron/wiki/Message-Delivery-Assurances) process.
@@ -2063,7 +2063,7 @@
 * Upgrade to Agrona 0.9.2.
 * Upgrade to Gradle 3.3.
 
-# 1.0.5 (20 Dec 2016)
+## 1.0.5 (20 Dec 2016)
 * Use `BusySpinIdleStrategy` for the conductor in the `LowLatencyMediaDriver` to reduce some latency outliers at the expense of more CPU usage.
 * Fix some cases of false sharing on key data structures.
 * Remove OSGi plugin from aeron-agent to fix issue that prevented debug logging due to premain not in manifest.
@@ -2081,7 +2081,7 @@
 * Upgrade to Agrona 0.9.1.
 * Upgrade to Gradle 3.2.1.
 
-# 1.0.4 (17 Nov 2016)
+## 1.0.4 (17 Nov 2016)
 * Detect Aeron Client use after close operations and improve locking strategy.
 * Park the client conductor when waiting on the driver response.
 * Fix concurrency issues in system tests.
@@ -2092,7 +2092,7 @@
 * Upgrade to Agrona 0.9.0.
 * Upgrade to Gradle 3.2.
 
-# 1.0.3 (03 Nov 2016)
+## 1.0.3 (03 Nov 2016)
 * Linger client resources before informing driver to remove reference to avoid race when client is suffering resource starvation.
 * Sleep for less than a millisecond between polls for completed admin actions to make setup more responsive.
 * Remove subscription spies before cleaning up `NetworkPublication`s to avoid potential SIGEV.
@@ -2103,7 +2103,7 @@
 * Upgrade to ByteBuddy 1.5.0.
 * Upgrade to Agrona 0.5.6.
 
-# 1.0.2 (15 Oct 2016)
+## 1.0.2 (15 Oct 2016)
 * Bugfix for double free of counters that resulted in issues [#269](https://github.com/real-logic/aeron/issues/269) and [#281](https://github.com/real-logic/aeron/issues/281).
 * Enable high resolution timer on Windows for more regular polling.
 * Add sender limit as a counter for extra telemetry.
@@ -2118,7 +2118,7 @@
 * Update to Gradle 3.1.
 * Update to Agrona 0.5.5.
 
-# 1.0.1 (24 Aug 2016)
+## 1.0.1 (24 Aug 2016)
 * Adjust incremental cleaning to avoid overwrite of cleaned log in loss scenarios to address Issue #271.
 * Correctly initialise cleaning position for late joining a stream. Issue #268.
 * Make `clientLivenessTimeout` configurable from `MediaDriver.Context`.
@@ -2127,7 +2127,7 @@
 * Update to Agrona 0.5.4.
 * Update to ByteBuddy 1.4.20.
 
-# 1.0.0 (22 Jul 2016)
+## 1.0.0 (22 Jul 2016)
 * Expose maxPayloadLength Publications.
 * Added setting clientId to remove messages from clients.
 * Reduce the number of data dependent loads and indirections for reduced cache missing and memory footprint.
@@ -2144,7 +2144,7 @@
 * Update to Checkstyle 7.0.
 * Update to ByteBuddy 1.4.9.
 
-# 0.9.9 (28 Jun 2016)
+## 0.9.9 (28 Jun 2016)
 * Numerous small improvements for performance and consistent latency.
 * Default the rebuilt images to be read-only when memory-mapped in the Java client.
 * Move signalling of term buffers for cleaning from the client to the driver. This reduces latency on rotation.
@@ -2167,7 +2167,7 @@
 * Update to Checkstyle 6.19.
 * Update to Gradle 2.14.
 
-# 0.9.8 (23 May 2016)
+## 0.9.8 (23 May 2016)
 * Change samples to use aligned buffers for better copy performance.
 * Ability to check the status of a channel to see socket connect status. This can be seen in the counters with `AeronStat`.
 * Change low-latency samples to not use sparse files to avoid page faults.
@@ -2181,18 +2181,18 @@
 * Update to Checkstyle 6.18.
 * Update to Gradle 2.13.
 
-# 0.9.7 (25 Apr 2016)
+## 0.9.7 (25 Apr 2016)
 * Change `Header.position()` in Subscription callback to include alignment in calculated resulting position.
 * Added `Subscription.forEachImage()` to allow allocation free iteration over active Images on a Subscription.
 
-# 0.9.6 (22 Apr 2016)
+## 0.9.6 (22 Apr 2016)
 * Frame alignment changed to 32 bytes. Improving Java IPC byte throughput. (Not backwards compatible).
 * Frame header increased to 32 bytes. Allowing inclusion of a 64-bit user supplied value when sending. (Not backwards compatible).
 * Simplified network publication cleanup.
 * Update to Agrona 0.5.
 * Update to Checkstyle 6.17
 
-# 0.9.5 (24 Mar 2016)
+## 0.9.5 (24 Mar 2016)
 * Migrate package layout from `uk.co.real_logic.aeron` -> `io.aeron` (Breaking for existing code).
 * Allow flow control flexibility to vary by distinct streams.
 * Change event logging to be Java agent based using byte code weaving.
@@ -2202,12 +2202,12 @@
 * Update to Checkstyle 6.16.1.
 * Update to Gradle 2.12.
 
-# 0.9.4 (03 Mar 2016)
+## 0.9.4 (03 Mar 2016)
 * Bug fix for NPE due to errorLog not being setup correctly.
 * Save errors from existing CnC file on `MediaDriver` restart.
 * Extract loss generation to be cleanly separated for use in debug channel endpoints.
 
-# 0.9.3 (01 Mar 2016)
+## 0.9.3 (01 Mar 2016)
 * Fix bug with negative sessionIds that can be generated with higher numbers of streams.
 * A number of changes the enable faster creation of Publications and Subscriptions to support 100s of streams.
 * Add new DistinctErrorLog to CnC buffer so errors don't go to the event log. This error log can be read with ErrorStat.
@@ -2224,7 +2224,7 @@
 * Update to Checkstyle 6.15.
 * Update to Gradle 2.11.
 
-# 0.9.2 (06 Feb 2016)
+## 0.9.2 (06 Feb 2016)
 * Add tracking of last status message (SM) to publications for knowing if they are no longer connected to a receiver.
 * Removal of unused configuration parameters.
 * Fix event reader output for unavailable image reporting.
@@ -2232,12 +2232,12 @@
 * Configurable supplier support for channel endpoints for introducing channel specific behaviour such as debugging, monitoring, loss introduction, etc.
 * Update to Agrona 0.4.11.
 
-# 0.9.1 (27 Jan 2016)
+## 0.9.1 (27 Jan 2016)
 * Iterate SelectedKeys taking account of size when transport count greater than `ITERATION_THRESHOLD`.
 * Don't keep attempting to log an exception when event buffer is full.
 * Return `ADMIN_ACTION` rather than `BACK_PRESSURED` from publication offer when another thread is rotating the log so that the publisher knows to retry.
 
-# 0.9 (18 Jan 2016)
+## 0.9 (18 Jan 2016)
 * Added Checkstyle for indentation and fixed violations.
 * Align C++ and Java on feature set for client API.
 * Rework flyweights to use less memory and avoid one layer of indirection.
@@ -2247,7 +2247,7 @@
 * Reduce memory footprint on quite a few data structures and reduced code path for setting up connections to speed startup time.
 * Update to Agrona 0.4.10.
 
-# 0.2.3 (06 Jan 2016)
+## 0.2.3 (06 Jan 2016)
 * Improved unblocking code to deal with more cases of clients dying.
 * Reworked publication algorithm to be more robust on machines with limited CPU resource.
 * Reduced the potential for cache missing when publication logs rotate.
@@ -2262,7 +2262,7 @@
 * Update to HdrHistogam 2.1.8.
 * Update to Agrona 0.4.9.
 
-# 0.2.2 (26 Nov 2015)
+## 0.2.2 (26 Nov 2015)
 * Add ADMIN_ACTION as return from publication.
 * Migrate client liveness timeout to CNC file.
 * Bugfix for fragmentLimit on Subscription.poll().
@@ -2271,11 +2271,11 @@
 * Update to Agrona 0.4.8.
 * Update to Gradle 2.9.
 
-# 0.2.1 (13 Nov 2015)
+## 0.2.1 (13 Nov 2015)
 * Bugfix to RingBuffer for sending client commands.
 * Update to Agrona 0.4.7.
 
-# 0.2 (03 Nov 2015)
+## 0.2 (03 Nov 2015)
 * Ability to detect and fix a blocked Publication or command ring buffer.
 * Configuration via a properties file that is in classpath, local directory, or on a webserver.
 * Meta data available on Publications and Images for term length, source identity, stream details.
@@ -2283,13 +2283,13 @@
 * Ability to abort a BufferClaim.
 * Update to Gradle 2.8, Agrona 0.4.6 and Checkstyle 6.11.2.
 
-# 0.1.5 (14 Oct 2015)
+## 0.1.5 (14 Oct 2015)
 * Latency and throughput improvements in the Publication path for both networked and IPC comms.
 * Reduced workload on the conductor thread to better support larger number of streams or when running with shared mode for agents when threads need to be conserved.
 * Apply Eclipse plugin to build files.
 * Update to Agrona 0.4.5
 
-# 0.1.4 (25 Sep 2015)
+## 0.1.4 (25 Sep 2015)
 * IPC transport for high throughput and low-latency messaging inter thread and process.
 * Added configuration support via a properties file.
 * Added IPC samples.
@@ -2297,23 +2297,23 @@
 * Improved performance for receiving status and NAK messages.
 * Update Gradle to 2.7, Agrona to 0.4.4, HdrHistogram to 2.1.7
 
-# 0.1.3 (26 Aug 2015)
+## 0.1.3 (26 Aug 2015)
 * Experimentation IPC transport via shared memory.
 * Major bugfix for handling late joining publications in other Aeron clients on the same driver.
 * Added the ability to configure client keep-alives.
 * Rename client callbacks and provide access to underlying images.
 * Update to Agrona 0.4.3.
 
-# 0.1.2 (27 Jul 2015)
+## 0.1.2 (27 Jul 2015)
 * Rename connections to images.
 * Add NOT_CONNECTED semantics.
 * Close all publications and subscriptions with an Aeron client when it is closed.
 * Update to Agrona 0.4.2.
 
-# 0.1.1 (20 Jul 2015)
+## 0.1.1 (20 Jul 2015)
 * Fix bug with FileChannel being closed on Image which preventing pollFile()
 * Migrated assignment of publication session ids from client to the driver to easy the sharing of publications across processes.
 * Update Gradle to 2.5, Checkstyle to 6.8.1, and Agrona to 0.4.1.
 
-# 0.1 (09 Jul 2015)
+## 0.1 (09 Jul 2015)
 * Initial Beta Release
