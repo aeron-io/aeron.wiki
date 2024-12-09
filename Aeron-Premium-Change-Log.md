@@ -87,9 +87,19 @@ snapshots available for cluster node recovery.
 * [Java] Upgrade to Agrona 1.23.1.
 * [Java] Upgrade to SBE 1.33.1.
 
+## 1.44.2 (2024-05-21)
+### Changelog
+- Fix a bug where sessions aren't closed (e.g., due to inactivity) after TransitionModule transitions from `STANDBY` to `CONSENSUS` due to some missing state.
+
 # Aeron Insights
 
 # Aeron Transport Bindings (Kernel Bypass & Security)
+
+## 1.46.1 (2024-10-10)
+### Changelog
+* [Java] Upgrade to Aeron 1.46.5.
+* [Java] Upgrade to Agrona 1.23.1.
+* [Java] Upgrade to SBE 1.33.1.
 
 # Aeron Transport Selector
 ## 0.2.0 (2024-01-15)
