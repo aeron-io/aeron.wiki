@@ -114,6 +114,7 @@ snapshots available for cluster node recovery.
 
 ## 1.46.1 (2024-10-10)
 ### Changelog
+* [C] Update to match new concurrency primitives in Aeron OSS.
 * [Java] Upgrade to Aeron 1.46.5.
 * [Java] Upgrade to Agrona 1.23.1.
 * [Java] Upgrade to SBE 1.33.1.
@@ -123,6 +124,11 @@ snapshots available for cluster node recovery.
 * **JDK 17 is required for compiling and running!**
 
 ## Changelog
+* [DPDK] Fix off-by one error when computing the subnet mask. For example, for IP address `10.192.160.0/19` the mask was computed as `255.255.192.0` whereas the correct value is `255.255.224.0`.
+* [DPDK] Allow gateway and local address to be left as empty strings for AWS.
+* [DPDK] Explicitly enable only supported network drivers during a build.
+* [DPDK] Upgrade to DPDK 24.07.
+* [ATS] Upgrade to OpenSSL 3.3.1.
 * [Java] Upgrade to Aeron 1.46.0.
 * [Java] Upgrade to Agrona 1.23.0.
 * [Java] Upgrade to SBE 1.33.0.
