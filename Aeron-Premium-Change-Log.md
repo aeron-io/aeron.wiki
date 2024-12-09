@@ -120,6 +120,7 @@ snapshots available for cluster node recovery.
 - Fix a bug where sessions aren't closed (e.g., due to inactivity) after TransitionModule transitions from `STANDBY` to `CONSENSUS` due to some missing state.
 
 # Aeron Insights
+## N/A (N/A)
 
 # Aeron Transport Bindings (Kernel Bypass & Security)
 
