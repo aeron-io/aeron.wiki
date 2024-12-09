@@ -89,8 +89,6 @@ snapshots available for cluster node recovery.
 
 # Aeron Insights
 
-# Aeron Transport Kernel Bypass
-
-# Aeron Transport Security
+# Aeron Transport Bindings (Kernel Bypass & Security)
 
 # Aeron Transport Selector
