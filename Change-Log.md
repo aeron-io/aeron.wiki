@@ -1,9 +1,7 @@
 ## 1.46.7 (2024-10-25)
-### Changelog
 * [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
 ## 1.46.6 (2024-10-15)
-### Changelog
 * [Java] Fix a performance regression in `ControlTransportPoller/DataTransportPoller` when the number of transports is larger than five, i.e. the `bytesReceived` count was zero and as a result `IdleStrategy.idle()` was invoked on each duty cycle.
 * [Java] Assert that synchronous ControlSession calls are only allowed from a conductor thread.
 * [C] Check subscribed sessions before removing a stream interest before removing by stream_id.
@@ -12,21 +10,18 @@
 * [Java] Keep publishing position updates from canvass and into nominate state so other cluster node members can take action in extended election timeout duration.
 * [Java] Track total snapshot duration on the follower nodes.
 * [Java] Upgrade to Agrona 1.23.1.
+
 ## 1.46.5 (2024-09-28)
-### Changelog
 * [Java] Delete segment files without renaming so that the Archive conductor thread will not be blocked for a long period of time.
 * [Java] Remove expensive file existence checks when scheduling segment file deletion.
 
 ## 1.46.4 (2024-09-24)
-### Changelog
 * [C] Align loss and SMs handling between Java and C media drivers.
 
 ## 1.46.2 (2024-09-11)
-### Changelog
 * [Java] Fix ClusterBackup issue whereby upon restart it could end up reading data from the previously started replay thus failing to recover the log.
 
 ## 1.46.1 (2024-08-30)
-### Changelog
 * [Java] Fail build on JavaDoc errors.
 * [Java] Remove Nashorn dependency.
 * [Java] Upgrade to Checkstyle 10.18.0.
@@ -53,7 +48,6 @@
 * [Java] Force ASM 9.7.
 
 ## 1.45.1 (2024-10-24)
-### Changelog
 * [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
 ## 1.45.0 (2024-08-21)
@@ -85,7 +79,6 @@
   * Aeron currently has two C++ APIs, a pure C++ version and a wrapper over the C API.  This release we are no longer adding new features to the C++ API.  This include being able to offer raw `uint8_t *` values and the new static counters feature.
 
 ### Changelog
-
 * [Java Cluster] IngressAdapter to delegate to ConsensusModuleAgent when schema id is unknown
 * [C++ Wrapper] Correctly implement tracking of context on the header.
 * [C/C++] Do not compile with `-Ofast` compilation level.
@@ -226,20 +219,16 @@
 * Upgrade to JUnit 5.11.0.
 
 ## 1.44.6 (2024-11-11)
-### Changelog
 * [Java] Update RecoverPlan after standby snapshot replication completes with the replicated snapshot entries.
 
 ## 1.44.5 (2024-10-25)
-### Changelog
 * [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
 ## 1.44.4 (2024-10-10)
-### Changelog
 * [C] Check subscribed sessions before removing a stream interest before removing by stream_id.
 * [Java] Add end-to-end test for session interest fix.
 
 ## 1.44.3 (2024-09-24)
-### Changelog
 * [C] Align loss and SMs handling between Java and C media drivers.
 
 ## 1.44.1 (2024-04-12)
