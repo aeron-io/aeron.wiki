@@ -1,16 +1,4 @@
-## 1.44.6 (2024-11-11)
-### Changelog
-* [Java] Update RecoverPlan after standby snapshot replication completes with the replicated snapshot entries.
-
 ## 1.46.7 (2024-10-25)
-### Changelog
-* [Java] Prevent an untethered subscription re-joining the stream at an old position.
-
-## 1.44.5 (2024-10-25)
-### Changelog
-* [Java] Prevent an untethered subscription re-joining the stream at an old position.
-
-## 1.45.1 (2024-10-24)
 ### Changelog
 * [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
@@ -24,22 +12,12 @@
 * [Java] Keep publishing position updates from canvass and into nominate state so other cluster node members can take action in extended election timeout duration.
 * [Java] Track total snapshot duration on the follower nodes.
 * [Java] Upgrade to Agrona 1.23.1.
-
-## 1.44.4 (2024-10-10)
-### Changelog
-* [C] Check subscribed sessions before removing a stream interest before removing by stream_id.
-* [Java] Add end-to-end test for session interest fix.
-
 ## 1.46.5 (2024-09-28)
 ### Changelog
 * [Java] Delete segment files without renaming so that the Archive conductor thread will not be blocked for a long period of time.
 * [Java] Remove expensive file existence checks when scheduling segment file deletion.
 
 ## 1.46.4 (2024-09-24)
-### Changelog
-* [C] Align loss and SMs handling between Java and C media drivers.
-
-## 1.44.3 (2024-09-24)
 ### Changelog
 * [C] Align loss and SMs handling between Java and C media drivers.
 
@@ -73,6 +51,10 @@
 * [Java] Upgrade to AsciiDoctor 2.5.13.
 * [Java] Upgrade to JGit 6.10.0.202406032230-r.
 * [Java] Force ASM 9.7.
+
+## 1.45.1 (2024-10-24)
+### Changelog
+* [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
 ## 1.45.0 (2024-08-21)
 ### Noteworthy Changes
@@ -243,6 +225,23 @@
 * Upgrade to SBE 1.32.1.
 * Upgrade to JUnit 5.11.0.
 
+## 1.44.6 (2024-11-11)
+### Changelog
+* [Java] Update RecoverPlan after standby snapshot replication completes with the replicated snapshot entries.
+
+## 1.44.5 (2024-10-25)
+### Changelog
+* [Java] Prevent an untethered subscription re-joining the stream at an old position.
+
+## 1.44.4 (2024-10-10)
+### Changelog
+* [C] Check subscribed sessions before removing a stream interest before removing by stream_id.
+* [Java] Add end-to-end test for session interest fix.
+
+## 1.44.3 (2024-09-24)
+### Changelog
+* [C] Align loss and SMs handling between Java and C media drivers.
+
 ## 1.44.1 (2024-04-12)
 * [Java] Fix ClusterBackup getting stuck in the `LIVE_LOG_REPLAY` state. 
 * [Java] Validate that the egressChannel is set.
@@ -332,12 +331,6 @@
 * Upgrade to ByteBuddy 1.14.13.
 * Upgrade to ASM 9.7.
 
-## 1.41.6 (2024-01-06)
-* [Java/C] Allow publication image flow control under runs if they are heartbeats so a stream can be kept connected and to get a more accurate EOS when using MDS.
-* [Java/C] Restrict the allowing of heartbeat under runs to only one term behind.
-* [Java/C] Count under runs for heartbeats.
-* [Java/C] Track EOS position per image connection for MDS.
-
 ## 1.43.0 (2023-12-19)
 * [Driver] Support specifying endpoints and tags in the same URI
 * [C Driver] Add reference id to counters.
@@ -420,11 +413,6 @@
 * Upgrade to JUnit 5.10.1
 * Upgrade to SBE 1.30.0
 
-## 1.41.5 (2023-11-09)
-- [Java] A leader should assert its leadership when a follower requests a vote and the leader has a more up-to-date log rather than re-initialising an election which could result in log truncation.
-- [Java] Change role to leader after winning election so leadership can be asserted during replay or replication.
-- [Java] Log event for unknown session close in service container rather than throw and exception.
-
 ## 1.42.1 (1 Sept 2023)
 * [Java] Ensure that the `LoggingErrorHandler` instance is closed when wrapping a user-defined `ErrorHandler`.
 * [Java] Invoke background work when idle and service is active so external connections from a cluster can be maintained.
@@ -473,6 +461,17 @@
 * Upgrade to SBE 1.29.0.
 * Upgrade to JUnit 5.10.0.
 * Upgrade to Agrona 1.19.1.
+
+## 1.41.6 (2024-01-06)
+* [Java/C] Allow publication image flow control under runs if they are heartbeats so a stream can be kept connected and to get a more accurate EOS when using MDS.
+* [Java/C] Restrict the allowing of heartbeat under runs to only one term behind.
+* [Java/C] Count under runs for heartbeats.
+* [Java/C] Track EOS position per image connection for MDS.
+
+## 1.41.5 (2023-11-09)
+- [Java] A leader should assert its leadership when a follower requests a vote and the leader has a more up-to-date log rather than re-initialising an election which could result in log truncation.
+- [Java] Change role to leader after winning election so leadership can be asserted during replay or replication.
+- [Java] Log event for unknown session close in service container rather than throw and exception.
 
 ## 1.41.4 (14 Jun 2023)
 * Store `Aeron.NULL_VALUE` for lastActivityTimestamp in the snapshot for sessions as the value should be transient (Cluster).
