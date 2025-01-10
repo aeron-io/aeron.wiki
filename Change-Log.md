@@ -1,6 +1,26 @@
 ## 1.47.0 (2025-01-1X)
 ### Breaking changes
+* [Java] Upgrade to Agrona [2.0.0](https://github.com/real-logic/agrona/releases/tag/2.0.0).
+
+   _**Note:** `--add-opens java.base/jdk.internal.misc=ALL-UNNAMED` JVM option must be specified in order to run Aeron. In addition to `--add-opens java.base/java.util.zip=ALL-UNNAMED` that is required to running the Aeron Archive._
+
 ### Noteworthy Changes
+* [Archive] Detect and terminate dormant AeronArchive clients.
+
+* [Archive] Eliminate interference between AeronArchive clients.
+
+* [Cluster] Fix duplicate service messages during failover/restart when using multiple services.
+
+   When service messages are being sent from multiple services, these can be enqueued in different orders. This means during failover/restart pending messages can be skipped or duplicated when a new leader is elected.
+
+  **Upgrade procedure:** Those affected will need to do a clean shutdown (with a snapshot) and restart the whole cluster with the fix.
+
+* [Cluster] Invalid Standby snapshots in the `invalidateLatestSnapshot`.
+
+  When invalidating latest snapshot both normal and Standby snapshots must taken into account. In order to prevent invalidated snapshot to be re-downloaded from the Standby node upon recovery.
+
+* [Driver] Add additional fields into log buffer metadata.
+
 ### Changelog
 
 ## 1.46.7 (2024-10-25)
