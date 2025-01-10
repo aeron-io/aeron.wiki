@@ -1,4 +1,4 @@
-## 1.46.1 (2024-10-10)
+# 1.46.1 (2024-10-10)
 * [Java] Add overload and documentation to better explain transition operation behaviour.
 * [Java] Ensure that sessions from snapshots are correctly loaded in standby.
 * [Java] Use `BitUtil.generateRandomisedId()` to generate unique replay `session-id`.
@@ -6,7 +6,7 @@
 * [Java] Upgrade to Agrona 1.23.1.
 * [Java] Upgrade to SBE 1.33.1.
 
-## 1.46.0 (2024-08-25)
+# 1.46.0 (2024-08-25)
 ## Breaking changes
 * **JDK 17 is required for compiling and running!**
 
@@ -32,5 +32,5 @@
 * [Java] Upgrade to JGit 6.10.0.202406032230-r.
 * [Java] Force ASM 9.7.
 
-## 1.44.2 (2024-05-21)
+# 1.44.2 (2024-05-21)
 - Fix a bug where sessions aren't closed (e.g., due to inactivity) after TransitionModule transitions from `STANDBY` to `CONSENSUS` due to some missing state.
