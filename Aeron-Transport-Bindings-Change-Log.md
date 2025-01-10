@@ -1,12 +1,10 @@
-
-## 1.46.1 (2024-10-10)
-### Changelog
+# 1.46.1 (2024-10-10)
 * [C] Update to match new concurrency primitives in Aeron OSS.
 * [Java] Upgrade to Aeron 1.46.5.
 * [Java] Upgrade to Agrona 1.23.1.
 * [Java] Upgrade to SBE 1.33.1.
 
-## 1.46.0 (2024-08-25)
+# 1.46.0 (2024-08-25)
 ## Breaking changes
 * **JDK 17 is required for compiling and running!**
 
