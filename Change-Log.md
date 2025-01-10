@@ -1,3 +1,8 @@
+## 1.47.0 (2025-01-1X)
+### Breaking changes
+### Noteworthy Changes
+### Changelog
+
 ## 1.46.7 (2024-10-25)
 * [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
