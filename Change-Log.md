@@ -7,6 +7,8 @@
 ### Noteworthy Changes
 * [Archive] Detect and terminate dormant AeronArchive clients.
 
+   Archive will now send periodic heartbeat messages to each connected Archive client. By default it is done once per second and can be configured via `aeron.archive.session.liveness.check.interval` property or programmatically via  `io.aeron.archive.Archive.Context#sessionLivenessCheckIntervalNs(long)` method.
+
 * [Archive] Eliminate interference between AeronArchive clients.
 
 * [Cluster] Fix duplicate service messages during failover/restart when using multiple services.
