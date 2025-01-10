@@ -23,6 +23,11 @@
 
 * [Driver] Add additional fields into log buffer metadata.
 
+* [Driver] New log events for NAK messages sent and received.
+
+   `NAK_RECEIVED` event was added which logged when a NAK request is received by the sender. This is symmetric event to the `NAK_SENT` (previously called `SEND_NAK_MESSAGE`) event that logs a NAK message on the receiver side.
+
+
 ### Changelog
 
 ## 1.46.7 (2024-10-25)
