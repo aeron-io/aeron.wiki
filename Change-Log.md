@@ -402,14 +402,14 @@
 * Upgrade to JUnit 5.10.1
 * Upgrade to SBE 1.30.0
 
-## 1.42.1 (1 Sept 2023)
+## 1.42.1 (2023-09-01)
 * [Java] Ensure that the `LoggingErrorHandler` instance is closed when wrapping a user-defined `ErrorHandler`.
 * [Java] Invoke background work when idle and service is active so external connections from a cluster can be maintained.
 * [Doc] JavaDoc clarifications on MediaDriver dirDeleteOnStart behavior.
 * Upgrade to Agrona 1.19.2.
 * Upgrade to ByteBuddy 1.14.7.
 
-## 1.42.0 (21 Aug 2023)
+## 1.42.0 (2023-08-21)
 * Add port manager to C and Java drivers to allow for a limited range of ports that can be used when subscription endpoint addresses and publication control addresses specify a port of `0`.  This can make network access configuration simpler (Driver).
 * Wait for end of stream event on the log instead of the counter becoming unavailable before entering into a new Election (Cluster).
 * Close log publications before trying to stop recording to speed up graceful leader step down (Cluster).
@@ -477,7 +477,7 @@
 * ByteBuddy 1.14.5
 * Version 0.47.0.
 
-## 1.41.3 (16 May 2023)
+## 1.41.3 (2023-05-16)
 * [Java] Add debug method for a replication completing withing Cluster.
 * [Java] Let Archive take care of handling Aeron exceptions when client is embedded.
 * [C] Prevent double free of the `aeron_udp_channel_t` when creating a `send_channel_endpoint_t`.
@@ -489,7 +489,7 @@
 * [C] Fix potential memory leak.  Use correct action with publication notification.
 * [Java] Ensure segment file write of final byte for extension is successful
 
-## 1.41.2 (20 Apr 2023)
+## 1.41.2 (2023-04-20)
 * [Java] Fixed ClusterBackup backwards compatibility issue caused by the missing `memberId` field.
 * [Java] Set isLeader flag on the list of cluster members passed to `ClusterBackupEventsListener`.
 * [C] Prevent negative shifts when receiving some messages from ATS.
@@ -497,11 +497,11 @@
 * Upgrade to Gradle 8.1.
 * Upgrade to Shadow 8.1.1.
 
-## 1.41.1 (17 Apr 2023)
+## 1.41.1 (2023-04-17)
 * Upgrade to Agrona 1.18.1.
 * Upgrade to SBE 1.28.2.
 
-## 1.41.0 (14 Apr 2023)
+## 1.41.0 (2023-04-14)
 * Allow `NameResolver` to be configured for the `ConsensusModule` in order to support custom name resolution when configuring the ingress channel.
 * Delay election state transitions if there is an active leader to avoid unnecessary reset and new election.
 * Make `AeronCluster.asyncConnect` work completely asynchronously. Don't report exceptions to the error handler that are used for async resources.
