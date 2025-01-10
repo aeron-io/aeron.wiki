@@ -1,5 +1,4 @@
 ## 0.10.0 (2024-11-01)
-### Changelog
 - Fix a bug where `RecordingMetadata` would be incorrectly populated (introduced in 0.7.0):
     - `maxRecordedPosition` would be correct only for stopped recordings, -1 for active ones
     - `startTimestamp` would be the `maxRecordedPosition`
@@ -20,7 +19,6 @@ Which would have the following effects:
 * Upgrade to Agrona 1.23.0
 
 ## 0.8.0 (2024-08-30)
-### Changelog
 * Upgrade to Aeron 1.45.0
 * Upgrade to Agrona 1.22.0
 
