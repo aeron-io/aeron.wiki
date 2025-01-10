@@ -118,7 +118,9 @@ appropriate, convert from camel case to snake case, and prefix with `aeron_drive
 1. [Aeron Client Options](Configuration-Options#aeron-client-options)
 1. [Media Driver Options](Configuration-Options#media-driver-options)
 1. [Channel Endpoint Extension Options](Configuration-Options#channel-endpoint-extension-options-java-driver)
+1. [Archive Options](Configuration-Options#archive-options)
 1. [Aeron Archive Client Options](Configuration-Options#aeron-archive-client-options)
+1. [Cluster Options](Configuration-Options#cluster-options)
 1. [Aeron Cluster Client Options](Configuration-Options#aeron-cluster-client-options)
 
 ### Common Options
@@ -1567,6 +1569,9 @@ UDP transport bindings and interceptors to provide similar functionality.
 | **Context** | `aeron_driver_context_set_udp_channel_incoming_interceptors()` |
 | **URI Param** | N/A |
 
+
+### Archive Options
+
 ### Aeron Archive Client Options
 
 |  | Control Response Channel |
@@ -1582,6 +1587,8 @@ Starting with version **1.30.0**, the `aeron.archive.control.response.channel` c
 - `aeron:udp?endpoint=localhost:8020` - listen on port `8020` via localhost.
 - `aeron:udp?endpoint=192.168.10.10:8020` - listen on port `8020` via `192.168.10.10`.
 - `aeron:udp?endpoint=localhost:0` - in this case the port is unspecified and the OS will assign a free port from the [ephemeral port range](https://en.wikipedia.org/wiki/Ephemeral_port).
+
+### Cluster Options
 
 ### Aeron Cluster Client Options
 
