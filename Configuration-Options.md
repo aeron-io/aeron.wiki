@@ -1572,12 +1572,11 @@ UDP transport bindings and interceptors to provide similar functionality.
 
 ### Archive Options
 
-
 |  | Session liveness check interval |
 |---|---|
 | **Description** | The time internal in nanoseconds at which session liveness checks are performed. |
 | **Type** | int64 |
-| **Default** | 1_000_000_000 (1s) |
+| **Default** | 1_000_000_000 (1 second) |
 | **System&nbsp;Property** | `aeron.archive.session.liveness.check.interval` |
 | **Context** | `Archive.Context#sessionLivenessCheckIntervalNs()` |
 | **URI Param** | N/A |
