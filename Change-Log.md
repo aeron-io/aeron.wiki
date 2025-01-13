@@ -30,6 +30,10 @@
 
 ### Changelog
 
+## 1.46.8 (2025-01-13)
+* [Java] Re-resolve endpoint address when address changes back to the original one. ([#1711](https://github.com/real-logic/aeron/pull/1711))
+* [Java] Update RecoverPlan after standby snapshot replication completes with the replicated snapshot entries.
+
 ## 1.46.7 (2024-10-25)
 * [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
