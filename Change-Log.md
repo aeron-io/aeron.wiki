@@ -37,7 +37,9 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 
   When invalidating latest snapshot both normal and Standby snapshots must taken into account. In order to prevent invalidated snapshot to be re-downloaded from the Standby node upon recovery.
 
-* [Driver] Add additional fields into log buffer metadata.
+* [Driver] Add additional fields have been added to the log buffer metadata. 
+
+  A few examples of the new fields are the publication/receiver window length, send and receive socket buffer sizes. These extra fields will be used by a new Adaptive product called Aeron Insights.
 
 * [Driver] New log events for NAK messages sent and received.
 
