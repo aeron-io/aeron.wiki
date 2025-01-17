@@ -1,4 +1,4 @@
-## 1.47.0 (2025-01-1X)
+## 1.47.0 (2025-01-17)
 
 ### Important Update: Aeron is moving to a new GitHub organisation
 
@@ -21,27 +21,32 @@ Thank you for your continued support and contributions to the Aeron Open Source 
    _**Note:** `--add-opens java.base/jdk.internal.misc=ALL-UNNAMED` JVM option must be specified in order to run Aeron. In addition to `--add-opens java.base/java.util.zip=ALL-UNNAMED` that is required to running the Aeron Archive._
 
 ### Noteworthy Changes
-* [Archive] Detect and terminate dormant AeronArchive clients.
+* Detect and terminate dormant Archive clients.
 
-   Archive will now send periodic heartbeat messages to each connected Archive client. By default it is done once per second and can be configured via `aeron.archive.session.liveness.check.interval` property or programmatically via  `io.aeron.archive.Archive.Context#sessionLivenessCheckIntervalNs(long)` method. If it detects that it cannot send such a message for more than a connection timeout (i.e. `aeron.archive.connect.timeout`, defaults to 5 seconds) then it will close the corresponding control session which will cause such Archive client to disconnect.
+  Archive will now send periodic heartbeat messages to each connected Archive client. By default it is done once per second and can be configured via `aeron.archive.session.liveness.check.interval` property or programmatically via  `io.aeron.archive.Archive.Context#sessionLivenessCheckIntervalNs(long)` method. If it detects that it cannot send such a message for more than a connection timeout (i.e. `aeron.archive.connect.timeout`, defaults to 5 seconds) then it will close the corresponding control session which will cause such Archive client to disconnect.
 
-* [Archive] Eliminate interference between AeronArchive clients.
+* Eliminate interference between Archive clients.
 
-* [Cluster] Fix duplicate service messages during failover/restart when using multiple services.
+* C/C++ Wrapper implementation of the Archive client APIs.
 
-   When service messages are being sent from multiple services, these can be enqueued in different orders. This means during failover/restart pending messages can be skipped or duplicated when a new leader is elected.
+  In terms of feature completeness and stability, they are still marked experimental, as there's a small chance some of the functions might change as the feature is hardened. Furthermore, a number of the async APIs have yet to be implemented.
+
+* Fix duplicate service messages during failover/restart when using multiple services in Cluster.
+
+  When service messages are being sent from multiple services, these can be enqueued in different orders. This means during failover/restart pending messages can be skipped or duplicated when a new leader is elected.
 
   **Upgrade procedure:** Those affected will need to do a clean shutdown (with a snapshot) and restart the whole cluster with the fix.
 
-* [Cluster] Invalid Standby snapshots in the `invalidateLatestSnapshot`.
+* Invalidate Standby snapshots.
 
-  When invalidating latest snapshot both normal and Standby snapshots must taken into account. In order to prevent invalidated snapshot to be re-downloaded from the Standby node upon recovery.
+  When invalidating latest snapshot both normal and Standby snapshots are taken into account. In order to prevent invalidated snapshots from being re-downloaded from the Standby node upon recovery.
 
-* [Driver] New log events for NAK messages sent and received.
+* New log events for NAK messages sent and received.
 
-   `NAK_RECEIVED` event was added which logged when a NAK request is received by the sender. This is symmetric event to the `NAK_SENT` (previously called `SEND_NAK_MESSAGE`) event that logs a NAK message on the receiver side.
+   `NAK_RECEIVED` logging event was added when a NAK request is received by the sender. An existing `SEND_NAK_MESSAGE` event was renamed to `NAK_SENT` and logs a NAK message being sent by the receiver.
 
 ### Changelog
+...
 
 ## 1.46.8 (2025-01-13)
 * [Java] Re-resolve endpoint address when address changes back to the original one. ([#1711](https://github.com/real-logic/aeron/pull/1711))
