@@ -14,6 +14,12 @@
 * [Java] Upgrade to Aeron 1.47.0.
 * [Java] Upgrade to Agrona 2.0.1.
 * [Java] Upgrade to SBE 1.34.1.
+* [Java] Upgrade to ByteBuddy 1.15.11.
+* [Java] Upgrade to JUnit 5.11.4.
+* [Java] Upgrade to Mockito 5.15.2.
+* [Java] Upgrade to Checkstyle 10.21.1.
+* [Java] Upgrade to Gradle 8.11.1.
+* [Java] Upgrade to Shadow 8.3.5.
 
 # 1.46.1 (2024-10-10)
 * [Java] Add overload and documentation to better explain transition operation behaviour.
