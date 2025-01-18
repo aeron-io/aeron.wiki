@@ -1,6 +1,6 @@
 # 1.47.0 (2025-01-17)
 ## Breaking changes
-* [Java] Upgrade to Agrona [2.0.0](https://github.com/real-logic/agrona/releases/tag/2.0.0).
+* [Java] Agrona upgrade brings breaking changes. See [2.0.0](https://github.com/real-logic/agrona/releases/tag/2.0.0) release notes.
 
    _**Note:** `--add-opens java.base/jdk.internal.misc=ALL-UNNAMED` JVM option must be specified in order to run Aeron. In addition to `--add-opens java.base/java.util.zip=ALL-UNNAMED` that is required to running the Aeron Archive._
 
