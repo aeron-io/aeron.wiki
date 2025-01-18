@@ -5,7 +5,7 @@
    _**Note:** `--add-opens java.base/jdk.internal.misc=ALL-UNNAMED` JVM option must be specified in order to run Aeron. In addition to `--add-opens java.base/java.util.zip=ALL-UNNAMED` that is required to running the Aeron Archive._
 
 ## Changelog
-* [Java] Await for log replay to start while in `SETUP_LOG` state, i.e. ensure that replay starts and the Archive start recording data. Ensure that remote Archive's errors are raised on the Standby.
+* [Java] Await for log replay to start while in `SETUP_LOG` state, i.e. ensure that replay starts and the Archive start recording data. Ensure that remote Archive's errors are raised on the Standby node. Use proper alias for the recording and replay streams.
 * [Java] Remove remaining dynamic join APIs.
 * [Java] Print configuration on start if aeron.print.configuration=true is set.
 * [Java] Fix challenge response authentication for snapshot notification.
