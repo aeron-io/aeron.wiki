@@ -1,3 +1,20 @@
+# 1.47.0 (2025-01-17)
+## Breaking changes
+* [Java] Upgrade to Agrona [2.0.0](https://github.com/real-logic/agrona/releases/tag/2.0.0).
+
+   _**Note:** `--add-opens java.base/jdk.internal.misc=ALL-UNNAMED` JVM option must be specified in order to run Aeron. In addition to `--add-opens java.base/java.util.zip=ALL-UNNAMED` that is required to running the Aeron Archive._
+
+## Changelog
+* [Java] Await for log replay to start while in `SETUP_LOG` state, i.e. ensure that replay starts and the Archive start recording data. Ensure that remote Archive's errors are raised on the Standby.
+* [Java] Remove remaining dynamic join APIs.
+* [Java] Print configuration on start if aeron.print.configuration=true is set.
+* [Java] Fix challenge response authentication for snapshot notification.
+* [Java] Do not try to send notifications of standby snapshots to nodes that do not currently have a resolvable address.
+* [Java] Ensure that sessions from snapshots are correctly loaded in standby.
+* [Java] Upgrade to Aeron 1.47.0.
+* [Java] Upgrade to Agrona 2.0.1.
+* [Java] Upgrade to SBE 1.34.1.
+
 # 1.46.1 (2024-10-10)
 * [Java] Add overload and documentation to better explain transition operation behaviour.
 * [Java] Ensure that sessions from snapshots are correctly loaded in standby.
