@@ -1,3 +1,14 @@
+# 1.47.0 (2025-01-17)
+* [ATS] Upgrade to OpenSSL 3.4.0 and latest patch release versions.
+* [ATS] Update documentation to remove the term 'certs' to avoid confusion.
+* [ATS] Build ATS on Rocky 9.
+* [DPDK] Upgrade to DPDK 24.11.
+* [DPDK] Enable only support DPDK drivers.
+* [DPDK] Expose extra DPDK stats as Aeron counters. Reduce update interval to 1s.
+* [DPDK] Check result of the rte_eth_link_get call.
+* [DPDK] Update to match new concurrency primitives in Aeron.
+* [EF_VI] Upgrade to OpenOnload 9.0.1.86.
+
 # 1.46.1 (2024-10-10)
 * [C] Update to match new concurrency primitives in Aeron OSS.
 * [Java] Upgrade to Aeron 1.46.5.
