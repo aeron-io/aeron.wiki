@@ -2,11 +2,10 @@
 - Fix a bug where `RecordingMetadata` would be incorrectly populated (introduced in 0.7.0):
     - `maxRecordedPosition` would be correct only for stopped recordings, -1 for active ones
     - `startTimestamp` would be the `maxRecordedPosition`
-    - `stopTimestamp` would be the `startTimestamp`
-Which would have the following effects:
-    - `RetainLengthPolicy` would always retain all active recordings
-    - `DeleteSegmentsAfterPeriodPolicy` would not delete any segments for active recordings
-    - `DeleteRecordingsAfterPeriodPolicy` would delete after period calculated from recording start instead of stop, unless recording is active, then it would fail to delete
+    - `stopTimestamp` would be the `startTimestamp`. Which would have the following effects:
+       - `RetainLengthPolicy` would always retain all active recordings
+       - `DeleteSegmentsAfterPeriodPolicy` would not delete any segments for active recordings
+       - `DeleteRecordingsAfterPeriodPolicy` would delete after period calculated from recording start instead of stop, unless recording is active, then it would fail to delete
 - Upgrade Aeron to 1.46.7.
 - Upgrade Agrona to 1.23.1.
 
