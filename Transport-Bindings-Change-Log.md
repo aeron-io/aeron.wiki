@@ -1,3 +1,6 @@
+# 1.47.1 (2025-01-29)
+* [C] Fix ats_counter_transports_allocate to use the type_id parameter.
+
 # 1.47.0 (2025-01-17)
 * [ATS] Upgrade to OpenSSL 3.4.0 and latest patch release versions.
 * [ATS] Update documentation to remove the term 'certs' to avoid confusion.
