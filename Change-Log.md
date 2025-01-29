@@ -1,3 +1,13 @@
+## 1.47.1 (2025-01-29)
+* [Java] Fix Archive regression where sending descriptors (i.e. [AeronArchive#listRecording](https://github.com/aeron-io/aeron/blob/429ca685762a582032ab383987a0e1e20fc410ad/aeron-archive/src/main/java/io/aeron/archive/client/AeronArchive.java#L1452), [AeronArchive#listRecordings](https://github.com/aeron-io/aeron/blob/429ca685762a582032ab383987a0e1e20fc410ad/aeron-archive/src/main/java/io/aeron/archive/client/AeronArchive.java#L1368), [AeronArchive#listRecordingsForUri](https://github.com/aeron-io/aeron/blob/429ca685762a582032ab383987a0e1e20fc410ad/aeron-archive/src/main/java/io/aeron/archive/client/AeronArchive.java#L1407), [AeronArchive#listRecordingSubscriptions](https://github.com/aeron-io/aeron/blob/429ca685762a582032ab383987a0e1e20fc410ad/aeron-archive/src/main/java/io/aeron/archive/client/AeronArchive.java#L1719)) could result in corrupted or duplicate data to be returned.
+* [Java/C] Send a new NAK if the gap length changes. ([#1729](https://github.com/aeron-io/aeron/pull/1729))
+* [Java] Update the archiveId in the mark file if it is set when concluding the context. ([#1726](https://github.com/aeron-io/aeron/pull/1726))
+* [Java] Fix java system test on Alpine (musl libc). ([#1734](https://github.com/aeron-io/aeron/pull/1734))
+* [C] Fix var-args bug in error reporting.
+* [C++] add aeronDir() method for context. ([#1725](https://github.com/aeron-io/aeron/pull/1725))
+* [C++] Fix the issue with .h file imports in apron-client cpp_wrapper. ([#1727](https://github.com/aeron-io/aeron/pull/1727))
+* [Java] Upgrade to ByteBuddy 1.16.1.
+
 ## 1.47.0 (2025-01-17)
 
 ### Important Update: Aeron is moving to a new GitHub organisation
