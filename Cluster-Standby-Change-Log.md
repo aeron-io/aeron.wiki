@@ -1,3 +1,7 @@
+# 1.47.1 (2025-01-29)
+* [Java] Upgrade to Aeron 1.47.1.
+* [Java] Upgrade to ByteBuddy 1.16.1.
+
 # 1.47.0 (2025-01-17)
 ## Breaking changes
 * [Java] Agrona upgrade brings breaking changes. See [2.0.0](https://github.com/real-logic/agrona/releases/tag/2.0.0) release notes.
