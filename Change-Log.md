@@ -1,4 +1,11 @@
+## 1.47.2 (2025-01-30)
+
+* [Java] Fix a regression in `AeronArchive#listRecording` which could return arbitrary recording information when the specified `recordingId` is not found (does not exist or state is not `VALID`) instead of sending back `ControlResponseCode.RECORDING_UNKNOWN`.
+* [C] Apply `aeron.conductor.cpu.affinity` to the thead in `SHARED` threading mode and `aeron.sender.cpu.affinity` to sender/receiver thread in `SHARED_NETWORK` threading mode.
+* [C] Add support for setting CPU affinity for the async executor thread (`aeron.driver.async.executor.cpu.affinity` property and `AERON_DRIVER_ASYNC_EXECUTOR_CPU_AFFINITY` env variable).
+
 ## 1.47.1 (2025-01-29)
+
 * [Java] Fix Archive regression where sending descriptors (i.e. [AeronArchive#listRecording](https://github.com/aeron-io/aeron/blob/429ca685762a582032ab383987a0e1e20fc410ad/aeron-archive/src/main/java/io/aeron/archive/client/AeronArchive.java#L1452), [AeronArchive#listRecordings](https://github.com/aeron-io/aeron/blob/429ca685762a582032ab383987a0e1e20fc410ad/aeron-archive/src/main/java/io/aeron/archive/client/AeronArchive.java#L1368), [AeronArchive#listRecordingsForUri](https://github.com/aeron-io/aeron/blob/429ca685762a582032ab383987a0e1e20fc410ad/aeron-archive/src/main/java/io/aeron/archive/client/AeronArchive.java#L1407), [AeronArchive#listRecordingSubscriptions](https://github.com/aeron-io/aeron/blob/429ca685762a582032ab383987a0e1e20fc410ad/aeron-archive/src/main/java/io/aeron/archive/client/AeronArchive.java#L1719)) could result in corrupted or duplicate data to be returned.
 * [Java/C] Send a new NAK if the gap length changes. ([#1729](https://github.com/aeron-io/aeron/pull/1729))
 * [Java] Update the archiveId in the mark file if it is set when concluding the context. ([#1726](https://github.com/aeron-io/aeron/pull/1726))
