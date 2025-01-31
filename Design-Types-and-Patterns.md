@@ -10,9 +10,9 @@ In these cases the Adapter will be doing a partial decode in order to determine 
 
 Some examples of Adapters in Aeron include:
 
-* [ClientCommandAdapter](https://github.com/real-logic/aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/ClientCommandAdapter.java#L35)
-* [ConsensusAdapter](https://github.com/real-logic/aeron/blob/master/aeron-cluster/src/main/java/io/aeron/cluster/ConsensusAdapter.java#L27)
-* [DriverEventAdapter](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/DriverEventsAdapter.java#L30)
+* [ClientCommandAdapter](https://github.com/aeron-io/aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/ClientCommandAdapter.java#L35)
+* [ConsensusAdapter](https://github.com/aeron-io/aeron/blob/master/aeron-cluster/src/main/java/io/aeron/cluster/ConsensusAdapter.java#L27)
+* [DriverEventAdapter](https://github.com/aeron-io/aeron/blob/master/aeron-client/src/main/java/io/aeron/DriverEventsAdapter.java#L30)
 * and many more...
 
 Taking the `ConsensusAdapter` class for example.
@@ -31,9 +31,9 @@ They take a request containing application specific types and coerce them into r
 
 Examples include:
 
-* [ArchiveProxy](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/client/ArchiveProxy.java#L33)
-* [DriverProxy](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/DriverProxy.java#L32)
-* [ConsensusModuleProxy](https://github.com/real-logic/aeron/blob/master/aeron-cluster/src/main/java/io/aeron/cluster/service/ConsensusModuleProxy.java#L32)
+* [ArchiveProxy](https://github.com/aeron-io/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/client/ArchiveProxy.java#L33)
+* [DriverProxy](https://github.com/aeron-io/aeron/blob/master/aeron-client/src/main/java/io/aeron/DriverProxy.java#L32)
+* [ConsensusModuleProxy](https://github.com/aeron-io/aeron/blob/master/aeron-cluster/src/main/java/io/aeron/cluster/service/ConsensusModuleProxy.java#L32)
 
 The `ArchiveProxy` and `ConsensusModuleProxy` are both examples of using SBE to define the encoding flyweights and each has an instances of SBE encoders as fields use to converts the application types into a serialised form, before offering the encoded message onto an Aeron Publication.
 The `DriverProxy` in a similar manner to the `DriverEventAdapter` uses the hand written flyweight do perform the encoding.
@@ -53,4 +53,4 @@ It calls into the appropriate methods on the `ClusteredService` interface whenev
 
 # Agent
 
-A unit in [Agrona's agent concurrent model](https://github.com/real-logic/agrona/wiki/Agent-Concurrency-Model).
+A unit in [Agrona's agent concurrent model](https://github.com/aeron-io/agrona/wiki/Agent-Concurrency-Model).

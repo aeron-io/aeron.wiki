@@ -111,4 +111,4 @@ See the [[Change Log]] and [[Premium Change Log]] for what has gone into each re
 
     __A__: Mac OS does not have a concept of `/dev/shm` so the Aeron directory is created on a normal disc. Which means that access to the metadata requires disc access whereas on Linux `/dev/shm` is used by default and therefore no disc access occurs.
     
-    You can create a RAM disc in Mac OS and place Aeron directory there. See [Best-Practices-Guide#macdarwin](https://github.com/real-logic/aeron/wiki/Best-Practices-Guide#macdarwin) on how to do that.
+    You can create a RAM disc in Mac OS and place Aeron directory there. See [Best-Practices-Guide#macdarwin](https://github.com/aeron-io/aeron/wiki/Best-Practices-Guide#macdarwin) on how to do that.

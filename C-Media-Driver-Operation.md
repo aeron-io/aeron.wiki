@@ -31,5 +31,5 @@ The driver can be stopped gracefully via `Ctrl-c` or `SIGINT` just like the Java
 ## Embedding the Driver
 
 The C media driver may be embedded quite easily. An example is the driver main itself, 
-[aeronmd.c](https://github.com/real-logic/aeron/blob/master/aeron-driver/src/main/c/aeronmd.c), and the API is documented in 
-[aeronmd.h](https://github.com/real-logic/aeron/blob/master/aeron-driver/src/main/c/aeronmd.h).
+[aeronmd.c](https://github.com/aeron-io/aeron/blob/master/aeron-driver/src/main/c/aeronmd.c), and the API is documented in 
+[aeronmd.h](https://github.com/aeron-io/aeron/blob/master/aeron-driver/src/main/c/aeronmd.h).

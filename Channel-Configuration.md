@@ -6,7 +6,7 @@ Channels are specified via an Aeron URI provided when adding a publication or su
     key       = *( "[^=]" )
     value     = *( "[^|]" )
 
-To help with building a channel URI string then use [ChannelUriStringBuilder](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/ChannelUriStringBuilder.java) for Java or [ChannelUriStringBuilder](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/cpp/ChannelUriStringBuilder.h) for C++, URIs can also be parsed with [ChannelUri](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/ChannelUri.java) for Java and [ChannelUri](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/cpp/ChannelUri.h) for C++.
+To help with building a channel URI string then use [ChannelUriStringBuilder](https://github.com/aeron-io/aeron/blob/master/aeron-client/src/main/java/io/aeron/ChannelUriStringBuilder.java) for Java or [ChannelUriStringBuilder](https://github.com/aeron-io/aeron/blob/master/aeron-client/src/main/cpp/ChannelUriStringBuilder.h) for C++, URIs can also be parsed with [ChannelUri](https://github.com/aeron-io/aeron/blob/master/aeron-client/src/main/java/io/aeron/ChannelUri.java) for Java and [ChannelUri](https://github.com/aeron-io/aeron/blob/master/aeron-client/src/main/cpp/ChannelUri.h) for C++.
 
 ## All Media Transports
 
@@ -26,7 +26,7 @@ The following 3 parameters can be applied as a group to set an initial position 
 * **term-id** - (optional) The current term id which can be applied to an Exclusive Publication.
 * **term-offset** - (optional) The current term offset from the base of the term buffer which can be applied to an Exclusive Publication.
 
-Subscriptions can be tethered for how they participate in [local flow control](https://github.com/real-logic/aeron/wiki/Flow-And-Congestion-Control#subscription-tethering).
+Subscriptions can be tethered for how they participate in [local flow control](https://github.com/aeron-io/aeron/wiki/Flow-And-Congestion-Control#subscription-tethering).
 
 * **tether** - (optional) Boolean value to indicate if a subscription should be a permanent tether for local flow control.
 
@@ -62,7 +62,7 @@ Both Unicast and Multicast channel configuration uses the same set of properties
   * `dynamic` - if initiated by connections to the control address.
   * `response` - used for response channel configuration.
 
-* **response-correlation-id** - (optional, since 1.44.0) The registration id of the resource (e.g. `Subscription` or `Image`) linked to [Response Channels](https://github.com/real-logic/aeron/wiki/Response-Channels).
+* **response-correlation-id** - (optional, since 1.44.0) The registration id of the resource (e.g. `Subscription` or `Image`) linked to [Response Channels](https://github.com/aeron-io/aeron/wiki/Response-Channels).
 
 * **ttl** - (optional) The TTL used for multicast traffic. Only used when the endpoint specified is a multicast address. This value is passed directly as the `IP_MULTICAST_TTL` and should be within the range `0 - 255`. A value outside this range will generate an exception set as the socket option.
 
@@ -72,7 +72,7 @@ Both Unicast and Multicast channel configuration uses the same set of properties
 
 * **linger** - (optional) [Timeout](#durations) in nanoseconds a network publication should linger around to service NAKs. This parameter overrides the `aeron.publication.linger.timeout` system property.
 
-* **tags** - (optional) Identity and references for associating channels in simplifying configuration. See [tags](https://github.com/real-logic/aeron/wiki/Multiple-Destinations#tags) for more details.
+* **tags** - (optional) Identity and references for associating channels in simplifying configuration. See [tags](https://github.com/aeron-io/aeron/wiki/Multiple-Destinations#tags) for more details.
 
 * **eos** - (optional) Indicates if a publication should send an End Of Stream (EOS) flag in its heartbeat messages when closed. Valid values are `true` and `false` with the default being `true`.
 
@@ -309,7 +309,7 @@ The easiest way to make the timestamp visible to the user was to store them in t
 
 Note that the timestamp will only be applied to the first fragment if multiple fragments are received in a single batch. Client code that uses the timestamps will need to cater for this, i.e. if the timestamp is not set, then it should assume that the previous timestamp received is the one to use.
 
-Timestamps are not supported on IPC channels as the driver is not in the message path. A sending timestamp can be added at time of publication to the reserved field by providing a [ReservedValueSupplier](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/java/io/aeron/ReservedValueSupplier.java) as an argument to the offer methods or by setting `BufferClaim.reservedValue` on the claim before committing.
+Timestamps are not supported on IPC channels as the driver is not in the message path. A sending timestamp can be added at time of publication to the reserved field by providing a [ReservedValueSupplier](https://github.com/aeron-io/aeron/blob/master/aeron-client/src/main/java/io/aeron/ReservedValueSupplier.java) as an argument to the offer methods or by setting `BufferClaim.reservedValue` on the claim before committing.
 
 Using media driver timestamps:
 ```java

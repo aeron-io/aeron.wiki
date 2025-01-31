@@ -1,4 +1,4 @@
-This section assumes familiarity with [Aeron Terminology](https://github.com/real-logic/aeron/wiki/Transport-Protocol-Specification#terminology).
+This section assumes familiarity with [Aeron Terminology](https://github.com/aeron-io/aeron/wiki/Transport-Protocol-Specification#terminology).
 
 The __media driver__ is a separate process that provides a means to demux and provide buffers of data for Aeron to process from various transmission media. It decouples the means of data transmission from protocol processing. There can be many different media drivers for various media, to take advantage of different optimisations (such as Linux `epoll` and `sendmmsg`/`recvmmsg`).
 

@@ -1,6 +1,6 @@
 In Aeron version 1.44.0 we have introduced the concept of Experimental Features.  These are used for features that are brand new to Aeron that will introduce new functionality along with additional APIs and configuration.  The expectation is that features marked as Experimental should work as currently implemented and will be tested with the same degree of rigour as other features.  The purpose of marking a feature as experimental is that with the newness of the feature we may decide that we want to change the public API or configuration options of that feature before committing to ensure that future releases of Aeron are backwards compatible with that API or the configuration options.  There may also be an unforeseen security issue or performance impact that requires a rethink on the feature and the shape of the feature may change significantly with a subsequent release.
 
-So that users don't unintentionally use experimental features, we have introduced a [configuration option](https://github.com/real-logic/aeron/wiki/Configuration-Options#common-options) that specifies whether experimental features are enabled or not.  By default it is disabled.
+So that users don't unintentionally use experimental features, we have introduced a [configuration option](https://github.com/aeron-io/aeron/wiki/Configuration-Options#common-options) that specifies whether experimental features are enabled or not.  By default it is disabled.
 
 ## Current Experimental Features
 

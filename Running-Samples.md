@@ -32,5 +32,5 @@ You can run the `AeronStat` utility to read system counters from a command line
     $ java -cp aeron-all/build/libs/aeron-all-${VERSION}.jar io.aeron.samples.AeronStat
 ```
 
-For more samples and scripts to run them, see the [aeron-samples](https://github.com/real-logic/aeron/tree/master/aeron-samples) directory.
+For more samples and scripts to run them, see the [aeron-samples](https://github.com/aeron-io/aeron/tree/master/aeron-samples) directory.
 

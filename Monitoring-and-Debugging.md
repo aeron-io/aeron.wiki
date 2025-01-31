@@ -1,6 +1,6 @@
-Debugging and monitoring distributed systems can be a challenge. Aeron has been designed in an open fashion so that much of its internal state can be observed during operation. By taking an open approach we hope to simplify this challenge. If you have suggestions for improvements then we would love to hear them. We try to accommodate suggestions that will benefit the Aeron user community provided they do not violate the [Design Principles](https://github.com/real-logic/aeron/wiki/Design-Principles). Suggestions can be posted to the [Issues](https://github.com/real-logic/aeron/issues). Some of the tools described below can be found in the samples module. These tools tend to be quite simple and can be easily customised.
+Debugging and monitoring distributed systems can be a challenge. Aeron has been designed in an open fashion so that much of its internal state can be observed during operation. By taking an open approach we hope to simplify this challenge. If you have suggestions for improvements then we would love to hear them. We try to accommodate suggestions that will benefit the Aeron user community provided they do not violate the [Design Principles](https://github.com/aeron-io/aeron/wiki/Design-Principles). Suggestions can be posted to the [Issues](https://github.com/aeron-io/aeron/issues). Some of the tools described below can be found in the samples module. These tools tend to be quite simple and can be easily customised.
 
-[Scripts](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts) are also available in the samples module to make using these tools a little easier.
+[Scripts](https://github.com/aeron-io/aeron/tree/master/aeron-samples/scripts) are also available in the samples module to make using these tools a little easier.
 
 1. [Errors](Monitoring-and-Debugging#errors)
 1. [System and Position Counters](Monitoring-and-Debugging#counters)
@@ -29,10 +29,10 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 
 ## Counters
 
-Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/real-logic/agrona/blob/master/agrona/src/main/java/org/agrona/concurrent/status/AtomicCounter.java)s in a memory mapped file. This file can be read by any external process with no significant impact on performance. These counters are divided into two groups.
+Aeron tracks a lot of its internal state as [AtomicCounter](https://github.com/aeron-io/agrona/blob/master/agrona/src/main/java/org/agrona/concurrent/status/AtomicCounter.java)s in a memory mapped file. This file can be read by any external process with no significant impact on performance. These counters are divided into two groups.
 
-1. [System Counters](https://github.com/real-logic/aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/status/SystemCounterDescriptor.java): Counters of significant events observed in the system such as errors, counts, rates, and hints that further investigation should be taken.
-1. [Stream Counters](https://github.com/real-logic/aeron/tree/master/aeron-driver/src/main/java/io/aeron/driver/status/StreamCounter.java): Counters for tracking and limiting progress on byte streams of messages.
+1. [System Counters](https://github.com/aeron-io/aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/status/SystemCounterDescriptor.java): Counters of significant events observed in the system such as errors, counts, rates, and hints that further investigation should be taken.
+1. [Stream Counters](https://github.com/aeron-io/aeron/tree/master/aeron-driver/src/main/java/io/aeron/driver/status/StreamCounter.java): Counters for tracking and limiting progress on byte streams of messages.
 
 Counters can be inspected for any Media Driver with the `AeronStat` command line tool:
 
@@ -120,7 +120,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 
 ### Java components
 
-Aeron does not take the common approach of littering a code base with logging statements to aid debugging. Instead logging statements are dynamically woven into a running system via a [Java Agent](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html). This allows for byte code weaving to dynamically add logging statements into the code where required. An example Java for adding logging can be found in the [aeron-agent](https://github.com/real-logic/aeron/tree/master/aeron-agent) module.
+Aeron does not take the common approach of littering a code base with logging statements to aid debugging. Instead logging statements are dynamically woven into a running system via a [Java Agent](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html). This allows for byte code weaving to dynamically add logging statements into the code where required. An example Java for adding logging can be found in the [aeron-agent](https://github.com/aeron-io/aeron/tree/master/aeron-agent) module.
 
 The event logging agent can be added to any components upon start up as follows:
 
@@ -134,11 +134,11 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 * **aeron.event.log.filename**: System property for the file to which the log is appended. If not set then STDOUT will be used. Logging to file is significantly more efficient than logging to STDOUT.
 * **aeron.event.buffer.length**: System property for length of the in-memory buffer used between the capture pointcut and the log reader. Defaults to 8MB.
 * **aeron.event.log.reader.classname**: System property for the log reader class which consumes the event buffer. Defaults to `io.aeron.agent.EventLogReaderAgent`.
-* **aeron.event.log**: System property containing a comma separated list of [Driver event codes](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/DriverEventCode.java). These are also special events: `all` for all possible events and `admin` for administration events.
+* **aeron.event.log**: System property containing a comma separated list of [Driver event codes](https://github.com/aeron-io/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/DriverEventCode.java). These are also special events: `all` for all possible events and `admin` for administration events.
 * **aeron.event.log.disable**: System property containing a comma separated list of Driver events to exclude.
-* **aeron.event.archive.log**: System property containing a comma separated list of [Archive event codes](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/ArchiveEventCode.java). `all` can be used to enable all Archive events.
+* **aeron.event.archive.log**: System property containing a comma separated list of [Archive event codes](https://github.com/aeron-io/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/ArchiveEventCode.java). `all` can be used to enable all Archive events.
 * **aeron.event.archive.log.disable**: System property containing a comma separated list of Archive events to exclude.
-* **aeron.event.cluster.log**: System property containing a comma separated list of [Cluster event codes](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/ClusterEventCode.java).  `all` can be used to enable all Cluster events.
+* **aeron.event.cluster.log**: System property containing a comma separated list of [Cluster event codes](https://github.com/aeron-io/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/ClusterEventCode.java).  `all` can be used to enable all Cluster events.
 * **aeron.event.cluster.log.disable**: System property containing a comma separated list of Cluster events to exclude.
 
   _**Note:** When using `all` be careful as these logs can be very verbose e.g. all frames on the Media Driver or all position events in Cluster. New events may also appear with newer releases, which could increase the amount of data in the debug log._
@@ -147,7 +147,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 
 The C Media Driver supports a subset of configuration options which are relevant for the Driver, i.e.: 
 * **aeron.event.log.filename** (or as `AERON_EVENT_LOG_FILENAME` env variable): System property for the file to which the log is appended. If not set then STDOUT will be used. Logging to file is significantly more efficient than logging to STDOUT.
-* **aeron.event.log**  (or as `AERON_EVENT_LOG` env variable): System property containing a comma separated list of [Driver event codes](https://github.com/real-logic/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/DriverEventCode.java). These are also special events: `all` for all possible events and `admin` for administration events.
+* **aeron.event.log**  (or as `AERON_EVENT_LOG` env variable): System property containing a comma separated list of [Driver event codes](https://github.com/aeron-io/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/DriverEventCode.java). These are also special events: `all` for all possible events and `admin` for administration events.
 * **aeron.event.log.disable**  (or as `AERON_EVENT_LOG_DISABLE` env variable): System property containing a comma separated list of Driver events to exclude.
 
 ## Loss Reporting

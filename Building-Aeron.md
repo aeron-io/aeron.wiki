@@ -1,7 +1,7 @@
 ### Java Build
 
 Build the project with [Gradle](http://gradle.org/) using this
-[build.gradle](https://github.com/real-logic/aeron/blob/master/build.gradle) file.
+[build.gradle](https://github.com/aeron-io/aeron/blob/master/build.gradle) file.
 
 You will require the Java 17+ to build Aeron:
 
@@ -56,7 +56,7 @@ option `BUILD_AERON_DRIVER` being set to `OFF`.
 __Note__: C Media Driver is supported on Mac and Linux, the Windows version is experimental.
 
 For dependencies and other information, see the
-[README](https://github.com/real-logic/aeron/blob/master/aeron-driver/src/main/c/README.md).
+[README](https://github.com/aeron-io/aeron/blob/master/aeron-driver/src/main/c/README.md).
 
 #### Documentation
 

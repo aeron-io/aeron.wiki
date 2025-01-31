@@ -7,7 +7,7 @@ Below is a high-level diagram of some of the main components in play when a clus
 To simplify the image some components of Aeron have been hidden (media driver, client, and archive).  
 This doesn't include the components that come into play during the election cycle.
 
-![Aeron Cluster](https://github.com/real-logic/aeron/wiki/img/Aeron%20Cluster.png)
+![Aeron Cluster](https://github.com/aeron-io/aeron/wiki/img/Aeron%20Cluster.png)
 
 Aeron Cluster, more so than any other part of Aeron has a lot of moving parts that need to co-ordinate in order to provide the desired functionality.
 
@@ -89,7 +89,7 @@ The message must be appended to a log on each of the cluster nodes and a quorum 
 As well as the requirement for consensus, Aeron Cluster aims for high-performance delivery of messages, so in a number of cases relaying of messages from one component to another is elided in favour of sharing an term buffer (using a spy subscription) and polling a counter to determine if forward progress can be made.
 To understand the flow of a message from ingress to application it is necessary to break up the flow and understand the basic pieces to see how they fit together.
 
-![Aeron Cluster](https://github.com/real-logic/aeron/wiki/img/Cluster%20Sequence%20Diagrams.png)
+![Aeron Cluster](https://github.com/aeron-io/aeron/wiki/img/Cluster%20Sequence%20Diagrams.png)
 
 There three main parts of the message flow are illustrated above.
 

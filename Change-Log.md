@@ -33,7 +33,7 @@ git remote set-url origin NEW_URL
 Thank you for your continued support and contributions to the Aeron Open Source project.
 
 ### Breaking changes
-*  [Java] Agrona upgrade contains breaking changes. See [Agrona 2.0.0 release notes](https://github.com/real-logic/agrona/releases/tag/2.0.0).
+*  [Java] Agrona upgrade contains breaking changes. See [Agrona 2.0.0 release notes](https://github.com/aeron-io/agrona/releases/tag/2.0.0).
 
    _**Note:** `--add-opens java.base/jdk.internal.misc=ALL-UNNAMED` JVM option must be specified in order to run Aeron. In addition to `--add-opens java.base/java.util.zip=ALL-UNNAMED` that is required to running the Aeron Archive._
 
@@ -316,7 +316,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [Java] Upgrade to Shadow 8.3.5.
 
 ## 1.46.8 (2025-01-13)
-* [Java] Re-resolve endpoint address when address changes back to the original one. ([#1711](https://github.com/real-logic/aeron/pull/1711))
+* [Java] Re-resolve endpoint address when address changes back to the original one. ([#1711](https://github.com/aeron-io/aeron/pull/1711))
 * [Java] Update RecoverPlan after standby snapshot replication completes with the replicated snapshot entries.
 
 ## 1.46.7 (2024-10-25)
@@ -560,7 +560,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 
 ## 1.44.0 (2024-04-08)
 ### Noteworthy Changes
-* [Response Channels](https://github.com/real-logic/aeron/wiki/Response-Channels)
+* [Response Channels](https://github.com/aeron-io/aeron/wiki/Response-Channels)
   * A new experimental feature that provides server/client behaviour to Aeron clients. 
 * Asynchronous DNS Name Resolution
   * Improve Publication/Subscription creation performance and avoid stalls by performing DNS resolution asynchronously with Aeron.
@@ -574,7 +574,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Loss Recovery Improvements
   * Reduce negative acknowledgements and message redelivery to improve the efficiency of message recovery.
 ### Known issues
-* ClusterBackup is stuck in the `LIVE_LOG_REPLAY` state as it trying to find recording using wrong `archiveId`. Fixed in [1.44.1](https://github.com/real-logic/aeron/releases/tag/1.44.1).
+* ClusterBackup is stuck in the `LIVE_LOG_REPLAY` state as it trying to find recording using wrong `archiveId`. Fixed in [1.44.1](https://github.com/aeron-io/aeron/releases/tag/1.44.1).
 ### Changelog
 * [Java/C Driver] Support configuration flag for experimental features (#1577)
 * [C Driver] Fix buffer overflow when updating counter labels.
@@ -827,8 +827,8 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Delay election state transitions if there is an active leader to avoid unnecessary reset and new election.
 * Make `AeronCluster.asyncConnect` work completely asynchronously. Don't report exceptions to the error handler that are used for async resources.
 * Add a system property and API to allow changing a directory where an Archive mark file (`archive-mark.dat`) is stored.
-* Check the state of the interface when trying to resolve the multicast interface.  Only use interfaces that are up.  [Issue #1387]([https://github.com/real-logic/aeron/issue/1387](https://github.com/real-logic/aeron/pull/1438))
-* CnC file length validation. [Issue #1410]([https://github.com/real-logic/aeron/issue/1410](https://github.com/real-logic/aeron/pull/1438))
+* Check the state of the interface when trying to resolve the multicast interface.  Only use interfaces that are up.  [Issue #1387]([https://github.com/aeron-io/aeron/issue/1387](https://github.com/aeron-io/aeron/pull/1438))
+* CnC file length validation. [Issue #1410]([https://github.com/aeron-io/aeron/issue/1410](https://github.com/aeron-io/aeron/pull/1438))
 * Fix issue of not capturing return code when recording signal arrives after an error to the archive client.
 * Support migrating segments to the beginning or end of an existing archive recording.
 * [C] Fix issue of using transport after it had been removed.
@@ -838,18 +838,18 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Add a specific error for archive replication failing to create a remote connection.
 * Fix leak with Archive replay session if the async publication has a session clash.
 * Shorten duration of cluster election after a leader has closed gracefully.
-* [C] Fix image rejoin by swapping correcting cooldown map insertion and removal. [PR #1338](https://github.com/real-logic/aeron/pull/1438)
+* [C] Fix image rejoin by swapping correcting cooldown map insertion and removal. [PR #1338](https://github.com/aeron-io/aeron/pull/1438)
 * Candidate ballot for 5+ node cluster cannot be cut short on quorum otherwise most up to date member may not be elected.
-* [C] Allow for attempted recreation of an Image if initial attempt fails. [PR #1435](https://github.com/real-logic/aeron/pull/1435)
+* [C] Allow for attempted recreation of an Image if initial attempt fails. [PR #1435](https://github.com/aeron-io/aeron/pull/1435)
 * Perform most replay validations before sending OK to the client so errors are synchronous when starting a replay.
 * Delete all recording segment files when a recording is truncated to its start position.
 * Close `ArchiveMarkFile` last when shutting down Archive to capture all errors.
-* [C++] Apply `std::forward` to fragment handler to avoid unnecessary copy. [PR #1405](https://github.com/real-logic/aeron/pull/1405)
+* [C++] Apply `std::forward` to fragment handler to avoid unnecessary copy. [PR #1405](https://github.com/aeron-io/aeron/pull/1405)
 * Fix handling of padding greater than max message length in Archive replay.
 * Add debug logging for Archive recording signals.
 * Close log subscription first when clustered service is cleanly closed to drop follower out of flow control as soon as possible.
 * Drop cluster follower as soon as possible out of flow control to allow cluster to progress when follower is cleanly closed.
-* [C] Report timeout accurately when driver keepalive beyond timeout. [PR #1429](https://github.com/real-logic/aeron/pull/1429)
+* [C] Report timeout accurately when driver keepalive beyond timeout. [PR #1429](https://github.com/aeron-io/aeron/pull/1429)
 * Add ability to run Archive with only IPC control channels for clients.
 * Add `ClusterTool.isLeader` method.
 * Add `Image` to `Subscription` before calling available handler rather than after.
@@ -859,7 +859,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [C] Improve socket error handling on Windows.
 * [Java] Add `toString()` to many Aeron classes to help debugging.
 * [C] Improve parsing of unsigned 32-bit integers.
-* [C] Set max of resource free queue length and resource free limit to `INT32_MAX`. This stops them being incorrectly set to 0 by aeron_config_parse_uint32 when comparing against int32 0. [PR #1421](https://github.com/real-logic/aeron/pull/1421)
+* [C] Set max of resource free queue length and resource free limit to `INT32_MAX`. This stops them being incorrectly set to 0 by aeron_config_parse_uint32 when comparing against int32 0. [PR #1421](https://github.com/aeron-io/aeron/pull/1421)
 * Deprecate cluster dynamic join feature. This is to be replaced with a more robust and user friendly premium offering.
 * [C] Fix counter leak when subscription fails.
 * [C] Fix spy channel memory leak when destination is removed for multi-destination subscription.
@@ -874,7 +874,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [C++] Work around compiler concurrency bug for `AtomicArrayUpdater` that can impact client Subscriptions causing image list to become corrupted.
 * Improve javadoc for recording signal usage.
 * Be strict on handling cluster leader liveness to the current leadership term.
-* Only try unblocking a client command after liveness timeout to avoid "lost" commands. [PR #1369](https://github.com/real-logic/aeron/pull/1369)
+* Only try unblocking a client command after liveness timeout to avoid "lost" commands. [PR #1369](https://github.com/aeron-io/aeron/pull/1369)
 * Make archive counters unique so multiple archives can run on the same media driver.
 * Truncate files after `ArchiveTool.compact` is invoked to free disk space.
 * Fix basic auction cluster tutorial configuration.
@@ -899,7 +899,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [C] Add support for controlled poll operations on SPSC and MPSC ring buffers.
 * Increase command queues to allow for more concurrent active changes in publications and images.
 * Serve cluster backup queries from followers to take load from the leader.
-* [C] Fix build when dot is used as thousands separator. [PR #1372](https://github.com/real-logic/aeron/pull/1372)
+* [C] Fix build when dot is used as thousands separator. [PR #1372](https://github.com/aeron-io/aeron/pull/1372)
 * Upgrade to JUnit 5.9.2.
 * Upgrade to BND 6.4.0.
 * Upgrade to ByteBuddy 1.14.3.
@@ -915,31 +915,31 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Handle case of a delayed concurrent offer to a publication in which other threads have raced terms ahead without throwing an exception.
 * Collapse term appenders into publications to reduce memory footprint and avoid data dependent loads.
 * Short circuit Image polling operation when bound limit is less than current position to prevent term overrun.
-* Add different aliases for consensus module/service container subscriptions. [PR #1366](https://github.com/real-logic/aeron/pull/1366).
+* Add different aliases for consensus module/service container subscriptions. [PR #1366](https://github.com/aeron-io/aeron/pull/1366).
 * Stop an active cluster log replay when `ClusterBackup` is closed rather than waiting for timeout.
 * Send unavailable counter events to Aeron clients when a client closes or times out.
 * Allow Consensus Module Agent to be run via an Invoker in addition to having its own thread.
 * Apply liveness checks to Archive and Cluster mark files so that multiple instances cannot be run in the same directory and corrupt files.
 * [Java] Use fixed format for timestamps in agent debug logs.
 * Allow Archive replicate to overwrite all metadata for an empty recording.
-* [C] Handle log buffer files with `term_length == AERON_LOGBUFFER_TERM_MAX_LENGTH` on Windows. [PR #1360](https://github.com/real-logic/aeron/pull/1360).
+* [C] Handle log buffer files with `term_length == AERON_LOGBUFFER_TERM_MAX_LENGTH` on Windows. [PR #1360](https://github.com/aeron-io/aeron/pull/1360).
 * [C] Fix inclusion of symbols for debug builds on Windows.
-* Remove `localhost` defaults for Archive and Cluster to help avoid mis-configuration in production. [PR #1356](https://github.com/real-logic/aeron/pull/1356).
+* Remove `localhost` defaults for Archive and Cluster to help avoid mis-configuration in production. [PR #1356](https://github.com/aeron-io/aeron/pull/1356).
 * Await 'REPLICATE_END' when catching up as a follower across multiple leadership terms to avoid clashing session-id.
-* Allow setting of receive socket buffer and window on cluster log channel subscribers. [PR #1345](https://github.com/real-logic/aeron/pull/1345).
+* Allow setting of receive socket buffer and window on cluster log channel subscribers. [PR #1345](https://github.com/aeron-io/aeron/pull/1345).
 * Fix application of send socket buffer lengths as configured when using MDC.
 * Fix `ArchiveTool.dump` when fragment length is set <= 0.
 * Capture closing sessions into snapshot so session close event is lost on cluster shutdown.
 * Remove brackets from counters labels to make it easier for extract to Prometheus.
-* Send cluster client session open acknowledgement before appending to the log to avoid race with service sending egress on open event. [Issue #1351](https://github.com/real-logic/aeron/issues/1351).
+* Send cluster client session open acknowledgement before appending to the log to avoid race with service sending egress on open event. [Issue #1351](https://github.com/aeron-io/aeron/issues/1351).
 * [C] Fix off by one error local socket address into channel indicator counter.
 * Add protocol version support to cluster consensus protocol.
-* Add more context to error messages on Archive `ReplaySession`. [PR #1349](https://github.com/real-logic/aeron/pull/1349).
+* Add more context to error messages on Archive `ReplaySession`. [PR #1349](https://github.com/aeron-io/aeron/pull/1349).
 * Apply strict validation of consensus module snapshot state when messages are offered from clustered services. A number of customers have not been strict with all cluster nodes being deterministic and doing exactly the same thing which can result in corrupted and diverged snapshots.
 * Consensus module state snapshot can be inspected with the `describe-latest-cm-snapshot` option to `ClusterTool`. 
 * If a consensus module snapshot is shown to be corrupt it may be fixed by running `ConsensusModuleSnapshotPendingServiceMessagesPatch` and if non-support customers wish to have help then they can contact [sales@aeron.io](mailto:sales@aeron.io?subject=Aeron). The patch can fix the leader and the fixed snapshot then needs to be replicated to the followers which can be done with `AeronArchive.replicate` using the correct recording ids.
-* Add a tool to replicate a specific recording between archives. [PR #1363](https://github.com/real-logic/aeron/pull/1363).
-* [C++] use `getAsString` calls for pollers for record descriptors for channel fields. Add test from [PR #1348](https://github.com/real-logic/aeron/pull/1348).
+* Add a tool to replicate a specific recording between archives. [PR #1363](https://github.com/aeron-io/aeron/pull/1363).
+* [C++] use `getAsString` calls for pollers for record descriptors for channel fields. Add test from [PR #1348](https://github.com/aeron-io/aeron/pull/1348).
 * Add `ClusteredService.doBackgroundWork` which can be used for maintaining external connections beyond ingress and egress.
 * Increase default message timeout from 5 to 10 seconds for Archive clients.
 * Add EOS flag to status messages (SMs) once a stream is totally received so the sender can take clean up action.
@@ -961,7 +961,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Allow Archive replication and replay request to specify session level file IO max buffer length for throttling a stream.
 * Add support for custom app version validation to clustered services with `AppVersionValidator`.
 * Add false sharing protection to `DutyCycleTracker`.
-* Update doc on `ReplayMerge` to indicate the `AeronArchive` client should not be shared. [Issue #1340](https://github.com/real-logic/aeron/issues/1340).
+* Update doc on `ReplayMerge` to indicate the `AeronArchive` client should not be shared. [Issue #1340](https://github.com/aeron-io/aeron/issues/1340).
 * Upgrade to Versions 0.43.0.
 * Upgrade to Mockito 4.8.1.
 * Upgrade to Google Test 1.12.1.
@@ -1027,23 +1027,23 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [Java] Create replay publication asynchronously to reduce latency pauses in Archive.
 * [Java/C++] Add new `RecordingSignal.REPLICATE_END` recording signal to indicate end of a replication operation.
 * [Java/C++] Make delivery of `RecordingSignal`s to archive client sessions reliable and ordered.
-* [Java] Support specifying interface with endpoints in cluster config for multi-home members. [PR #1290](https://github.com/real-logic/aeron/pull/1290).
-* [C] Add thread affinity support to C media driver. [PR #1298](https://github.com/real-logic/aeron/pull/1298).
+* [Java] Support specifying interface with endpoints in cluster config for multi-home members. [PR #1290](https://github.com/aeron-io/aeron/pull/1290).
+* [C] Add thread affinity support to C media driver. [PR #1298](https://github.com/aeron-io/aeron/pull/1298).
 * [C/C++] Update CMake build to use `FetchContent` instead of `ExternalProject`.
-* [C/C++] Fix build on ARM with clang. [PR #1291](https://github.com/real-logic/aeron/pull/1291).
+* [C/C++] Fix build on ARM with clang. [PR #1291](https://github.com/aeron-io/aeron/pull/1291).
 * [Java] Improve progress tracking and retry semantics for cluster members catching up in elections.
 * [C/C++] Enable support for parallel build on Windows.
 * [Java] Add ability to async remove/close a publication by registration id.
 * [Java] Fix publication leak in `ClusterBackup` when backup response timesout.
 * [C] Improve agent logging in C media driver to be more consistent with Java driver.
-* [C] Allow for configurable IO vector for `sendmmsg` and `recmmsg` in the C media driver. [PR #1285](https://github.com/real-logic/aeron/pull/1285).
-* [C] Support static linking of the C media driver. [PR #1261](https://github.com/real-logic/aeron/pull/1261).
+* [C] Allow for configurable IO vector for `sendmmsg` and `recmmsg` in the C media driver. [PR #1285](https://github.com/aeron-io/aeron/pull/1285).
+* [C] Support static linking of the C media driver. [PR #1261](https://github.com/aeron-io/aeron/pull/1261).
 * [Java/C] Support ability to extend concurrent publications by setting initial values to be equivalent to exclusive publications.
-* [Java] Fixed bug in `PriorityHeapTimerService.cancelTimerByCorrelationId`. [PR #1281](https://github.com/real-logic/aeron/pull/1281).
+* [Java] Fixed bug in `PriorityHeapTimerService.cancelTimerByCorrelationId`. [PR #1281](https://github.com/aeron-io/aeron/pull/1281).
 * [C++] Improve error reporting in Archive client when a response is not received.
 * [Java/C++] Additional user specified delegating Invoker for Archive client to be used for progressing actions when awaiting responses.
 * [Java] Rename Archive segment files before delete to avoid races with streams being extended.
-* [C++] Fixes for `ChannelUriStringBuilder`. [PR #1268](https://github.com/real-logic/aeron/pull/1268).
+* [C++] Fixes for `ChannelUriStringBuilder`. [PR #1268](https://github.com/aeron-io/aeron/pull/1268).
 * [Java] Add admin command so that cluster snapshot can be triggered remotely via an authorised session.
 * [Java] Support authorisation of service actions with a new API `AuthorisationService`. The hooks for this have been added to Archive requests and Cluster Snapshot requests. 
 * [Java/C] Support adding spy and IPC destinations to MDS subscriptions so destinations can be all channel types.
@@ -1082,12 +1082,12 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [C/C++] Handle SIGINT in code samples.
 * [Java] Retry adding cluster member publication in election canvass to address late name registration in containers such as Kubernetes.
 * [Java] Log resolution failures in Cluster as warning event rather than exception.
-* [Java] Fix timestamp when publishing new leadership terms. [PR #1254](https://github.com/real-logic/aeron/pull/1254).
-* [C] Use separate transport bindings for the conductor doing name resolution. [PR #1253](https://github.com/real-logic/aeron/pull/1253).
+* [Java] Fix timestamp when publishing new leadership terms. [PR #1254](https://github.com/aeron-io/aeron/pull/1254).
+* [C] Use separate transport bindings for the conductor doing name resolution. [PR #1253](https://github.com/aeron-io/aeron/pull/1253).
 * [Java/C++] Allow the setting of a `RecordingSignalConsumer` in the archive client context which is delegated to when processing control channel responses.
 * [C] Improve error handling and logging on Windows when dealing with network system calls.
 * [Java] Verify cluster log is always contiguous when joining a new image in a service.
-* [Java] Fix race condition when sending `RecordingSignal.SYNC` during archive replication. [PR #1252](https://github.com/real-logic/aeron/pull/1252).
+* [Java] Fix race condition when sending `RecordingSignal.SYNC` during archive replication. [PR #1252](https://github.com/aeron-io/aeron/pull/1252).
 * [Java/C] Improve choice of subscription for choosing channel URI when labelling receiver counters.
 * [Java] Sort counters displayed with `StreamStat` so they are logically grouped.
 * [Java] Improve error messages so they are more contextual.
@@ -1097,7 +1097,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [Java] Allow replication to skip over empty leadership terms due to failed elections when initially starting cluster.
 * [C] Better handling of finding user for default `aeron.dir` when `USER` is not set in environment.
 * [Java/C++] Reduce cache invalidations when using pollers for archive and cluster response streams.
-* [Java] Add support for changing cluster log params by truncated to the latest snapshot and resetting configuration. [PR #1233](https://github.com/real-logic/aeron/pull/1233).
+* [Java] Add support for changing cluster log params by truncated to the latest snapshot and resetting configuration. [PR #1233](https://github.com/aeron-io/aeron/pull/1233).
 * [Java] Don't catch subclasses of `Throwable` and instead catch `Exception` so that the JVM can handle subclasses of `Error`.
 * [Java/C] Improve validation of ports used in channel URIs.
 * [C] Support building on Apple ARM.
@@ -1112,7 +1112,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Agrona 1.13.0.
 
 ## 1.35.1 (06 Sep 2021)
-* [Java] Fix selection of channel based on add publication registration id rather than original registration id. [Issue #1218](https://github.com/real-logic/aeron/issues/1218).
+* [Java] Fix selection of channel based on add publication registration id rather than original registration id. [Issue #1218](https://github.com/aeron-io/aeron/issues/1218).
 
 ## 1.35.0 (09 Aug 2021)
 * [Java] Fix truncation of linger timeout in `ChannelUriStringBuilder` which lead to a short linger of Archive replays.
@@ -1123,13 +1123,13 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [Java] Fix packaging declaration in POM file.
 * [Java] Javadoc improvements.
 * [Java] Separate thread factories for replay and recording agents in Archive for when setting thread affinity is required.
-* [C] Agent logging fixes. [PR #1198](https://github.com/real-logic/aeron/pull/1198).
+* [C] Agent logging fixes. [PR #1198](https://github.com/aeron-io/aeron/pull/1198).
 * [Java/C] Support a list of bootstrap neighbours for fault tolerance in gossip protocol for driver naming.
 * [C] Handle connection reset without error when polling a socket on Windows.
-* [C++] Don't progress with archive connect until response subscription is available. [PR #1196](https://github.com/real-logic/aeron/pull/1196).
+* [C++] Don't progress with archive connect until response subscription is available. [PR #1196](https://github.com/aeron-io/aeron/pull/1196).
 * [Java] Use async publication adding for response channels from the Archive and response channels for egress and backup queries from the Cluster to reduce latency pauses for existing operations.
 * [Java] Ability to add publications asynchronously to Aeron client.
-* [C/Java] Support timestamping of packets for channel send and receive plus media/hardware receive timestamping if supported. [PR #1195](https://github.com/real-logic/aeron/pull/1195).
+* [C/Java] Support timestamping of packets for channel send and receive plus media/hardware receive timestamping if supported. [PR #1195](https://github.com/aeron-io/aeron/pull/1195).
 * [Java] Ensure termination hook is run on unexpected interrupt during cluster election.
 * [Java] Reset cluster election state if in election and an exception happens outside the election work cycle.
 * [Java] Finish deleting pending archive recording for deletion on shutdown.
@@ -1142,12 +1142,12 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Agrona 1.12.0.
 
 ## 1.34.0 (16 Jun 2021)
-* [Java]: added nanoClock to `AeronArchive.Context` to control time more directly. [PR #1188](https://github.com/real-logic/aeron/pull/1188).
+* [Java]: added nanoClock to `AeronArchive.Context` to control time more directly. [PR #1188](https://github.com/aeron-io/aeron/pull/1188).
 * [Java]: added `ClusterBackup.Context.toString`.
 * Various changes for Cubic congestion control, Status Message generation, and overrun determination to handle high loss scenarios with congestion control better.
 * [Java]: use separate archive contexts for local and remote archive clients in cluster backup. Local archive must be configured to use IPC.
 * [Java]: relocated ByteBuddy in agent jar.
-* [Java]: support constructing a `ChannelUriStringBuilder` from an existing URI. [PR #1186](https://github.com/real-logic/aeron/pull/1186).
+* [Java]: support constructing a `ChannelUriStringBuilder` from an existing URI. [PR #1186](https://github.com/aeron-io/aeron/pull/1186).
 * Several improvements to handling initial name resolution failures for cluster and cluster clients when using name resolution from containers.
 * [Java]: improve tag usage for `IndexedReplicatedRecording` example.
 * [Java]: more information included in `extendRecoding` failures.
@@ -1158,8 +1158,8 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [Java]: timeout Archive replication if recording subscription endpoint fails to resolve.
 * [Java]: added `AeronEvent` exception type that does not generate a stack trace.
 * MDC manual destinations can now be initially unresolved.
-* [Java]: Fix NPE on cluster client after multiple redirects. [PR #1179](https://github.com/real-logic/aeron/pull/1179).
-* [C]: improve common hash functions. [PR #1178](https://github.com/real-logic/aeron/pull/1178).
+* [Java]: Fix NPE on cluster client after multiple redirects. [PR #1179](https://github.com/aeron-io/aeron/pull/1179).
+* [C]: improve common hash functions. [PR #1178](https://github.com/aeron-io/aeron/pull/1178).
 * Various fixes for re-resolution of endpoints and adding more tests to re-resolution scenarios.
 * [C]: add interface URI param to MDC publication channels.
 * [Java]: MDS will now use the base subscription URI for congestion control, receive window, and socket buffer URI params.
@@ -1183,23 +1183,23 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 ## 1.33.0 (10 May 2021)
 * The focus for this release has been a significant rework of cluster to make consensus more robust especially in recovery scenarios. We consider this the penultimate release to cluster being GA. As of this release we plan to stabilise the API and only make breaking changes if a significant issue is raised by a customer on commercial support.
 * Expand the range of channel URI params supported by the archive on a per stream basis.
-* Add support for dynamically switching debug logging on and off. [PR #1155](https://github.com/real-logic/aeron/pull/1167).
+* Add support for dynamically switching debug logging on and off. [PR #1155](https://github.com/aeron-io/aeron/pull/1167).
 * Add debug logging support for flow control.
 * [C] Fix memory leak and reassembly of fragmented message greater than 8K in client.
-* Fix short send of recording start event when tracking recording progress. [PR #1155](https://github.com/real-logic/aeron/pull/1155).
+* Fix short send of recording start event when tracking recording progress. [PR #1155](https://github.com/aeron-io/aeron/pull/1155).
 * Improve clean up of subscriptions and control sessions in the Archive when failures occur.
 * [Java] Fix bug with flow control `gtag` being carried over erroneously which can cause issues with `ReplayMerge` and other features dependent on group flow control semantics.
 * Reduce the number of memory fences used with `min` and `tagged` flow control.
 * Set initial window segments to 10 for Cubic congestion control and fix issue measuring RTT in the presence of loss.
 * Add the ability to configure archive replication channel on a per operation basis. This enables the setting of congestion control and socket buffer lengths which are important for cluster backup.
 * Use Archive replication for cluster replication, dynamic join, and cluster backup. This requires the cluster and archive config to be correct as configuration errors will not be evident until used - be careful of using localhost for endpoints.
-* Check tag for match when reusing send channel endpoint. [PR #1147](https://github.com/real-logic/aeron/pull/1147).
-* Add the ability to configure socket buffer and receive window on a per channel basis. [PR #1143](https://github.com/real-logic/aeron/pull/1143).
+* Check tag for match when reusing send channel endpoint. [PR #1147](https://github.com/aeron-io/aeron/pull/1147).
+* Add the ability to configure socket buffer and receive window on a per channel basis. [PR #1143](https://github.com/aeron-io/aeron/pull/1143).
 * Rework Cluster backup and dynamic join to use archive replication.
 * Add support for using a 0 port for cluster catchup endpoints.
 * [Java] Better clean up of allocated resources in the driver when failures occur so it can continue without leaks.
 * [Java] Reduce linger on explicitly closed resources in the client.
-* [C/C++] Improve the performance of pre-faulting memory mapped file on Linux and Windows. [PR #1127](https://github.com/real-logic/aeron/pull/1127).
+* [C/C++] Improve the performance of pre-faulting memory mapped file on Linux and Windows. [PR #1127](https://github.com/aeron-io/aeron/pull/1127).
 * [C/C++] Clean up warnings in Windows build.
 * Improve Javadoc.
 * Provide sender and receiver with their own cached clocks to be more responsive and isolated from conductor stalls.
@@ -1231,7 +1231,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Respond to cluster client with session open event only after the open session is successfully appended to the cluster log.
 
 ## 1.32.0 (26 Jan 2021)
-* [C/Java] Fix unexpected image unavailable when a rush of connections comes in for MDC or multicast publication. [Issue #1115](https://github.com/real-logic/aeron/issues/1115).
+* [C/Java] Fix unexpected image unavailable when a rush of connections comes in for MDC or multicast publication. [Issue #1115](https://github.com/aeron-io/aeron/issues/1115).
 * Increase default flow control receiver timeout from 2 to 5 seconds.
 * [Java] Cluster performance improvements.
 * [Java] Improve liveness tracking for followers catching up with a cluster leader when service logic is running slow.
@@ -1247,7 +1247,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [C] Reduce memory footprint and copying in client when sending driver commands.
 * [Java] Delete Archive segments asynchronously when purge, truncate, or delete operations are carried out so that deleting a large number of segments does not block the Archive conductor so that the Archive stays responsive. A new `RecordingSignal` has been added for tracking the completetion of the delete.
 * [C/Java] Run Cluster system tests against both the Java and C Media Drivers.
-* [C/Java] Complete logging and align of feature set with the same configuration that can applied to the Java or C media drivers. [PR #1091](https://github.com/real-logic/aeron/pull/1091).
+* [C/Java] Complete logging and align of feature set with the same configuration that can applied to the Java or C media drivers. [PR #1091](https://github.com/aeron-io/aeron/pull/1091).
 * [C] Support URIs larger than the label length on publications and subscriptions in the C media driver to be compatible with the Java media driver.
 * [Java] Add Java 16-ea to the test matrix.
 * [Java] Improve tracking of connection activity to more accurately detect the need for address re-resolution.
@@ -1255,7 +1255,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [C] Complete the feature set for the C client so the C++ wrapper client is a pure wrapper, e.g. provide access to a late bound port for a Subscription.
 * [Java] Allow the setting of different error handler when polling a `Subscription`, e.g. use a `RethrowingErrorHandler` to propagate the error out the caller and stop progress.
 * [C] Fix throughput issue with C Media Driver debugging logging.
-* [Java] Support variable length entries in Archive Catalog and allow for complete purging of old entries. Requires migration. [PR #1069](https://github.com/real-logic/aeron/pull/1069).
+* [Java] Support variable length entries in Archive Catalog and allow for complete purging of old entries. Requires migration. [PR #1069](https://github.com/aeron-io/aeron/pull/1069).
 * [Java] Reduce memory footprint and copying in client for sending driver commands.
 * [Java] Improved Javadoc.
 * Upgrade to Checkstyle 8.38.
@@ -1278,20 +1278,20 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Mockito 3.5.15.
 
 ## 1.31.0 (14 Oct 2020)
-* Handle failed log buffer delete in C media driver on Windows. This can happen when a client holds a mapped file open and the driver tries to delete it. [PR #1073](https://github.com/real-logic/aeron/pull/1073).
+* Handle failed log buffer delete in C media driver on Windows. This can happen when a client holds a mapped file open and the driver tries to delete it. [PR #1073](https://github.com/aeron-io/aeron/pull/1073).
 * Increase default client liveness timeout from 5->10s and publication unblock timeout from 10-15s to be softer on clients that experience bad GC pauses or run in resource starved environments.
 * Add C++ `ChannelUriStringBuilder#initialPosition` method to set the initial position of a publication.
 * Add `ownerId` to publication limit counters for being able to track which client created a publication.
 * Improve javadoc and reduce the scope of some methods that should not have been public.
 * Fix C++ `AtomicCounter::getAndSet`.
-* Fix timer cancellation when scheduling in cluster. [Issue #1071](https://github.com/real-logic/aeron/issues/1071).
+* Fix timer cancellation when scheduling in cluster. [Issue #1071](https://github.com/aeron-io/aeron/issues/1071).
 * `ReplayMerge` now substitutes the endpoint from the `replayDestination` into the `replayChannel` to simplify configuration.
 * Support using a port of `0` on the replay destination for `ReplayMerge` so that it is assigned by the OS from the ephemeral range.
 * Support using a port of `0` on the replication channel between archives so that it is assigned by the OS from the ephemeral range.
 * Fix the ability to add and remove a destination with port `0` to an MDS Subscription.
 * New subscriptions now late join a stream at the min of existing subscriptions rather than max.
 * Fix implementation of `ExclusivePublication::tryClaim` in C++ wrapper client.
-* Add Cubic congestion control support to the C media driver. [PR #1065](https://github.com/real-logic/aeron/pull/1065).
+* Add Cubic congestion control support to the C media driver. [PR #1065](https://github.com/aeron-io/aeron/pull/1065).
 * Default to building the C++ archive client as part of the native build.
 * Improve the native Windows build for CLion.
 * Remove the need for having 7-Zip installed for native build on Windows.
@@ -1311,7 +1311,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Agrona 1.8.0.
 
 ## 1.30.0 (20 Sep 2020)
-* Add hooks so ATS (Aeron Transport Security) can be loaded as a premium feature on the C media driver. [Issue #203](https://github.com/real-logic/aeron/issues/203).
+* Add hooks so ATS (Aeron Transport Security) can be loaded as a premium feature on the C media driver. [Issue #203](https://github.com/aeron-io/aeron/issues/203).
 * Numerous improvements for the native driver on Windows.
 * Further refinement and additions to the C client which is currently at preview status.
 * Remove a number of data dependent loads caused by indirection to reduce latency outliers.
@@ -1372,7 +1372,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Close recording Archive recording subscriptions with `autoStop = true` that have an error on first image.
 * Detect Archive errors in Cluster so waiting operations can abort and be retried.
 * Fix `aeron_ftruncate` on Windows for native driver so it behaves more like Linux. This addresses races with client and driver starting at the same time which can result in a corrupt CnC file.
-* Avoid int overflow with Cluster snapshots greater than 2GB in length. [PR #959](https://github.com/real-logic/aeron/pull/959).
+* Avoid int overflow with Cluster snapshots greater than 2GB in length. [PR #959](https://github.com/aeron-io/aeron/pull/959).
 * Fix C++ client compile for CentOS 7 with GCC 4.8.5.
 * Add flow control (fc) and group tag (gtag) URI params to Archive stripped channels.
 * Configurable buffer length for Archive record and replay file operations to control batch size via `aeron.archive.file.io.max.length`. New default shows a marked increase in throughput and reduced latency in all our tests.
@@ -1399,7 +1399,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 
 ## 1.28.1 (27 May 2020)
 * Fix race condition when calling size on C queues.
-* Remove clashing non `const` `ExclusivePublication::channelStatus()` method. [Issue #946](https://github.com/real-logic/aeron/issues/946).
+* Remove clashing non `const` `ExclusivePublication::channelStatus()` method. [Issue #946](https://github.com/aeron-io/aeron/issues/946).
 * Upgrade to SBE 1.18.2.
 * Upgrade to Agrona 1.5.1.
 
@@ -1427,7 +1427,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Agrona 1.5.0.
 
 ## 1.27.0 (01 Apr 2020)
-* Drivers can be named and names are gossiped between drivers so that they can be used to simplify configuration for endpoints. [Driver Name Resolution](https://github.com/real-logic/aeron/wiki/Driver-Name-Resolution).
+* Drivers can be named and names are gossiped between drivers so that they can be used to simplify configuration for endpoints. [Driver Name Resolution](https://github.com/aeron-io/aeron/wiki/Driver-Name-Resolution).
 * Fix header file dependencies for C++ archive client.
 * Spy subscriptions can now match on channel tag for publications.
 * Multicast flow control is selected when using manual or dynamic MDC (Multi-Destination-Cast).
@@ -1435,7 +1435,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Add a counter for the number of active control session on the archive.
 * Add `autoStop` overload when starting a recording in the archive so it is automatically cleaned up when the first matching recordings stops.
 * Resend recording progress events after back pressure to detect tail progress.
-* Improve URI channel parsing validation. [Issue #887](https://github.com/real-logic/aeron/issues/887).
+* Improve URI channel parsing validation. [Issue #887](https://github.com/aeron-io/aeron/issues/887).
 * Reduce allocation when churning publications.
 * Add CentOS 7 build to CI.
 * Upgrade to BND 5.0.1.
@@ -1449,25 +1449,25 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Add re-resolution of endpoints when they timeout and become unconnected which can happen when machines migrate in a cloud environment to the Java driver.
 * Add `TaggedMulticastFlowControl` and ability to configure flow control via URI params for Java and C media drivers.
 * Deprecate `PreferredMulticastFlowControl`.
-* Fix mutexes for the C media driver on Windows. [PR #867](https://github.com/real-logic/aeron/pull/867).
-* Fix handling of sockets the C media driver on Windows. [PR #866](https://github.com/real-logic/aeron/pull/866).
-* Fix thread handling for the C media driver on Windows. [PR #864](https://github.com/real-logic/aeron/pull/864).
-* Fix mmap on Windows for the C media driver. [PR #865](https://github.com/real-logic/aeron/pull/865).
-* `SetWaitableTimer` expects a duration in 100-nanosecond intervals on Windows in C media driver. [PR #868](https://github.com/real-logic/aeron/pull/868).
+* Fix mutexes for the C media driver on Windows. [PR #867](https://github.com/aeron-io/aeron/pull/867).
+* Fix handling of sockets the C media driver on Windows. [PR #866](https://github.com/aeron-io/aeron/pull/866).
+* Fix thread handling for the C media driver on Windows. [PR #864](https://github.com/aeron-io/aeron/pull/864).
+* Fix mmap on Windows for the C media driver. [PR #865](https://github.com/aeron-io/aeron/pull/865).
+* `SetWaitableTimer` expects a duration in 100-nanosecond intervals on Windows in C media driver. [PR #868](https://github.com/aeron-io/aeron/pull/868).
 * Fix NPE when `-checksum` flag is not used, and validation Checksum classname if it is used with `ArchiveTool`.
 * Deal with asynchronous errors from the archive when replicating or Replay Merge.
-* Fixes for Windows C driver. [PR #861](https://github.com/real-logic/aeron/pull/861).
+* Fixes for Windows C driver. [PR #861](https://github.com/aeron-io/aeron/pull/861).
 * Warnings clean up in native code.
-* Fix socket close on Windows for C driver. [PR #857](https://github.com/real-logic/aeron/pull/857).
-* Fix getting a random value in C driver on Windows. [PR #854](https://github.com/real-logic/aeron/pull/854).
+* Fix socket close on Windows for C driver. [PR #857](https://github.com/aeron-io/aeron/pull/857).
+* Fix getting a random value in C driver on Windows. [PR #854](https://github.com/aeron-io/aeron/pull/854).
 * Reduce allocation of direct buffers in the archive to minimum of what is required depending on configuration.
 * Improve archive behaviour from unexpected outcomes of file read operations.
 * Migrate to Gradle maven-publish plugin.
 * Improve closing of resources in aborted or interrupted operation for Java client and modules.
 * Fix unexpected unavailable image which could occur with mixed use of wildcard and session specific subscriptions on the same channel.
-* Fix deadlock which could occur in C++ client if destroyed too quickly after creation. [Issue #844](https://github.com/real-logic/aeron/issues/844).
+* Fix deadlock which could occur in C++ client if destroyed too quickly after creation. [Issue #844](https://github.com/aeron-io/aeron/issues/844).
 * Improve performance of Archive replay. Gains are 25%-50% depending on message length and platform.
-* Add client shared library support to C++ client. [PR #836](https://github.com/real-logic/aeron/pull/836).
+* Add client shared library support to C++ client. [PR #836](https://github.com/aeron-io/aeron/pull/836).
 * Only use MDS for archive replicate when joining a live stream or using a tagged subscription. This allows for multiple concurrent replication streams of recordings which are not joining live or being tagged.
 * Make receiver id channel endpoint specific so multi-destination subscriptions get flow controlled independently as they use different sockets. This results in less loss when using Replay Merge.
 * Improve performance of logging agent to file by batching event writes.
@@ -1480,8 +1480,8 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Agrona 1.4.0.
 
 ## 1.25.1 (21 Jan 2020)
-* Log to ring buffer with zero copy semantics for improved logging performance. [PR #831](https://github.com/real-logic/aeron/pull/831).
-* Retain file handle after establishing mapping in Windows C++ client. [Issue #826](https://github.com/real-logic/aeron/issues/826).
+* Log to ring buffer with zero copy semantics for improved logging performance. [PR #831](https://github.com/aeron-io/aeron/pull/831).
+* Retain file handle after establishing mapping in Windows C++ client. [Issue #826](https://github.com/aeron-io/aeron/issues/826).
 * Improve encoding performance of logging to file.
 * Log all events in a consistent manner with standard header.
 * Be consistent with the use of positional reads and writes in the archive for supported OS synchronisation and slightly improved performance.
@@ -1505,27 +1505,27 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Add support for applying and verifying checksums to recordings via `ArchiveTool`.
 * Add support for fixing recordings after after a system crash running an Archive.
 * Improve crash recovery for the archive when restarting.
-* Add cached clocks to C media driver to reduce the overhead of clock calls and improve performance, especially in cloud environments. [Issue #606](https://github.com/real-logic/aeron/issues/606).
-* Fix thread local storage for Windows C media driver. [PR #795](https://github.com/real-logic/aeron/pull/795).
-* Fixes for Windows C media driver. [PR #794](https://github.com/real-logic/aeron/pull/794).
-* Improve EOS reporting in `Image.toString()` method. [PR #792](https://github.com/real-logic/aeron/pull/792).
+* Add cached clocks to C media driver to reduce the overhead of clock calls and improve performance, especially in cloud environments. [Issue #606](https://github.com/aeron-io/aeron/issues/606).
+* Fix thread local storage for Windows C media driver. [PR #795](https://github.com/aeron-io/aeron/pull/795).
+* Fixes for Windows C media driver. [PR #794](https://github.com/aeron-io/aeron/pull/794).
+* Improve EOS reporting in `Image.toString()` method. [PR #792](https://github.com/aeron-io/aeron/pull/792).
 * Fix recovery of stop position in crashed archive when start position was non-zero.
 * Provide API for for features that existed in `CatalogTool` in new `ArchiveTool`.
 * Don't linger replay publications in `ReplayMerge` so resources can be reclaimed sooner.
 * Default warning of Aeron direction existing on media driver start to false.
-* Add poll support to C media driver on Windows. [PR #784](https://github.com/real-logic/aeron/pull/784).
+* Add poll support to C media driver on Windows. [PR #784](https://github.com/aeron-io/aeron/pull/784).
 * Name log buffers based on correlation id.
-* Provide timestamp with stacktraces in default client error logger. [PR #774](https://github.com/real-logic/aeron/pull/774).
-* Reject concurrent publications that specify `init-term-id`, `term-id`, and `term-offset`. [PR #773](https://github.com/real-logic/aeron/pull/773).
+* Provide timestamp with stacktraces in default client error logger. [PR #774](https://github.com/aeron-io/aeron/pull/774).
+* Reject concurrent publications that specify `init-term-id`, `term-id`, and `term-offset`. [PR #773](https://github.com/aeron-io/aeron/pull/773).
 * Add sample illustrating how to build an index and basic time series on a recording that is also replicated in `IndexedReplicatedRecording`.
 * Improve performance for getting `Header.position()` in Java fragment handler.
 * Add `BasicAuthenticator` to C++ archive client samples.
-* Fix issue with configuring threading mode in C media driver. [Issue #785](https://github.com/real-logic/aeron/issues/765).
+* Fix issue with configuring threading mode in C media driver. [Issue #785](https://github.com/aeron-io/aeron/issues/765).
 * Improve validation when extending recordings in the archive.
 * Add `taggedReplicate` operation to the archive for replicating a stream with provided tags so an external subscription can follow along.
 * Don't update the recording position in the archive if an exception occurs during a write. Previous behaviour could have erroneously reported progress when disk was full or underlying storage failure.
 * Fix issue in C media driver when a subscription could have go away yet the publication considered it was still connected.
-* Fix issue with incremental build dependencies. [PR #762](https://github.com/real-logic/aeron/pull/762).
+* Fix issue with incremental build dependencies. [PR #762](https://github.com/aeron-io/aeron/pull/762).
 * Fix recording events enabled property name.
 * Add authentication support to C++ archive client.
 * Upgrade to Agrona 1.2.0.
@@ -1543,17 +1543,17 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 ## 1.24.0 (24 Nov 2019)
 * Add bi-directional version identification to the archive network protocol
 * Add support for authenticated sessions to the archive.
-* Support setting of session-id on publications in the C media driver. [PR #623](https://github.com/real-logic/aeron/pull/623).
-* Fix setting of initial position on an exclusive publication in the C driver when the initial position is beyond the first term. [PR #750](https://github.com/real-logic/aeron/pull/750).
+* Support setting of session-id on publications in the C media driver. [PR #623](https://github.com/aeron-io/aeron/pull/623).
+* Fix setting of initial position on an exclusive publication in the C driver when the initial position is beyond the first term. [PR #750](https://github.com/aeron-io/aeron/pull/750).
 * Allow for archive error log to be stored in archive mark file when running out of process from a media driver.
 * Trim down unneeded dependencies in agent and all shadow JARs.
 * Clean up allocated resources in C++ and Java clients when URI errors occur.
-* Add `boundedPoll` to `Image` for C++ and Java. [PR #744](https://github.com/real-logic/aeron/pull/744).
-* Only include what is used in C++ publication headers. [PR #743](https://github.com/real-logic/aeron/pull/743).
-* Provide unique type ids to error counters. [PR #741](https://github.com/real-logic/aeron/pull/741).
+* Add `boundedPoll` to `Image` for C++ and Java. [PR #744](https://github.com/aeron-io/aeron/pull/744).
+* Only include what is used in C++ publication headers. [PR #743](https://github.com/aeron-io/aeron/pull/743).
+* Provide unique type ids to error counters. [PR #741](https://github.com/aeron-io/aeron/pull/741).
 * Add new archive control messages to agent logging and improve overall agent performance.
-* Fix pointcut for Archive control message logging. [PR #740](https://github.com/real-logic/aeron/pull/740).
-* Close files in Windows C++ client to prevent memory leak. [Issue #737](https://github.com/real-logic/aeron/issues/737).
+* Fix pointcut for Archive control message logging. [PR #740](https://github.com/aeron-io/aeron/pull/740).
+* Close files in Windows C++ client to prevent memory leak. [Issue #737](https://github.com/aeron-io/aeron/issues/737).
 * Improve the performance for MDC dynamic mode in the Java driver.
 * Set javadoc encoding to UTF-8.
 * Improve validation of channel URIs for endpoint, control, tags, and distinguishing characteristics in both C and Java drivers.
@@ -1570,7 +1570,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 ## 1.23.1 (06 Nov 2019)
 * Correct bug when setting `MediaDriver.Context.rejoinStream` which set `reliableStream` property by mistake and update configuration output dump.
 * Add bind address and port to channel endpoint counter label to help with debugging connections.
-* Fix narrowing type conversion in C++ client for subscription images. [PR #726](https://github.com/real-logic/aeron/pull/726).
+* Fix narrowing type conversion in C++ client for subscription images. [PR #726](https://github.com/aeron-io/aeron/pull/726).
 * Add progress checks to `ReplayMerge` and a new terminal state of `FAILED` which is entered on exception or lost connection to the archive.
 * Track close following connections with MDS without timing them out which can help with `ReplayMerge`.
 * Support manual control on MDC not requiring the control address:port to be specified so it can be automatically assigned.
@@ -1588,8 +1588,8 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Add the ability to query start position for a recording.
 * Add Image specific fragment assemblers for C++ client.
 * Reduce cacheline padding to save on memory footprint.
-* Fix double delete in Aeron destructor. [Issue #717](https://github.com/real-logic/aeron/issues/717).
-* C++ client refinements. [PR #716](https://github.com/real-logic/aeron/pull/716).
+* Fix double delete in Aeron destructor. [Issue #717](https://github.com/aeron-io/aeron/issues/717).
+* C++ client refinements. [PR #716](https://github.com/aeron-io/aeron/pull/716).
 * Upgrade to javadoc-links 4.1.3.
 * Upgrade to Gradle 5.6.3.
 * Upgrade to Checkstyle 8.25.
@@ -1599,14 +1599,14 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 ## 1.22.1 (11 Oct 2019)
 * Fix command message validation which failed to take account of message offset. 
 * Address some false sharing issues in the Java and C++ clients which can add 50ns of latency to RTT.
-* Provide original channel URI in error message when parsing fails to port for an endpoint address. [PR #714](https://github.com/real-logic/aeron/pull/714).
+* Provide original channel URI in error message when parsing fails to port for an endpoint address. [PR #714](https://github.com/aeron-io/aeron/pull/714).
 * Rewrite messages from older clients to the archive to allow for gradual upgrade of clients to the new archive. This support will last for only one minor version.
 * Separate versioning schema for network protocol from file formats for the archive to allow them to evolve independently.
 * Only check concurrent recording limits upfront in the archive to avoid later asynchronous errors.
 * Reclaim mapped memory for IPC publications as soon as ref count is 0 and drained by subscriptions without going into 10 second linger.
 
 ## 1.22.0 (08 Oct 2019)
-* This release increases the major version on the archive wire protocol and file format. To upgrade it is necessary to update all archive clients and the archive at the same time. Also an archive migration is required by running the `CatalogTool` with the [migrate](https://github.com/real-logic/aeron/tree/master/aeron-archive#migration) option. Be sure to backup the archive first before doing a migrate.
+* This release increases the major version on the archive wire protocol and file format. To upgrade it is necessary to update all archive clients and the archive at the same time. Also an archive migration is required by running the `CatalogTool` with the [migrate](https://github.com/aeron-io/aeron/tree/master/aeron-archive#migration) option. Be sure to backup the archive first before doing a migrate.
 * Add recording signal reporting on the control stream for an archive. The `RecordingSignalAdapter` can be used to track signals of operations happening to recordings such as START, STOP, EXTEND, REPLICATE, MERGE, etc.
 * Improved Javadoc for archive configuration.
 * Improved checking for clashing session-ids for manually configured publications.
@@ -1675,7 +1675,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 ## 1.21.0 (02 Aug 2019)
 * Complete work on IPC messages from services and reliable timers for Cluster.
 * Simplify logic in `Image.controlledPeek` methods and correct return value on closed on Java client.
-* Support OSGi manifest headers. [PR #690](https://github.com/real-logic/aeron/pull/690).
+* Support OSGi manifest headers. [PR #690](https://github.com/aeron-io/aeron/pull/690).
 * Add missing Javadoc to public classes.
 * Add `AeronException.Category` enum to Aeron exceptions for Java and C++ by separating warn, error, and fatal categories of exception.
 * Ability to add and remove close handlers on Java Aeron client to avoid use after close and segfaults due to unmapped files.
@@ -1692,11 +1692,11 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 ## 1.20.0 (12 Jul 2019)
 * Add pre-touch option for memory mapped files in clients to fault in pages to reduce latency spikes on first cycle around log buffers.
 * Rework C++ client to share log buffer mappings between publications and subscriptions when possible to reduce mapping costs.
-* Rework C++ client to manage images via `shared_ptr` to help avoid memory reclamation issues. [Issue #467](https://github.com/real-logic/aeron/issues/476).
+* Rework C++ client to manage images via `shared_ptr` to help avoid memory reclamation issues. [Issue #467](https://github.com/aeron-io/aeron/issues/476).
 * Rework management of C++ client resources to be more O(1) when reacting to events from the driver.
-* Set error handler on Aeron client in Archive client when set. [PR #687](https://github.com/real-logic/aeron/pull/687).
+* Set error handler on Aeron client in Archive client when set. [PR #687](https://github.com/aeron-io/aeron/pull/687).
 * Check for reentrant calls to Aeron client from C++ callbacks and call error handler if detected.
-* Add `watch` option to Java `AeronStat` and separate out counter reader. [PR #684](https://github.com/real-logic/aeron/pull/684).
+* Add `watch` option to Java `AeronStat` and separate out counter reader. [PR #684](https://github.com/aeron-io/aeron/pull/684).
 * Tighten up logic to avoid use of C++ Aeron client after close.
 * Replace division operations with shifts where possible to improve performance on startup in Java implementation.
 * Support adding and removing counters availability handlers after client connect and to support multiple handlers in Java and C++ clients.
@@ -1706,14 +1706,14 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Remove unused linger feature from flow control to reduce footprint and improve performance.
 * Fix concurrency issue with buffer cleaning which could result in a stream locking up and being in a permanent back-pressure state.
 * Add `stopAllReplays` operation to the Archive which can be on a specific recording or wildcarded to all recordings.
-* Don't treat explicit client closes as timeouts. [PR #681](https://github.com/real-logic/aeron/pull/681).
+* Don't treat explicit client closes as timeouts. [PR #681](https://github.com/aeron-io/aeron/pull/681).
 * Limit resend window to half a term length to avoid unnecessary under runs.
-* Add observed values in timeout exception messages. [PR #680](https://github.com/real-logic/aeron/pull/680).
+* Add observed values in timeout exception messages. [PR #680](https://github.com/aeron-io/aeron/pull/680).
 * Reduce allocation when using logging agent and improve its performance.
 * Use more efficient clock implementations in C media driver.
-* Use correct message encoder when sending a `stopReplay` to the archive. [PR #676](https://github.com/real-logic/aeron/pull/676).
+* Use correct message encoder when sending a `stopReplay` to the archive. [PR #676](https://github.com/aeron-io/aeron/pull/676).
 * Correctly initialise send and clean positions on publications when a non-zero start is required in the C driver.
-* Add semantic versioning to CnC files. [Issue #624](https://github.com/real-logic/aeron/issues/624).
+* Add semantic versioning to CnC files. [Issue #624](https://github.com/aeron-io/aeron/issues/624).
 * Fix `Subscription::isConnected()` in C++ client.
 * Many improvements to Cluster which is not yet GA.
 * Upgrade to Mockito 2.28.2.
@@ -1732,10 +1732,10 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Add support for clustered services to send reliable ingress back into the cluster over IPC to be sequenced into the log.
 * Added `aeron.client.close.linger.duration` which can be set greater than the default of 0 to help clients in resource constrained environments, or long GC pause applications, from experiencing seg faults from unmapped files.
 * Close Java `Aeron` client when timeouts occur and delay before unmapping files to help prevent seg faults.
-* Add `dump` option to `CatalogTool` to dump out full details including recorded stream data. [PR #669](https://github.com/real-logic/aeron/pull/669).
-* Provide read only view of Archive Catalog. [PR #668](https://github.com/real-logic/aeron/pull/668).
-* Protect against contexts being used in multiple drivers or clients. [PR #666](https://github.com/real-logic/aeron/pull/666).
-* Add support for channel tags to C media driver. [Issue #622](https://github.com/real-logic/aeron/issues/622).
+* Add `dump` option to `CatalogTool` to dump out full details including recorded stream data. [PR #669](https://github.com/aeron-io/aeron/pull/669).
+* Provide read only view of Archive Catalog. [PR #668](https://github.com/aeron-io/aeron/pull/668).
+* Protect against contexts being used in multiple drivers or clients. [PR #666](https://github.com/aeron-io/aeron/pull/666).
+* Add support for channel tags to C media driver. [Issue #622](https://github.com/aeron-io/aeron/issues/622).
 * Make socket buffer config settings public for driver context.
 * Upgrade to javadoc-links 3.6.4 to allow for offline build.
 * Upgrade to hamcrest 2.1.
@@ -1744,7 +1744,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 
 ## 1.18.0 (03 May 2019)
 * Various improvements and fixes for Aeron Cluster. Elections are becoming robust and the API is firming up.
-* Fix counter resource leak when cycling UDP publications with back pressure counters. [PR #663](https://github.com/real-logic/aeron/pull/663).
+* Fix counter resource leak when cycling UDP publications with back pressure counters. [PR #663](https://github.com/aeron-io/aeron/pull/663).
 * Add `tether` support for local flow control to Java and C media drivers. This allows a subscription to declare itself as a tether or not on local flow control. If not a tether then it can be left behind if it stops or cannot keep up.
 * C and Java media drivers can optionally print their configuration on startup.
 * Greatly improved configuration for C media driver allowing configuration via properties files fetched from local file system or over HTTP, or via API for context. The list of files can be passed on the command line to `aeronmd`.
@@ -1763,12 +1763,12 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Agrona 1.0.0.
 
 ## 1.17.0 (28 Mar 2019)
-* Add a `BacklogStat` tool for inspecting the backlog in bytes for consumers of streams. [PR #650](https://github.com/real-logic/aeron/pull/650).
+* Add a `BacklogStat` tool for inspecting the backlog in bytes for consumers of streams. [PR #650](https://github.com/aeron-io/aeron/pull/650).
 * Faster startup and build time on Windows.
 * Reduce module warnings on Java 11.
 * Change default archive recording progress event channel to dynamic MDC to avoid `PortUnreachableException`s that cause garbage.
 * Add the ability to terminate a Java or C media driver by sending it a command. Useful for testing in a mixed language environment.
-* Fix issue with multi-destination subscriptions that are set up in advance. [PR #649](https://github.com/real-logic/aeron/pull/649).
+* Fix issue with multi-destination subscriptions that are set up in advance. [PR #649](https://github.com/aeron-io/aeron/pull/649).
 * Add sender back-pressure event counters per stream for monitoring.
 * Improve `AsyncConnect` for cluster and archive clients and use it wrapped in the sync implementation.
 * Add `min` flow control strategy to the C Media Driver.
@@ -1780,9 +1780,9 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Fix issues with Archive Catalog failing to load due to old version.
 * Clean up native build for Windows.
 * Complete work on `ReplayMerge` for both Java and C++ Archive clients.
-* Add `writev` support to SPSC C ring buffer. [PR #644](https://github.com/real-logic/aeron/pull/644).
+* Add `writev` support to SPSC C ring buffer. [PR #644](https://github.com/aeron-io/aeron/pull/644).
 * Add basic validation to configuration for client and unblock timeouts.
-* Add event codes and support logging in archive and cluster for major events. [PR #646](https://github.com/real-logic/aeron/pull/646).
+* Add event codes and support logging in archive and cluster for major events. [PR #646](https://github.com/aeron-io/aeron/pull/646).
 * Upgrade Checkstyle DTD and apply checkstyle to method Javadoc.
 * Use HTTPS in generated Javadoc links and fix warnings under Java 11 and OpenJDK.
 * Report version numbers in conflict when connecting to archive or cluster.
@@ -1793,7 +1793,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 
 ## 1.16.0 (10 Mar 2019)
 * Remove deprecated Subscription `EOS` handlers and `ExclusiveBufferClaim` from Java and C++.
-* Provide the ability to ignore warning for Aeron direction existence in C Media Driver. [Issue #639](https://github.com/real-logic/aeron/issues/639).
+* Provide the ability to ignore warning for Aeron direction existence in C Media Driver. [Issue #639](https://github.com/aeron-io/aeron/issues/639).
 * Fix memory leak when adding and removing destinations for the C Media Driver.
 * Include links when generating Javadoc.
 * Add `ChannelUri` and `ChannelUriStringBuilder` to C++ for ease of use when with channels.
@@ -1816,17 +1816,17 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 
 ## 1.15.3 (16 Feb 2019)
 * Cluster refinements.
-* Reset padding value on failed claim to C ring buffer. [Issue #636](https://github.com/real-logic/aeron/issues/636). 
+* Reset padding value on failed claim to C ring buffer. [Issue #636](https://github.com/aeron-io/aeron/issues/636). 
 * Add clang 6 debug build to Travis CI.
-* Correct issue with archive and cluster mark files version so it is not tied to SBE schema and instead uses semantic versioning. [Issue #638](https://github.com/real-logic/aeron/issues/638).
-* Deal with multiple archive clients connecting on the same stream id and channel. [PR #634](https://github.com/real-logic/aeron/pull/634).
-* Cleanup of C++ client. [PR #631](https://github.com/real-logic/aeron/pull/631).
+* Correct issue with archive and cluster mark files version so it is not tied to SBE schema and instead uses semantic versioning. [Issue #638](https://github.com/aeron-io/aeron/issues/638).
+* Deal with multiple archive clients connecting on the same stream id and channel. [PR #634](https://github.com/aeron-io/aeron/pull/634).
+* Cleanup of C++ client. [PR #631](https://github.com/aeron-io/aeron/pull/631).
 * Upgrade to SBE 1.12.2.
 * Upgrade to Agrona 0.9.33.
 
 ## 1.15.2 (05 Feb 2019)
 * Fix issue with length of channel not being taken into account when parsing commands in the C Media Driver which could lead to corrupt URI channel params.
-* Add `Automatic-Module-Name` to help support modular Java applications using Aeron. [Issue #627](https://github.com/real-logic/aeron/issues/627).
+* Add `Automatic-Module-Name` to help support modular Java applications using Aeron. [Issue #627](https://github.com/aeron-io/aeron/issues/627).
 * Reduce cache missing when handling loss in Java Media Driver.
 * Relocate Byte Buddy in fat JAR to avoid clash with other needs for Byte Buddy such as Mockito.
 * Upgrade to Byte Buddy 1.9.7.
@@ -1837,8 +1837,8 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 ## 1.15.1 (30 Jan 2019)
 * Use unique schema ids to help detect stream miss-configuration between archive and cluster protocols, and allow for future extension.
 * Additional validation of publication and subscription URI channel params.
-* Experimental build of C Media Driver for Windows. [PR #610](https://github.com/real-logic/aeron/pull/610).
-* Fix segment length recorded in the Archive Catalog when term length greater than segment length. [PR #619](https://github.com/real-logic/aeron/pull/619).
+* Experimental build of C Media Driver for Windows. [PR #610](https://github.com/aeron-io/aeron/pull/610).
+* Fix segment length recorded in the Archive Catalog when term length greater than segment length. [PR #619](https://github.com/aeron-io/aeron/pull/619).
 * Add support to C Media Driver for initialising a publication for replay at a given position.
 * Shadow JAR in the correct versions of HdrHistogram and ByteBuddy into `aeron-all`.
 * Upgrade to Checkstyle 8.17.
@@ -1851,11 +1851,11 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Add `INVALID_EXTENSION` error code for requests to extend an existing recording when a new image that does not match.
 * Add checks to Archive client for use after close.
 * Update Archive Catalog with `controlSessionId` and `correlationId` when an existing recording is extended.
-* Have ownership for contexts pass to agent after successful start so the agent is responsible for close to help about seg faults with unmapped files. Contexts are now not `AutoClosable` so people are not tempted to use them in try-with-resources idioms. [Issue #612](https://github.com/real-logic/aeron/issues/612).
+* Have ownership for contexts pass to agent after successful start so the agent is responsible for close to help about seg faults with unmapped files. Contexts are now not `AutoClosable` so people are not tempted to use them in try-with-resources idioms. [Issue #612](https://github.com/aeron-io/aeron/issues/612).
 * Add checks to C++ client for use after close.
 * Detect a broadcast buffer wrap when the client has been unresponsive for a long time and close the client.
-* Notify client if the driver times them out so they can gracefully shutdown. [Issue #611](https://github.com/real-logic/aeron/issues/611).
-* Add support for human readable short form properties for configuring the C media driver. [Issue #603](https://github.com/real-logic/aeron/issues/603).
+* Notify client if the driver times them out so they can gracefully shutdown. [Issue #611](https://github.com/aeron-io/aeron/issues/611).
+* Add support for human readable short form properties for configuring the C media driver. [Issue #603](https://github.com/aeron-io/aeron/issues/603).
 * Parse interface and address URI parmas without using regex for portability and better performance in C media driver.
 * Parse interface URI param without using regex for less allocation and better performance in Java media driver.
 * Validate initial position when constructing a Channel URI.
@@ -1866,17 +1866,17 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 
 ## 1.14.0 (06 Jan 2019)
 * Lots of testing on Cluster in preparation for release.
-* Avoid using unmapped files during an interrupt close which can cause seg faults. [Issue #607](https://github.com/real-logic/aeron/issues/607).
+* Avoid using unmapped files during an interrupt close which can cause seg faults. [Issue #607](https://github.com/aeron-io/aeron/issues/607).
 * Store full channel URI in counters labels for the C media driver.
 * Default build to include the C media driver with C++ client.
 * Enable the setting of `mtu`, `term-length`, `sparse`, `linger`, and `reliable` as channel URI params for the C media driver.
-* Macro guard against missing _PROJECT_SOURCE_DIR_. [PR #601](https://github.com/real-logic/aeron/pull/601).
+* Macro guard against missing _PROJECT_SOURCE_DIR_. [PR #601](https://github.com/aeron-io/aeron/pull/601).
 * Clean up of warnings in native code.
 * Fix unblocking of full ring buffers when clients die.
 * Fix clearing of `linger` and `sparse` params in `ChannelUriStringBuilder`.
 * Fix issue with stripped channel keeping `linger` and `sparse` params that would make stop recording fail.
-* Fix 'extended alignment' error in Visual Studio 2017 (>15.8). [Issue #599](https://github.com/real-logic/aeron/pull/599).
-* Add definition for Add definition for __PROJECT_SOURCE_DIR__ to aeron_client's C++ public interface. [PR #596](https://github.com/real-logic/aeron/pull/596).
+* Fix 'extended alignment' error in Visual Studio 2017 (>15.8). [Issue #599](https://github.com/aeron-io/aeron/pull/599).
+* Add definition for Add definition for __PROJECT_SOURCE_DIR__ to aeron_client's C++ public interface. [PR #596](https://github.com/aeron-io/aeron/pull/596).
 * Upgrade to Google Benchmark 1.4.1.
 * Upgrade to Checkstyle 8.16.
 * Upgrade to SBE 1.10.2.
@@ -1885,14 +1885,14 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 ## 1.13.0 (16 Dec 2018)
 * Improve throughput and latency of archive replay, significantly so on Windows and OS X.
 * Add OS X to Travis for native build.
-* Improve handling of compilation flags with CMake. [PR #572](https://github.com/real-logic/aeron/pull/572).
-* Fix Page Size constants on Mac OS. [Issue #592](https://github.com/real-logic/aeron/issues/592).
+* Improve handling of compilation flags with CMake. [PR #572](https://github.com/aeron-io/aeron/pull/572).
+* Fix Page Size constants on Mac OS. [Issue #592](https://github.com/aeron-io/aeron/issues/592).
 * Fix contains match when listing recordings by URI and improve its performance.
-* Add assertions and cleanup C++ client. [PR #582](https://github.com/real-logic/aeron/issues/582).
+* Add assertions and cleanup C++ client. [PR #582](https://github.com/aeron-io/aeron/issues/582).
 * Support `alias` in URI parameters.
-* Fix disparity between Java and C++ for handling of raw tail on publications. [Issue #589](https://github.com/real-logic/aeron/issues/589).
+* Fix disparity between Java and C++ for handling of raw tail on publications. [Issue #589](https://github.com/aeron-io/aeron/issues/589).
 * Deprecate Subscription `pollEndOfStreams` as Images should be used directly.
-* Use relative source location in C++ exceptions. [PR #588](https://github.com/real-logic/aeron/pull/588).
+* Use relative source location in C++ exceptions. [PR #588](https://github.com/aeron-io/aeron/pull/588).
 * Account for EOS when using multi-destination subscriptions.
 * Keep an Image around while draining without a timeout to facilitate slow consumers.
 * Add the ability to linger an archive replay publication to better cope will lossy networks.
@@ -1910,10 +1910,10 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Deprecate use of Java `ExclusiveBufferClaim` now that base `BufferClaim` has all the necessary functionality.
 * Numerous performance improvements.
 * Add a configurable connection timeout for response and replay streams from the archive.
-* Fix overflow in partition index calculation based on position resulting in SIGSEGV in C++ client. [Issue #579](https://github.com/real-logic/aeron/issues/579).
+* Fix overflow in partition index calculation based on position resulting in SIGSEGV in C++ client. [Issue #579](https://github.com/aeron-io/aeron/issues/579).
 * More consistent use of `const` and formatting in C++ client.
 * Fix case of a recording failing with messages > 2MB at the end of term or on unblocking.
-* Force close Java publications and subscriptions on channel errors. [Issue #456](https://github.com/real-logic/aeron/issues/456).
+* Force close Java publications and subscriptions on channel errors. [Issue #456](https://github.com/aeron-io/aeron/issues/456).
 * Add monitoring counter for Aeron clients which have timed out.
 * Improve `Image` block polling to better handle padding frames.
 * Add more checks to input parameters on publications, images, and the archive to catch usage errors.
@@ -1929,18 +1929,18 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * This is the first release that supports building and running on Java 11.
 * Account for negative initialisation or wrap on `System.nanoTime()` when checking deadlines.
 * Add a build matrix for C/C++ and Java on Travis.
-* Revert failing C++ build due to [PR #555](https://github.com/real-logic/aeron/issues/555). [Issue #560](https://github.com/real-logic/aeron/issues/560).
-* Make the C/C++ build more modular. [PR #561](https://github.com/real-logic/aeron/issues/561).
+* Revert failing C++ build due to [PR #555](https://github.com/aeron-io/aeron/issues/555). [Issue #560](https://github.com/aeron-io/aeron/issues/560).
+* Make the C/C++ build more modular. [PR #561](https://github.com/aeron-io/aeron/issues/561).
 * Preserve original segment file length when extending a recording.
 * Update Java samples showing how IPv4 can give better performance.
-* Add support for multi-destination subscriptions to the C++ client. [PR #568](https://github.com/real-logic/aeron/issues/568).
+* Add support for multi-destination subscriptions to the C++ client. [PR #568](https://github.com/aeron-io/aeron/issues/568).
 * Correct typos in documentation.
 * Add the ability to query the `stopPosition` of a recording in a single call.
 * Add the ability to query for the last recording matching `channel/stream-id/session-id` in the archive.
 * Don't attempt replay of archive entries that are marked invalid.
-* Set better example with list recordings samples from the Archive. [Issue #565](https://github.com/real-logic/aeron/issues/565).
+* Set better example with list recordings samples from the Archive. [Issue #565](https://github.com/aeron-io/aeron/issues/565).
 * Detect and handle thread interrupt in Aeron, Archive, and Cluster Java clients.
-* Initialise variable in `StringUtil.h`. [Issue #562](https://github.com/real-logic/aeron/issues/562).
+* Initialise variable in `StringUtil.h`. [Issue #562](https://github.com/aeron-io/aeron/issues/562).
 * Allow replay from the current recorded position in the Archive.
 * Add missing copy assignment operators to C++ client.
 * Upgrade to Byte Buddy 1.9.0.
@@ -1950,11 +1950,11 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Agrona 0.9.26.
 
 ## 1.11.2 (05 Oct 2018)
-* Fix formatting of counter label for stream positions that would corrupt channel and join position. [Issue #558](https://github.com/real-logic/aeron/issues/558).
+* Fix formatting of counter label for stream positions that would corrupt channel and join position. [Issue #558](https://github.com/aeron-io/aeron/issues/558).
 * Fix potential race condition with updating receiver window for Java and C Media drivers. Impact likely to be more significant on 32-bit platforms.
 * Allow accepting of subscriptions when image is in the INIT state. It could be observed that 2 or more subscriptions could see only the first succeed when done in quick succession on a dedicated thread mode.
 * Fix potential overflow in position calculations when updating the Archive Catalog after an unclean shutdown.
-* Use relative source for exceptions in C++ client. [PR #555](https://github.com/real-logic/aeron/pull/555).
+* Use relative source for exceptions in C++ client. [PR #555](https://github.com/aeron-io/aeron/pull/555).
 * Fix SHARED_NETWORK threading mode for C Media Driver.
 * Upgrade to Shadow 4.0.0.
 * Upgrade to SBE 1.8.9.
@@ -1966,13 +1966,13 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Gradle 4.10.1.
 
 ## 1.11.0 (12 Sep 2018)
-* Account for message header when listing descriptors from the archive. [Issue #550](https://github.com/real-logic/aeron/issues/550).
+* Account for message header when listing descriptors from the archive. [Issue #550](https://github.com/aeron-io/aeron/issues/550).
 * Reduce allocation of exceptions when network issues occur.
 * Delete log buffers that are no longer referenced in C media driver.
 * Add system counter for failed attempted deletes of log buffers on Windows.
-* Fix build of C++ client on Clang 3.9, 4, and 5. [Issue #544](https://github.com/real-logic/aeron/issues/544).
+* Fix build of C++ client on Clang 3.9, 4, and 5. [Issue #544](https://github.com/aeron-io/aeron/issues/544).
 * Prepare for building on Java 11.
-* Finally get Aeron working on Sparc. [Issue #359](https://github.com/real-logic/aeron/issues/359).
+* Finally get Aeron working on Sparc. [Issue #359](https://github.com/aeron-io/aeron/issues/359).
 * Allow for debug logging in the Java driver via the `aeron.event.log.filename` system property and reduce allocation when using this.
 * Upgrade to Byte Buddy 1.8.21.
 * Upgrade to Mockito 2.22.0.
@@ -1993,7 +1993,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Apply `const` to methods and arguments in C++ client where appropriate.
 * Added a busy spin idle strategy to C driver that uses X86 PAUSE and make the noop idle strategy truly no op.
 * Added `NoOpIdleStrategy` to C++ client.
-* Fix overflow in large reassembly buffers. [PR #538](https://github.com/real-logic/aeron/pull/538).
+* Fix overflow in large reassembly buffers. [PR #538](https://github.com/aeron-io/aeron/pull/538).
 * Set `ByteBuffer`s in Java client to be little endian for underlying log buffers.
 * Upgrade to Checkstyle 8.12.
 * Upgrade to Byte Buddy 1.8.15.
@@ -2003,7 +2003,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 
 ## 1.10.4 (30 Jul 2018)
 * Small improvement to startup time for Java Media Driver.
-* Fix C++ compile for Visual Studio on Windows. [PR #528](https://github.com/real-logic/aeron/pull/528).
+* Fix C++ compile for Visual Studio on Windows. [PR #528](https://github.com/aeron-io/aeron/pull/528).
 * Fix issue causing a seg fault on Windows when connections are closed but clients are holding subscriptions.
 * Set control channel to be sparse for faster connections with the archive.
 * Allow setting of log buffers to be sparse on a per connection basis by using `sparse=true` as a channel URI param.
@@ -2020,9 +2020,9 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 ## 1.10.2 (16 Jul 2018)
 * Reduce allocation when setting up new connections.
 * Allow multiple replays for the same session in the archive if using tag references.
-* Change response publication from concurrent to exclusive so that a connect response is not missed due to another connection on the same channel and stream id. [Issue #525](https://github.com/real-logic/aeron/issues/525).
-* Guard against the Aeron client being used in a re-entrant fashion from a image or counter callback. [Issue #524](https://github.com/real-logic/aeron/issues/524).
-* Enqueue new image events in the archive to avoid race when sending a control action. [Issue #524](https://github.com/real-logic/aeron/issues/524).
+* Change response publication from concurrent to exclusive so that a connect response is not missed due to another connection on the same channel and stream id. [Issue #525](https://github.com/aeron-io/aeron/issues/525).
+* Guard against the Aeron client being used in a re-entrant fashion from a image or counter callback. [Issue #524](https://github.com/aeron-io/aeron/issues/524).
+* Enqueue new image events in the archive to avoid race when sending a control action. [Issue #524](https://github.com/aeron-io/aeron/issues/524).
 * Return subscription id when starting an archive recording so it can be stopped by id as an alternative to channel and stream id.
 * Upgrade to Byte Buddy 1.8.13.
 * Upgrade to Mockito 2.19.1.
@@ -2033,7 +2033,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Change default send to status message poll ratio from 4 to 6 for more efficient message sending.
 * Check send and receive channel endpoint UDP datagram channels are open and connected to avoid exception allocation.
 * Move authentication interfaces from the cluster module to aeron client module under the security package.
-* Fix issue with missing passing of relevant id for error codes in response from the archive. [Issue #523](https://github.com/real-logic/aeron/issues/523).
+* Fix issue with missing passing of relevant id for error codes in response from the archive. [Issue #523](https://github.com/aeron-io/aeron/issues/523).
 * Upgrade to Checkstyle 8.11.
 * Upgrade to Gradle 4.8.1.
 * Upgrade to SBE 1.8.3.
@@ -2045,13 +2045,13 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Support the extending of an existing recording with a different `session-id`.
 * Add error codes to Archive exceptions so that they can be programatically handled.
 * Provide Aeron specific exceptions where relevant.
-* Add the ability to add and remove endpoint destinations to subscriptions so they can receive from multiple sources to the same `Subscription`. Details of usage can be found on the [Wiki](https://github.com/real-logic/aeron/wiki/Multiple-Destinations).
+* Add the ability to add and remove endpoint destinations to subscriptions so they can receive from multiple sources to the same `Subscription`. Details of usage can be found on the [Wiki](https://github.com/aeron-io/aeron/wiki/Multiple-Destinations).
 * Add support for tagging subscriptions and publications so they can be referrenced.
 * Expand `ChannelUri` and `ChannelUriStringBuilder` to reflect new channel configuration params.
-* Simplify local function call with compile time polymorphic semantics for C++. [PR #514](https://github.com/real-logic/aeron/pull/514).
-* CMake improvements for native build. [PR #507](https://github.com/real-logic/aeron/pull/507).
+* Simplify local function call with compile time polymorphic semantics for C++. [PR #514](https://github.com/aeron-io/aeron/pull/514).
+* CMake improvements for native build. [PR #507](https://github.com/aeron-io/aeron/pull/507).
 * Reset Thread interrupted flag in Aeron client after catching an `InterruptedException`.
-* Allow the setting of the thread name on C++ `AgentRunner`. [PR #509](https://github.com/real-logic/aeron/pull/509).
+* Allow the setting of the thread name on C++ `AgentRunner`. [PR #509](https://github.com/aeron-io/aeron/pull/509).
 * Upgrade Google Benchmark to 1.4.0.
 * Upgrade to Checkstyle 8.10.1.
 * Upgrade to Byte Buddy 1.8.10.
@@ -2077,28 +2077,28 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 ## 1.9.1 (29 Apr 2018)
 * Set HTML 5 version in javadoc if building under Java 10 to avoid warning.
 * Use `Constructor` to avoid Java 10 deprecation warning when dynamically creating new object instances from a class.
-* Fix catalog refresh for Archive on restart for recordings that did not finish gracefully. [PR #502](https://github.com/real-logic/aeron/pull/502).
+* Fix catalog refresh for Archive on restart for recordings that did not finish gracefully. [PR #502](https://github.com/aeron-io/aeron/pull/502).
 * Upgrade to Gradle 4.7.
 * Upgrade to SBE 1.8.0.
 * Upgrade to Agrona 0.9.17.
 
 ## 1.9.0 (23 Apr 2018)
-* Add a new exclusive publication handler for the C++ client. [Issue #500](https://github.com/real-logic/aeron/issues/500).
+* Add a new exclusive publication handler for the C++ client. [Issue #500](https://github.com/aeron-io/aeron/issues/500).
 * Add a `StreamStat` tool for give a summary of all counters grouped by stream for monitoring.
 * Provide a publication position counter that is updated once per second for tracking the publishers for monitoring.
 * Provide monitoring counters for each Aeron client with their heartbeat timestamp.
 * Support the compressing or deletion of archive recordings by external scripts by giving a warning that the files are not available rather than giving an error.
 * Refinements to the Catalog tool.
-* Provide a limit on the range which can be reserved for session ids. [Issue #498](https://github.com/real-logic/aeron/issues/498).
-* Fix race with an Aeron client mapping a CnC file which has not been set the the correct length yet by the driver. [Issue #499](https://github.com/real-logic/aeron/issues/499).
+* Provide a limit on the range which can be reserved for session ids. [Issue #498](https://github.com/aeron-io/aeron/issues/498).
+* Fix race with an Aeron client mapping a CnC file which has not been set the the correct length yet by the driver. [Issue #499](https://github.com/aeron-io/aeron/issues/499).
 * Add the ability to truncate a recording in the archive whereby truncating to the stop position effectively deleting the recording.
 * Add the ability to query the current recorded position of an stream from a remote archive.
 * Add support for async connect to an archive.
 * Make archive catalog file length configurable and use a smaller default.
 * Fix write of data frame header for 32 bit machines, e.g. Raspberry Pi.
-* Faster and less garbage version for parsing URI endpoints. [Issue #491](https://github.com/real-logic/aeron/pull/491).
-* Sample code for doing large file transfer with Aeron. [Issue #237](https://github.com/real-logic/aeron/issues/237).
-* Add startup timestamp and PID to CnC file for monitoring. [Issue #480](https://github.com/real-logic/aeron/issues/480).
+* Faster and less garbage version for parsing URI endpoints. [Issue #491](https://github.com/aeron-io/aeron/pull/491).
+* Sample code for doing large file transfer with Aeron. [Issue #237](https://github.com/aeron-io/aeron/issues/237).
+* Add startup timestamp and PID to CnC file for monitoring. [Issue #480](https://github.com/aeron-io/aeron/issues/480).
 * Fix Javadoc generation so the index page references all classes.
 * Upgrade to Shadow 2.0.3.
 * Upgrade to Mockito 2.18.3.
@@ -2108,7 +2108,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Agrona 0.9.16.
 
 ## 1.8.2 (09 Mar 2018)
-* Fix vectored offer of large messages with offsets that do not start at zero. PR [#475](https://github.com/real-logic/aeron/pull/475).
+* Fix vectored offer of large messages with offsets that do not start at zero. PR [#475](https://github.com/aeron-io/aeron/pull/475).
 * Replace hot switch statements in the Java driver so the JIT can make better optimisation decisions.
 * Fix race issue with archive replaying an active recording and the existing recording stopping mid replay.
 * Add support for large pages to C driver.
@@ -2118,7 +2118,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 
 ## 1.8.1 (28 Feb 2018)
 * Guard against a counter being added with no key in C++ client. 
-* Change move to copy semantics for C++ client to avoid concurrency issues while iterating images under a subscription. Issue [#472](https://github.com/real-logic/aeron/issues/472).
+* Change move to copy semantics for C++ client to avoid concurrency issues while iterating images under a subscription. Issue [#472](https://github.com/aeron-io/aeron/issues/472).
 * Simplify archive recording so it works more consistently on all platforms. This has resulted in a better throughput and latency profile.
 * Rework archive to better handle concurrent usage of recording catalog and aeron client.
 * Handle case of removing a subscription that has not seen any traffic that could result in a `NullPointerException`.
@@ -2135,7 +2135,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Bring C++ client inline with Java by providing simpler methods for checking channel endpoint status.
 * Add a `MarkFile` so a second archive cannot be started accidentally in the same directory plus provide metadata about the running instance.
 * Improve the `RecordingPos` counter support from tracking the progress of a local recording in the archive.
-* Add the ability to change the linger timeout for a publication to wait around after close in case the receiver needs to recover loss. Issue [#452](https://github.com/real-logic/aeron/issues/452).
+* Add the ability to change the linger timeout for a publication to wait around after close in case the receiver needs to recover loss. Issue [#452](https://github.com/aeron-io/aeron/issues/452).
 * Support human friendly values such as `term-length=64m` and `mtu=4k` in channel URI params.
 * Improve system tests to be more suitable example code.
 * Improve C++ client performance when built for Windows.
@@ -2176,14 +2176,14 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Rework client close so it is constant time regardless of the number of publications and subscriptions.
 * Additional simplified API for adding counters that only require a label.
 * Improve efficiency of MDC (Multi-Destination-Cast) connections.
-* Clean up C/C++ build warnings. PR [#440](https://github.com/real-logic/aeron/pull/440).
+* Clean up C/C++ build warnings. PR [#440](https://github.com/aeron-io/aeron/pull/440).
 * Provide an API to start and stop an Archive recording without creating a Subscription.
-* Fixes for building C++ with Visual Studio. PR [#384](https://github.com/real-logic/aeron/pull/438).
+* Fixes for building C++ with Visual Studio. PR [#384](https://github.com/aeron-io/aeron/pull/438).
 * Add counter available and unavailable callbacks to the Aeron client.
 * Add the ability to set the Aeron directory to the Archive context.
 * Simplify API for getting channel endpoint status on a `Publication` or `Subscription` this is a breaking change to the feature introduced in the 1.6.0 release.
 * Add bounded control poll to `Image` so they can be conditionally consumed.
-* Fix samples for simple publication and subscription for timing issues. Issue [#435](https://github.com/real-logic/aeron/issues/435).
+* Fix samples for simple publication and subscription for timing issues. Issue [#435](https://github.com/aeron-io/aeron/issues/435).
 * Upgrade to Checkstyle 8.5.
 * Upgrade HdrHistogram for C/C++.
 * Upgrade to Mockito 2.13.0.
@@ -2202,7 +2202,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Decouple Archive from media driver so that the Java Archive can be used with the C media driver.
 * Tidy up logic in archive client to better handle unexpected messages from the archive and not read messages in pollers after message may have been released.
 * Modify unblock logic so that it does not apply to exclusive publications except in when past the active state.
-* Correct Javadoc for `Publication`s and concurrent semantics. Issue [#429](https://github.com/real-logic/aeron/issues/429).
+* Correct Javadoc for `Publication`s and concurrent semantics. Issue [#429](https://github.com/aeron-io/aeron/issues/429).
 * Update to SBE 1.7.5.
 * Update to Agrona 0.9.11.
 * Update to Byte Buddy 1.7.9.
@@ -2210,19 +2210,19 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Update to Checkstyle 8.4.
 
 ## 1.5.2 (01 Nov 2017)
-* Improve failure detection in `AeronArchive` client for when connections drop. Issue [#427](https://github.com/real-logic/aeron/issues/427).
+* Improve failure detection in `AeronArchive` client for when connections drop. Issue [#427](https://github.com/aeron-io/aeron/issues/427).
 * Add a lock to `AeronArchive` client so it is threadsafe.
-* Fix issue introduced with unblock logic that would not unblock when term had rotated ahead of blocked position. Issue [#424](https://github.com/real-logic/aeron/issues/424).
-* Remove use of PAGE_SIZE in C++ client to avoid compilation errors on Android. Issue [#405](https://github.com/real-logic/aeron/issues/405).
+* Fix issue introduced with unblock logic that would not unblock when term had rotated ahead of blocked position. Issue [#424](https://github.com/aeron-io/aeron/issues/424).
+* Remove use of PAGE_SIZE in C++ client to avoid compilation errors on Android. Issue [#405](https://github.com/aeron-io/aeron/issues/405).
 * Have `Publication` and `ExclusivePublication` have a common super class of Publication in Java so they can be interchanged.
 * Add `isConnected()` method to Subscription.
-* Check window length against socket buffer on start up fail fast. Issue [#420](https://github.com/real-logic/aeron/issues/420).
+* Check window length against socket buffer on start up fail fast. Issue [#420](https://github.com/aeron-io/aeron/issues/420).
 * Support units (k, m, and g) for size such as `16k` for a 16 KB buffer length, and (s, ms, us, ns) for durations in system properties.
-* Add generated codecs to aeron-archive.jar. Issue [#416](https://github.com/real-logic/aeron/issues/416).
+* Add generated codecs to aeron-archive.jar. Issue [#416](https://github.com/aeron-io/aeron/issues/416).
 * Upgrade to Mockito 2.11.0.
 
 ## 1.5.1 (16 Oct 2017)
-* Fix bug with segment filename generation for the Archive. [#414](https://github.com/real-logic/aeron/issues/414).
+* Fix bug with segment filename generation for the Archive. [#414](https://github.com/aeron-io/aeron/issues/414).
 * Further validation of publication parameters to the C media driver.
 * Duplicate ByteBuffers for terms in client so independent subscriptions can operate in a threadsafe manner if they require access to the underlying ByteBuffers for onwards IO.
 * Remove `aeron.term.buffer.max.length` property as it is not needed given current usage.
@@ -2231,19 +2231,19 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Agrona 0.9.9.
 
 ## 1.5.0 (11 Oct 2017)
-* Separate `sendmmsg` and `recvmmsg` detection in C driver to support older kernels. Issue [#412](https://github.com/real-logic/aeron/issues/412).
+* Separate `sendmmsg` and `recvmmsg` detection in C driver to support older kernels. Issue [#412](https://github.com/aeron-io/aeron/issues/412).
 * Better support the cycling of connections so they consume less resources when lingering.
 * Provide more immediate detection of an unconnected IPC stream.
-* Allow spy subscriptions to simulate a network connection so a network publication can progress when no receivers are present. Issue [#393](https://github.com/real-logic/aeron/issues/393).
-* Add configuration for page size so the files can be on storage using huge pages to reduce TLB misses. Issue [#387](https://github.com/real-logic/aeron/issues/387)
+* Allow spy subscriptions to simulate a network connection so a network publication can progress when no receivers are present. Issue [#393](https://github.com/aeron-io/aeron/issues/393).
+* Add configuration for page size so the files can be on storage using huge pages to reduce TLB misses. Issue [#387](https://github.com/aeron-io/aeron/issues/387)
 * Limit maximum message length to be 16MB to encourage better design and streaming in chunks.
-* Change concurrent publication algorithm to better handle the case of thread starvation with publishers and allow other publishers to help rotate a log if another publication is interrupted, or dies, while it is rotating the log. Issue [#377](https://github.com/real-logic/aeron/issues/377).
+* Change concurrent publication algorithm to better handle the case of thread starvation with publishers and allow other publishers to help rotate a log if another publication is interrupted, or dies, while it is rotating the log. Issue [#377](https://github.com/aeron-io/aeron/issues/377).
 * Add `Subscription.isConnected()`.
 * Add event logging for events which result in an exception.
 * Add the ability to set JVM_OPTS from an environment variable in command line scripts.
 * Pass through command line arguments and system properties in sample scripts.
-* Allow for mapped buffers to be ref counted and shared across publications and subscriptions within a client. Issue [#365](https://github.com/real-logic/aeron/issues/365).
-* Add vectored IO for publishing a number of buffers which make up a message as a single operation. Issues [#401](https://github.com/real-logic/aeron/pull/401), [#394](https://github.com/real-logic/aeron/issues/394).
+* Allow for mapped buffers to be ref counted and shared across publications and subscriptions within a client. Issue [#365](https://github.com/aeron-io/aeron/issues/365).
+* Add vectored IO for publishing a number of buffers which make up a message as a single operation. Issues [#401](https://github.com/aeron-io/aeron/pull/401), [#394](https://github.com/aeron-io/aeron/issues/394).
 * Reduce copying, interface scanning, and object allocation for channel setup in Java.
 * Upgrade to SBE 1.7.2.
 * Upgrade to Agrona 0.9.8.
@@ -2256,25 +2256,25 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Improve C driver build when OS features are not available so it degrades more gracefully.
 * Tidy up of media driver configuration and added Javadoc. Note that if you used `Context.dirsDeleteOnStart(boolean)` for testing that it has been renamed to `Context.dirDeleteOnStart(boolean)`.
 * Add configuration option so that high resolution timers can be enabled on Windows.
-* Fix issue with term buffer length of 1GB. [Issue #388](https://github.com/real-logic/aeron/issues/388).
+* Fix issue with term buffer length of 1GB. [Issue #388](https://github.com/aeron-io/aeron/issues/388).
 
 ## 1.4.0 (21 Aug 2017)
-* Native media driver written in C for greater throughput on Linux. Get started [here...](https://github.com/real-logic/aeron/wiki/C-Media-Driver-Operation).
-* Archive service in Java to support the recording and replay of message streams. Get started [here...](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts/archive).
+* Native media driver written in C for greater throughput on Linux. Get started [here...](https://github.com/aeron-io/aeron/wiki/C-Media-Driver-Operation).
+* Archive service in Java to support the recording and replay of message streams. Get started [here...](https://github.com/aeron-io/aeron/tree/master/aeron-samples/scripts/archive).
 * Improved `AeronStat` for running in a Windows console and added `delay` param for controlling the update cycle in seconds.
-* Handle race condition on driver start when checking if it is active yet. [Issue #385](https://github.com/real-logic/aeron/issues/385).
+* Handle race condition on driver start when checking if it is active yet. [Issue #385](https://github.com/aeron-io/aeron/issues/385).
 * Update `FlowControl` API to support a `shouldLinger` method and EOS parameters to allow for faster clean up of resources.
-* Encapsulate buffer and length into a struct for atomic update of images under a subscription in C++. [Issue #383](https://github.com/real-logic/aeron/issues/383).
+* Encapsulate buffer and length into a struct for atomic update of images under a subscription in C++. [Issue #383](https://github.com/aeron-io/aeron/issues/383).
 * Add `Subscription::controlPoll` to C++ client.
-* C++ client was not going round robin on the images under a subscription. [Issue #381](https://github.com/real-logic/aeron/issues/381).
+* C++ client was not going round robin on the images under a subscription. [Issue #381](https://github.com/aeron-io/aeron/issues/381).
 * Added `AgentInvoker` to C++ client for removing the need for the client conductor thread.
-* Fix issues with publications being unblocked when clients are closing and creating new subscriptions. [Issue #377](https://github.com/real-logic/aeron/issues/377).
+* Fix issues with publications being unblocked when clients are closing and creating new subscriptions. [Issue #377](https://github.com/aeron-io/aeron/issues/377).
 * Add `Publication.MAX_POSITION_EXCEEDED` return code from offer for when `termId` can wrap due to using small term buffer lengths.
-* Add `shared_ptr` for LogBuffer saved in `Publication` and `ExclusivePublication` to keep mapping around while in scope.  [Issue #371](https://github.com/real-logic/aeron/issues/371).
-* Rework Java client to better support timeouts and closing from other threads to help avoid segfaults. [Issue #371](https://github.com/real-logic/aeron/issues/371).
+* Add `shared_ptr` for LogBuffer saved in `Publication` and `ExclusivePublication` to keep mapping around while in scope.  [Issue #371](https://github.com/aeron-io/aeron/issues/371).
+* Rework Java client to better support timeouts and closing from other threads to help avoid segfaults. [Issue #371](https://github.com/aeron-io/aeron/issues/371).
 * Publications store `registrationId` and `correlationId` with the ability to call `Publication.isOriginal()` to determine if this is the first publication added for a given channel and streamId on a driver.
 * Move access to the `AgentInvoker` from `Aeron.Context` to `Aeron` on the client and `MediaDriver.Context` to `MediaDriver`.
-* Fix alignment types in native buffers for supporting processors which require alignment. [Issue #359](https://github.com/real-logic/aeron/issues/359).
+* Fix alignment types in native buffers for supporting processors which require alignment. [Issue #359](https://github.com/aeron-io/aeron/issues/359).
 * Counters now have labels in US_ASCII rather than UTF-8 to be more efficient as they are restricted to US_ASCII anyway.
 * `Image.joiningPosition()` has been renamed to `Image.joinPosition()`.
 * `ByteBuffer`s in `Subscription` and `Image` polling callbacks now have offsets the same as termBuffer offsets so the `ByteBuffer` can be used directly.
@@ -2303,14 +2303,14 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Add `Image.joiningPosition()`.
 * Avoid use of `std::function` for performance in C++.
 * Add `ExclusivePublication` support to C++.
-* Close file descriptor after mapping an existing file in C++. Issue [#339](https://github.com/real-logic/aeron/issues/339)
+* Close file descriptor after mapping an existing file in C++. Issue [#339](https://github.com/aeron-io/aeron/issues/339)
 * Upgrade to Checkstyle 7.7.
 * Upgrade to Agrona 0.9.6.
 
 ## 1.2.5 (12 Apr 2017)
 * Make `ExclusiveBufferClaim.flags()` consistent with `Header.flags()`.
 * Move responsibility for closing channel endpoints on shutdown from the driver-conductor to sender and receiver as appropriate.
-* Don't wait for Receiver to close a channel endpoint within the driver conductor. Issue [#338](https://github.com/real-logic/aeron/issues/338).
+* Don't wait for Receiver to close a channel endpoint within the driver conductor. Issue [#338](https://github.com/aeron-io/aeron/issues/338).
 * Remove use of `RandomAccessFile` so that only `FileChannel`s are used to reference files.
 * Improve efficiency of startup.
 * Upgrade to Agrona 0.9.5.
@@ -2352,7 +2352,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to SBE 1.6.0.
 
 ## 1.2.0 (22 Feb 2017)
-* [Multi-Destination-Cast](https://github.com/real-logic/Aeron/wiki/Channel-Configuration) for multicast like semantics over multiple UDP unicast streams.
+* [Multi-Destination-Cast](https://github.com/aeron-io/Aeron/wiki/Channel-Configuration) for multicast like semantics over multiple UDP unicast streams.
 * Linger networked `Publication`s that have spies until the spies have caught up with the sender position.
 * Manage `Image` availability and `Subscription`s for IPC in the same way as for network streams.
 * Performance improvements from fixing a few false sharing issues.
@@ -2370,9 +2370,9 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 ## 1.1.0 (23 Jan 2017)
 * Numerous small performance improvements.
 * Fix bug with publications going NOT_CONNECTED because nano time was used rather than the epoch clock.
-* Ability to subscribe to a stream as `reliable=false` which enables gaps being filled without invoking the [reliable recovery](https://github.com/real-logic/Aeron/wiki/Message-Delivery-Assurances) process.
-* [Loss Reporting](https://github.com/real-logic/Aeron/wiki/Monitoring-and-Debugging#loss-reporting) by stream for monitoring.
-* OSI layer 4 [congestion control/avoidance](https://github.com/real-logic/aeron/wiki/Flow-and-Congestion-Control) service which can optionally be enabled on congested networks.
+* Ability to subscribe to a stream as `reliable=false` which enables gaps being filled without invoking the [reliable recovery](https://github.com/aeron-io/Aeron/wiki/Message-Delivery-Assurances) process.
+* [Loss Reporting](https://github.com/aeron-io/Aeron/wiki/Monitoring-and-Debugging#loss-reporting) by stream for monitoring.
+* OSI layer 4 [congestion control/avoidance](https://github.com/aeron-io/aeron/wiki/Flow-and-Congestion-Control) service which can optionally be enabled on congested networks.
 * Support for running 32-bit C++ clients on ARM.
 * Rework of loss detection to make it more efficient.
 * Ability to measure RTT added to the network protocol.
@@ -2424,7 +2424,7 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to Agrona 0.5.6.
 
 ## 1.0.2 (15 Oct 2016)
-* Bugfix for double free of counters that resulted in issues [#269](https://github.com/real-logic/aeron/issues/269) and [#281](https://github.com/real-logic/aeron/issues/281).
+* Bugfix for double free of counters that resulted in issues [#269](https://github.com/aeron-io/aeron/issues/269) and [#281](https://github.com/aeron-io/aeron/issues/281).
 * Enable high resolution timer on Windows for more regular polling.
 * Add sender limit as a counter for extra telemetry.
 * Avoid false sharing on `Sender` and `Subscription` round robin counters.
@@ -2472,12 +2472,12 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Constrain in-flight windows that have been miss-configured to fit within term buffers.
 * Counters for receiver rebuild position and joining position on streams for subscribers.
 * Reduce memory footprint and processing for NAKs.
-* Fix for stream sticking when loss occurred on the last frame in a term. [Issue #245](https://github.com/real-logic/aeron/issues/245)
+* Fix for stream sticking when loss occurred on the last frame in a term. [Issue #245](https://github.com/aeron-io/aeron/issues/245)
 * Removed the need for `aeron.rcv.buffer.length` as a configuration option.
 * The ability to set the reserved value field in the header when calling a overloaded `Publication.offer()` taking a function that returns the value. Useful for applying a checksum or timestamp.
-* The ability to spy on an outgoing network stream as an IPC Subscription. Useful for archiving. [Issue #230](https://github.com/real-logic/aeron/issues/230)
+* The ability to spy on an outgoing network stream as an IPC Subscription. Useful for archiving. [Issue #230](https://github.com/aeron-io/aeron/issues/230)
 * Warn when old style channel URIs are used and update all samples to use the new format.
-* Ability to set term length as a URI param to the channel when adding a stream. This overrides the defaults for `aeron.term.buffer.length` and `aeron.ipc.term.buffer.length`. [Issue #193](https://github.com/real-logic/aeron/issues/193)
+* Ability to set term length as a URI param to the channel when adding a stream. This overrides the defaults for `aeron.term.buffer.length` and `aeron.ipc.term.buffer.length`. [Issue #193](https://github.com/aeron-io/aeron/issues/193)
 * Target minimum of CMAKE 3.0.2 for c++.
 * Validate MTU lengths are correct multiples and within range.
 * Change `Image.filePoll()` to `Image.rawPoll()` and allow access to the underlying `UnsafeBuffer`. This is useful for adding things like a checksum to header reserved value field.

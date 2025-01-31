@@ -12,7 +12,7 @@ In this case we have a channel that flows from client to server, which we refer 
 The channel that sends data back from the server to the client is the response channel.
 
 The examples below show the bare minimum needed to configure the response channels.
-For a more complete code sample please look in the repository's [sample directory](https://github.com/real-logic/aeron/tree/master/aeron-samples/src/main/java/io/aeron/response).
+For a more complete code sample please look in the repository's [sample directory](https://github.com/aeron-io/aeron/tree/master/aeron-samples/src/main/java/io/aeron/response).
 
 ## Client Setup
 

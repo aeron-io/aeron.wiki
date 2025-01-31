@@ -4,9 +4,9 @@ The Aeron API is designed to be as simple as possible and no simpler. In this gu
 set of applications demonstrating specific points as we do. The entire applications can be found in the locations
 below. Note the the C++ implementation is client only, the Java Media Driver process must be running to support the C++ and Java clients.
 
-* [BasicPublisher](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/cpp/BasicPublisher.cpp)
-* [BasicSubscriber](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/cpp/BasicSubscriber.cpp)
-* [AeronStat](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/cpp/AeronStat.cpp)
+* [BasicPublisher](https://github.com/aeron-io/aeron/blob/master/aeron-samples/src/main/cpp/BasicPublisher.cpp)
+* [BasicSubscriber](https://github.com/aeron-io/aeron/blob/master/aeron-samples/src/main/cpp/BasicSubscriber.cpp)
+* [AeronStat](https://github.com/aeron-io/aeron/blob/master/aeron-samples/src/main/cpp/AeronStat.cpp)
 
 NOTE: The Doxygen doc is the definitive source of documentation. Please consider this guide as only a starting point.
 
@@ -74,7 +74,7 @@ std::shared_ptr<Aeron> aeron = Aeron::connect(context);
 ### AtomicBuffer
 
 Accessing and modifying buffers that Aeron uses for sending and receiving of messages is done via an instance of
-[`AtomicBuffer`](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/cpp/concurrent/AtomicBuffer.h).
+[`AtomicBuffer`](https://github.com/aeron-io/aeron/blob/master/aeron-client/src/main/cpp/concurrent/AtomicBuffer.h).
 
 The methods should look familiar to anyone you uses Java `ByteBuffer` regularly. However, it can be easily bypassed for those more familiar handling pointers to memory.
 
@@ -259,7 +259,7 @@ The needs of an application, or system, are quite complex. The common use case i
 ### Monitoring
 
 The Aeron Media Driver and the status of various buffers may be monitored outside of the driver via the counter files in use by the driver. Below is the major
-parts of an example application, [AeronStat](https://github.com/real-logic/aeron/blob/master/aeron-samples/src/main/cpp/AeronStat.cpp) that reads this data and prints it periodically.
+parts of an example application, [AeronStat](https://github.com/aeron-io/aeron/blob/master/aeron-samples/src/main/cpp/AeronStat.cpp) that reads this data and prints it periodically.
 
 ```cpp
 Settings settings = parseCmdLine(cp, argc, argv);

@@ -4,7 +4,7 @@ This is similar to stack trace that would be produced by an exception in Java, b
 Firstly, it needs to be manually constructed, i.e. each step in the stack needs to be set by code and it also allows for additional context information to be captured at each level in the stack.
 Being able to append user data to the error stack is useful to allow context information to be included in the error without having to pass it up or down the call tree just for it to be included in the error message.
 
-With the file [aeron_error.h](https://github.com/real-logic/aeron/blob/master/aeron-client/src/main/c/util/aeron_error.h) there are two macros that are defined, `AERON_SET_ERR` and `AERON_APPEND_ERR`.
+With the file [aeron_error.h](https://github.com/aeron-io/aeron/blob/master/aeron-client/src/main/c/util/aeron_error.h) there are two macros that are defined, `AERON_SET_ERR` and `AERON_APPEND_ERR`.
 These should be used whenever an error is encountered.
 There are some rules that should be applied to determine which one to use.
 

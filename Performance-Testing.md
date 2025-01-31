@@ -2,7 +2,7 @@ Aeron is designed to provide high-throughput and low-latency message transport f
 
 A number of tests are provided in the samples module to test both latency and throughput.
 
-Comparisons of Aeron with other algorithms for RTT IPC latency can be found [here](https://github.com/real-logic/benchmarks).
+Comparisons of Aeron with other algorithms for RTT IPC latency can be found [here](https://github.com/aeron-io/benchmarks).
 
 A guide for running tests on AWS can be found [here](https://hub.aeron.io/aeron_performance_testing).
 
@@ -25,7 +25,7 @@ Adjust socket limits:
     $ sudo sysctl -w net.inet.tcp.sendspace=2097152 
     $ sudo sysctl -w net.inet.tcp.recvspace=2097152
 
-_**Note:** Make sure that the Aeron directory is created on a RAM disk. See [Best-Practices-Guide#macdarwin](https://github.com/real-logic/aeron/wiki/Best-Practices-Guide#macdarwin) on how to do that._
+_**Note:** Make sure that the Aeron directory is created on a RAM disk. See [Best-Practices-Guide#macdarwin](https://github.com/aeron-io/aeron/wiki/Best-Practices-Guide#macdarwin) on how to do that._
 
 **Windows**
 
@@ -47,7 +47,7 @@ Explanation of configuration options:
 
 ### Execution
 
-Sample [scripts](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts) are available to make the following more convenient in the [aeron-samples](https://github.com/real-logic/aeron/tree/master/aeron-samples) module.
+Sample [scripts](https://github.com/aeron-io/aeron/tree/master/aeron-samples/scripts) are available to make the following more convenient in the [aeron-samples](https://github.com/aeron-io/aeron/tree/master/aeron-samples) module.
 
 Run the media driver:
 
@@ -143,7 +143,7 @@ Run the Publisher:
 
 ## Archive Performance
 
-Aeron supports the recording and replay of live streams from persistent storage. [Samples](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts/archive) to test performance can give a good feel for what your hardware is capable of. Further details of the [Aeron Archive](https://github.com/real-logic/aeron/wiki/Aeron-Archive) can be found on wiki.
+Aeron supports the recording and replay of live streams from persistent storage. [Samples](https://github.com/aeron-io/aeron/tree/master/aeron-samples/scripts/archive) to test performance can give a good feel for what your hardware is capable of. Further details of the [Aeron Archive](https://github.com/aeron-io/aeron/wiki/Aeron-Archive) can be found on wiki.
 
 ## Profiling
 

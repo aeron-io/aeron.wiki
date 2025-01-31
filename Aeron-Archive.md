@@ -1,11 +1,11 @@
-The [Aeron Archive](https://github.com/real-logic/aeron/tree/master/aeron-archive) service can record and replay messages streams from durable/persistent storage. The service is designed to be high performance and tests show that its major limitation is the performance of the storage for the recordings. With sufficiently fast storage the archive can record or replay a stream of message at full 10GigE line rate.
+The [Aeron Archive](https://github.com/aeron-io/aeron/tree/master/aeron-archive) service can record and replay messages streams from durable/persistent storage. The service is designed to be high performance and tests show that its major limitation is the performance of the storage for the recordings. With sufficiently fast storage the archive can record or replay a stream of message at full 10GigE line rate.
 
-Samples can be found [here](https://github.com/real-logic/aeron/blob/master/aeron-samples/scripts/archive/README.md) and
-systems tests [here](https://github.com/real-logic/aeron/tree/master/aeron-system-tests/src/test/java/io/aeron/archive).
+Samples can be found [here](https://github.com/aeron-io/aeron/blob/master/aeron-samples/scripts/archive/README.md) and
+systems tests [here](https://github.com/aeron-io/aeron/tree/master/aeron-system-tests/src/test/java/io/aeron/archive).
 
 ## Archive Service
 
-To start the Archive service you launch the [ArchivingMediaDriver](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/ArchivingMediaDriver.java) which includes the media driver by composition. This can run standalone or be embedded in another service. The configuration options can be found in the [Archive](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/Archive.java).
+To start the Archive service you launch the [ArchivingMediaDriver](https://github.com/aeron-io/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/ArchivingMediaDriver.java) which includes the media driver by composition. This can run standalone or be embedded in another service. The configuration options can be found in the [Archive](https://github.com/aeron-io/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/Archive.java).
 
 The service offers these main features:
 
@@ -43,9 +43,9 @@ The overall threading usage of the Archive is a combination for the `ArchviveThr
 
 ## Archive Client
 
-The [Archive Client](https://github.com/real-logic/aeron/tree/master/aeron-archive/src/main/java/io/aeron/archive/client) can communicate with an Archive using the [control protocol](https://github.com/real-logic/aeron/blob/master/aeron-archive/src/main/resources/archive/aeron-archive-codecs.xml) and receive events on the progress of recording via the recording events stream. To support dynamic subscribers for the recording events stream then its channel can be multicast or MDC (Multi-Destination-Cast).
+The [Archive Client](https://github.com/aeron-io/aeron/tree/master/aeron-archive/src/main/java/io/aeron/archive/client) can communicate with an Archive using the [control protocol](https://github.com/aeron-io/aeron/blob/master/aeron-archive/src/main/resources/archive/aeron-archive-codecs.xml) and receive events on the progress of recording via the recording events stream. To support dynamic subscribers for the recording events stream then its channel can be multicast or MDC (Multi-Destination-Cast).
 
-Samples using an archive can be found [here](https://github.com/real-logic/aeron/tree/master/aeron-samples/scripts/archive).
+Samples using an archive can be found [here](https://github.com/aeron-io/aeron/tree/master/aeron-samples/scripts/archive).
 
 ## Recording Durability
 

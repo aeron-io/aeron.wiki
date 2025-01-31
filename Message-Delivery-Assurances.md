@@ -4,7 +4,7 @@ For the purpose of this documentation we will be referring to the reliable trans
 
 The following modes are mutually exclusive on the same stream (channel and stream id pair) for the same media driver. If a later subscription conflicts with an pre-existing active subscription then a error will be raised with the new subscription is added.
 
-It is possible to get a report on observed loss via the [System Counters](https://github.com/real-logic/aeron/wiki/Monitoring-and-Debugging#system-and-position-counters) and [Loss Reporting](https://github.com/real-logic/aeron/wiki/Monitoring-and-Debugging#loss-reporting) tool.
+It is possible to get a report on observed loss via the [System Counters](https://github.com/aeron-io/aeron/wiki/Monitoring-and-Debugging#system-and-position-counters) and [Loss Reporting](https://github.com/aeron-io/aeron/wiki/Monitoring-and-Debugging#loss-reporting) tool.
 
 ## Reliable Transport Subscription
 
