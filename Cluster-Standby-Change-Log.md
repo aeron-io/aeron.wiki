@@ -1,3 +1,6 @@
+# 1.47.2 (2025-01-30)
+* [Java] Upgrade to Aeron 1.47.2.
+
 # 1.47.1 (2025-01-29)
 * [Java] Upgrade to Aeron 1.47.1.
 * [Java] Upgrade to ByteBuddy 1.16.1.
