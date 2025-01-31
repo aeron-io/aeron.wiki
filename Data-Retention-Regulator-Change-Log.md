@@ -1,3 +1,15 @@
+# 0.11.0 (2025-01-31)
+## Breaking changes
+- The `aeron-data-retention-regulator-x.y.z.jar` artifact is now a regular thin jar, the fat jar now lives in a new artifact `aeron-data-retention-regulator-x.y.z-all.jar`.
+- Upgrade Agrona to [2.0.1](https://github.com/real-logic/agrona/releases/tag/2.0.1) - [requires additional command line argument](https://github.com/aeron-io/agrona/releases/tag/2.0.0).
+## Changelog
+- Upgrade Aeron to [1.47.2](https://github.com/real-logic/aeron/releases/tag/1.47.2).
+- The jars now contain the README and the CHANGELOG:
+    ```
+    aeron-data-retention-regulator/README.md
+    aeron-data-retention-regulator/CHANGELOG.md
+    ```
+
 # 0.10.0 (2024-11-01)
 - Fix a bug where `RecordingMetadata` would be incorrectly populated (introduced in 0.7.0):
     - `maxRecordedPosition` would be correct only for stopped recordings, -1 for active ones
