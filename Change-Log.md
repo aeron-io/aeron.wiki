@@ -16,7 +16,8 @@
 ### Known issues
 
 * [Java] `ClusterBackup` might connect to two different Cluster nodes simultaneously whereby one is used to provide the live Raft log replay and to download the snapshots, whereas the other one is used to fetch the latest list of snapshot entries and the recording log metadata. As long as all of the Cluster nodes are "in sync" (i.e. have the same set of snapshots) then everything is ok. However, if the second node from which `ClusterBackup` fetches the snapshots was down for some time (i.e. does not have all of the snapshots) then the `ClusterBackup` might end up with a broken recording log whereby recording log entries will have a different log position to the underlying snapshot recordings.
-  Fixed in [1.47.3](https://github.com/aeron-io/aeron/releases/tag/1.47.3)
+   
+  Fixed in [1.47.3](https://github.com/aeron-io/aeron/releases/tag/1.47.3).
 
 ### Changelog
 
@@ -28,7 +29,8 @@
 ### Known issues
 
 * [Java] `ClusterBackup` might connect to two different Cluster nodes simultaneously whereby one is used to provide the live Raft log replay and to download the snapshots, whereas the other one is used to fetch the latest list of snapshot entries and the recording log metadata. As long as all of the Cluster nodes are "in sync" (i.e. have the same set of snapshots) then everything is ok. However, if the second node from which `ClusterBackup` fetches the snapshots was down for some time (i.e. does not have all of the snapshots) then the `ClusterBackup` might end up with a broken recording log whereby recording log entries will have a different log position to the underlying snapshot recordings.
-  Fixed in [1.47.3](https://github.com/aeron-io/aeron/releases/tag/1.47.3)
+  
+   Fixed in [1.47.3](https://github.com/aeron-io/aeron/releases/tag/1.47.3).
 
 ### Changelog
 
@@ -94,6 +96,9 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 
 ### Known issues
 * [Java] `AeronArchive#listRecording/listRecordings/listRecordingsForUri/listRecordingSubscriptions` might return a wrong recording information upon `BACK_PRESSURED`/`ADMIN_ACTION` result when sending a recording descriptor.
+* [Java] `ClusterBackup` might connect to two different Cluster nodes simultaneously whereby one is used to provide the live Raft log replay and to download the snapshots, whereas the other one is used to fetch the latest list of snapshot entries and the recording log metadata. As long as all of the Cluster nodes are "in sync" (i.e. have the same set of snapshots) then everything is ok. However, if the second node from which `ClusterBackup` fetches the snapshots was down for some time (i.e. does not have all of the snapshots) then the `ClusterBackup` might end up with a broken recording log whereby recording log entries will have a different log position to the underlying snapshot recordings.
+  
+   Fixed in [1.47.3](https://github.com/aeron-io/aeron/releases/tag/1.47.3).
 
 ### Changelog
 * [Java] Speedup `purgeSegments/deleteDetachedSegments` operations by only deleting files in a range between the current startPosition and the previous startPosition (purge) or the oldest existing segment file position (detached files).
