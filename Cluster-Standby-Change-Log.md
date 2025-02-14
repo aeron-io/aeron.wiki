@@ -1,3 +1,6 @@
+# 1.47.3 (2025-02-14)
+* [Java] Upgrade to Aeron 1.47.3.
+
 # 1.47.2 (2025-01-30)
 * [Java] Upgrade to Aeron 1.47.2.
 
