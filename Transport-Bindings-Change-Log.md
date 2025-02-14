@@ -1,3 +1,9 @@
+# 1.47.3 (2025-02-14)
+* [C] Upgrade to Aeron 1.47.3.
+
+# 1.47.2 (2025-01-30)
+* [C] Upgrade to Aeron 1.47.2.
+
 # 1.47.1 (2025-01-29)
 * [C] Fix ats_counter_transports_allocate to use the type_id parameter.
 
