@@ -1,13 +1,26 @@
 # 1.47.3 (2025-02-14)
+### Changelog
 * [C] Upgrade to Aeron 1.47.3.
 
+### Known issues
+* [DPDK] Performance regression in DPDK 24.11 on AWS. See below.
+
 # 1.47.2 (2025-01-30)
+### Changelog
 * [C] Upgrade to Aeron 1.47.2.
 
+### Known issues
+* [DPDK] Performance regression in DPDK 24.11 on AWS. See below.
+
 # 1.47.1 (2025-01-29)
+### Changelog
 * [C] Fix ats_counter_transports_allocate to use the type_id parameter.
 
+### Known issues
+* [DPDK] Performance regression in DPDK 24.11 on AWS. See below.
+
 # 1.47.0 (2025-01-17)
+### Changelog
 * [ATS] Upgrade to OpenSSL 3.4.0 and latest patch release versions.
 * [ATS] Update documentation to remove the term 'certs' to avoid confusion.
 * [ATS] Build ATS on Rocky 9.
@@ -17,6 +30,24 @@
 * [DPDK] Check result of the rte_eth_link_get call.
 * [DPDK] Update to match new concurrency primitives in Aeron.
 * [EF_VI] Upgrade to OpenOnload 9.0.1.86.
+
+### Known issues
+* [DPDK] Performance regression in DPDK 24.11 on AWS.
+
+  Running `aeronmd_dpdk` on AWS produces the following warning during startup:
+  ```bash
+  ENA_DRIVER: ena_set_queues_placement_policy(): NOTE: LLQ has been disabled as per user's request. This may lead to a huge performance degradation!
+  ```
+  This happens due to changes in LLQ configuration in 24.11 release whereby the default value was not set. This is already fixed in the upcoming DPDK 25.03 release. As the result the latency with DPDK is about **100x** worse compared to the previous release.
+
+  As a workaround LLQ can be manually enabled via startup parameters:
+  ```bash
+  $ ./aeronmd_dpdk --no-telemetry -l 0 -a "${DPDK_DEVICE},llq_policy=1"
+  ``` 
+  where `DPDK_DEVICE` refers to DPDK interface as listed by the `dpdk-devbind.py --status-dev net`, e.g.:
+  ```bash
+  $ ./aeronmd_dpdk --no-telemetry -l 0 -a "0000:00:06.0,llq_policy=1"
+  ```
 
 # 1.46.1 (2024-10-10)
 * [C] Update to match new concurrency primitives in Aeron OSS.
