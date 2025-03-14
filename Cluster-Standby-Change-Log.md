@@ -1,21 +1,25 @@
-# 1.47.3 (2025-02-14)
-* [Java] Upgrade to Aeron 1.47.3.
+## 1.47.4 - 2025-03-14
+* [Java] Fix duplicate classes in `aeron-extensions-agent.jar`.
+* [Java] Upgrade to Aeron [1.47.4](https://github.com/aeron-io/aeron/releases/tag/1.47.4).
 
-# 1.47.2 (2025-01-30)
-* [Java] Upgrade to Aeron 1.47.2.
+## 1.47.3 - 2025-02-14
+* [Java] Upgrade to Aeron [1.47.3](https://github.com/aeron-io/aeron/releases/tag/1.47.3).
 
-# 1.47.1 (2025-01-29)
-* [Java] Upgrade to Aeron 1.47.1.
+## 1.47.2 - 2025-01-30
+* [Java] Upgrade to Aeron [1.47.2](https://github.com/aeron-io/aeron/releases/tag/1.47.2).
+
+## 1.47.1 - 2025-01-29
+* [Java] Upgrade to Aeron [1.47.1](https://github.com/aeron-io/aeron/releases/tag/1.47.1).
 * [Java] Upgrade to ByteBuddy 1.16.1.
 * [Java] Upgrade to Versions 0.52.0.
 
-# 1.47.0 (2025-01-17)
-## Breaking changes
+## 1.47.0 - 2025-01-17
+### Breaking changes
 * [Java] Agrona upgrade brings breaking changes. See [2.0.0](https://github.com/aeron-io/agrona/releases/tag/2.0.0) release notes.
 
    _**Note:** `--add-opens java.base/jdk.internal.misc=ALL-UNNAMED` JVM option must be specified in order to run Aeron. In addition to `--add-opens java.base/java.util.zip=ALL-UNNAMED` that is required to running the Aeron Archive._
 
-## Changelog
+### Changelog
 * [Java] Await for log replay to start while in `SETUP_LOG` state, i.e. ensure that replay starts and the Archive start recording data. Ensure that remote Archive's errors are raised on the Standby node. Use proper alias for the recording and replay streams.
 * [Java] Remove remaining dynamic join APIs.
 * [Java] Print configuration on start if aeron.print.configuration=true is set.
@@ -32,7 +36,7 @@
 * [Java] Upgrade to Gradle 8.11.1.
 * [Java] Upgrade to Shadow 8.3.5.
 
-# 1.46.1 (2024-10-10)
+## 1.46.1 - 2024-10-10
 * [Java] Add overload and documentation to better explain transition operation behaviour.
 * [Java] Ensure that sessions from snapshots are correctly loaded in standby.
 * [Java] Use `BitUtil.generateRandomisedId()` to generate unique replay `session-id`.
@@ -40,11 +44,11 @@
 * [Java] Upgrade to Agrona 1.23.1.
 * [Java] Upgrade to SBE 1.33.1.
 
-# 1.46.0 (2024-08-25)
-## Breaking changes
+## 1.46.0 - 2024-08-25
+### Breaking changes
 * **JDK 17 is required for compiling and running!**
 
-## Changelog
+### Changelog
 * [Java] Ensure cluster mark file is closed during reset.
 * [Java] Add PremiumClusterTool operation for resetting a Cluster Standby by moving the recording log out of the way.
 * [Java] Debounce cluster standby control toggle signals.
@@ -66,5 +70,5 @@
 * [Java] Upgrade to JGit 6.10.0.202406032230-r.
 * [Java] Force ASM 9.7.
 
-# 1.44.2 (2024-05-21)
+## 1.44.2 - 2024-05-21
 - Fix a bug where sessions aren't closed (e.g., due to inactivity) after TransitionModule transitions from `STANDBY` to `CONSENSUS` due to some missing state.
