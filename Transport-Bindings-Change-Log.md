@@ -1,25 +1,31 @@
-# 1.47.3 (2025-02-14)
+## 1.47.4 - 2025-03-14
+### Changed
+* [DPDK] Downgrade to DPDK 24.07 due to performance regression on AWS.
+* [ATS] Upgrade to OpenSSL 3.4.1.
+* Upgrade to Aeron [1.47.4](https://github.com/aeron-io/aeron/releases/tag/1.47.4).
+
+## 1.47.3 - 2025-02-14
 ### Changelog
-* [C] Upgrade to Aeron 1.47.3.
+* [C] Upgrade to Aeron [1.47.3](https://github.com/aeron-io/aeron/releases/tag/1.47.3).
 
 ### Known issues
 * [DPDK] Performance regression in DPDK 24.11 on AWS. See below.
 
-# 1.47.2 (2025-01-30)
+## 1.47.2 - 2025-01-30
 ### Changelog
 * [C] Upgrade to Aeron 1.47.2.
 
 ### Known issues
 * [DPDK] Performance regression in DPDK 24.11 on AWS. See below.
 
-# 1.47.1 (2025-01-29)
+## 1.47.1 - 2025-01-29
 ### Changelog
 * [C] Fix ats_counter_transports_allocate to use the type_id parameter.
 
 ### Known issues
 * [DPDK] Performance regression in DPDK 24.11 on AWS. See below.
 
-# 1.47.0 (2025-01-17)
+## 1.47.0 - 2025-01-17
 ### Changelog
 * [ATS] Upgrade to OpenSSL 3.4.0 and latest patch release versions.
 * [ATS] Update documentation to remove the term 'certs' to avoid confusion.
@@ -49,17 +55,17 @@
   $ ./aeronmd_dpdk --no-telemetry -l 0 -a "0000:00:06.0,llq_policy=1"
   ```
 
-# 1.46.1 (2024-10-10)
+## 1.46.1 - 2024-10-10
 * [C] Update to match new concurrency primitives in Aeron OSS.
 * [Java] Upgrade to Aeron 1.46.5.
 * [Java] Upgrade to Agrona 1.23.1.
 * [Java] Upgrade to SBE 1.33.1.
 
-# 1.46.0 (2024-08-25)
-## Breaking changes
+## 1.46.0 - 2024-08-25
+### Breaking changes
 * **JDK 17 is required for compiling and running!**
 
-## Changelog
+### Changelog
 * [DPDK] Fix off-by one error when computing the subnet mask. For example, for IP address `10.192.160.0/19` the mask was computed as `255.255.192.0` whereas the correct value is `255.255.224.0`.
 * [DPDK] Allow gateway and local address to be left as empty strings for AWS.
 * [DPDK] Explicitly enable only supported network drivers during a build.
