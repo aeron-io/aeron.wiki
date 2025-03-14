@@ -1,5 +1,16 @@
-# 0.3.0 (2025-02-14)
-## Changed
+## 1.0.0 - 2025-03-14
+### Changed
+- **Breaking:** Changed `groupId` of the Java artifacts:
+  ```xml
+  <groupId>io.aeron.premium.selector</groupId>
+  <artifactId>aeron-selector</artifactId>
+  ```
+  The artifacts are available in [Adaptive premium repository](https://weareadaptive.jfrog.io/ui/repos/tree/General/aeron-premium).
+
+- Upgrade to Aeron [1.47.4](https://github.com/aeron-io/aeron/releases/tag/1.47.4).
+
+## 0.3.0 - 2025-02-14
+### Changed
 
 - **Breaking:** upgrade to Aeron 1.47.x.
    
@@ -16,16 +27,16 @@
 
   The artifacts are available in [aeron-premium/aeron-selector](https://weareadaptive.jfrog.io/ui/repos/tree/General/aeron-premium/aeron-selector) Artifactory repository.
 
-# 0.2.0 (2024-01-15)
-## Breaking changes
+## 0.2.0 - 2024-01-15
+### Breaking changes
 A client using this version won't be able to connect to aeronsd using an older version.
 
-## Changelog
+### Changelog
 - aeronsd will now flush stdout after each message if not running in a terminal.
 - aeronsd will now gracefully terminate on SIGTERM in addition to SIGINT, and both will result in 0 exit status.
 - Introduced Java client.
 - Improved error handling when accepting connections.
 - Tightened up validation to prevent multiple Selector clients being created with one Aeron client.
 
-# 0.1.0 (2024-01-03)
+## 0.1.0 - 2024-01-03
 Initial release.
