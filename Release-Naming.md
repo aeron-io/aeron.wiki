@@ -17,7 +17,7 @@ We recommend adoption of these builds be done with engagement from the Aeron tea
 Alpha builds will be incomplete versions of the features or products. I.e. early development builds. They should be considered to have an unstable API and come with limited documentation. We do not generally recommend the use of these components in a product environment, and as such issues will be treated as P3/P4 (development environments).
 
 ## Beta build
-Beta builds will be closer to a releasable version. They will be more stable than alpha, but should still be considered to have an unstable API and come. We do not generally recommend the use of these components in a product environment, and as such issues will be treated as P3/P4 (development environments).
+Beta builds will be closer to a releasable version. They will be more stable than alpha, but should still be considered to have an unstable API. We do not generally recommend the use of these components in a product environment, and as such issues will be treated as P3/P4 (development environments).
 
 ## Stable builds
 Versions without an -alpha or -beta suffix should be considered supported, stable builds of the product.
