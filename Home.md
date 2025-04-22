@@ -92,10 +92,6 @@ See the [[Change Log]] and [[Premium Change Log]] for what has gone into each re
     This is a compromise to limit fragmentation under concurrent publication. Messages larger than this should be 
     chunked before publication to Aeron.
 
-1.  __Q__: Why only support for Java 8?
-
-    __A__: Some of the core algorithms for the log and broadcast buffers require access to the Fences API and the   new Unsafe intrinsics for `getAndAdd()` that are implemented as LOCK XADD on x86.
-
 1.  __Q__: How does release numbering work?
 
     __A__: Aeron will follow a `<Major>.<Minor>.<Patch>` release numbering scheme.  
