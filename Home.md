@@ -99,9 +99,9 @@ See the [[Change Log]] and [[Premium Change Log]] for what has gone into each re
     **Minor Release**: Significant new features that are API extending and preserving.  
     **Patch Release**: Bugfixes and feature refinement.  
 
-1.  __Q__: My build is failing, what can be wrong?
+1.  __Q__: What versions of JDK does Aeron support?
 
-    __A__: Early versions of Java 8 have bugs that can generate incorrect code. Please use the latest version of Java 8 with an absolute minimum of 1.8.0_65. Aeron is tested and supported on Java 8, 11, and 17.
+    __A__: Aeron version 1.44.x and earlier require JDK 8.  Versions from 1.45.0 onwards require JDK 17.  We recommend that you use the latest patch release of the JDK that you are using as older versions can result in build errors.
 
 1.  __Q__: Aeron seems slow on Mac OS, why is that?
 
