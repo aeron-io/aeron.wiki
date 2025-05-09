@@ -1,3 +1,8 @@
+## 1.47.5 - 2025-05-09
+### Changed
+* [DPDK] Add debug tools to the release package.
+* Upgrade to `Aeron` [1.47.5](https://github.com/aeron-io/aeron/releases/tag/1.47.5).
+
 ## 1.47.4 - 2025-03-14
 ### Changed
 * [DPDK] Downgrade to DPDK 24.07 due to performance regression on AWS.
