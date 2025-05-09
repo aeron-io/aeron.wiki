@@ -1,3 +1,6 @@
+## 1.47.5 - 2025-05-09
+* [Java] Upgrade to Aeron [1.47.5](https://github.com/aeron-io/aeron/releases/tag/1.47.5).
+
 ## 1.47.4 - 2025-03-14
 * [Java] Fix duplicate classes in `aeron-extensions-agent.jar`.
 * [Java] Upgrade to Aeron [1.47.4](https://github.com/aeron-io/aeron/releases/tag/1.47.4).
