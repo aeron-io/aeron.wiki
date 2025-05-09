@@ -1,3 +1,14 @@
+## 1.47.5 (2025-05-09)
+* [Driver] Check if `EOS` flag bit is set instead of the entire mask. ([#1795](https://github.com/aeron-io/aeron/pull/1795))
+* [Driver] Record bytes lost in the loss report only once when a loss is detected, i.e. do not count the same loss when resending NAKs. (#1796)
+* [Driver] Prevent NetworkPublication's `pub-lmt` from wrapping around into the dirty term.  ([#1794](https://github.com/aeron-io/aeron/pull/1794))
+* [Cluster] Prevent ConsensusModule's state (`nextSessionId`) diverging between leader and follower nodes when a session is rejected during the authentication phase. ([#1774](https://github.com/aeron-io/aeron/pull/1774))
+* [Cluster] Only send TerminationAck to the leader that requested it. ([#1797](https://github.com/aeron-io/aeron/pull/1797))
+* [Cluster] Use separate fragment assemblers for IPC and UDP inputs.
+* [Client: C] Do not update image list change number when retaining/releasing images as those can be called from a client conductor thread.
+* [Client: C++ Wrapper] Use const on `Context.h` copy constructor.
+* [Archive Client: C] Call `close_session()` in `archive_close()`. ([#1778](https://github.com/aeron-io/aeron/pull/1778))
+
 ## 1.47.4 (2025-03-14)
 
 * [Driver] Increment retransmit count only if data was actually sent.
