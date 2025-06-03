@@ -1,3 +1,40 @@
+## 1.48.0 - 2025-06-03
+### Breaking changes
+* Maven coordinates changed, i.e. `groupId` was changed to **`io.aeron.premium.standby`**.
+  * **`aeron-cluster-standby`** - main module.
+  ```xml
+    <groupId>io.aeron.premium.standby</groupId>
+    <artifactId>aeron-cluster-standby</artifactId>
+    <version>1.48.0</version>
+  ```
+  * **`aeron-cluster-standby-agent`** - logging agent, previously was called `aeron-extensions-agent`.
+  ```xml
+    <groupId>io.aeron.premium.standby</groupId>
+    <artifactId>aeron-cluster-standby-agent</artifactId>
+    <version>1.48.0</version>
+  ```
+  * **`aeron-cluster-standby-samples`** - code samples.
+  ```xml
+    <groupId>io.aeron.premium.standby</groupId>
+    <artifactId>aeron-cluster-standby-samples</artifactId>
+    <version>1.48.0</version>
+  ```
+
+### Changelog
+* [Java] Set name for implicitly created Aeron clients.
+* [Java] Implement versioning for `TransitionMarkFile`.
+* [Java] Align TransitionMarkFile to file page size of the media driver.
+* [Java] Assert that snapshot counter is only incremented when standby snapshot is replicated.
+* [Java] Bump `Aeron` to [1.48.0](https://github.com/aeron-io/aeron/releases/tag/1.48.0).
+* [Java] Bump `Agrona` to [2.2.1](https://github.com/aeron-io/agrona/releases/tag/2.2.1).
+* [Java] Bump `SBE` to [1.35.1](https://github.com/aeron-io/simple-binary-encoding/releases/tag/1.35.1).
+* [Java] Bump `Checkstyle` to 10.24.0.
+* [Java] Bump `Gradle` to 8.14.1.
+* [Java] Bump `ByteBuddy` to 1.17.5.
+* [Java] Bump `JUnit` to 5.13.0.
+* [Java] Bump `Mockito` to 5.18.0.
+* [Java] Bump `ASM` to 9.8.
+
 ## 1.47.5 - 2025-05-09
 * [Java] Upgrade to Aeron [1.47.5](https://github.com/aeron-io/aeron/releases/tag/1.47.5).
 
