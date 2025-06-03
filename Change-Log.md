@@ -1,6 +1,6 @@
 ## 1.47.5 (2025-05-09)
 * [Driver] Check if `EOS` flag bit is set instead of the entire mask. ([#1795](https://github.com/aeron-io/aeron/pull/1795))
-* [Driver] Record bytes lost in the loss report only once when a loss is detected, i.e. do not count the same loss when resending NAKs. (#1796)
+* [Driver] Record bytes lost in the loss report only once when a loss is detected, i.e. do not count the same loss when resending NAKs. ([#1796](https://github.com/aeron-io/aeron/pull/1796))
 * [Driver] Prevent NetworkPublication's `pub-lmt` from wrapping around into the dirty term.  ([#1794](https://github.com/aeron-io/aeron/pull/1794))
 * [Cluster] Prevent ConsensusModule's state (`nextSessionId`) diverging between leader and follower nodes when a session is rejected during the authentication phase. ([#1774](https://github.com/aeron-io/aeron/pull/1774))
 * [Cluster] Only send TerminationAck to the leader that requested it. ([#1797](https://github.com/aeron-io/aeron/pull/1797))
