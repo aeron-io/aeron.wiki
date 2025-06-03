@@ -1,3 +1,17 @@
+## 1.48.0 - 2025-06-03
+### Changed
+* [ATS] Bump `OpenSSL` to 3.5.0.
+* [ATS] Updated documentation.
+* [DPDK] Upgrade to `DPDK` 25.03.
+* [DPDK] Fix type id of the `AERON_DPDK_COUNTER_ARP_MISS_TYPE_ID` counter.
+* [DPDK] Remove `AERON_DPDK_COUNTER_RX_DISCARD_NON_IP_TYPE_ID` and `AERON_DPDK_COUNTER_RX_DISCARD_NON_UDP_TYPE_ID` counters.
+* [DPDK] Free `aeron_dpdk_poller_t` on error.
+* [DPDK] Build with `-Dplatform=generic` by default.
+* [C] Refactor counter usage based on the Aeron API changes.
+* [C] Disable Archive API to avoid calling into Java build.
+* Upgrade to `Aeron` [1.48.0](https://github.com/aeron-io/aeron/releases/tag/1.48.0).
+* Bump `CMake` to 4.0.2.
+
 ## 1.47.5 - 2025-05-09
 ### Changed
 * [DPDK] Add debug tools to the release package.
