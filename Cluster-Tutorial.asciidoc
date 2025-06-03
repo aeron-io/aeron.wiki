@@ -18,7 +18,7 @@
 = Aeron Cluster Tutorial
 :sampleBaseDir: ../../..
 :sampleSourceDir: {sampleBaseDir}/src/main/java
-:aeronVersion: 1.47.0
+:aeronVersion: 1.48.0
 :sectnums:
 :source-highlighter: prettify
 :autofit-option:
@@ -142,7 +142,7 @@ The location on your computer where this has been checked out to will be referre
 
 This tutorial will include snippets of code from the working example. The scripts and classes for this tutorial are:
 
- * <AERON_HOME>/aeron-samples/src/main/java/io/aeron/samples/cluster/tutorial
+ * <AERON_HOME>/aeron-samples/src/main/java/io/aeron/samples/tutorial/cluster/
  ** BasicAuctionClusteredService.java
  ** BasicAuctionClusteredServiceNode.java
  ** BasicAuctionClusterClient.java
@@ -906,8 +906,7 @@ leader and see if our client is able to continue.
 [subs = "attributes+"]
 ----
 > java -cp <AERON_HOME>/aeron-all/build/libs/aeron-all-{aeronVersion}.jar \
---add-opens java.base/jdk.internal.misc=ALL-UNNAMED \
-io.aeron.cluster.ClusterTool node0/cluster list-members
+  io.aeron.cluster.ClusterTool node0/cluster list-members
 ----
 
 This will show a list of all the members in the cluster, similar to the following:
@@ -939,9 +938,9 @@ We can discover the `pid` for that member using the following command:
 
 [subs = "attributes+"]
 ----
-> java -cp <AERON_HOME>/aeron-all/build/libs/aeron-all-1.47.0.jar \
- --add-opens java.base/jdk.internal.misc=ALL-UNNAMED \
- io.aeron.cluster.ClusterTool node<leaderMemberId>/cluster pid
+> java -cp <AERON_HOME>/aeron-all/build/libs/aeron-all-{aeronVersion}.jar \
+  io.aeron.cluster.ClusterTool node<leaderMemberId>/cluster pid
+15060
 ----
 
 Note the second argument to the `ClusterTool` is the directory where the Consensus Module's stores its data, and we have
@@ -1065,9 +1064,8 @@ Firstly lets look at the recording log.
 
 [subs="attributes+"]
 ----
-> java -cp <AERON_HOME>/aeron-all/build/libs/aeron-all-1.47.0.jar \
---add-opens java.base/jdk.internal.misc=ALL-UNNAMED \
-io.aeron.cluster.ClusterTool node<leaderMemberId>/cluster snapshot
+> java -cp <AERON_HOME>/aeron-all/build/libs/aeron-all-{aeronVersion}.jar \
+  io.aeron.cluster.ClusterTool node0/cluster recording-log
 ----
 
 Which should show a recording log with a single entry:
