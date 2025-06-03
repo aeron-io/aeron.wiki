@@ -1,3 +1,46 @@
+## 1.1.1 - 2025-06-04
+### Changed
+- **C:** Add `aeronmd` binaries to the native build package.
+New release structure looks like this:
+```bash
+aeron-extensions/
+├── aeronmd
+│   ├── bin
+│   │   ├── aeronmd
+│   │   ├── AeronStat
+│   │   ├── DriverTool
+│   │   ├── ErrorStat
+│   │   └── LossStat
+│   └── lib
+│       └── libaeron_driver.so
+└── aeron-selector
+    ├── bin
+    │   └── aeronsd
+    ├── CHANGELOG.md
+    ├── extensions-build.info
+    ├── include
+    │   ├── aeron_selector.h
+    │   ├── AeronSelector.h
+    │   └── aeron_selector_version.h
+    ├── lib
+    │   └── libaeron_selector.so
+    └── README.md
+```
+### Fixed
+- **C:** Installing files for the native build.
+
+## 1.1.0 - 2025-06-03
+### Changed
+- Bump `Aeron` to 1.48.0.
+- **Java:** Bump `Agrona` to 2.2.1.
+- **Java:** Bump `ByeBuddy` to 1.17.5.
+- **Java:** Bump `Gradle` to 8.14.1.
+- **Java:** Bump `Checkstyle` to 10.24.0.
+- **Java:** Bump `Mockito` to 5.18.0.
+- **Java:** Bump `JUnit` to 5.13.0.
+- **Java:** Bump `ASM` to 9.8.
+- **C:** Bump `CMake` to 4.0.2.
+
 ## 1.0.0 - 2025-03-14
 ### Changed
 - **Breaking:** Changed `groupId` of the Java artifacts:
