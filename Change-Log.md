@@ -39,6 +39,10 @@
 
 * Affinity setting `AERON_DRIVER_ASYNC_EXECUTOR_CPU_AFFINITY` for async thread (`aeron_executor`) was removed.
 
+* Retransmit Receiver Window Multiple
+
+    To avoid overwhelming receivers in the event of retransmissions, Aeron limits the amount of data sent in a single retransmission to a multiple of the receiver window. Previously, this multiple was 16 for unicast, 16 for min and tagged multicast, and 4 for max multicast. It now defaults to 16 for unicast, 4 for all multicast strategies, and can be configured with the properties `aeron.unicast.flow.control.rrwm` and `aeron.multicast.flow.control.rrwm`.
+
 ### Changelog
 * [Java] Initialize `archiveId` early using CnC file if Aeron instance is not specified.
 * [Java] Close extension's Archive client.
