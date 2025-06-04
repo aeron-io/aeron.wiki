@@ -45,12 +45,7 @@
 
 * Linger timeout 
 
-    There is a new option to control how long untethered subscriptions will linger before being removed from flow control.  If the new untethered linger timeout is not set, the default timeout is equal to the untethered window limit timeout.  Previously, the untethered linger timeout was always equal to the window limit timeout. Now they can be changed independently. The new property name is `aeron.untethered.linger.timeout`.
-
-
-* Excessive logging removed
-
-    Removed excessive CMD_OUT_RESPONSE messages when logging is set to "all".
+    There is a new option to control how long untethered subscriptions will linger before being removed from flow control.  If the new untethered linger timeout is not set, the default timeout is equal to the untethered window limit timeout.  Previously, the untethered linger timeout was always equal to the window limit timeout. Now they can be changed independently. The new property name is `aeron.untethered.linger.timeout`. It can also be set via `untethered-linger-timeout` URI parameter.
 
 ### Changelog
 * [Java] Initialize `archiveId` early using CnC file if Aeron instance is not specified.
