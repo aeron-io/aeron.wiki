@@ -779,6 +779,15 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `MediaDriver.Context.untetheredWindowLimitTimeoutNs()` |
 | **URI Param** | N/A |
 
+|  | Untethered Linger Timeout |
+|---|---|
+| **Description** | The timeout for when an untethered subscription will linger before being removed from local flow control. |
+| **Type (Java / C)** | int64 / uint64_t |
+| **Default** | -1 |
+| **System&nbsp;Property** | `aeron.untethered.linger.timeout` |
+| **Context** | `MediaDriver.Context.untetheredLingerTimeoutNs()` |
+| **URI Param** | N/A |
+
 |  | Untethered Resting Timeout |
 |---|---|
 | **Description** | Timeout for when an untethered subscription is resting after not being able to keep up before it is allowed to rejoin a stream. |
