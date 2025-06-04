@@ -1,3 +1,52 @@
+## 1.2.0 - 2025-06-03
+
+- Upgrade Aeron to [1.48.0](https://github.com/aeron-io/aeron/releases/tag/1.48.0).
+- Upgrade Agrona to [2.2.1](https://github.com/aeron-io/agrona/releases/tag/2.2.1).
+
+## 1.1.0 - 2025-05-09
+
+- **Breaking (behaviour):** Changed `RetainEnoughDataForRecoveryPolicy` and `MatchingLogRecordingPolicy` to fall back to
+  Aeron's system properties for `clusterId`, `clusterDirName`, and `standbyDirName` if not set programmatically or via
+  explicit policy properties.
+- **Breaking (behaviour):** Changed the `DataRetentionRegulator#main` entrypoint to make property value precedence more
+  sane. Now, system properties take precedence over property values defined in properties files, and property values
+  defined in "later" files (w.r.t. the command line arguments) take precedence over property values defined in "earlier
+  files.
+- **Breaking (API):** Changed the signature of `DataRetentionRegulator#execute` to return a `boolean` indicating whether
+  the data retention regulation was successfully completed or not. It returns `false`, e.g., if backing up a segment
+  file was not complete or if an archive operation failed. This allows the caller to retry the operation.
+- **Breaking (API, behaviour):** `DataRetentionRegulator.Context` has had some significant changes:
+    - `#archiveContext` now defaults to `null`. It is initialised to use the local control channels of the archive using
+      the specified `archiveDirName` (which are read from its mark file)
+      in the `DataRetentionRegulator.Context#conclude` method.
+    - `#aeronDirectoryName` has been removed, as it is now discovered from the archive's mark file.
+    - it no longer extends `CommonContext`.
+- Added support for automatic retries in the `DataRetentionRegulator#main` entrypoint (until successful execution)
+  when the `aeron.data.retention.execute.timeout` system property is set to a positive value. The default is `0`, which
+  will behave as before (i.e., no retries). When set to a positive value, the regulator will retry the operation
+  every `aeron.data.retention.execute.retry.period` (which defaults to 10 seconds) until the operation is successful or
+  the timeout is reached. Both system properties accept time unit suffixes (`ns`, `us`, `ms`, and `s`).
+- Fixed a bug where `MatchingLogRecordingPolicy` did propagate an evaluation context to the inner policy; therefore,
+  the inner policy might fail due to missing dependencies, e.g., the `epochClock` in `DeleteSegmentsAfterPeriodPolicy`.
+- Added a `retentionPeriod` overload to both `DeleteSegmentsAfterPeriodPolicy.Context` and
+  `DeleteRecordingsAfterPeriodPolicy.Context` that accepts amount and unit simultaneously, to avoid the need to call two
+  methods to set the retention period.
+- Improved javadoc for `DeleteSegmentsAfterPeriodPolicy.Context`
+- Made the retention behaviour of `DeleteSegmentsAfterPeriodPolicy` configurable via a mode. Opting into
+  `retentionMode(RETENTION_UNTIL_DELETION)` makes it possible to compose the policy with others using
+  `RetainMaxOfPolicy` in a way that will keep at least the retention period of data. Previously, and when using mode
+  `NO_RETENTION`, the policy would only "cover" recordings when they had segments due for deletion, i.e.,
+  segments last modified before the retention period. When using the new `RETENTION_UNTIL_DELETION` mode, the policy will
+  "cover" all recordings, i.e., the policy will ensure data is kept for the retention period by proposing a recording
+  start position based on the earliest segment that was modified within the retention period.
+- Support providing a backing up strategy via the `aeron.data.retention.backing.up.strategy` system property,
+  where the value should be the name of a class with a no-arg constructor that
+  implements `SegmentFileBackingUpStrategy`.
+
+- Upgrade Aeron to [1.47.5](https://github.com/real-logic/aeron/releases/tag/1.47.5).
+- Upgrade to Aeron Standby 1.47.5.
+- Upgrade to Agrona 2.1.0
+
 ## 1.0.0 - 2025-03-14
 
 - **Breaking:** `groupId` changed to `io.aeron.premium.drr`:
