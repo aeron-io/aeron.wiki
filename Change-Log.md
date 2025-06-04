@@ -43,6 +43,15 @@
 
     To avoid overwhelming receivers in the event of retransmissions, Aeron limits the amount of data sent in a single retransmission to a multiple of the receiver window. Previously, this multiple was 16 for unicast, 16 for min and tagged multicast, and 4 for max multicast. It now defaults to 16 for unicast, 4 for all multicast strategies, and can be configured with the properties `aeron.unicast.flow.control.rrwm` and `aeron.multicast.flow.control.rrwm`.
 
+* Linger timeout 
+
+    There is a new option to control how long untethered subscriptions will linger before being removed from flow control.  If the new untethered linger timeout is not set, the default timeout is equal to the untethered window limit timeout.  Previously, the untethered linger timeout was always equal to the window limit timeout. Now they can be changed independently. The new property name is `aeron.untethered.linger.timeout`.
+
+
+* Excessive logging removed
+
+    Removed excessive CMD_OUT_RESPONSE messages when logging is set to "all".
+
 ### Changelog
 * [Java] Initialize `archiveId` early using CnC file if Aeron instance is not specified.
 * [Java] Close extension's Archive client.
