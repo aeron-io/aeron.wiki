@@ -30,9 +30,13 @@ Subscriptions can be tethered for how they participate in [local flow control](h
 
 * **tether** - (optional) Boolean value to indicate if a subscription should be a permanent tether for local flow control.
 
-* **untethered-window-limit-timeout** - (optional, since 1.45.0) a [duration](#durations) in nanoseconds that sets the timeout for how long an untethered subscription that is outside the window will participate in local flow control.  This overrides the `aeron.untethered.window.limit.timeout` media driver property.
+* **untethered-window-limit-timeout** - (optional, since 1.45.0) a [duration](#durations) in nanoseconds that sets the timeout for how long an untethered subscription that is outside the window before an unavailable image handler is invoked and subscription switches to lingering state.  This overrides the `aeron.untethered.window.limit.timeout` media driver property.
 
-* **untethered-resting-timeout** - (optional, since 1.45.0) a [duration](#durations) in nanoseconds that sets the timeout for how long an untethered subscription is resting after not being able to keep up before it is allowed to rejoin a stream.  This overrides the `aeron.untethered.resting.timeout` media driver property.
+* **untethered-linger-timeout** - (optional, since 1.48.0) a [duration](#durations) in nanoseconds that sets the timeout for how long an untethered subscription will stay lingering before it is removed from local flow control. This overrides the `aeron.untethered.linger.timeout` media driver property. If an explicit linger timeout is not defined then it will fallback to **untethered-window-limit-timeout**.
+
+  _**NB:** The total amount of time that an untethered subscription that is outside the window will remain in local flow control is a sum of `untethered-window-limit-timeout` and `untethered-linger-timeout` timeouts._
+
+* **untethered-resting-timeout** - (optional, since 1.45.0) a [duration](#durations) in nanoseconds that sets the timeout for how long an untethered subscription is resting after not being able to keep up before it is allowed to rejoin a stream.  This overrides the `aeron.untethered.linger.timeout` media driver property.
 
 ## IPC Media - Inter Process Communication
 
