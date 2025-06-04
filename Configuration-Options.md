@@ -777,7 +777,8 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | 5_000_000_000 (5 seconds) |
 | **System&nbsp;Property** | `aeron.untethered.window.limit.timeout` |
 | **Context** | `MediaDriver.Context.untetheredWindowLimitTimeoutNs()` |
-| **URI Param** | N/A |
+| **URI Param** | `untethered-window-limit-timeout` |
+| **Since Version** | 1.45.0 (uri param) |
 
 |  | Untethered Linger Timeout |
 |---|---|
@@ -786,7 +787,8 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | -1 |
 | **System&nbsp;Property** | `aeron.untethered.linger.timeout` |
 | **Context** | `MediaDriver.Context.untetheredLingerTimeoutNs()` |
-| **URI Param** | N/A |
+| **URI Param** | `untethered-linger-timeout` |
+| **Since Version** | 1.48.0 |
 
 |  | Untethered Resting Timeout |
 |---|---|
@@ -795,7 +797,8 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Default** | 10_000_000_000 (10 seconds) |
 | **System&nbsp;Property** | `aeron.untethered.resting.timeout` |
 | **Context** | `MediaDriver.Context.untetheredRestingTimeoutNs()` |
-| **URI Param** | N/A |
+| **URI Param** | `untethered-resting-timeout` |
+| **Since Version** | 1.45.0 (uri param) |
 
 |  | Retransmit Unicast Delay |
 |---|---|
