@@ -772,7 +772,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 
 |  | Untethered Window Limit Timeout |
 |---|---|
-| **Description** | The timeout for when an untethered subscription that is outside the window will participate in local flow control. |
+| **Description** | The timeout for how long an untethered subscription that is outside the window before an unavailable image handler is invoked and subscription switches to lingering state. |
 | **Type (Java / C)** | int64 / uint64_t |
 | **Default** | 5_000_000_000 (5 seconds) |
 | **System&nbsp;Property** | `aeron.untethered.window.limit.timeout` |
