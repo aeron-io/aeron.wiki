@@ -32,6 +32,11 @@
 
   The APIs have been promoted from experimental to General Availability, achieving feature-completeness and parity with Java. Old C++ APIs will be decommissioned in **1.50.0**.
 
+* Per-stream NAK counters.
+  Two new stream-specific NAK counters where added:
+  * `snd-naks-received` (`typeId=19`) - tracks the number of NAKs received by the sender.
+  * `rcv-naks-sent` (`typeId=20`) - tracks the number of NAKs sent by the receiver.
+
 * Affinity setting `AERON_DRIVER_ASYNC_EXECUTOR_CPU_AFFINITY` for async thread (`aeron_executor`) was removed.
 
 ### Changelog
