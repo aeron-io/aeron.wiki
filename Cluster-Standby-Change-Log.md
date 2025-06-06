@@ -1,3 +1,12 @@
+## 1.48.1 - 2025-06-06
+### Changelog
+* [Java] Bump `Aeron` to 1.48.1.
+* [Java] Bump `SBE` to 1.35.3.
+* [Java] Bump `Agrona` to 2.2.2.
+* [Java] Bump `Gradle` to 8.14.2.
+* [Java] Bump `Checkstyle` to 1.25.0.
+* [Java] Bump `JGit` to 7.2.1.202505142326-r.
+
 ## 1.48.0 - 2025-06-03
 ### Breaking changes
 * Maven coordinates changed, i.e. `groupId` was changed to **`io.aeron.premium.standby`**.
