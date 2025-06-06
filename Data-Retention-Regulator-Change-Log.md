@@ -1,3 +1,9 @@
+## 1.2.1 - 2025-06-06
+
+- Upgrade Aeron to [1.48.1](https://github.com/aeron-io/aeron/releases/tag/1.48.1).
+- Upgrade Agrona to [2.2.2](https://github.com/aeron-io/agrona/releases/tag/2.2.3).
+- Upgrade SBE to [1.35.3](https://github.com/aeron-io/simple-binary-encoding/releases/tag/1.35.3).
+
 ## 1.2.0 - 2025-06-03
 
 - Upgrade Aeron to [1.48.0](https://github.com/aeron-io/aeron/releases/tag/1.48.0).
