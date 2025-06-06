@@ -1,3 +1,11 @@
+## 1.1.2 - 2025-06-06
+### Changed
+- Bump `Aeron` to 1.48.1.
+- **Java:** Bump `Agrona` to 2.2.2.
+- **Java:** Bump `jgit` to 7.2.1.202505142326-r
+- **Java:** Bump `Gradle` to 8.14.2.
+- **Java:** Bump `Checkstyle` to 10.25.0.
+
 ## 1.1.1 - 2025-06-04
 ### Changed
 - **C:** Add `aeronmd` binaries to the native build package.
