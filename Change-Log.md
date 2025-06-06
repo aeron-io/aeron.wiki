@@ -1,3 +1,13 @@
+## 1.48.1 (2025-06-06)
+### Changelog
+* [C++] Add warning that C++ API will be removed in 1.50.0.
+* [Java] Publish artifacts to Central Portal using OSSRH Staging API.
+* [Java] Bump `Agrona` to 2.2.2.
+* [Java] Bump `SBE` to 1.35.3.
+* [Java] Bump `JGit` to 7.2.1.202505142326-r.
+* [Java] Bump `Checkstyle` to 1.25.0.
+* [Java] Bump `Gradle` 8.14.2.
+
 ## 1.48.0 (2025-06-03)
 ### Noteworthy Changes
 * `ExclusivePublication#revoke`.
