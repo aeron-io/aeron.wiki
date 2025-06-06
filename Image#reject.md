@@ -1,1 +1,1 @@
-TBD
+Reject incoming sessions from a publisher. This allows you to quickly stop data flow in scenarios where the data is no longer needed or is invalid.
