@@ -1,3 +1,7 @@
+## 1.48.1 - 2025-06-06
+### Changed
+* [C] Bump `Aeron` to 1.48.1.
+
 ## 1.48.0 - 2025-06-03
 ### Changed
 * [ATS] Bump `OpenSSL` to 3.5.0.
