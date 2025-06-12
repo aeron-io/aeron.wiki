@@ -1,3 +1,9 @@
+## 1.48.2 - 2025-06-12
+### Changelog
+* [Java] `PremiumClusterTool` exit on error.
+* [Java] Bump `Aeron` to 1.48.2.
+* [Java] Bump `SBE` to 1.35.4.
+
 ## 1.48.1 - 2025-06-06
 ### Changelog
 * [Java] Bump `Aeron` to 1.48.1.
