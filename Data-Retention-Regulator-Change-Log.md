@@ -1,3 +1,9 @@
+## 1.2.2 - 2025-06-12
+
+- Bump `Aeron` to [1.48.2](https://github.com/aeron-io/aeron/releases/tag/1.48.2).
+- Bump `SBE` to [1.35.4](https://github.com/aeron-io/simple-binary-encoding/releases/tag/1.35.4).
+- Bump `JUnit` to 5.13.1.
+
 ## 1.2.1 - 2025-06-06
 
 - Upgrade Aeron to [1.48.1](https://github.com/aeron-io/aeron/releases/tag/1.48.1).
