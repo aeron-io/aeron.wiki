@@ -1,3 +1,11 @@
+## 1.48.2 (2025-06-12)
+### Changelog
+* [Java/C/C++] Poll Archive client on slow duty cycle. ([#1817](https://github.com/aeron-io/aeron/pull/1817))
+* [C] Close send channel endpoints immediately once they have been released by the sender thread, don't wait for a managed resource cycle. ([#1816](https://github.com/aeron-io/aeron/pull/1816))
+* [Java] Cluster tool exit code bugfix. ([#1818)](https://github.com/aeron-io/aeron/pull/1818)
+* [Java] Fix IndexedReplicatedRecording LIVE_CHANNEL config ([#1815](https://github.com/aeron-io/aeron/pull/1815))
+* [Java] Bump `JUnit` to 5.13.1.
+
 ## 1.48.1 (2025-06-06)
 ### Changelog
 * [C++] Add warning that C++ API will be removed in 1.50.0.
