@@ -4,7 +4,7 @@ So that users don't unintentionally use experimental features, we have introduce
 
 ## Current Experimental Features
 
-* [Response Channels](Response-Channels)
+* N/A
 
 ## FAQ
 
