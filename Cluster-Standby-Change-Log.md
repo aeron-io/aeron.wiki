@@ -1,3 +1,10 @@
+## 1.48.3 - 2025-06-20
+### Changelog
+* [Java] Add a cool down period that will occur whenever an exception is detected within the main event loop of the `ClusterStandbyAgent`.  This will prevent rapid resource construction when faced with an unexpected issue.
+* [Java] Bump `Aeron` to [1.48.3](https://github.com/aeron-io/aeron/releases/tag/1.48.3).
+* [Java] Bump `Agrona` to [2.2.3](https://github.com/aeron-io/agrona/releases/tag/2.2.3).
+* [Java] Bump `SBE` to [1.35.5](https://github.com/aeron-io/simple-binary-encoding/releases/tag/1.35.5).
+
 ## 1.48.2 - 2025-06-12
 ### Changelog
 * [Java] `PremiumClusterTool` exit on error.
