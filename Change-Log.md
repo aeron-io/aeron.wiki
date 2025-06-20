@@ -1,3 +1,9 @@
+## 1.48.3 (2025-06-20)
+### Changelog
+* [Java/C] Use `untethered-linger-timeout` in IPC publications.
+* [Java] Bump `Agrona` to 2.2.3.
+* [Java] Bump `SBE` to 1.35.5.
+
 ## 1.48.2 (2025-06-12)
 ### Changelog
 * [Java/C/C++] Poll Archive client on slow duty cycle. ([#1817](https://github.com/aeron-io/aeron/pull/1817))
