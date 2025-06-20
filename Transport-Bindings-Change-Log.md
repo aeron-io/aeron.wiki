@@ -1,10 +1,14 @@
+## 1.48.3 - 2025-06-20
+### Changed
+* [C] Bump `Aeron` to [1.48.3](https://github.com/aeron-io/aeron/releases/tag/1.48.3).
+
 ## 1.48.2 - 2025-06-12
 ### Changed
-* [C] Bump `Aeron` to 1.48.2.
+* [C] Bump `Aeron` to [1.48.2](https://github.com/aeron-io/aeron/releases/tag/1.48.2).
 
 ## 1.48.1 - 2025-06-06
 ### Changed
-* [C] Bump `Aeron` to 1.48.1.
+* [C] Bump `Aeron` to [1.48.1](https://github.com/aeron-io/aeron/releases/tag/1.48.1).
 
 ## 1.48.0 - 2025-06-03
 ### Changed
