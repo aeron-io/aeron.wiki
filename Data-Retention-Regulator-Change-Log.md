@@ -1,14 +1,18 @@
+## 1.2.3 - 2025-06-20
+
+- Bump `Aeron` to [1.48.3](https://github.com/aeron-io/aeron/releases/tag/1.48.3).
+- Bump `Agrona` to [2.2.3](https://github.com/aeron-io/agrona/releases/tag/2.2.3).
+- Bump `Gradle` to 8.14.2.
+
 ## 1.2.2 - 2025-06-12
 
 - Bump `Aeron` to [1.48.2](https://github.com/aeron-io/aeron/releases/tag/1.48.2).
-- Bump `SBE` to [1.35.4](https://github.com/aeron-io/simple-binary-encoding/releases/tag/1.35.4).
 - Bump `JUnit` to 5.13.1.
 
 ## 1.2.1 - 2025-06-06
 
 - Upgrade Aeron to [1.48.1](https://github.com/aeron-io/aeron/releases/tag/1.48.1).
 - Upgrade Agrona to [2.2.2](https://github.com/aeron-io/agrona/releases/tag/2.2.3).
-- Upgrade SBE to [1.35.3](https://github.com/aeron-io/simple-binary-encoding/releases/tag/1.35.3).
 
 ## 1.2.0 - 2025-06-03
 
