@@ -39,6 +39,7 @@ See the [[Change Log]] and [[Premium Change Log]] for what has gone into each re
 
 1. [Aeron Docs](https://aeron.io/docs/).
 1. [Aeron Guide](https://io7m.com/documents/aeron-guide/) by Mark Raynsford.
+1. [The Aeron Files](https://theaeronfiles.com/) by Chris Smith.
 1. [Flow Control in Aeron](https://bad-concurrency.blogspot.com/2020/03/flow-control-in-aeron.html) by Mike Barker.
 1. [Aeron Driver Name Resolution](https://bad-concurrency.blogspot.com/2020/04/i-heard-rumour.html) by Mike Barker.
 
