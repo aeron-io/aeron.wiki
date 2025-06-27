@@ -1,3 +1,14 @@
+## 1.48.4 - 2025-06-27
+### Changelog
+- [Java] Bump `Aeron` to [1.48.4](https://github.com/aeron-io/aeron/releases/tag/1.48.4).
+- [Java] Bump `Agrona` to [2.2.4](https://github.com/aeron-io/agrona/releases/tag/2.2.4).
+- [Java] Bump `SBE` to [1.35.6](https://github.com/aeron-io/simple-binary-encoding/releases/tag/1.35.6).
+- [Java] Bump `ByteBuddy` to 1.17.6
+- [Java] Bump `Shadow` to 8.3.7.
+- [Java] Bump `JUnit` to 5.13.2.
+- [Java] Bump `Checkstyle` to 10.26.0.
+- [Java] Bump `jgit` to 7.3.0.202506031305-r.
+
 ## 1.48.3 - 2025-06-20
 ### Changelog
 * [Java] Add a cool down period that will occur whenever an exception is detected within the main event loop of the `ClusterStandbyAgent`.  This will prevent rapid resource construction when faced with an unexpected issue.
