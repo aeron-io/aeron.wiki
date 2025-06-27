@@ -1,3 +1,13 @@
+## 1.1.3 - 2025-06-27
+### Changed
+- Bump `Aeron` to [1.48.4](https://github.com/aeron-io/aeron/releases/tag/1.48.4).
+- [Java] Bump `Agrona` to [2.2.4](https://github.com/aeron-io/agrona/releases/tag/2.2.4).
+- [Java] Bump `ByteBuddy` to 1.17.6
+- [Java] Bump `Shadow` to 8.3.7.
+- [Java] Bump `JUnit` to 5.13.2.
+- [Java] Bump `Checkstyle` to 10.26.0.
+- [Java] Bump `jgit` to 7.3.0.202506031305-r.
+
 ## 1.1.2 - 2025-06-06
 ### Changed
 - Bump `Aeron` to 1.48.1.
