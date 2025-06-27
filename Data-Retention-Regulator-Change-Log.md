@@ -1,3 +1,11 @@
+## 1.2.4 - 2025-06-27
+
+- Bump `Aeron` to [1.48.4](https://github.com/aeron-io/aeron/releases/tag/1.48.4).
+- Bump `Agrona` to [2.2.4](https://github.com/aeron-io/agrona/releases/tag/2.2.4).
+- Bump `Shadow` to 8.3.7.
+- Bump `JUnit` to 5.13.2.
+- Bump `Checkstyle` to 10.26.0.
+
 ## 1.2.3 - 2025-06-20
 
 - Bump `Aeron` to [1.48.3](https://github.com/aeron-io/aeron/releases/tag/1.48.3).
