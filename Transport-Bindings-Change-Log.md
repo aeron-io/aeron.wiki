@@ -117,3 +117,8 @@
 * [Java] Upgrade to AsciiDoctor 2.5.13.
 * [Java] Upgrade to JGit 6.10.0.202406032230-r.
 * [Java] Force ASM 9.7.
+
+
+## 1.44.7 - 2025-07-10
+### Changed
+* [C] Bump `Aeron` to [1.44.7](https://github.com/aeron-io/aeron/releases/tag/1.44.7).
