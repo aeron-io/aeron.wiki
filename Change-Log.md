@@ -802,6 +802,11 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * Upgrade to SBE 1.32.1.
 * Upgrade to JUnit 5.11.0.
 
+## 1.44.7 (2025-07-10)
+* [Archive] Copy `ttl` URI parameter from the original channel definition when creating recordings and replays. To ensure that the control stream will use the same TTL setting as the incoming data stream.
+* [C/C++ Wrapper] Include `<chrono>` to fix compilation error on Windows.
+* [Java] Backport releasing to Maven Central Portal.
+
 ## 1.44.6 (2024-11-11)
 * [Java] Update RecoverPlan after standby snapshot replication completes with the replicated snapshot entries.
 
