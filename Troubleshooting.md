@@ -88,3 +88,12 @@ This error suggests an access to a counter after the underlying resources have b
 # V  [libjvm.so+0xeb271f]  Unsafe_PutLongVolatile+0x12f
 ```
 
+---
+
+### Files disappearing from /dev/shm
+
+Systems running `systemd` will clear /dev/shm when a user's session ends. This can result in the media driver directory being removed, even while the driver is still running. To prevent this from happening, you should run the driver as a system user or disable the option to remove IPC. 
+
+A system user is typically one with a user ID of less than 1000, although this range can be customised by setting `SYS_UID_MIN` and `SYS_UID_MAX` in `/etc/login.defs`.
+
+To disable the removal of IPC, set `RemoveIPC=no` in `/etc/systemd/logind.conf`.
