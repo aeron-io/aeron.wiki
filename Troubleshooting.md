@@ -64,3 +64,27 @@ Prior to Aeron 1.45.0, breaching this limit would result in an `IllegalStateExce
 
 If you see this error, it indicates that your system is experiencing heavy loss and that the driver is still running on an old version of Aeron. 
 
+---
+
+## Segmentation Fault when accessing counters
+
+This error suggests an access to a counter after the underlying resources have been released. This can happen if you create a counter, close the Aeron instance through which it was created, and then attempt to use the counter. Depending on whether the access is a `get` or a `set` operation, you may see an error like one of the following:
+
+```
+#  SIGSEGV (0xb) at pc=0x00007fa0f1d29ad9, pid=209799, tid=209801
+#
+# JRE version: OpenJDK Runtime Environment Zulu17.38+21-CA (17.0.5+8) (build 17.0.5+8-LTS)
+# Java VM: OpenJDK 64-Bit Server VM Zulu17.38+21-CA (17.0.5+8-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
+# Problematic frame:
+# J 2054 c1 org.agrona.concurrent.status.AtomicCounter.get()J (12 bytes) @ 0x00007fa0f1d29ad9 [0x00007fa0f1d29a40+0x0000000000000099]
+```
+ 
+```
+#  SIGSEGV (0xb) at pc=0x00007f2700cb271f, pid=218628, tid=218629
+#
+# JRE version: OpenJDK Runtime Environment Zulu17.38+21-CA (17.0.5+8) (build 17.0.5+8-LTS)
+# Java VM: OpenJDK 64-Bit Server VM Zulu17.38+21-CA (17.0.5+8-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
+# Problematic frame:
+# V  [libjvm.so+0xeb271f]  Unsafe_PutLongVolatile+0x12f
+```
+
