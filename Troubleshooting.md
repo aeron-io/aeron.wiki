@@ -90,7 +90,7 @@ This error suggests an access to a counter after the underlying resources have b
 
 ---
 
-### Files disappearing from /dev/shm
+## Files disappearing from /dev/shm
 
 Systems running `systemd` will clear /dev/shm when a user's session ends. This can result in the media driver directory being removed, even while the driver is still running. To prevent this from happening, you should run the driver as a system user or disable the option to remove IPC. 
 
