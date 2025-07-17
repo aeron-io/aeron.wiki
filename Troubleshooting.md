@@ -44,3 +44,23 @@ To avoid this issue, you should ensure you regularly poll any Archive clients yo
 * `AeronArchive#controlResponsePoller().poll()`
 
 An alternative option would be to close any Archive clients that no longer need to be connected. Once you have instructed the Archive to perform an operation, it will continue to do so even if the client that started the operation disconnects. For example, you can connect to an Archive, instruct it to start a recording, then disconnect, and the Archive will continue recording. 
+
+---
+
+## IllegalStateException: maximum number of active RetransmitActions reached
+
+This error message, with its accompanying stack trace, can appear on versions of Aeron prior to 1.45.0 and gives the impression that something is not working correctly in the driver. However, this message is actually benign and does not indicate a problem with the driver itself, although it is a symptom of heavy loss in the system.
+
+```
+java.lang.IllegalStateException: maximum number of active RetransmitActions reached
+                at io.aeron.driver.RetransmitHandler.scanForAvailableRetransmit(RetransmitHandler.java:199)
+                at io.aeron.driver.RetransmitHandler.onNak(RetransmitHandler.java:88)
+                at io.aeron.driver.NetworkPublication.onNak(NetworkPublication.java:412)
+```
+
+Aeron limits the number of active retransmissions that can be in progress for a single publication. At times of heavy loss, many subscribers may send NAKs to a publisher, and this limit may be reached. If that happens, subsequent NAKs will not be serviced, and the receiver will re-send the NAK. By the time this happens, some of the retransmits may have completed, and the NAK can be serviced as normal. This issue is most likely to occur on MDC streams where `group` is not set to `true`, as there would be many recipients that may all observe the same loss, and each one will send a NAK, resulting in many retransmissions at the same time. 
+
+Prior to Aeron 1.45.0, breaching this limit would result in an `IllegalStateException` being thrown, and the error message above being logged. Given that this is not actually an error condition, it now increments the `Retransmit Pool Overflow count` counter, rather than throwing an exception. Another change in Aeron 1.45.0 to better infer group semantics on MDC publications should make this kind of issue less likely. It is also possible to increase the limit by setting `aeron.max.resend`.
+
+If you see this error, it indicates that your system is experiencing heavy loss and that the driver is still running on an old version of Aeron. 
+
