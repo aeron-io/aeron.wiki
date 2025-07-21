@@ -1,3 +1,10 @@
+## 1.48.5 - 2025-07-21
+### Changed
+* [ATS] Bump `OpenSSL` to 3.5.1.
+* [EF_VI] Bump `OpenOnload` to 9.0.2.140.
+* Bump `Aeron` to [1.48.5](https://github.com/aeron-io/aeron/releases/tag/1.48.5).
+* Bump `CMake` to 4.0.3.
+
 ## 1.48.4 - 2025-06-27
 ### Changed
 * [C] Bump `Aeron` to [1.48.4](https://github.com/aeron-io/aeron/releases/tag/1.48.4).
