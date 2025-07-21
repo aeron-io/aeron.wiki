@@ -1,3 +1,7 @@
+## 1.48.5 - 2025-07-21
+### Changelog
+- Bump `Aeron` to [1.48.5](https://github.com/aeron-io/aeron/releases/tag/1.48.5).
+
 ## 1.48.4 - 2025-06-27
 ### Changelog
 - [Java] Bump `Aeron` to [1.48.4](https://github.com/aeron-io/aeron/releases/tag/1.48.4).
