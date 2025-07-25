@@ -32,17 +32,12 @@ _**Note:** Make sure that the Aeron directory is created on a RAM disk. See [Bes
 Due to the higher system call overhead with Windows it helps to use larger socket buffers than on Linux, e.g. try 2-4x larger. As Windows does not have a `/dev/shm` is necessary to install a RAM disk such as http://www.radeonramdisk.com/ for the Aeron directory. A RAM disk will avoid the disk write latency for the memory mapped files used to communicate between the clients and driver.
 
 Explanation of configuration options:
- * **-XX:UseBiasedLocking**: The driver has no contended locks so can benefit from avoiding the CAS operations to take a lock.
- * **-XX:BiasedLockingStartupDelay=0**: The Aeron driver can easily be running before the default delay of biased locking is passed.
  * **-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=300000**: To reduce the frequency of the JVM bringing all threads to a safepoint.
  * **-XX:+UseParallelOldGC**: Use parallel garbage collection for the full collections.
  * **-Djava.net.preferIPv4Stack=true**: The IPv4 stack can be more a efficient path than IPv6 within the Java JNI implementation.
- * **-Daeron.mtu.length=8k**: Increase the size of the maximum transmission unit to reduce system calls in a throughput scenario.
  * **-Daeron.socket.so_sndbuf=2m**: Increase the size of OS socket send buffer (SO_SNDBUF) to account for Bandwidth Delay Product (BDP) on a high bandwidth network.
  * **-Daeron.socket.so_rcvbuf=2m**: Increase the size of OS socket receive buffer (SO_RCVBUF) to account for Bandwidth Delay Product (BDP) on a high bandwidth network. 
  * **-Daeron.rcv.initial.window.length=2m**: Set the initial window for flow control to account for BDP.
- * **-Daeron.term.buffer.sparse.file=false**: Do not use sparse files for the term buffers to avoid page faults.
- * **-Daeron.pre.touch.mapped.memory=true**: Pre-touch memory mapped files to fault the pages into client processes.
  * **-Dagrona.disable.bounds.checks=true**: Disable bounds checking to reduce instruction path on private secure networks.
 
 ### Execution
@@ -54,17 +49,12 @@ Run the media driver:
     $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
-        -XX:+UseBiasedLocking \
-        -XX:BiasedLockingStartupDelay=0 \
         -XX:+UseParallelOldGC \
         -Djava.net.preferIPv4Stack=true \
-        -Daeron.mtu.length=8k \
         -Daeron.socket.so_sndbuf=2m \
         -Daeron.socket.so_rcvbuf=2m \
         -Daeron.rcv.initial.window.length=2m \
         -Dagrona.disable.bounds.checks=true \
-        -Daeron.term.buffer.sparse.file=false \
-        -Daeron.pre.touch.mapped.memory=true \
         io.aeron.samples.LowLatencyMediaDriver
 
 Run the Subscriber:
@@ -112,8 +102,6 @@ Run the media driver:
     $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
         -XX:+UnlockDiagnosticVMOptions \
         -XX:GuaranteedSafepointInterval=300000 \
-        -XX:+UseBiasedLocking \
-        -XX:BiasedLockingStartupDelay=0 \
         -XX:+UseParallelOldGC \
         -Djava.net.preferIPv4Stack=true \
         -Dagrona.disable.bounds.checks=true \
@@ -137,7 +125,6 @@ Run the Publisher:
         -XX:+UseParallelOldGC \
         -Daeron.sample.messages=100000 \
         -Daeron.sample.messageLength=32 \
-        -Daeron.pre.touch.mapped.memory=true \
         -Dagrona.disable.bounds.checks=true \
         io.aeron.samples.Ping
 
