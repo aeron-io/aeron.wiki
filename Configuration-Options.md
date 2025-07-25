@@ -489,7 +489,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | Idle strategy to be used by the Driver Conductor agent in the media driver when in `AERON_THREADING_MODE_DEDICATED` or `AERON_THREADING_MODE_SHARED_NETWORK`. Should be a string describing the strategy.  E.g. `sleeping`, `yielding`, `spinning`, `noop`, `backoff` or a symbol name that resolves to a `aeron_idle_strategy_t` |
 | **Type** | const char * |
 | **Default** | `"backoff"` |
-| **System&nbsp;Property** | `aeron.conductor.idle.strategy` |
+| **System&nbsp;Property** | `aeron.conductor.idle.strategy` (`AERON_CONDUCTOR_IDLE_STRATEGY`) |
 | **Context** | `aeron_driver_context_set_conductor_idle_strategy()` |
 | **URI Param** | N/A |
 
@@ -498,7 +498,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | Initialisation parameters for the conductor idle strategies.  E.g. a value `1ms` with the `sleeping` strategy will configure it do sleep for 1ms on idle. |
 | **Type** | const char * |
 | **Default** | `NULL` |
-| **System&nbsp;Property** | `aeron.conductor.idle.strategy` |
+| **System&nbsp;Property** | `aeron.conductor.idle.strategy.init.args` (`AERON_CONDUCTOR_IDLE_STRATEGY_INIT_ARGS`) |
 | **Context** | `aeron_driver_context_set_conductor_idle_strategy_init_args()` |
 | **URI Param** | N/A |
 
@@ -516,7 +516,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | Idle strategy to be used by the Sender agent in the C media driver in `AERON_THREADING_MODE_DEDICATED`. |
 | **Type** | const char * |
 | **Default** | `"backoff"` |
-| **System&nbsp;Property** | `aeron.sender.idle.strategy` |
+| **System&nbsp;Property** | `aeron.sender.idle.strategy` (`AERON_SENDER_IDLE_STRATEGY`) |
 | **Context** | `aeron_driver_context_set_sender_idle_strategy()` |
 | **URI Param** | N/A |
 
@@ -525,7 +525,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | Initialisation parameters for the Sender idle strategies. |
 | **Type** | const char * |
 | **Default** | `NULL` |
-| **System&nbsp;Property** | `aeron.conductor.sender.strategy` |
+| **System&nbsp;Property** | `aeron.conductor.sender.strategy.init.args` (`AERON_SENDER_IDLE_STRATEGY_INIT_ARGS`) |
 | **Context** | `aeron_driver_context_set_sender_strategy_init_args()` |
 | **URI Param** | N/A |
 
@@ -543,7 +543,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | Idle strategy to be used by the Receiver agent in the C media driver in `AERON_THREADING_MODE_DEDICATED`. |
 | **Type** | const char * |
 | **Default** | `"backoff"` |
-| **System&nbsp;Property** | `aeron.receiver.idle.strategy` |
+| **System&nbsp;Property** | `aeron.receiver.idle.strategy` (`AERON_RECEIVER_IDLE_STRATEGY`) |
 | **Context** | `aeron_driver_context_set_receiver_idle_strategy()` |
 | **URI Param** | N/A |
 
@@ -552,7 +552,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | Initialisation parameters for the Receiver idle strategies. |
 | **Type** | const char * |
 | **Default** | `NULL` |
-| **System&nbsp;Property** | `aeron.conductor.receiver.strategy` |
+| **System&nbsp;Property** | `aeron.conductor.receiver.strategy.init.args` (`AERON_RECEIVER_IDLE_STRATEGY_INIT_ARGS`) |
 | **Context** | `aeron_driver_context_set_receiver_strategy_init_args()` |
 | **URI Param** | N/A |
 
@@ -570,7 +570,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | Idle strategy to be used by the Shared Network agent in the C media driver in `AERON_THREADING_MODE_SHARED_NETWORK`. |
 | **Type** | const char * |
 | **Default** | `"backoff"` |
-| **System&nbsp;Property** | `aeron.sharednetwork.idle.strategy` |
+| **System&nbsp;Property** | `aeron.sharednetwork.idle.strategy` (`AERON_SHAREDNETWORK_IDLE_STRATEGY`) |
 | **Context** | `aeron_driver_context_set_sharednetwork_idle_strategy()` |
 | **URI Param** | N/A |
 
@@ -579,7 +579,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | Initialisation parameters for the Shared Network idle strategies. |
 | **Type** | const char * |
 | **Default** | `NULL` |
-| **System&nbsp;Property** | `aeron.conductor.sharednetwork.strategy` |
+| **System&nbsp;Property** | `aeron.conductor.sharednetwork.strategy.init.args` (`AERON_SHAREDNETWORK_IDLE_STRATEGY_INIT_ARGS`) |
 | **Context** | `aeron_driver_context_set_sharednetwork_strategy_init_args()` |
 | **URI Param** | N/A |
 
@@ -597,7 +597,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | Idle strategy to be used by the Shared agent in the C media driver in `AERON_THREADING_MODE_SHARED`. |
 | **Type** | const char * |
 | **Default** | `"backoff"` |
-| **System&nbsp;Property** | `aeron.shared.idle.strategy` |
+| **System&nbsp;Property** | `aeron.shared.idle.strategy` (`AERON_SHARED_IDLE_STRATEGY`) |
 | **Context** | `aeron_driver_context_set_shared_idle_strategy()` |
 | **URI Param** | N/A |
 
@@ -606,7 +606,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Description** | Initialisation parameters for the Shared idle strategies. |
 | **Type** | const char * |
 | **Default** | `NULL` |
-| **System&nbsp;Property** | `aeron.conductor.shared.strategy` |
+| **System&nbsp;Property** | `aeron.conductor.shared.strategy.init.args` (`AERON_SHARED_IDLE_STRATEGY_INIT_ARGS`) |
 | **Context** | `aeron_driver_context_set_shared_strategy_init_args()` |
 | **URI Param** | N/A |
 
