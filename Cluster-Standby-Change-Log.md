@@ -77,6 +77,9 @@
 * [Java] Bump `Mockito` to 5.18.0.
 * [Java] Bump `ASM` to 9.8.
 
+## 1.47.7 - 2025-08-08
+- Bump `Aeron` to [1.47.7](https://github.com/aeron-io/aeron/releases/tag/1.47.7).
+
 ## 1.47.5 - 2025-05-09
 * [Java] Upgrade to Aeron [1.47.5](https://github.com/aeron-io/aeron/releases/tag/1.47.5).
 
