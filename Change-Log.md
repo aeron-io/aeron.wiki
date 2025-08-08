@@ -1,3 +1,8 @@
+## 1.48.6 (2025-08-08)
+### Changelog
+
+* [Cluster] Prevent standby replicated snapshots getting stuck if the address on the standby entry is invalid.
+
 ## 1.48.5 (2025-07-21)
 ### Changelog
 
