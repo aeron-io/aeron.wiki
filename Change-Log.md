@@ -228,6 +228,11 @@
 * [Java] Bump `ASM` to 9.8.
 * [C] Bump `CMake` to 4.0.2.
 
+## 1.47.7 (2025-08-08)
+### Changelog
+* [Cluster] Prevent standby replicated snapshots getting stuck if the address on the standby entry is invalid.
+* [Java] Publish artifacts to Central Portal using OSSRH Staging API.
+
 ## 1.47.5 (2025-05-09)
 * [Driver] Check if `EOS` flag bit is set instead of the entire mask. ([#1795](https://github.com/aeron-io/aeron/pull/1795))
 * [Driver] Record bytes lost in the loss report only once when a loss is detected, i.e. do not count the same loss when resending NAKs. ([#1796](https://github.com/aeron-io/aeron/pull/1796))
