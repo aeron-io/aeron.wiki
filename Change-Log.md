@@ -332,6 +332,8 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 
   In terms of feature completeness and stability, they are still marked experimental, as there's a small chance some of the functions might change as the feature is hardened. Furthermore, a number of the async APIs have yet to be implemented.
 
+* Make the algorithm used for SecureRandom configurable and specify NativePRNGNonBlocking as the default. This stops the Archive from blocking when there is not sufficient entropy available.
+
 * Fix duplicate service messages during failover/restart when using multiple services in Cluster.
 
   When service messages are being sent from multiple services, these can be enqueued in different orders. This means during failover/restart pending messages can be skipped or duplicated when a new leader is elected.
