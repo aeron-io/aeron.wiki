@@ -1,3 +1,7 @@
+## 1.48.6 - 2025-08-08
+### Changelog
+* Bump `Aeron` to [1.48.6](https://github.com/aeron-io/aeron/releases/tag/1.48.6).
+
 ## 1.48.5 - 2025-07-21
 ### Changed
 * [ATS] Bump `OpenSSL` to 3.5.1.
