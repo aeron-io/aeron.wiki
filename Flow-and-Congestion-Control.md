@@ -134,5 +134,5 @@ Tethering on IPC or spy channels have the window as defined by `aeron.ipc.public
 
 ## Spy Subscriptions
 
-A subscription which spies, e.g. `aeron-spy:aeron:udp?endpoint=<multicast.address:port>`, on an outgoing local UDP publication is not involved in receiver based flow control for `min`, `max`, or `tagged`. It participates in flow control in a similar fashion to IPC and can use `tether` URI param (see [Subscription Tethering](#flow-and-congestion-control-subscription-tethering)).
+A subscription which spies, e.g. `aeron-spy:aeron:udp?endpoint=<multicast.address:port>`, on an outgoing local UDP publication is not involved in receiver based flow control for `min`, `max`, or `tagged`. It participates in flow control in a similar fashion to IPC and can use `tether` URI param (see [Subscription Tethering](#subscription-tethering)).
 
