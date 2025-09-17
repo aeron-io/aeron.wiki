@@ -30,7 +30,6 @@ For background, please see [Transport Protocol Specification](Transport-Protocol
 
 * __Subscriber Group__: A group of one or more subscriptions on the same media driver sharing a single log buffer. This includes any subscription on the same IPC stream, spy subscriptions on the outgoing UDP stream and subscriptions on the incoming UDP stream. 
 
-
 ## Design Methodology
 
 Low latency applications typically should not leave data in buffers for very long. Hence, the design of Aeron's flow control is to serve as a means to buffer bursts of activity in a safe manner for very high-throughput rates and to provide back-pressure when that buffering is at, or near, exhaustion. To this end, the buffering in use by Aeron is much larger than is typical for some transports that assume file transfer like semantics. However, this is configurable.
@@ -102,7 +101,7 @@ A media driver that has multiple Subscriptions for the same driver subscription 
 
 Flow control is concerned with avoiding a publisher from overrunning a subscriber. Congestion control tries to slow a publication down so that it does not overrun the network.
 
-Congestion control is not mandatory for Aeron implementations and may or may not be used depending on use case. 
+Congestion control is not mandatory for Aeron implementations and may, or may not, be used depending on use case. 
 
 Congestion control is enforced on a per stream basis and is totally controlled by the driver Receiver as it is the one sending the Receiver Window to the driver publication.
 
@@ -145,7 +144,7 @@ If more than one subscription matches on the same driver (i.e. are part of the S
 
 The default for if subscriptions tether or not is controlled by the `aeron.tether.subscriptions` boolean system property which can be overridden for each subscription with the `tether` URI channel param, e.g. `aeron:ipc?tether=false`.
 
-Tethering on IPC or spy channels have the window as defined by `aeron.ipc.publication.term.window.length`. Tether is also available on UDP subscriptions where the window is the current window as advertised for Status Messages which begins at `aeron.rcv.initial.window.length`, and `aeron.publication.term.window.length` for spying on network publications.
+Tethering on IPC, or spy channels, have the window as defined by `aeron.ipc.publication.term.window.length`. Tether is also available on UDP subscriptions where the window is the current window as advertised for Status Messages which begins at `aeron.rcv.initial.window.length`, and `aeron.publication.term.window.length` for spying on network publications.
 
 ## Spy Subscriptions
 
