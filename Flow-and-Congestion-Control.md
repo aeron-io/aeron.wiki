@@ -6,6 +6,8 @@ From a user's perspective, flow control is based on the subscriber's rate of con
 
 Flow and congestion control in Aeron are operational on a per Stream basis. The operation of one stream SHOULD NOT affect the operation of another.
 
+Flow and congestion control in Aeron apply to Receiver Group only, i.e. do not apply to spies or individual Subscriptions in a Subscriber Group.
+
 ## Terminology
 
 For background, please see [Transport Protocol Specification](Transport-Protocol-Specification) for basic Aeron terminology. In addition, there is some terminology applied for flow and congestion control.
@@ -15,6 +17,10 @@ For background, please see [Transport Protocol Specification](Transport-Protocol
 * __Receiver Window__: The window of viable data buffer advertised by a Receiver in Status Messages.
 * __Flow Control Strategy__: The strategy that a driver publication employs in terms of how it treats SMs from multiple subscriptions.
 * __Publication Term Window Length__: The amount of window, or buffer, the client application publication(s) has/have to exceed the driver publication. In other words, how much additional buffering space the client application can be ahead of the driver when sending data.
+* __Receiver Group__: A group of receivers each running on its own media driver.
+* __Receiver__: A receiver of the UDP traffic on a single stream, i.e. a single `PublicationImage`. A receiver is created for each `session-id` on the same `stream-id`.
+* __Subscriber Group__: A group of one or more Subscriptions on the same media driver sharing a single log buffer.
+
 
 ## Design Methodology
 
@@ -126,7 +132,7 @@ IPC operation does not use SMs. Instead the media driver periodically updates th
 
 ## Subscription Tethering
 
-If more than one subscription matches on the same driver then each can be considered a **tether** or not. If subscriptions are a tether then they tether the flow control locally, i.e. subscription position's factor in the computation of the flow control window. If a subscription is not a tether and it is in the bottom 1/4th of the window, when another consumer is at the top of the window, for the `untethered-window-limit-timeout` (`aeron.untethered.window.limit.timeout` _if URI parameter is not set on the channel_) then subscription in the bottom 1/4th will be notified that the image is unavailable for them. The subscription then remains a tether on flow control for `untethered-linger-timeout` (`aeron.untethered.linger.timeout` _if URI parameter is not set on the channel_) to allow the client to notice the unavailable image, after which the window can move on without that subscription factoring in flow control. At this point the subscription will rest for the period defined by `untethered-resting-timeout` (`aeron.untethered.resting.timeout` _if URI parameter is not set on the channel_) after which is can rejoin the stream when it gets notified the image is available once more. If the subscriber does not wish to rest then they can close the subscription and add a new one.
+If more than one subscription matches on the same driver (i.e. are part of the Subscriber Group) then each can be considered a **tether** or not. If subscriptions are a tether then they tether the flow control locally, i.e. subscription position's factor in the computation of the flow control window. If a subscription is not a tether and it is in the bottom 1/4th of the window, when another consumer is at the top of the window, for the `untethered-window-limit-timeout` (`aeron.untethered.window.limit.timeout` _if URI parameter is not set on the channel_) then subscription in the bottom 1/4th will be notified that the image is unavailable for them. The subscription then remains a tether on flow control for `untethered-linger-timeout` (`aeron.untethered.linger.timeout` _if URI parameter is not set on the channel_) to allow the client to notice the unavailable image, after which the window can move on without that subscription factoring in flow control. At this point the subscription will rest for the period defined by `untethered-resting-timeout` (`aeron.untethered.resting.timeout` _if URI parameter is not set on the channel_) after which is can rejoin the stream when it gets notified the image is available once more. If the subscriber does not wish to rest then they can close the subscription and add a new one.
 
 The default for if subscriptions tether or not is controlled by the `aeron.tether.subscriptions` boolean system property which can be overridden for each subscription with the `tether` URI channel param, e.g. `aeron:ipc?tether=false`.
 
