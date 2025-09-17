@@ -6,7 +6,7 @@ From a user's perspective, flow control is based on the subscriber's rate of con
 
 Flow and congestion control in Aeron are operational on a per Stream basis. The operation of one stream SHOULD NOT affect the operation of another.
 
-Flow and congestion control in Aeron apply to Receiver Group only, i.e. do not apply to spies or individual Subscriptions in a Subscriber Group.
+Flow and congestion control in Aeron apply to Receiver Group only, i.e. do not apply to spies or individual subscriptions in a Subscriber Group.
 
 ## Terminology
 
@@ -19,7 +19,7 @@ For background, please see [Transport Protocol Specification](Transport-Protocol
 * __Publication Term Window Length__: The amount of window, or buffer, the client application publication(s) has/have to exceed the driver publication. In other words, how much additional buffering space the client application can be ahead of the driver when sending data.
 * __Receiver Group__: A group of receivers each running on its own media driver.
 * __Receiver__: A receiver of the UDP traffic on a single stream, i.e. a single `PublicationImage`. A receiver is created for each `session-id` on the same `stream-id`.
-* __Subscriber Group__: A group of one or more Subscriptions on the same media driver sharing a single log buffer.
+* __Subscriber Group__: A group of one or more subscriptions on the same media driver sharing a single log buffer.
 
 
 ## Design Methodology
