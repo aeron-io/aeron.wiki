@@ -13,14 +13,21 @@ Flow and congestion control in Aeron apply to Receiver Groups only, i.e. do not 
 For background, please see [Transport Protocol Specification](Transport-Protocol-Specification) for basic Aeron terminology. In addition, there is some terminology applied for flow and congestion control.
 
 * __Consumption Point__: The byte offset within a stream that has been delivered to a consuming entity, such as a driver publication or client application Subscription. Delivery to the application DOES NOT imply successful or complete processing by the application.
+
 * __Status Message (SM)__: A special Aeron frame sent from subscriptions back to publication to inform publication of consumption state and reception window.
+
 * __Receiver Window__: The window of viable data buffer advertised by a Receiver in Status Messages.
+
 * __Flow Control Strategy__: The strategy that a driver publication employs in terms of how it treats SMs from multiple subscriptions.
+
 * __Publication Term Window Length__: The amount of window, or buffer, the client application publication(s) has/have to exceed the driver publication. In other words, how much additional buffering space the client application can be ahead of the driver when sending data.
+
 * __Receiver Group__: A group of receivers each running on its own media driver.
-* __Receiver__: A receiver of the UDP traffic on a single stream, i.e. a single `PublicationImage`. A receiver is created for each `session-id` on the same `stream-id`.
+
+* __Receiver__: A receiver of the UDP traffic on a single stream, i.e. a single `PublicationImage`.
 
   _NB: Multiple subscriptions to the same UDP stream are considered a single Receiver for flow control purposes._
+
 * __Subscriber Group__: A group of one or more subscriptions on the same media driver sharing a single log buffer. This includes any subscription on the same IPC stream, spy subscriptions on the outgoing UDP stream and subscriptions on the incoming UDP stream. 
 
 
