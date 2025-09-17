@@ -26,7 +26,7 @@ For background, please see [Transport Protocol Specification](Transport-Protocol
 
 * __Receiver__: A receiver of the UDP traffic on a single stream, i.e. a single `PublicationImage`.
 
-  _NB: Multiple subscriptions to the same UDP stream are considered a single Receiver for flow control purposes._
+  _**NB:** Multiple subscriptions to the same UDP stream are considered a single Receiver for flow control purposes._
 
 * __Subscriber Group__: A group of one or more subscriptions on the same media driver sharing a single log buffer. This includes any subscription on the same IPC stream, spy subscriptions on the outgoing UDP stream and subscriptions on the incoming UDP stream. 
 
