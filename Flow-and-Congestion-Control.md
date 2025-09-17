@@ -6,7 +6,7 @@ From a user's perspective, flow control is based on the subscriber's rate of con
 
 Flow and congestion control in Aeron are operational on a per Stream basis. The operation of one stream SHOULD NOT affect the operation of another.
 
-Flow and congestion control in Aeron apply to Receiver Groups only, i.e. do not apply to Subscriber Groups.
+Flow and congestion control in Aeron apply to Receiver Groups only, i.e. do not apply to individual subscriptions in Subscriber Groups (i.e. spies, IPC subscriptions etc.).
 
 ## Terminology
 
