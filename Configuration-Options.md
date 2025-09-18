@@ -840,7 +840,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Delay in nanoseconds before retransmission after an NAK on unicast. |
 | **Type (Java / C)** | int64 / uint64_t |
-| **Default** | 60_000_000 (60 ms) |
+| **Default** | 100_000 (100 us) |
 | **System&nbsp;Property** | `aeron.nak.unicast.delay` |
 | **Context** | `MediaDriver.Context.nakUnicastDelayNs()` |
 | **URI Param** | N/A |
