@@ -1025,7 +1025,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Ratio of maximum number of data packets sent per publication to poll actions for control messages. |
 | **Type (Java / C)** | int32 / size_t |
-| **Default** | 4 |
+| **Default** | 6 |
 | **System&nbsp;Property** | `aeron.send.to.status.poll.ratio` |
 | **Context** | `MediaDriver.Context.sendToStatusMessagePollRatio()` |
 | **URI Param** | N/A |
