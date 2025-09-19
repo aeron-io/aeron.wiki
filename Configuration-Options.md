@@ -671,7 +671,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Length in bytes for the buffer containing recorded errors. May need to increase if many different distinct exception traces are observed. |
 | **Type (Java / C)** | int32 / size_t |
-| **Default** | 1024 * 1024 |
+| **Default** | 4 * 1024 * 1024 |
 | **System&nbsp;Property** | `aeron.error.buffer.length` |
 | **Context** | `MediaDriver.Conext.errorBufferLength()` |
 | **URI Param** | N/A |
