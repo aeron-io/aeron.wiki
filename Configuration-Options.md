@@ -822,7 +822,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Delay in nanoseconds for lingering after a retransmission. |
 | **Type (Java / C)** | int64 / uint64_t |
-| **Default** | 60_000_000 (60 ms) |
+| **Default** | 10_000_000 (10 ms) |
 | **System&nbsp;Property** | `aeron.retransmit.unicast.linger` |
 | **Context** | `MediaDriver.Context.retransmitUnicastLingerNs()` |
 | **URI Param** | N/A |
