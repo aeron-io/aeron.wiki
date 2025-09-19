@@ -840,9 +840,19 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Delay in nanoseconds before retransmission after an NAK on unicast. |
 | **Type (Java / C)** | int64 / uint64_t |
-| **Default** | 100_000 (100 us) |
+| **Default** | 1000 (1 us) |
 | **System&nbsp;Property** | `aeron.nak.unicast.delay` |
 | **Context** | `MediaDriver.Context.nakUnicastDelayNs()` |
+| **URI Param** | N/A |
+
+
+|  | NAK Unicast Delay Ratio |
+|---|---|
+| **Description** | Unicast NAK retry delay ratio. |
+| **Type (Java / C)** | int64 / uint64_t |
+| **Default** | 100 |
+| **System&nbsp;Property** | `aeron.nak.unicast.retry.delay.ratio` |
+| **Context** | `MediaDriver.Context.nakUnicastRetryDelayRatio()` |
 | **URI Param** | N/A |
 
 |  | Unicast Feedback Delay Generator (Java Only) |
