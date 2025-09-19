@@ -661,7 +661,7 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 |---|---|
 | **Description** | Length in bytes for the buffer containing counters. May need to increase for large numbers of streams or subscriptions. Each counter requires 128 bytes to avoid false sharing. |
 | **Type (Java / C)** | int32 / size_t |
-| **Default** | 1024 * 1024 |
+| **Default** | 8 * 1024 * 1024 |
 | **System&nbsp;Property** | `aeron.counters.buffer.length` |
 | **Context** | `MediaDriver.Conext.counterValuesBufferLength()` |
 | **C Driver** | 
