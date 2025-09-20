@@ -155,6 +155,16 @@ Common options are those used both by the Aeron client and the Media Driver.
 | **URI Param** | N/A |
 | **Since Version** | 1.44.0 |
 
+|  | Print Configuration on Start Up |
+|---|---|
+| **Description** | Should a component (Driver, Archive, ConsensusModule, ClusteredServiceContainer) print it's configuration on start to System#out at the end of `conclude()`. |
+| **Type** | boolean |
+| **Default** | false |
+| **System&nbsp;Property** | `aeron.print.configuration` |
+| **Context** | `MediaDriver.Context.printConfigurationOnStart()` |
+| **C Driver** | `aeron_driver_context_set_print_configuration()` |
+| **URI Param** | N/A |
+
 ### Aeron Client Options
 
 Within the client process there are a small number of available options. The goal is to keep this list to a minimum with instruction taken from the Media Driver.
@@ -342,16 +352,6 @@ Within the client process there are a small number of available options. The goa
 ### Media Driver Options
 
 The bulk of configuration is for the Media Driver. Most options have defaults which the end user should not need to change. Socket buffers and flow control windows are the exception when throughput performance is directly influenced by Bandwidth Delay Product (BDP) which needs to be considered. Idle and threading strategies are useful to trading CPU usage for throughput and latency.
-
-|  | Print Configuration on Start Up |
-|---|---|
-| **Description** | Should the driver print it's configuration on start to System#out at the end of `conclude()`. |
-| **Type** | boolean |
-| **Default** | false |
-| **System&nbsp;Property** | `aeron.print.configuration` |
-| **Context** | `MediaDriver.Context.printConfigurationOnStart()` |
-| **C Driver** | `aeron_driver_context_set_print_configuration()` |
-| **URI Param** | N/A |
 
 |  | Delete Aeron Directory on Start Up |
 |---|---|
