@@ -1621,6 +1621,16 @@ Starting with version **1.30.0**, the `aeron.archive.control.response.channel` c
 - `aeron:udp?endpoint=192.168.10.10:8020` - listen on port `8020` via `192.168.10.10`.
 - `aeron:udp?endpoint=localhost:0` - in this case the port is unspecified and the OS will assign a free port from the [ephemeral port range](https://en.wikipedia.org/wiki/Ephemeral_port).
 
+|  | Client Name |
+|---|---|
+| **Description** | The name used to identify this client among other clients connected to the Archive. |
+| **Type** | String |
+| **Default** | None |
+| **System&nbsp;Property** | `aeron.archive.client.name` |
+| **Context** | `AeronArchive.Context#clientName()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.49.0 |
+
 ### Cluster Options
 
 ### Aeron Cluster Client Options
@@ -1638,4 +1648,16 @@ Starting with version **1.30.0**, the `aeron.cluster.egress.channel` can be conf
 - `aeron:udp?endpoint=localhost:9020` - listen on port `9020` via localhost.
 - `aeron:udp?endpoint=192.168.10.10:9020` - listen on port `9020` via `192.168.10.10`.
 - `aeron:udp?endpoint=localhost:0` - in this case the port is unspecified and the OS will assign a free port from the [ephemeral port range](https://en.wikipedia.org/wiki/Ephemeral_port).
+
+
+|  | Client Name |
+|---|---|
+| **Description** | The name used to identify this client among other clients connected to the Cluster. |
+| **Type** | String |
+| **Default** | None |
+| **System&nbsp;Property** | `aeron.cluster.client.name` |
+| **Context** | `AeronCluster.Context#clientName()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.49.0 |
+
 
