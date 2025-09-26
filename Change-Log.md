@@ -660,6 +660,12 @@ Thank you for your continued support and contributions to the Aeron Open Source 
 * [Java] Upgrade to JGit 6.10.0.202406032230-r.
 * [Java] Force ASM 9.7.
 
+## 1.45.2 (2025-09-26)
+* [Java] Backport Image changes to protect against stalled subscribers.
+* [Java] Backport releasing to Maven Central Portal.
+* [C/C++ Wrapper] Include `<chrono>` to fix compilation error on Windows.
+* [CI] Build changes to support new release process.
+
 ## 1.45.1 (2024-10-24)
 * [Java] Prevent an untethered subscription re-joining the stream at an old position.
 
