@@ -9,7 +9,7 @@
 [ResponseChannelsTest#shouldConnectResponsePublicationUsingImageAndIpc](https://github.com/aeron-io/aeron/blob/da9fffbd44676ed0a7d4bc0d874dbec2211dbc0f/aeron-system-tests/src/test/java/io/aeron/ResponseChannelsTest.java#L204-L272).
 
 * **[Driver]** Add support for `response-correlation-id=prototype` to allow pre-creating response publications to
-reserve and hold onto a local port. ([#1863])(https://github.com/aeron-io/aeron/pull/1863))
+reserve and hold onto a local port. ([#1863](https://github.com/aeron-io/aeron/pull/1863))
 
   For usage example see [ResponseChannelsTest](https://github.com/aeron-io/aeron/blob/807e947a511147d17561ce305b6d82f46624e4fd/aeron-system-tests/src/test/java/io/aeron/ResponseChannelsTest.java).
 
@@ -47,7 +47,7 @@ along with additional information such as client version. Cluster will add a new
   cluster-session: name=test client version=1.49.0-SNAPSHOT commit=4ac30af55a sourceIdentity=127.0.0.1:54444 sessionId=325223904 - clusterId=0
   ```
 
-* **[Breaking]** `org.agrona.concurrent.ShutdownSignalBarrier` changes in https://github.com/aeron-io/agrona/releases/tag/2.3.0[Agrona 2.3.0].
+* **[Breaking]** `org.agrona.concurrent.ShutdownSignalBarrier` changes in [Agrona 2.3.0](https://github.com/aeron-io/agrona/releases/tag/2.3.0).
 Please read the corresponding release notes on how to upgrade.
 
 * **[Breaking]** `ClusteredServiceContainer.Context.shutdownSignalBarrier`, `ConsensusModule.Context.shutdownSignalBarrier`
@@ -98,7 +98,7 @@ compatibility with Gradle 9.1 and causes self-dependency via `baseline` task.
 * **[Agent/C]** Remove extraneous `]` suffix from log messages `CMD_IN_REMOVE_PUBLICATION`, `CMD_IN_REMOVE_SUBSCRIPTION` and `CMD_IN_REMOVE_COUNTER`.
 * **[Agent/C]** Fix `UNTETHERED_SUBSCRIPTION_STATE_CHANGE` logging, i.e. log previous state and add missing logging to `aeron_publication_image`.
 * **[Archive]** Allow for the archive to update the channel for a specific recording.
-* **[Archive]** Return an error code when replaying and stopping an empty recording. (https://github.com/aeron-io/aeron/pull/1854[#1854])
+* **[Archive]** Return an error code when replaying and stopping an empty recording. ([#1854](https://github.com/aeron-io/aeron/pull/1854))
 * **[Archive]** Capture abort reason in `RecordingSession`.
 * **[Archive]** Add additional "length" that will replay the data available, but not follow a live recording. Add more
 appropriately named constants and update javadoc.
@@ -116,24 +116,24 @@ away, i.e. treat those events as normal client termination.
 * **[Client]** Provide additional context when log buffer cannot be mapped.
 * **[Client]** Add `InternalApi` annotation.
 * **[Client/C++ Wrapper]** Add missing assignment operator to match the copy constructor.
-* **[Client/C]** Send `CLIENT_CLOSE` command to media driver when aeron is closing. (https://github.com/aeron-io/aeron/pull/1837[#1837])
+* **[Client/C]** Send `CLIENT_CLOSE` command to media driver when aeron is closing. ([#1837](https://github.com/aeron-io/aeron/pull/1837))
 * **[Client/C]** Fix client build to properly resolve `-DHAVE_BSDSTDLIB_H -DHAVE_ARC4RANDOM`.
-* **[Cluster]** Update the default AuthorisationService to allow requests necessary for Cluster Standby. (https://github.com/aeron-io/aeron/pull/1870[#1870])
+* **[Cluster]** Update the default AuthorisationService to allow requests necessary for Cluster Standby. ([#1870](https://github.com/aeron-io/aeron/pull/1870))
 * **[Cluster]** Handle exception during snapshot, i.e. continue running if exception is non-terminal.
 * **[Cluster]** Remove more references to membership changes/passive members/dynamic join.
 * **[Cluster]** Re-create ingress publication upon redirect from a follower while connecting to the Cluster.
-* **[Cluster]** Ensures proper handling when ingress publication is closed but not null. (https://github.com/aeron-io/aeron/pull/1861[#1861])
+* **[Cluster]** Ensures proper handling when ingress publication is closed but not null. ([#1861](https://github.com/aeron-io/aeron/pull/1861))
 * **[Cluster]** Add more context for transitioning from `FOLLOWER_LOG_REPLAY` state.
 * **[Cluster]** Add more context to `unexpected commit position` events.
 * **[Cluster]** Add context to `unexpected commit position from new leader` event.
 * **[Cluster]** Service snapshot time now includes time to serialize sessions and connect to the Archive.
 * **[Cluster]** Only log `APPEND_SESSION_CLOSE` upon successful append to the log + reduce slow cycle frequency caused by
 failed append attempts.
-* **[Cluster]** Within the ClusterToolOperator bind the adapter before the publication and await for the subscription to be
+* **[Cluster]** Within the `ClusterToolOperator` bind the adapter before the publication and await for the subscription to be
 bound to reduce the chance of the returning publication not being connected and rejecting the return message.
 * **[Cluster]** Prevent standby replicated snapshots getting stuck if the address on the standby entry is invalid.
 * **[Cluster]** Add `ALLOW_ALL` and `DENY_ALL` authorisation supplier options for the Cluster.
-* **[Driver]** Fix incorrect update frequency in PublisherPos javadoc. (https://github.com/aeron-io/aeron/pull/1867[#1867])
+* **[Driver]** Fix incorrect update frequency in PublisherPos javadoc. ([#1867](https://github.com/aeron-io/aeron/pull/1867))
 * **[Driver]** Untethered subscriptions are closed after `LINGER` if `rejoin=false` is specified.
 * **[Driver]** Correctly handle connection status updates for untethered IPC subscribers.
 * **[Driver/C]** Ensure `rcv-naks-sent` counter is cleaned up if publication image creation fails.
@@ -145,19 +145,19 @@ bound to reduce the chance of the returning publication not being connected and 
 * **[Driver/C]** Update documented NAK defaults.
 * **[Driver/Java]** Do not overwrite `imageConnections` on every received packet.
 * **[Driver/Java]** Stop processing errors when a receiver is found.
-* **[Driver/Java]** Include `SIZE_OF_INT` in `keyLength` when allocating `ChannelEndpointStatus` counters. (https://github.com/aeron-io/aeron/pull/1844[#1844])
+* **[Driver/Java]** Include `SIZE_OF_INT` in `keyLength` when allocating `ChannelEndpointStatus` counters. ([#1844](https://github.com/aeron-io/aeron/pull/1844))
 * **[Driver]** Add an ability to fetch next available session id from the media driver.
 * **[Driver/C]** Fix system counter creation, i.e. assign `registrationId` and unset `ownerId` fields.
 * **[Driver]** Add `Control protocol version` system counter.
-* **[Driver/Java]** Detect `Address in use` errors synchronously when creating endpoints, issue https://github.com/aeron-io/aeron/issues/1830[#1830]. (https://github.com/aeron-io/aeron/pull/1842[#1842])
+* **[Driver/Java]** Detect `Address in use` errors synchronously when creating endpoints, issue [#1830](https://github.com/aeron-io/aeron/issues/1830). ([#1842](https://github.com/aeron-io/aeron/pull/1842))
 * **[Driver/C]** Error handling fixes for destination and endpoint creation.
 * **[Driver/Java]** Handle more cases of `NumberFormatException` while parsing publication parameters.
 * **[CI]** Add JDK 25.
 * **[CI]** Add `Clang` 21 to the build matrix.
 * **[CI]** Build on Rocky 9.
-* **[Java]** Network Partition Testing. (https://github.com/aeron-io/aeron/pull/1858/[#1858])
-* **[Java]** Upgrade to https://github.com/aeron-io/agrona/releases/tag/2.3.0[Agrona 2.3.0].
-* **[Java]** Upgrade to https://github.com/aeron-io/simple-binary-encoding/releases/tag/1.36.0[SBE 1.36.0].
+* **[Java]** Network Partition Testing. ([#1858](https://github.com/aeron-io/aeron/pull/1858))
+* **[Java]** Upgrade to [Agrona 2.3.0](https://github.com/aeron-io/agrona/releases/tag/2.3.0).
+* **[Java]** Upgrade to [SBE 1.36.0](https://github.com/aeron-io/simple-binary-encoding/releases/tag/1.36.0).
 * **[Java]** Upgrade to `Gradle` 9.1.0.
 * **[Java]** Upgrade to `ByteBuddy` 1.17.7.
 * **[Java]** Upgrade to `Checkstyle` 11.1.0.
