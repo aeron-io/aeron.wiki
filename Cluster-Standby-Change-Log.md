@@ -1,3 +1,20 @@
+## 1.49.0 - 2025-10-03
+### Changelog
+* Change logging agent package to `io.aeron.standby.agent`.
+* Use Central snapshot repository.
+* Update tests to use the `AuthorisationService` from Aeron that allows Standby and update the docs to tell people about authorising calls required for standby.
+* Update to cater for changes for sessionInfo added to Cluster Session.
+* Upgrade to [Aeron 1.49.0](https://github.com/aeron-io/aeron/releases/tag/1.49.0).
+* Upgrade to [Agrona 2.3.0](https://github.com/aeron-io/agrona/releases/tag/2.3.0).
+* Upgrade to [SBE 2.3.0](https://github.com/aeron-io/simple-binary-encoding/releases/tag/1.36.0).
+* Upgrade to `Gradle` 9.1.0.
+* Upgrade to `ByteBuddy` 1.17.7.
+* Upgrade to `Checkstyle` 11.1.0.
+* Upgrade to `JUnit` 6.0.0.
+* Upgrade to `Mockito` 5.20.0.
+* Upgrade to `Shadow` 9.2.2.
+* Upgrade to `Versions` 0.53.0.
+
 ## 1.48.6 - 2025-08-08
 ### Changelog
 - Bump `Aeron` to [1.48.6](https://github.com/aeron-io/aeron/releases/tag/1.48.6).
