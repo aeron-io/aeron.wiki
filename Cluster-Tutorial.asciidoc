@@ -18,12 +18,10 @@
 = Aeron Cluster Tutorial
 :sampleBaseDir: ../../..
 :sampleSourceDir: {sampleBaseDir}/src/main/java
-:aeronVersion: 1.48.0
+:aeronVersion: 1.49.0
 :sectnums:
 :source-highlighter: prettify
 :autofit-option:
-
-IMPORTANT: This tutorial is currently a work in progress, information may be missing or incomplete.
 
 This tutorial assumes that the user already has a basic working knowledge of Aeron Messaging.
 
@@ -430,15 +428,14 @@ public class BasicAuctionClusteredServiceNode
 ----
     public static void main(final String[] args)
     {
-        final int nodeId = parseInt(System.getProperty("aeron.cluster.tutorial.nodeId"));               // <1>
-        final String[] hostnames = System.getProperty(
-            "aeron.cluster.tutorial.hostnames", "localhost,localhost,localhost").split(",");            // <2>
+        final int nodeId = parseInt(System.getProperty("aeron.cluster.tutorial.nodeId"));                        // <1>
+        final String[] hostnames =
+            System.getProperty("aeron.cluster.tutorial.hostnames", "localhost,localhost,localhost").split(",");  // <2>
         final String hostname = hostnames[nodeId];
 
-        final File baseDir = new File(System.getProperty("user.dir"), "node" + nodeId);                 // <3>
+        final File baseDir = new File(System.getProperty("user.dir"), "node" + nodeId);                          // <3>
         final String aeronDirName = CommonContext.getAeronDirectoryName() + "-" + nodeId + "-driver";
 
-        final ShutdownSignalBarrier barrier = new ShutdownSignalBarrier();                              // <4>
 ----
 
 <1> Pass in the node id as a command line parameter to the service so that we can reuse the code for each instance of
@@ -452,8 +449,6 @@ files for each service component, and the recording log used to track snapshots 
 this location is likely to be fairly important as you will want to map this to a fast disk in order to get the best
 performance out the system.
 
-<4> Create a shutdown barrier that will be used to trap exit signals and allow the service to exit cleanly.
-
 === Configuration
 
 ==== Media Driver
@@ -465,7 +460,6 @@ performance out the system.
             .threadingMode(ThreadingMode.SHARED)
             .termBufferSparseFile(true)
             .multicastFlowControlSupplier(new MinMulticastFlowControlSupplier())
-            .terminationHook(barrier::signal)
             .errorHandler(BasicAuctionClusteredServiceNode.errorHandler("Media Driver"));
 ----
 
@@ -513,12 +507,12 @@ Archive, we're going to use the local (IPC) configuration. It is also worth noti
 ----
         final ConsensusModule.Context consensusModuleContext = new ConsensusModule.Context()
             .errorHandler(errorHandler("Consensus Module"))
-            .clusterMemberId(nodeId)                                                                     // <1>
-            .clusterMembers(clusterMembers(Arrays.asList(hostnames)))                                    // <2>
-            .clusterDir(new File(baseDir, "cluster"))                                                    // <3>
-            .ingressChannel("aeron:udp?term-length=64k")                                                 // <4>
-            .replicationChannel(logReplicationChannel(hostname))                                         // <5>
-            .archiveContext(aeronArchiveContext.clone());                                                // <6>
+            .clusterMemberId(nodeId)                                                            // <1>
+            .clusterMembers(clusterMembers(Arrays.asList(hostnames)))                           // <2>
+            .clusterDir(new File(baseDir, "cluster"))                                           // <3>
+            .ingressChannel("aeron:udp?term-length=64k")                                        // <4>
+            .replicationChannel(logReplicationChannel(hostname))                                // <5>
+            .archiveContext(aeronArchiveContext.clone());                                       // <6>
 ----
 
 This is first of the two configuration sections that are specific to Cluster. The Consensus Module is responsible for
@@ -572,10 +566,10 @@ just have the one.
 ----
         final ClusteredServiceContainer.Context clusteredServiceContext =
             new ClusteredServiceContainer.Context()
-            .aeronDirectoryName(aeronDirName)                                                            // <1>
-            .archiveContext(aeronArchiveContext.clone())                                                 // <2>
+            .aeronDirectoryName(aeronDirName)                                                   // <1>
+            .archiveContext(aeronArchiveContext.clone())                                        // <2>
             .clusterDir(new File(baseDir, "cluster"))
-            .clusteredService(new BasicAuctionClusteredService())                                        // <3>
+            .clusteredService(new BasicAuctionClusteredService())                               // <3>
             .errorHandler(errorHandler("Clustered Service"));
 ----
 
@@ -591,23 +585,26 @@ Now we have a configured cluster, we can start it running. The code for launchin
 
 [source, Java, indent=0, options="nowrap"]
 ----
-        try (
+        try (ShutdownSignalBarrier barrier = new ShutdownSignalBarrier();                       // <1>
             ClusteredMediaDriver clusteredMediaDriver = ClusteredMediaDriver.launch(
-                mediaDriverContext, archiveContext, consensusModuleContext);                             // <1>
+                mediaDriverContext.terminationHook(barrier::signalAll),
+                archiveContext,
+                consensusModuleContext.terminationHook(barrier::signalAll));                    // <2>
             ClusteredServiceContainer container = ClusteredServiceContainer.launch(
-                clusteredServiceContext))                                                                // <2>
+                clusteredServiceContext.terminationHook(barrier::signalAll)))                   // <3>
         {
             System.out.println("[" + nodeId + "] Started Cluster Node on " + hostname + "...");
-            barrier.await();                                                                             // <3>
-            System.out.println("[" + nodeId + "] Exiting");
+            barrier.await();                                                                    // <4>
+            System.out.println("[" + nodeId + "] Exiting...");
         }
 ----
+<1> Create a shutdown barrier that will be used to trap exit signals and allow the service to exit cleanly.
 
-<1> Launches a `ClusteredMediaDriver` that includes instances of the Media Driver, Archive and Consensus Module.
+<2> Launches a `ClusteredMediaDriver` that includes instances of the Media Driver, Archive and Consensus Module.
 
-<2> Immediately afterward we launch a `ClusteredServiceContainer` which is our application.
+<3> Immediately afterward we launch a `ClusteredServiceContainer` which is our application.
 
-<3> Use the shutdown barrier to await a signal to shut down (e.g. using `SIG_TERM` or `SIG_INT` on Unix).
+<4> Use the shutdown barrier to await a signal to shut down (e.g. using `SIG_TERM` or `SIG_INT` on Unix).
 
 There is a script provide to launch the cluster. Assuming you've followed the <<usingthesource>> step above you
 should be able to do the following:
