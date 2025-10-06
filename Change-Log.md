@@ -47,6 +47,10 @@ along with additional information such as client version. Cluster will add a new
   cluster-session: name=test client version=1.49.0-SNAPSHOT commit=4ac30af55a sourceIdentity=127.0.0.1:54444 sessionId=325223904 - clusterId=0
   ```
 
+* **[Cluster]** Default Authorisation Service
+
+   Updated the default `AuthorisationService` to allow heartbeat and standby-snapshot requests, which are required for [Aeron Cluster Standby](https://aeron.io/aeron-premium/aeron-cluster-standby/).
+
 * **[Breaking]** `org.agrona.concurrent.ShutdownSignalBarrier` changes in [Agrona 2.3.0](https://github.com/aeron-io/agrona/releases/tag/2.3.0).
 Please read the corresponding release notes on how to upgrade.
 
