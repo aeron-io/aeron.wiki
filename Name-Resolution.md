@@ -37,6 +37,10 @@ In addition, a media driver may be configured to point to a potential initial ne
 
 or via `MediaDriver.Context.resolverBootstrapNeighbor`. The format of this string is the same format used for the `endpoint` Channel URI parameter. Name resolution for this string always uses the hosts name resolver.
 
+When running the C media driver, you should also set the following property:
+
+    aeron.name.resolver.supplier=driver
+
 Once configured, the media drivers will gossip and find one another. As this happens, the names of media drivers may be used for hostname parameters within the `endpoint` and `control` channel URI parameters. For example,
 
     Aeron.addPublication("aeron:udp?endpoint=DriverName:4030", 10)
