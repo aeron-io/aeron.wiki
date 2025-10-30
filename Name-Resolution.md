@@ -45,7 +45,7 @@ Once configured, the media drivers will gossip and find one another. As this hap
 
     Aeron.addPublication("aeron:udp?endpoint=DriverName:4030", 10)
 
-The relative location of the driver will be used as the resolver name. If the driver moves to a new machine, the re-resolution logic mentioned above combined with the driver gossip protocol should within 10s of seconds be re-resolved with the new location of the driver.
+The resolved location of the driver (i.e. the address shard by the gossip protocol) will be used as the endpoint's network address. If the driver moves to a new machine, the re-resolution logic mentioned above combined with the driver gossip protocol should within 10s of seconds be re-resolved with the new location of the driver.
 
 When in use, driver names take precedent over hostnames. Thus when attempting to resolve a name, the driver will first try to find the name as a driver name. Failing that, the driver will then use the hosts name resolver.
 
