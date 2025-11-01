@@ -1,6 +1,9 @@
-== 1.49.0 - 2025-10-03
+== 1.49.1 (2025-11-01)
 
-=== Changelog
+* **[DPDK]** Fix sender/receiver address re-resolution not being performed.
+* Upgrade to https://github.com/aeron-io/aeron/releases/tag/1.49.1[Aeron 1.49.1].
+
+== 1.49.0 (2025-10-03)
 
 * Upgrade to https://github.com/aeron-io/aeron/releases/tag/1.49.0[Aeron 1.49.0].
 * **[DPDK]** Upgrade to `DPDK` 25.07.
@@ -8,28 +11,28 @@
 * Upgrade to `CMake` 4.1.2.
 * Add Clang 21 to release matrix.
 
-== 1.48.6 - 2025-08-08
+== 1.48.7 (2025-11-01)
 
-=== Changelog
+* **[DPDK]** Fix sender/receiver address re-resolution not being performed.
+* **[DPDK]** Fix Ubuntu release build, i.e. python could not find installed `elftools` package.
+* Upgrade to https://github.com/aeron-io/aeron/releases/tag/1.48.7[Aeron 1.48.7].
+
+== 1.48.6 (2025-08-08)
 
 * Bump `Aeron` to https://github.com/aeron-io/aeron/releases/tag/1.48.6[1.48.6].
 
-== 1.48.5 - 2025-07-21
+== 1.48.5 (2025-07-21)
 
-=== Changed
-
-* [ATS] Bump `OpenSSL` to 3.5.1.
-* [EF_VI] Bump `OpenOnload` to 9.0.2.140.
+* **[ATS]** Bump `OpenSSL` to 3.5.1.
+* **[EF_VI]** Bump `OpenOnload` to 9.0.2.140.
 * Bump `Aeron` to https://github.com/aeron-io/aeron/releases/tag/1.48.5[1.48.5].
 * Bump `CMake` to 4.0.3.
 
-== 1.48.4 - 2025-06-27
-
-=== Changed
+== 1.48.4 (2025-06-27)
 
 * [C] Bump `Aeron` to https://github.com/aeron-io/aeron/releases/tag/1.48.4[1.48.4].
 
-== 1.48.3 - 2025-06-20
+== 1.48.3 (2025-06-20)
 
 === Changed
 
