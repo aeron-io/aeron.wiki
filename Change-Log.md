@@ -1,3 +1,22 @@
+## 1.49.1 (2025-11-01)
+
+* **[Cluster]** Cache resolved egress response channel while waiting for publication to connect.
+* **[Cluster]** Reuse existing leader ingress publication if it is still valid when receiving redirect response.
+* **[Cluster]** Make `AeronCluster.asyncConnect` fully asynchronous by using
+`Aeron#asyncAddExclusivePublication/asyncAddPublication` API when dealing with redirect requests in case no valid
+existing leader publication was found.
+* **[Cluster]** Protect against NPE during follower catchup if recording is stopped, because the leader transitions to a
+follower and stops sending log.
+* **[Driver/C]** Perform sender address re-resolution checks on a fixed schedule rather than awaiting next control
+polling cycle, i.e. align behavior with the `Sender#doWork` implementation.
+* **[Driver/Java]** Perform full name and address matching in driver name resolver. Add tests to ensure partial matches
+are not allowed. Remove allocations when matching neighbors by address.
+* **[Driver/C]** Fix segfault when invalid name resolver configuration is provided. Cleanup allocated resources to avoid
+leaking memory.
+* **[Driver/C]** Use `aeron_interface_parse_and_resolve` to resolve `aeron.driver.resolver.interface` parameter, i.e.
+skip the `aeron_find_interface` checks. This aligns the implementation with the `DriverNameResolver` in Java. Fix
+filtering out of self entries, i.e. use full name matching instead of a prefix match.
+
 ## 1.49.0 (2025-10-03)
 ### New & Noteworthy
 
