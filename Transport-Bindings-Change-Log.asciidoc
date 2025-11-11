@@ -11,6 +11,10 @@
 * Upgrade to `CMake` 4.1.2.
 * Add Clang 21 to release matrix.
 
+== 1.48.9 (2025-11-11)
+
+* Upgrade to https://github.com/aeron-io/aeron/releases/tag/1.48.9[Aeron 1.48.9].
+
 == 1.48.7 (2025-11-01)
 
 * **[DPDK]** Fix sender/receiver address re-resolution not being performed.
