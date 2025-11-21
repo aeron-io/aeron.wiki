@@ -11,6 +11,52 @@
 * Upgrade to `CMake` 4.1.2.
 * Add Clang 21 to release matrix.
 
+== 1.48.10 (2025-11-21)
+
+* **[DPDK]** Fix a bug whereby a Cluster node running with the DPDK driver could not connect to the rest of the Cluster
+nodes during a rolling upgrade.
++
+A newly started node was stuck in a `CANVASS` election state while trying to establish an initial connection on a
+consensus channel. While the leader node was actively sending Raft log data using an MDC log publication, i.e. which
+meant that it send the data to all destinations whether they were connected or not. The `receiver` was forwarding all
+unknown packets to the `sender` thread and since the newly started node didn't have a log subscription it meant that all
+log data was forwarded. This in turn led to the sender queue overflowing causing packets to be dropped, including SMs.
+Which meant that the connection from this node to the rest of the Cluster could not be established.
++
+Now the traffic is terminated early instead being forwarded to the `sender` thread, i.e. only valid
+sender-specific frames are being forwarded (i.e. `NAK`, `SM`, `ERR`, `RTTM`, `RSP_SETUP` and `ATS_SM`). While the rest
+of the unhandled packets are discarded and the new `RX Receiver DISCARD` counter is incremented. If an invalid packet is
+encountered then an existing system counter `Invalid packets` is incremented instead.
+
+* **[DPDK]** Make sender RX ring buffer size configurable. Default size is `64KB + AERON_RB_TRAILER_LENGTH`. Which now can be
+changed via `AERON_DPDK_SENDER_RX_RING_BUFFER_SIZE` environment variable.
+
+* **[DPDK]** Optimize packet processing by allocating aligned buffer once per `dpdk_poller` and using it for assembling fragmented
+packets.
+* **[DPDK]** Add counters for when packets are discarded by the receiver.
+* **[DPDK]** Add event logging when packet is discarded by the `sender` thread.
+* **[DPDK]** Clarify network byte order usage and use DPDK APIs/types where applicable.
+* Move all counter types to Aeron.
++
+[WARNING]
+====
+ATS counter type ids where changed, i.e. previously type ids rang was `70-79` while the new range is *`65-74`*.
+----
+#define AERON_COUNTER_ATS_TRANSPORTS_TYPE_ID (65)
+#define AERON_COUNTER_ATS_DISCARDS_NON_ATS_TYPE_ID (66)
+#define AERON_COUNTER_ATS_BYTES_ENCRYPTED_TYPE_ID (67)
+#define AERON_COUNTER_ATS_BYTES_DECRYPTED_TYPE_ID (68)
+#define AERON_COUNTER_ATS_AEAD_ERRORS_TYPE_ID (69)
+#define AERON_COUNTER_ATS_RSA_KEY_UNKNOWN_TYPE_ID (70)
+#define AERON_COUNTER_ATS_EC_KEY_SIG_ERRORS_TYPE_ID (71)
+#define AERON_COUNTER_ATS_UNICAST_RE_KEYINGS_TYPE_ID (72)
+#define AERON_COUNTER_ATS_UNICAST_RE_KEYING_RSA_KEY_MISMATCH_TYPE_ID (73)
+#define AERON_COUNTER_ATS_DROPPED_SM_TYPE_ID (74)
+----
+====
+
+* Upgrade to https://github.com/aeron-io/aeron/releases/tag/1.48.10[Aeron 1.48.10].
+
 == 1.48.9 (2025-11-11)
 
 * Upgrade to https://github.com/aeron-io/aeron/releases/tag/1.48.9[Aeron 1.48.9].
