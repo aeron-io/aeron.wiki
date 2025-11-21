@@ -22,6 +22,10 @@ authorising calls required for standby.
 * Upgrade to `Versions` 0.53.0.
 * Upgrade to `Checkstyle` 11.1.0.
 
+== 1.48.10 (2025-11-21)
+
+* Upgrade to https://github.com/aeron-io/aeron/releases/tag/1.48.10[Aeron 1.48.10].
+
 == 1.48.9 (2025-11-11)
 
 * Enable all Aeron loggers when `aeron-sequencer-agent.jar` is used, i.e. support all Aeron log events.
