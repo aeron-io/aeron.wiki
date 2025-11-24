@@ -1,5 +1,18 @@
 = Cluster Standby Change Log
 
+== 1.49.2 (2025-11-24)
+
+* Mark file updates and alignment with the Aeron API changes.
+* Update duty cycle counter names so the labels to not conflict with the counters from the Standby Agent.
+* Add version info to Standby agent logger and enable all Aeron loggers when it is used.
+* Upgrade to https://github.com/aeron-io/aeron/releases/tag/1.49.2[Aeron 1.49.2].
+* Upgrade to https://github.com/aeron-io/agrona/releases/tag/2.3.2[Agrona 2.3.2].
+* Upgrade to https://github.com/aeron-io/simple-binary-encoding/releases/tag/1.36.2[SBE 1.36.2].
+* Upgrade to `ByteBuddy` 1.17.8.
+* Upgrade to `ASM` 9.9.
+* Upgrade to `JUnit` 6.0.1.
+* Upgrade to `Checkstyle` 12.1.1.
+
 == 1.49.1 (2025-11-01)
 
 * Use progress timeout instead of response timeout for checking progress and state transitions.
