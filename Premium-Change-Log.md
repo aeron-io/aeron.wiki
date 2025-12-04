@@ -1,5 +1,5 @@
 * [[Data Retention Regulator|https://aeron.io/premium-docs/aeron-data-retention-regulator/changelog.html]]
 * [[Cluster Standby|https://aeron.io/premium-docs/aeron-cluster-standby/changelog.html]]
 * [[Aeron Transport Security (ATS)|https://aeron.io/premium-docs/aeron-transport-security/changelog.html]]
-* [[[Data Plane Development Kit (DPDK)|https://aeron.io/premium-docs/aeron-dpdk/changelog.html]]
+* [[Data Plane Development Kit (DPDK)|https://aeron.io/premium-docs/aeron-dpdk/changelog.html]]
 * [[Aeron Transport Selector|https://aeron.io/premium-docs/aeron-selector/changelog.html]]
