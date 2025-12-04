@@ -1,4 +1,9 @@
 = Cluster Standby Change Log
+*This page has moved. See:*
+
+* https://aeron.io/premium-docs/aeron-cluster-standby/changelog.html[Cluster Standby]
+
+''''
 
 == 1.49.2 (2025-11-24)
 
