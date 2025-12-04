@@ -1,3 +1,10 @@
+*This page has moved. See:*
+
+* https://aeron.io/premium-docs/aeron-transport-security/changelog.html[Aeron Transport Security (ATS)]
+* https://aeron.io/premium-docs/aeron-dpdk/changelog.html[Data Plane Development Kit (DPDK)]
+
+''''
+
 == 1.49.2 (2025-11-24)
 
 * **[DPDK]** Fix a bug whereby a Cluster node running with the DPDK driver could not connect to the rest of the Cluster
