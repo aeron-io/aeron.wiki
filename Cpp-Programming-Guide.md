@@ -74,7 +74,7 @@ std::shared_ptr<Aeron> aeron = Aeron::connect(context);
 ### AtomicBuffer
 
 Accessing and modifying buffers that Aeron uses for sending and receiving of messages is done via an instance of
-[`AtomicBuffer`](https://github.com/aeron-io/aeron/blob/master/aeron-client/src/main/cpp/concurrent/AtomicBuffer.h).
+[`AtomicBuffer`](https://github.com/aeron-io/aeron/blob/master/aeron-client/src/main/cpp_wrapper/concurrent/AtomicBuffer.h).
 
 The methods should look familiar to anyone you uses Java `ByteBuffer` regularly. However, it can be easily bypassed for those more familiar handling pointers to memory.
 
