@@ -31,11 +31,15 @@ Media drivers can be configured to communicate with one another on a resolver in
 
 or via `MediaDriver.Context.resolverInterface`. The format of the string is the same format used for the `interface` [Channel URI](Channel-Configuration) parameter. This is the interface and UDP port that the resolver will use to listen for other media drivers. A value of 0 for the port means the driver will use an ephemeral port.
 
-In addition, a media driver may be configured to point to a potential initial neighbor media driver, a "bootstrap neighbor" via the following.
+In addition, a media driver may be configured to point to a list of potential neighbor media driver(s), a "bootstrap neighbor" via the following.
     
-    aeron.driver.resolver.bootstrap.neighbor=192.168.0.45:8051
+    aeron.driver.resolver.bootstrap.neighbor=192.168.0.45:8045,192.168.0.77:8077
 
-or via `MediaDriver.Context.resolverBootstrapNeighbor`. The format of this string is the same format used for the `endpoint` Channel URI parameter. Name resolution for this string always uses the hosts name resolver.
+or via `MediaDriver.Context.resolverBootstrapNeighbor`. The format of this string is a comma separated list of endpoints, i.e. each entry using same format as the `endpoint` [Channel URI](Channel-Configuration) parameter. Name resolution for this string always uses the hosts name resolver.
+
+_**Note:** Aeron will try to resolve a single bootstrap neighbor in the order they are defined in the list. The first one whose address is resolved is then used, i.e. the node will sends its address to that neighbor. The resolved bootstrap neighbor will be used for as long as it still alive. If that node goes away (no updates in 10 seconds) then bootstrap neighbor resolution will start again from scratch using the list._
+
+_**Important:** A direct consequence of the above is that specifying `self` address in the bootstrap neighbor list will _fail_, i.e. the node will never attempt to connect to other bootstrap neighbors once it connects to itself. Which might in turn lead to the node being isolated from other nodes._
 
 When running the C media driver, you should also set the following property:
 
