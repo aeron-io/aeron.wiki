@@ -1,5 +1,7 @@
 This feature is available in Aeron Transport and Archive client from 1.44.0 and later.
 
+Since 1.49.0 response channels can be used with IPC media. The only difference to UDP is that `control` parameter should not be specified.
+
 Response channels are a mechanism to provide a simpler server/client request-response configuration to Aeron clients.
 One of the difficulties when with implementing bi-directional behaviour with Aeron is that the server needs to know the address of the client.
 This is problematic for two reasons.
