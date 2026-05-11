@@ -1348,32 +1348,59 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **URI Param** | N/A |
 | **Since Version** | 1.41.0 |
 
-|  | Conductor Thread Affinity (C only) |
-|---|---|
+|  | Conductor Thread Affinity (C only)                                                                                                                 |
+|---|----------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Description** | Set the CPU to pin the conductor thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
-| **Type (C)** | int32_t |
-| **Default** | -1 |
-| **System&nbsp;Property** | `aeron.conductor.cpu.affinity` |
-| **Context** | N/A |
-| **URI Param** | N/A |
+| **Type (C)** | int32_t                                                                                                                                            |
+| **Default** | -1                                                                                                                                                 |
+| **System&nbsp;Property** | `aeron.conductor.cpu.affinity`                                                                                                                     |
+| **Context** | `aeron_driver_context_set_conductor_cpu_affinity`                                                                                                  |
+| **URI Param** | N/A                                                                                                                                                |
 
 |  | Sender Thread Affinity (C only) |
-|---|---|
+|---|--|
 | **Description** | Set the CPU to pin the sender thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
 | **Type (C)** | int32_t |
 | **Default** | -1 |
 | **System&nbsp;Property** | `aeron.sender.cpu.affinity` |
-| **Context** | N/A |
+| **Context** | `aeron_driver_context_set_sender_cpu_affinity` |
 | **URI Param** | N/A |
 
-|  | Receiver Thread Affinity (C only) |
-|---|---|
+|  | Receiver Thread Affinity (C only)                                                                                                                 |
+|---|---------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Description** | Set the CPU to pin the receiver thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
-| **Type (C)** | int32_t |
-| **Default** | -1 |
-| **System&nbsp;Property** | `aeron.receiver.cpu.affinity` |
-| **Context** | N/A |
-| **URI Param** | N/A |
+| **Type (C)** | int32_t                                                                                                                                           |
+| **Default** | -1                                                                                                                                                |
+| **System&nbsp;Property** | `aeron.receiver.cpu.affinity`                                                                                                                     |
+| **Context** | `aeron_driver_context_set_receiver_cpu_affinity`                                                                                                         |
+| **URI Param** | N/A                                                                                                                                               |
+
+|  | Async Thread Affinity (C only)                                                                                                                 |
+|---|------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Description** | Set the CPU to pin the async thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
+| **Type (C)** | int32_t                                                                                                                                        |
+| **Default** | -1                                                                                                                                             |
+| **System&nbsp;Property** | `aeron.async.cpu.affinity`                                                                                                                     |
+| **Context** | `aeron_driver_context_set_async_cpu_affinity`                                                                                                  |
+| **URI Param** | N/A                                                                                                                                            |
+
+|  | Cpuset based affinity (C only)                                                                                                                                                      |
+|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Description** | When using CPU affinity, use the affinity values as an offset into the cpuset defined by the processes CGroup. When enabled warnings will be issued if the cpuset is misconfigured. |
+| **Type (C)** | bool                                                                                                                                                                                |
+| **Default** | false                                                                                                                                                                               |
+| **System&nbsp;Property** | `aeron.driver.cpuset.affinity`                                                                                                                                                      |
+| **Context** | `aeron_driver_context_set_cpuset_affinity`                                                                                                                                                                                 |
+| **URI Param** | N/A                                                                                                                                                                                 |
+
+|  | Cpuset warnings as errors (C only)                                                       |
+|---|------------------------------------------------------------------------------------------|
+| **Description** | If any warnings are issues from analyising the cpuset, prevent the driver from starting. |
+| **Type (C)** | bool                                                                                     |
+| **Default** | false                                                                                    |
+| **System&nbsp;Property** | `aeron.driver.cpuset.warnings.as.errors`                                                 |
+| **Context** | `aeron_driver_context_set_cpuset_warnings_as_errors`                                                                                      |
+| **URI Param** | N/A                                                                                      |
 
 |  | Socket Connect (C only) |
 |---|---|
