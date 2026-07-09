@@ -1375,13 +1375,13 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **Context** | `aeron_driver_context_set_receiver_cpu_affinity`                                                                                                         |
 | **URI Param** | N/A                                                                                                                                               |
 
-|  | Async Thread Affinity (C only)                                                                                                                 |
+|  | Native Resource Agent Thread Affinity (C only)                                                                                                                 |
 |---|------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Description** | Set the CPU to pin the async thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
+| **Description** | Set the CPU to pin the native resource agent thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
 | **Type (C)** | int32_t                                                                                                                                        |
 | **Default** | -1                                                                                                                                             |
-| **System&nbsp;Property** | `aeron.async.cpu.affinity`                                                                                                                     |
-| **Context** | `aeron_driver_context_set_async_cpu_affinity`                                                                                                  |
+| **System&nbsp;Property** | `aeron.driver.native.resource.agent.cpu.affinity`                                                                                 |
+| **Context** | `aeron_driver_context_set_native_resource_agent_cpu_affinity`                                                                                                  |
 | **URI Param** | N/A                                                                                                                                            |
 
 |  | Cpuset based affinity (C only)                                                                                                                                                      |
