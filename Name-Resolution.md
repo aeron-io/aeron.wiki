@@ -7,13 +7,7 @@ Channel parameter `endpoint`, for Publications, and `control`, for Subscriptions
 
 or via the `MediaDriver.Context.reResolutionCheckIntervalNs`. This interval may be set to 0 to disable re-resolution checks and re-resolution attempts.
 
-Starting with Aeron 1.44.0 release the address resolution is performed asynchronously. The number of async helper threads defaults to 1 and can set via the following property:
-
-    aeron.driver.async.executor.threads=1
-
-or via `MediaDriver.Context#asyncTaskExecutorThreads(int)` method. It is also possible to set a custom `ExecutorService` in the Java driver (`MediaDriver.Context#asyncTaskExecutor(java.util.concurrent.Executor)`).
-
-_**Note:** C media driver is currently limited to a single helper thread as of 1.44.0 release, i.e. setting `aeron.driver.async.executor.threads` to a value larger than one would fail with an error._
+Starting with Aeron 1.44.0 release the address resolution is performed asynchronously. Prior to 1.52.0 the configuration for the async resolution was done via `aeron.driver.async.executor.threads` property (defaulted to 1). In 1.52.0 the property was removed and the async execution is tied to the threading mode of the media driver, i.e. in `DEDICATED/SHARED_NETWORK` modes an additional async thread `aeron-md-nra` will be started whereas in `SHARED/INVOKER` modes name resolution will be done on the `conductor` thread.
 
 When a resolution is attempted, the driver calls into the configured `MediaDriver.Context.nameResolver`. This is totally customizable. However, the default behavior will attempt to use the hosts name resolution features as configured by the operating system. For more information see the `NameResolver` javadoc or C driver doxygen.
 
