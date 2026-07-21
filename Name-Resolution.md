@@ -37,7 +37,7 @@ In addition, a media driver may be configured to point to a list of potential ne
 
 or via `MediaDriver.Context.resolverBootstrapNeighbor`. The format of this string is a comma separated list of endpoints, i.e. each entry using same format as the `endpoint` [Channel URI](Channel-Configuration) parameter. Name resolution for this string always uses the hosts name resolver.
 
-_**Note:** Aeron will try to resolve a single bootstrap neighbor in the order they are defined in the list. The first one whose address is resolved is then used, i.e. the node will sends its address to that neighbor. The resolved bootstrap neighbor will be used for as long as it still alive. If that node goes away (no updates in 10 seconds) then bootstrap neighbor resolution will start again from scratch using the list._
+_**Note:** Aeron will try to resolve a single bootstrap neighbor in the order they are defined in the list. The first one whose address is resolved is then used, i.e. the node will sends its address to that neighbor. The resolved bootstrap neighbor will be used for as long as it is alive. If that node goes away (no updates in 10 seconds) then bootstrap neighbor resolution will start again from scratch using the provided list._
 
 _**Important:** A direct consequence of the above is that specifying `self` address in the bootstrap neighbor list will _fail_, i.e. the node will never attempt to connect to other bootstrap neighbors once it connects to itself. Which might in turn lead to the node being isolated from other nodes._
 
