@@ -122,6 +122,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 
 Aeron does not take the common approach of littering a code base with logging statements to aid debugging. Instead logging statements are dynamically woven into a running system via a [Java Agent](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html). This allows for byte code weaving to dynamically add logging statements into the code where required. An example Java for adding logging can be found in the [aeron-agent](https://github.com/aeron-io/aeron/tree/master/aeron-agent) module.
 
+#### Aeron 1.52 and earlier
 The event logging agent can be added to any components upon start up as follows:
 
 ```sh
@@ -131,6 +132,18 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   -Daeron.event.cluster.log.disable=CANVASS_POSITION,APPEND_POSITION,COMMIT_POSITION \
   io.aeron.cluster.ConsensusModule
 ```
+
+#### Aeron 1.53.0 and later
+With the release of Aeron 1.53.0 the aeron-agent jar has been removed in favour of handling the logging configuration inline. The event logging agent can be added to any components upon start up as follows:
+
+```sh
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
+  -Daeron.event.cluster.log=all \
+  -Daeron.event.cluster.log.disable=CANVASS_POSITION,APPEND_POSITION,COMMIT_POSITION \
+  io.aeron.cluster.ConsensusModule
+```
+
+
 * **aeron.event.log.filename**: System property for the file to which the log is appended. If not set then STDOUT will be used. Logging to file is significantly more efficient than logging to STDOUT.
 * **aeron.event.log.file.max.length**: The maximum length of the file if the `aeron.event.log.filename` value is set. When the log writes past this length, the a new file will be created and the existing one renamed (Since Aeron 1.52.0).
 * **aeron.event.buffer.length**: System property for length of the in-memory buffer used between the capture pointcut and the log reader. Defaults to 8MB.
