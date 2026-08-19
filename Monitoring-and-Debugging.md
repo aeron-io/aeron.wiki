@@ -148,11 +148,11 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 * **aeron.event.log.file.max.length**: The maximum length of the file if the `aeron.event.log.filename` value is set. When the log writes past this length, the a new file will be created and the existing one renamed (Since Aeron 1.52.0).
 * **aeron.event.buffer.length**: System property for length of the in-memory buffer used between the capture pointcut and the log reader. Defaults to 8MB.
 * **aeron.event.log.reader.classname**: System property for the log reader class which consumes the event buffer. Defaults to `io.aeron.agent.EventLogReaderAgent`.
-* **aeron.event.log**: System property containing a comma separated list of [Driver event codes](https://github.com/aeron-io/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/DriverEventCode.java). These are also special events: `all` for all possible events and `admin` for administration events.
+* **aeron.event.log**: System property containing a comma separated list of [Driver event codes](https://github.com/aeron-io/aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/logging/DriverEventCode.java). These are also special events: `all` for all possible events and `admin` for administration events.
 * **aeron.event.log.disable**: System property containing a comma separated list of Driver events to exclude.
-* **aeron.event.archive.log**: System property containing a comma separated list of [Archive event codes](https://github.com/aeron-io/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/ArchiveEventCode.java). `all` can be used to enable all Archive events.
+* **aeron.event.archive.log**: System property containing a comma separated list of [Archive event codes](https://github.com/aeron-io/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/logging/ArchiveEventCode.java). `all` can be used to enable all Archive events.
 * **aeron.event.archive.log.disable**: System property containing a comma separated list of Archive events to exclude.
-* **aeron.event.cluster.log**: System property containing a comma separated list of [Cluster event codes](https://github.com/aeron-io/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/ClusterEventCode.java).  `all` can be used to enable all Cluster events.
+* **aeron.event.cluster.log**: System property containing a comma separated list of [Cluster event codes](https://github.com/aeron-io/aeron/blob/master/aeron-cluster/src/main/java/io/aeron/cluster/logging/ClusterEventCode.java).  `all` can be used to enable all Cluster events.
 * **aeron.event.cluster.log.disable**: System property containing a comma separated list of Cluster events to exclude.
 
   _**Note:** When using `all` be careful as these logs can be very verbose e.g. all frames on the Media Driver or all position events in Cluster. New events may also appear with newer releases, which could increase the amount of data in the debug log._
@@ -162,7 +162,7 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 The C Media Driver supports a subset of configuration options which are relevant for the Driver, i.e.: 
 * **aeron.event.log.filename** (or as `AERON_EVENT_LOG_FILENAME` env variable): System property for the file to which the log is appended. If not set then STDOUT will be used. Logging to file is significantly more efficient than logging to STDOUT.
 * **aeron.event.log.file.max.length**: The maximum length of the file if the `aeron.event.log.filename` value is set. When the log writes past this length, the a new file will be created and the existing one renamed (Since Aeron 1.52.0).
-* **aeron.event.log**  (or as `AERON_EVENT_LOG` env variable): System property containing a comma separated list of [Driver event codes](https://github.com/aeron-io/aeron/blob/master/aeron-agent/src/main/java/io/aeron/agent/DriverEventCode.java). These are also special events: `all` for all possible events and `admin` for administration events.
+* **aeron.event.log**  (or as `AERON_EVENT_LOG` env variable): System property containing a comma separated list of [Driver event codes](https://github.com/aeron-io/aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/logging/DriverEventCode.java). These are also special events: `all` for all possible events and `admin` for administration events.
 * **aeron.event.log.disable**  (or as `AERON_EVENT_LOG_DISABLE` env variable): System property containing a comma separated list of Driver events to exclude.
 
 ### Log file rotation (Since 1.52.0)
