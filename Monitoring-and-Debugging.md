@@ -120,29 +120,34 @@ $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
 
 ### Java components
 
-Aeron does not take the common approach of littering a code base with logging statements to aid debugging. Instead logging statements are dynamically woven into a running system via a [Java Agent](https://docs.oracle.com/javase/8/docs/api/java/lang/instrument/package-summary.html). This allows for byte code weaving to dynamically add logging statements into the code where required. An example Java for adding logging can be found in the [aeron-agent](https://github.com/aeron-io/aeron/tree/master/aeron-agent) module.
+Aeron does not use the typical "debug", "info", "warn" styles of level logging, instead it defines a number of specific tracepoints withing the system than can be enabled and disabled at start depending on what information the user wants to see. These are defined for the [Driver](https://github.com/aeron-io/aeron/blob/master/aeron-driver/src/main/java/io/aeron/driver/logging/DriverEventCode.java), [Archive](https://github.com/aeron-io/aeron/blob/master/aeron-archive/src/main/java/io/aeron/archive/logging/ArchiveEventCode.java) and [Cluster](https://github.com/aeron-io/aeron/blob/master/aeron-cluster/src/main/java/io/aeron/cluster/logging/ClusterEventCode.java) and can be used in the configuration properties detailed below.  There are some additional aliases, e.g. "admin" for the driver logs all of the event codes except for FRAME_IN and FRAME_OUT and "all" to enable everything. Specific event codes can also be disabled.
 
-#### Aeron 1.52 and earlier
-The event logging agent can be added to any components upon start up as follows:
+#### Aeron 1.53.0 and later
+A recommended production configuration:
+
+```sh
+$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
+  -Daeron.event.log=admin \
+  -Daeron.event.archive.log=all \
+  -Daeron.event.cluster.log=all \
+  -Daeron.event.cluster.log.disable=CANVASS_POSITION,APPEND_POSITION,COMMIT_POSITION \
+  <Main Class>
+```
+
+#### Aeron 1.52.x and earlier
+In prior releases, the logging was taken care of by a java agent that needed to be included at start, so some additional configuration is required to add the aeron-agent.jar.
 
 ```sh
 $ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
   -javaagent:aeron-agent/build/libs/aeron-agent-<version>.jar \
+  -Daeron.event.log=admin \
+  -Daeron.event.archive.log=all \
   -Daeron.event.cluster.log=all \
   -Daeron.event.cluster.log.disable=CANVASS_POSITION,APPEND_POSITION,COMMIT_POSITION \
-  io.aeron.cluster.ConsensusModule
+  <Main Class>
 ```
 
-#### Aeron 1.53.0 and later
-With the release of Aeron 1.53.0 the aeron-agent jar has been removed in favour of handling the logging configuration inline. The event logging agent can be added to any components upon start up as follows:
-
-```sh
-$ java -cp aeron-all/build/libs/aeron-all-<version>.jar \
-  -Daeron.event.cluster.log=all \
-  -Daeron.event.cluster.log.disable=CANVASS_POSITION,APPEND_POSITION,COMMIT_POSITION \
-  io.aeron.cluster.ConsensusModule
-```
-
+#### Other Configuration Options
 
 * **aeron.event.log.filename**: System property for the file to which the log is appended. If not set then STDOUT will be used. Logging to file is significantly more efficient than logging to STDOUT.
 * **aeron.event.log.file.max.length**: The maximum length of the file if the `aeron.event.log.filename` value is set. When the log writes past this length, the a new file will be created and the existing one renamed (Since Aeron 1.52.0).
