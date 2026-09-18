@@ -1,5 +1,3 @@
-See the [Change Log](https://github.com/aeron-io/aeron/blob/master/CHANGELOG.adoc) and [[Premium Change Log]] for what has gone into each release.
-
 ## How do I use Aeron?
 
 1. [Java Programming Guide](Java-Programming-Guide)
