@@ -187,7 +187,7 @@ Common options are those used both by the Aeron client and the Media Driver.
 | **URI Param** | N/A |
 | **Since Version** | 1.54.0 |
 
-**Breaking change in 1.54.0 (C Media Driver):** the cpuset options were renamed to match the Java Media Driver. `aeron.driver.cpuset.affinity` (`AERON_DRIVER_CPUSET_AFFINITY`, `aeron_driver_context_set/get_cpuset_affinity()`) is now `aeron.thread.affinity.use.cpuset.offsets`, and `aeron.driver.cpuset.warnings.as.errors` (`AERON_DRIVER_CPUSET_WARNINGS_AS_ERRORS`, `aeron_driver_context_set/get_cpuset_warnings_as_errors()`) is now `aeron.thread.affinity.fail.on.validation.errors`.
+**Note for 1.54.0 (C Media Driver):** the cpuset options were renamed to match the Java Media Driver. `aeron.driver.cpuset.affinity` (`AERON_DRIVER_CPUSET_AFFINITY`, `aeron_driver_context_set/get_cpuset_affinity()`) is now `aeron.thread.affinity.use.cpuset.offsets`, and `aeron.driver.cpuset.warnings.as.errors` (`AERON_DRIVER_CPUSET_WARNINGS_AS_ERRORS`, `aeron_driver_context_set/get_cpuset_warnings_as_errors()`) is now `aeron.thread.affinity.fail.on.validation.errors`.
 
 ### Aeron Client Options
 
