@@ -167,7 +167,7 @@ Common options are those used both by the Aeron client and the Media Driver.
 
 |  | Thread Affinity Use Cpuset Offsets |
 |---|---|
-| **Description** | Treat the configured CPU affinities of all threads (Media Driver, Archive, and Cluster) as offsets into the effective cgroup cpuset of the process, rather than as raw CPU ids, and validate that cpuset. |
+| **Description** | Treat the configured CPU affinities of all threads (except client threads) as offsets into the effective cgroup cpuset of the process, rather than as raw CPU ids, and validate that cpuset. |
 | **Type** | boolean (bool) |
 | **Default** | false |
 | **System&nbsp;Property** | `aeron.thread.affinity.use.cpuset.offsets` |
