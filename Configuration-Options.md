@@ -165,6 +165,30 @@ Common options are those used both by the Aeron client and the Media Driver.
 | **C Driver** | `aeron_driver_context_set_print_configuration()` |
 | **URI Param** | N/A |
 
+|  | Thread Affinity Use Cpuset Offsets |
+|---|---|
+| **Description** | Treat the configured CPU affinities of all threads (Media Driver, Archive, and Cluster) as offsets into the effective cgroup cpuset of the process, rather than as raw CPU ids, and validate that cpuset. |
+| **Type** | boolean (bool) |
+| **Default** | false |
+| **System&nbsp;Property** | `aeron.thread.affinity.use.cpuset.offsets` (`AERON_THREAD_AFFINITY_USE_CPUSET_OFFSETS`) |
+| **Context** | `CommonContext.threadAffinityUseCpusetOffsets()` (system property only) |
+| **C Driver** | `aeron_driver_context_set_thread_affinity_use_cpuset_offsets()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.54.0 |
+
+|  | Thread Affinity Fail On Validation Errors |
+|---|---|
+| **Description** | Fail on start up with a `ConfigurationException` instead of warning when the CPU affinity and topology validation of all threads finds a problem, e.g. Aeron threads within the same process sharing a CPU, hyper-thread sibling misalignment, L3 cache or die locality violations, or a misconfigured cpuset. |
+| **Type** | boolean (bool) |
+| **Default** | false |
+| **System&nbsp;Property** | `aeron.thread.affinity.fail.on.validation.errors` (`AERON_THREAD_AFFINITY_FAIL_ON_VALIDATION_ERRORS`) |
+| **Context** | `CommonContext.threadAffinityFailOnValidationErrors()` (system property only) |
+| **C Driver** | `aeron_driver_context_set_thread_affinity_fail_on_validation_errors()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.54.0 |
+
+**Breaking change in 1.54.0 (C Media Driver):** the cpuset options were renamed to match the Java Media Driver. `aeron.driver.cpuset.affinity` (`AERON_DRIVER_CPUSET_AFFINITY`, `aeron_driver_context_set/get_cpuset_affinity()`) is now `aeron.thread.affinity.use.cpuset.offsets`, and `aeron.driver.cpuset.warnings.as.errors` (`AERON_DRIVER_CPUSET_WARNINGS_AS_ERRORS`, `aeron_driver_context_set/get_cpuset_warnings_as_errors()`) is now `aeron.thread.affinity.fail.on.validation.errors`.
+
 ### Aeron Client Options
 
 Within the client process there are a small number of available options. The goal is to keep this list to a minimum with instruction taken from the Media Driver.
@@ -1348,59 +1372,49 @@ The bulk of configuration is for the Media Driver. Most options have defaults wh
 | **URI Param** | N/A |
 | **Since Version** | 1.41.0 |
 
-|  | Conductor Thread Affinity (C only)                                                                                                                 |
-|---|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Description** | Set the CPU to pin the conductor thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
-| **Type (C)** | int32_t                                                                                                                                            |
-| **Default** | -1                                                                                                                                                 |
-| **System&nbsp;Property** | `aeron.conductor.cpu.affinity`                                                                                                                     |
-| **Context** | `aeron_driver_context_set_conductor_cpu_affinity`                                                                                                  |
-| **URI Param** | N/A                                                                                                                                                |
-
-|  | Sender Thread Affinity (C only) |
-|---|--|
-| **Description** | Set the CPU to pin the sender thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
-| **Type (C)** | int32_t |
-| **Default** | -1 |
-| **System&nbsp;Property** | `aeron.sender.cpu.affinity` |
-| **Context** | `aeron_driver_context_set_sender_cpu_affinity` |
+|  | Conductor Thread Affinity |
+|---|---|
+| **Description** | Set the CPU to pin the conductor thread to. Also used for the shared thread in `SHARED` threading mode. The value is a CPU id, or an index into the effective cgroup cpuset when [Thread Affinity Use Cpuset Offsets](#common-options) is enabled. For the C driver this only works when launching the `aeronmd` binary; embedded users will need to implement this themselves. |
+| **Type (Java/C)** | int/int32_t |
+| **Default** | -1 (no affinity) |
+| **System&nbsp;Property** | `aeron.conductor.cpu.affinity` (`AERON_CONDUCTOR_CPU_AFFINITY`) |
+| **Context** | `MediaDriver.Context.conductorCpuAffinity()` |
+| **C Driver** | `aeron_driver_context_set_conductor_cpu_affinity()` |
 | **URI Param** | N/A |
+| **Since Version** | 1.54.0 (Java) |
 
-|  | Receiver Thread Affinity (C only)                                                                                                                 |
-|---|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Description** | Set the CPU to pin the receiver thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
-| **Type (C)** | int32_t                                                                                                                                           |
-| **Default** | -1                                                                                                                                                |
-| **System&nbsp;Property** | `aeron.receiver.cpu.affinity`                                                                                                                     |
-| **Context** | `aeron_driver_context_set_receiver_cpu_affinity`                                                                                                         |
-| **URI Param** | N/A                                                                                                                                               |
+|  | Sender Thread Affinity |
+|---|---|
+| **Description** | Set the CPU to pin the sender thread to. Also used for the shared network thread in `SHARED_NETWORK` threading mode. The value is a CPU id, or an index into the effective cgroup cpuset when [Thread Affinity Use Cpuset Offsets](#common-options) is enabled. For the C driver this only works when launching the `aeronmd` binary; embedded users will need to implement this themselves. |
+| **Type (Java/C)** | int/int32_t |
+| **Default** | -1 (no affinity) |
+| **System&nbsp;Property** | `aeron.sender.cpu.affinity` (`AERON_SENDER_CPU_AFFINITY`) |
+| **Context** | `MediaDriver.Context.senderCpuAffinity()` |
+| **C Driver** | `aeron_driver_context_set_sender_cpu_affinity()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.54.0 (Java) |
 
-|  | Native Resource Agent Thread Affinity (C only)                                                                                                                 |
-|---|------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Description** | Set the CPU to pin the native resource agent thread to.  Only works if launching the `aeronmd` binary.  Embedded users will need to implement this themselves. |
-| **Type (C)** | int32_t                                                                                                                                        |
-| **Default** | -1                                                                                                                                             |
-| **System&nbsp;Property** | `aeron.driver.native.resource.agent.cpu.affinity`                                                                                 |
-| **Context** | `aeron_driver_context_set_native_resource_agent_cpu_affinity`                                                                                                  |
-| **URI Param** | N/A                                                                                                                                            |
+|  | Receiver Thread Affinity |
+|---|---|
+| **Description** | Set the CPU to pin the receiver thread to. The value is a CPU id, or an index into the effective cgroup cpuset when [Thread Affinity Use Cpuset Offsets](#common-options) is enabled. For the C driver this only works when launching the `aeronmd` binary; embedded users will need to implement this themselves. |
+| **Type (Java/C)** | int/int32_t |
+| **Default** | -1 (no affinity) |
+| **System&nbsp;Property** | `aeron.receiver.cpu.affinity` (`AERON_RECEIVER_CPU_AFFINITY`) |
+| **Context** | `MediaDriver.Context.receiverCpuAffinity()` |
+| **C Driver** | `aeron_driver_context_set_receiver_cpu_affinity()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.54.0 (Java) |
 
-|  | Cpuset based affinity (C only)                                                                                                                                                      |
-|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Description** | When using CPU affinity, use the affinity values as an offset into the cpuset defined by the processes CGroup. When enabled warnings will be issued if the cpuset is misconfigured. |
-| **Type (C)** | bool                                                                                                                                                                                |
-| **Default** | false                                                                                                                                                                               |
-| **System&nbsp;Property** | `aeron.driver.cpuset.affinity`                                                                                                                                                      |
-| **Context** | `aeron_driver_context_set_cpuset_affinity`                                                                                                                                                                                 |
-| **URI Param** | N/A                                                                                                                                                                                 |
-
-|  | Cpuset warnings as errors (C only)                                                       |
-|---|------------------------------------------------------------------------------------------|
-| **Description** | If any warnings are issues from analyising the cpuset, prevent the driver from starting. |
-| **Type (C)** | bool                                                                                     |
-| **Default** | false                                                                                    |
-| **System&nbsp;Property** | `aeron.driver.cpuset.warnings.as.errors`                                                 |
-| **Context** | `aeron_driver_context_set_cpuset_warnings_as_errors`                                                                                      |
-| **URI Param** | N/A                                                                                      |
+|  | Native Resource Agent Thread Affinity |
+|---|---|
+| **Description** | Set the CPU to pin the native resource agent thread to. The value is a CPU id, or an index into the effective cgroup cpuset when [Thread Affinity Use Cpuset Offsets](#common-options) is enabled. For the C driver this only works when launching the `aeronmd` binary; embedded users will need to implement this themselves. |
+| **Type (Java/C)** | int/int32_t |
+| **Default** | -1 (no affinity) |
+| **System&nbsp;Property** | `aeron.driver.native.resource.agent.cpu.affinity` (`AERON_DRIVER_NATIVE_RESOURCE_AGENT_CPU_AFFINITY`) |
+| **Context** | `MediaDriver.Context.nativeResourceAgentCpuAffinity()` |
+| **C Driver** | `aeron_driver_context_set_native_resource_agent_cpu_affinity()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.54.0 (Java) |
 
 |  | Socket Connect (C only) |
 |---|---|
@@ -1631,6 +1645,36 @@ UDP transport bindings and interceptors to provide similar functionality.
 | **URI Param** | N/A |
 | **Since Version** | 1.47.0 |
 
+|  | Archive Conductor Thread Affinity |
+|---|---|
+| **Description** | Set the CPU to pin the archive conductor thread to. Also used for the shared thread in `SHARED` archive threading mode. The value is a CPU id, or an index into the effective cgroup cpuset when [Thread Affinity Use Cpuset Offsets](#common-options) is enabled. |
+| **Type** | int |
+| **Default** | -1 (no affinity) |
+| **System&nbsp;Property** | `aeron.archive.conductor.cpu.affinity` |
+| **Context** | `Archive.Context#conductorCpuAffinity()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.54.0 |
+
+|  | Archive Recorder Thread Affinity |
+|---|---|
+| **Description** | Set the CPU to pin the archive recorder thread to. Only applies in `DEDICATED` archive threading mode. The value is a CPU id, or an index into the effective cgroup cpuset when [Thread Affinity Use Cpuset Offsets](#common-options) is enabled. |
+| **Type** | int |
+| **Default** | -1 (no affinity) |
+| **System&nbsp;Property** | `aeron.archive.recorder.cpu.affinity` |
+| **Context** | `Archive.Context#recorderCpuAffinity()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.54.0 |
+
+|  | Archive Replayer Thread Affinity |
+|---|---|
+| **Description** | Set the CPU to pin the archive replayer thread to. Only applies in `DEDICATED` archive threading mode. The value is a CPU id, or an index into the effective cgroup cpuset when [Thread Affinity Use Cpuset Offsets](#common-options) is enabled. |
+| **Type** | int |
+| **Default** | -1 (no affinity) |
+| **System&nbsp;Property** | `aeron.archive.replayer.cpu.affinity` |
+| **Context** | `Archive.Context#replayerCpuAffinity()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.54.0 |
+
 
 ### Aeron Archive Client Options
 
@@ -1659,6 +1703,26 @@ Starting with version **1.30.0**, the `aeron.archive.control.response.channel` c
 | **Since Version** | 1.49.0 |
 
 ### Cluster Options
+
+|  | Consensus Module Thread Affinity |
+|---|---|
+| **Description** | Set the CPU to pin the consensus module thread to. The value is a CPU id, or an index into the effective cgroup cpuset when [Thread Affinity Use Cpuset Offsets](#common-options) is enabled. |
+| **Type** | int |
+| **Default** | -1 (no affinity) |
+| **System&nbsp;Property** | `aeron.cluster.cpu.affinity` |
+| **Context** | `ConsensusModule.Context#clusterCpuAffinity()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.54.0 |
+
+|  | Clustered Service Thread Affinity |
+|---|---|
+| **Description** | Set the CPU to pin the clustered service container thread to. The value is a CPU id, or an index into the effective cgroup cpuset when [Thread Affinity Use Cpuset Offsets](#common-options) is enabled. |
+| **Type** | int |
+| **Default** | -1 (no affinity) |
+| **System&nbsp;Property** | `aeron.cluster.service.cpu.affinity` |
+| **Context** | `ClusteredServiceContainer.Context#cpuAffinity()` |
+| **URI Param** | N/A |
+| **Since Version** | 1.54.0 |
 
 ### Aeron Cluster Client Options
 

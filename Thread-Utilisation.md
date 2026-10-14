@@ -19,6 +19,8 @@ Dedicated threads provide the lowest possible latency when CPU cores are availab
 
 If you are altering the thread configuration you should think carefully about how this interacts with the `IdleStrategy` options that can also be configured on a per thread basis.
 
+Each driver thread can also be pinned to a CPU with the [thread affinity options](Configuration-Options#media-driver-options). In `SHARED` mode the conductor affinity applies to the single shared thread, and in `SHARED_NETWORK` mode the sender affinity applies to the shared sender/receiver thread.
+
 ## Aeron Client
 
 The Aeron client contains a conductor agent which runs every few milliseconds (16 default) to check if new images are available for a subscription, and to check timeouts and heartbeat to the driver for indicating the client is alive. This agent can be invoked directly like the driver to avoid having another thread by enabling the `Aeron.Context.useConductorAgentInvoker(boolean)` property before connecting the client. After the client has been connected the `AgentInvoker` can be obtained from the `Aeron.conductorAgentInvoker()` property. This should be regularly invoked to keep the client alive. When this mode is enabled it is possible for further optimise the client by eliding the client lock if used from a single thread by setting the following property:
