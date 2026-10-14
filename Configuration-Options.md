@@ -170,8 +170,8 @@ Common options are those used both by the Aeron client and the Media Driver.
 | **Description** | Treat the configured CPU affinities of all threads (Media Driver, Archive, and Cluster) as offsets into the effective cgroup cpuset of the process, rather than as raw CPU ids, and validate that cpuset. |
 | **Type** | boolean (bool) |
 | **Default** | false |
-| **System&nbsp;Property** | `aeron.thread.affinity.use.cpuset.offsets` (`AERON_THREAD_AFFINITY_USE_CPUSET_OFFSETS`) |
-| **Context** | `CommonContext.threadAffinityUseCpusetOffsets()` (system property only) |
+| **System&nbsp;Property** | `aeron.thread.affinity.use.cpuset.offsets` |
+| **Context** | `CommonContext.threadAffinityUseCpusetOffsets()` |
 | **C Driver** | `aeron_driver_context_set_thread_affinity_use_cpuset_offsets()` |
 | **URI Param** | N/A |
 | **Since Version** | 1.54.0 |
@@ -181,13 +181,13 @@ Common options are those used both by the Aeron client and the Media Driver.
 | **Description** | Fail on start up with a `ConfigurationException` instead of warning when the CPU affinity and topology validation of all threads finds a problem, e.g. Aeron threads within the same process sharing a CPU, hyper-thread sibling misalignment, L3 cache or die locality violations, or a misconfigured cpuset. |
 | **Type** | boolean (bool) |
 | **Default** | false |
-| **System&nbsp;Property** | `aeron.thread.affinity.fail.on.validation.errors` (`AERON_THREAD_AFFINITY_FAIL_ON_VALIDATION_ERRORS`) |
-| **Context** | `CommonContext.threadAffinityFailOnValidationErrors()` (system property only) |
+| **System&nbsp;Property** | `aeron.thread.affinity.fail.on.validation.errors` |
+| **Context** | `CommonContext.threadAffinityFailOnValidationErrors()` |
 | **C Driver** | `aeron_driver_context_set_thread_affinity_fail_on_validation_errors()` |
 | **URI Param** | N/A |
 | **Since Version** | 1.54.0 |
 
-**Note for 1.54.0 (C Media Driver):** the cpuset options were renamed to match the Java Media Driver. `aeron.driver.cpuset.affinity` (`AERON_DRIVER_CPUSET_AFFINITY`, `aeron_driver_context_set/get_cpuset_affinity()`) is now `aeron.thread.affinity.use.cpuset.offsets`, and `aeron.driver.cpuset.warnings.as.errors` (`AERON_DRIVER_CPUSET_WARNINGS_AS_ERRORS`, `aeron_driver_context_set/get_cpuset_warnings_as_errors()`) is now `aeron.thread.affinity.fail.on.validation.errors`.
+**Note for 1.54.0 (C Media Driver):** the cpuset options were renamed to match the Java Media Driver. `aeron.driver.cpuset.affinity` is now `aeron.thread.affinity.use.cpuset.offsets`, and `aeron.driver.cpuset.warnings.as.errors` is now `aeron.thread.affinity.fail.on.validation.errors`.
 
 ### Aeron Client Options
 
