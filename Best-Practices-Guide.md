@@ -122,13 +122,13 @@ Linux normally requires some settings of sysctl values. One is `net.core.rmem_ma
 
 Windows tends to use `SO_SNDBUF` values that are too small. It is recommended to use values more like 1MB or greater.
 
-**Note:** Since Windows does not have built in support for `/dev/shm` it is advised to create a RAM disk for the Aeron directory (`aeron.dir`). This can be done with a tool like http://www.radeonramdisk.com/.
+**Note:** Since Windows does not have built in support for `/dev/shm` it is advised to create a RAM disk for the Aeron directory (`aeron.dir`). This can be done with a tool like http://www.radeonramdisk.com/. Windows build can be used for local development, Aeron is supported in production on Linux.
 
 #### Mac/Darwin
 
 Mac tends to use `SO_SNDBUF` values that are too small. It is recommended to use larger values, like 16KB.
 
-**Note:** Since Mac OS does not have a built-in support for `/dev/shm` it is advised to create a RAM disk for the Aeron directory (`aeron.dir`).
+**Note:** Since Mac OS does not have a built-in support for `/dev/shm` it is advised to create a RAM disk for the Aeron directory (`aeron.dir`). Mac OS build can be used for local development, Aeron is supported in production on Linux.
 
 You can create a RAM disk with the following command:
 ```shell
