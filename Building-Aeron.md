@@ -53,7 +53,7 @@ In order to use the `cppbuild` script on Windows Aeron requires PowerShell.  The
 By default, the C Media Driver is built as part of the C++ Build. However, it can be disabled via the CMake
 option `BUILD_AERON_DRIVER` being set to `OFF`.
 
-__Note__: C Media Driver is supported on Mac and Linux, the Windows version is experimental.
+__Note__: C Media Driver is supported on Linux, the Windows version is experimental.
 
 For dependencies and other information, see the
 [README](https://github.com/aeron-io/aeron/blob/master/aeron-driver/src/main/c/README.md).
