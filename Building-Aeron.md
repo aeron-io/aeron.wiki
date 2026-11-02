@@ -22,7 +22,7 @@ You require the following to build the C++ API for Aeron:
 * Requirements to build [HdrHistogram_c](https://github.com/HdrHistogram/HdrHistogram_c). 
 * JDK 17 or later to compile the SBE schema definitions used by the archive client and run the system tests.
 
-__Note__: Aeron support is available for 64-bit Linux, OSX, and Windows. 
+__Note__: Aeron support is available for 64-bit Linux.
 
 For convenience, the `cppbuild` script does a full clean, build, and test of all targets as a Release build.  By default the script will download a recent version of CMake to use for the build.
 
